@@ -56,5 +56,6 @@
   {"id": "kh_gion_shijo", "name": "祇園四条", "company": "keihan", "lines": ["kh_main"], "lat": 35.00377, "lng": 135.7722},
   {"id": "kh_sanjo", "name": "三条", "company": "keihan", "lines": ["kh_main", "kh_oto"], "lat": 35.0091, "lng": 135.772},
   {"id": "kh_demachiyanagi", "name": "出町柳", "company": "keihan", "lines": ["kh_oto"], "lat": 35.0303, "lng": 135.7727},
+  {"id": "kh_rokujizo", "name": "京阪六地蔵", "company": "keihan", "lines": ["kh_uji"], "lat": 34.93202, "lng": 135.79333},
   {"id": "kh_uji", "name": "京阪宇治", "company": "keihan", "lines": ["kh_uji"], "lat": 34.8926, "lng": 135.8065}
 ]
