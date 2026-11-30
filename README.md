@@ -13,3 +13,28 @@ JR西日本・阪急電鉄・京阪電車の京阪3wayエリアを舞台に、�
 鉄道の所要時間・運転間隔と徒歩の所要時間は机上用の近似値です。
 
 元データは [onigokko-rule-lab の `data/keihan-3way/`](https://github.com/matumasadev02/onigokko-rule-lab/tree/4d3a6bf93796c84d1e65b8191bf0d9c1341a08d6/data/keihan-3way) から、上記の項目を取り込みました。
+
+## 展望・設計状況
+
+最終目標はGM不要のWebアプリとしての公開。数理モデル・アルゴリズムとLLMを統合する。
+初期モデルは逃走者のみが義務型メイン・任意型サブを持ち、メインは固定周期で発令する。具体的な周期や報酬などは設計中。
+
+## ディレクトリ構成
+
+| パス | 用途 |
+|---|---|
+| [VISION.md](VISION.md) | 展望・設計理念 |
+| [GLOSSARY.md](GLOSSARY.md) | 用語集 |
+| [docs/](docs/) | 合意したルール仕様 |
+| [decisions/](decisions/) | 設計判断と経緯 |
+| [research/](research/) | 仮説・数理モデル・調査 |
+| [data/](data/) | 鉄道ネットワーク等 |
+| [engine/](engine/) | ゲームエンジン |
+| [simulation/](simulation/) | 対戦シミュレーター |
+| [experiments/](experiments/) | 実験設定・結果 |
+| [app/](app/) | Webアプリ |
+| [tmp/](tmp/) | 参考・暫定資料 |
+
+現在はルール設計段階であり、実装用ディレクトリは用途を示すREADMEのみ。
+
+次の議題: [メインミッションの固定周期・期限の詳細](docs/rules.md)。
