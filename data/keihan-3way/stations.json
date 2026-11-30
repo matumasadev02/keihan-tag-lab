@@ -18,7 +18,7 @@
   {"id": "jr_saga_arashiyama", "name": "嵯峨嵐山", "company": "jr", "lines": ["jr_sagano"], "lat": 35.0186, "lng": 135.68125},
   {"id": "jr_tofukuji", "name": "JR東福寺", "company": "jr", "lines": ["jr_nara"], "lat": 34.98126, "lng": 135.76975},
   {"id": "jr_inari", "name": "稲荷", "company": "jr", "lines": ["jr_nara"], "lat": 34.96726, "lng": 135.77074},
-  {"id": "jr_rokujizo", "name": "六地蔵", "company": "jr", "lines": ["jr_nara"], "lat": 34.93334, "lng": 135.79634},
+  {"id": "jr_rokujizo", "name": "JR六地蔵", "company": "jr", "lines": ["jr_nara"], "lat": 34.93334, "lng": 135.79634},
   {"id": "jr_uji", "name": "JR宇治", "company": "jr", "lines": ["jr_nara"], "lat": 34.89045, "lng": 135.80076},
   {"id": "hk_osaka_umeda", "name": "大阪梅田", "company": "hankyu", "lines": ["hk_kyoto"], "lat": 34.70556, "lng": 135.4985},
   {"id": "hk_juso", "name": "十三", "company": "hankyu", "lines": ["hk_kyoto"], "lat": 34.72004, "lng": 135.48322},
