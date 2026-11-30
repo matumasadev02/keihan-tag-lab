@@ -1,0 +1,9 @@
+# Locally installed agent skills
+.agents/skills/
+
+# Local editor settings
+.vscode/
+
+# Python cache
+__pycache__/
+*.py[cod]
