@@ -1,0 +1,4333 @@
+{
+  "cfg": {
+    "T": 12,
+    "h": 1,
+    "b": 3,
+    "budgets": [
+      29,
+      34,
+      39,
+      42,
+      55
+    ],
+    "future": [
+      3,
+      6,
+      9,
+      12
+    ],
+    "maxDecisionInning": 6,
+    "epsilon": 1e-9,
+    "p": [
+      0,
+      0.5,
+      0.75,
+      0.9,
+      1
+    ]
+  },
+  "models": [
+    {
+      "id": "S1_H2",
+      "q": 0,
+      "beta": 0,
+      "ks": 100,
+      "kh": 100
+    },
+    {
+      "id": "S1_H3",
+      "q": 0,
+      "beta": 0.2,
+      "ks": 100,
+      "kh": 100
+    },
+    {
+      "id": "S4_H3",
+      "q": 0.2,
+      "beta": 0.2,
+      "ks": 100,
+      "kh": 100
+    },
+    {
+      "id": "S1_H3_KH50",
+      "q": 0,
+      "beta": 0.2,
+      "ks": 100,
+      "kh": 50
+    },
+    {
+      "id": "S1_H3_KH150",
+      "q": 0,
+      "beta": 0.2,
+      "ks": 100,
+      "kh": 150
+    }
+  ],
+  "methods": [
+    {
+      "id": "sum"
+    },
+    {
+      "id": "role50",
+      "w": 0.5
+    },
+    {
+      "id": "role25",
+      "w": 0.25
+    },
+    {
+      "id": "role75",
+      "w": 0.75
+    },
+    {
+      "id": "extra0",
+      "lambda": 0
+    },
+    {
+      "id": "extra25",
+      "lambda": 0.25
+    },
+    {
+      "id": "share"
+    }
+  ],
+  "coverage": {
+    "0": {
+      "n": 493,
+      "byInning": {
+        "2": 7,
+        "3": 28,
+        "4": 74,
+        "5": 176,
+        "6": 208
+      },
+      "byBudget": {
+        "29": 6,
+        "34": 14,
+        "39": 37,
+        "42": 61,
+        "55": 375
+      },
+      "byHunter": {
+        "0": 289,
+        "1": 204
+      }
+    },
+    "1": {
+      "n": 445,
+      "byInning": {
+        "2": 7,
+        "3": 31,
+        "4": 64,
+        "5": 135,
+        "6": 208
+      },
+      "byBudget": {
+        "29": 4,
+        "34": 13,
+        "39": 29,
+        "42": 52,
+        "55": 347
+      },
+      "byHunter": {
+        "0": 279,
+        "1": 166
+      }
+    },
+    "-1": {
+      "n": 627,
+      "byInning": {
+        "2": 6,
+        "3": 32,
+        "4": 71,
+        "5": 175,
+        "6": 343
+      },
+      "byBudget": {
+        "29": 7,
+        "34": 17,
+        "39": 46,
+        "42": 78,
+        "55": 479
+      },
+      "byHunter": {
+        "0": 420,
+        "1": 207
+      }
+    }
+  },
+  "rows": {
+    "S1_H2/sum/1": {
+      "n": 445,
+      "nowWinUtility": 288.75,
+      "delayWinUtility": 260.875,
+      "capWinUtility": 84,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        322,
+        322,
+        322,
+        322,
+        223
+      ],
+      "equal": [
+        123,
+        123,
+        123,
+        123,
+        222
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 243,
+      "stopBehind": 198,
+      "stopTie": 4,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H2/role50/1": {
+      "n": 445,
+      "nowWinUtility": 288.125,
+      "delayWinUtility": 265.875,
+      "capWinUtility": 97,
+      "positive": [
+        9,
+        1,
+        1,
+        1,
+        0
+      ],
+      "negative": [
+        291,
+        291,
+        299,
+        299,
+        176
+      ],
+      "equal": [
+        145,
+        153,
+        145,
+        145,
+        269
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 239,
+      "stopBehind": 201,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H2/role25/1": {
+      "n": 445,
+      "nowWinUtility": 288.125,
+      "delayWinUtility": 265.875,
+      "capWinUtility": 97,
+      "positive": [
+        9,
+        1,
+        1,
+        1,
+        0
+      ],
+      "negative": [
+        291,
+        291,
+        299,
+        299,
+        176
+      ],
+      "equal": [
+        145,
+        153,
+        145,
+        145,
+        269
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 239,
+      "stopBehind": 201,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H2/role75/1": {
+      "n": 445,
+      "nowWinUtility": 288.125,
+      "delayWinUtility": 265.875,
+      "capWinUtility": 97,
+      "positive": [
+        9,
+        1,
+        1,
+        1,
+        0
+      ],
+      "negative": [
+        291,
+        291,
+        299,
+        299,
+        176
+      ],
+      "equal": [
+        145,
+        153,
+        145,
+        145,
+        269
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 239,
+      "stopBehind": 201,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H2/extra0/1": {
+      "n": 445,
+      "nowWinUtility": 224,
+      "delayWinUtility": 224,
+      "capWinUtility": 220,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        5,
+        5,
+        5,
+        5,
+        0
+      ],
+      "equal": [
+        440,
+        440,
+        440,
+        440,
+        445
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 164,
+      "stopBehind": 161,
+      "stopTie": 120,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H2/extra25/1": {
+      "n": 445,
+      "nowWinUtility": 253.5,
+      "delayWinUtility": 241.25,
+      "capWinUtility": 166,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        144,
+        144,
+        144,
+        144,
+        98
+      ],
+      "equal": [
+        301,
+        301,
+        301,
+        301,
+        347
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 234,
+      "stopBehind": 207,
+      "stopTie": 4,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H2/share/1": {
+      "n": 445,
+      "nowWinUtility": 288.75,
+      "delayWinUtility": 260.875,
+      "capWinUtility": 84,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        322,
+        322,
+        322,
+        322,
+        223
+      ],
+      "equal": [
+        123,
+        123,
+        123,
+        123,
+        222
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 243,
+      "stopBehind": 198,
+      "stopTie": 4,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3/sum/1": {
+      "n": 445,
+      "nowWinUtility": 284,
+      "delayWinUtility": 254,
+      "capWinUtility": 72.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        312,
+        312,
+        312,
+        312,
+        149
+      ],
+      "equal": [
+        133,
+        133,
+        133,
+        133,
+        296
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 243,
+      "stopBehind": 198,
+      "stopTie": 4,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3/role50/1": {
+      "n": 445,
+      "nowWinUtility": 286.75,
+      "delayWinUtility": 267.5,
+      "capWinUtility": 83.5,
+      "positive": [
+        5,
+        1,
+        1,
+        1,
+        0
+      ],
+      "negative": [
+        295,
+        295,
+        299,
+        299,
+        137
+      ],
+      "equal": [
+        145,
+        149,
+        145,
+        145,
+        308
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 239,
+      "stopBehind": 201,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3/role25/1": {
+      "n": 445,
+      "nowWinUtility": 286.5,
+      "delayWinUtility": 269.5,
+      "capWinUtility": 79.5,
+      "positive": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "negative": [
+        301,
+        301,
+        301,
+        301,
+        128
+      ],
+      "equal": [
+        143,
+        143,
+        143,
+        143,
+        317
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 238,
+      "stopBehind": 202,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3/role75/1": {
+      "n": 445,
+      "nowWinUtility": 288.5,
+      "delayWinUtility": 264.5,
+      "capWinUtility": 83.5,
+      "positive": [
+        5,
+        1,
+        1,
+        1,
+        0
+      ],
+      "negative": [
+        291,
+        295,
+        299,
+        299,
+        156
+      ],
+      "equal": [
+        149,
+        149,
+        145,
+        145,
+        289
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 239,
+      "stopBehind": 201,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3/extra0/1": {
+      "n": 445,
+      "nowWinUtility": 224,
+      "delayWinUtility": 224,
+      "capWinUtility": 220,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        5,
+        5,
+        5,
+        5,
+        0
+      ],
+      "equal": [
+        440,
+        440,
+        440,
+        440,
+        445
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 164,
+      "stopBehind": 161,
+      "stopTie": 120,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3/extra25/1": {
+      "n": 445,
+      "nowWinUtility": 252.5,
+      "delayWinUtility": 241.375,
+      "capWinUtility": 160.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        142,
+        142,
+        142,
+        142,
+        57
+      ],
+      "equal": [
+        303,
+        303,
+        303,
+        303,
+        388
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 234,
+      "stopBehind": 209,
+      "stopTie": 2,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3/share/1": {
+      "n": 445,
+      "nowWinUtility": 282.5,
+      "delayWinUtility": 254.25,
+      "capWinUtility": 72.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        312,
+        312,
+        312,
+        312,
+        134
+      ],
+      "equal": [
+        133,
+        133,
+        133,
+        133,
+        311
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 243,
+      "stopBehind": 198,
+      "stopTie": 4,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S4_H3/sum/1": {
+      "n": 445,
+      "nowWinUtility": 264.125,
+      "delayWinUtility": 249.5,
+      "capWinUtility": 69.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        324,
+        324,
+        324,
+        324,
+        92
+      ],
+      "equal": [
+        121,
+        121,
+        121,
+        121,
+        353
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 245,
+      "stopBehind": 196,
+      "stopTie": 4,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S4_H3/role50/1": {
+      "n": 445,
+      "nowWinUtility": 292,
+      "delayWinUtility": 269.625,
+      "capWinUtility": 76.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        339,
+        339,
+        339,
+        339,
+        160
+      ],
+      "equal": [
+        106,
+        106,
+        106,
+        106,
+        285
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 238,
+      "stopBehind": 202,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S4_H3/role25/1": {
+      "n": 445,
+      "nowWinUtility": 292,
+      "delayWinUtility": 269.625,
+      "capWinUtility": 76.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        339,
+        339,
+        339,
+        339,
+        160
+      ],
+      "equal": [
+        106,
+        106,
+        106,
+        106,
+        285
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 238,
+      "stopBehind": 202,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S4_H3/role75/1": {
+      "n": 445,
+      "nowWinUtility": 292,
+      "delayWinUtility": 269.625,
+      "capWinUtility": 76.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        339,
+        339,
+        339,
+        339,
+        160
+      ],
+      "equal": [
+        106,
+        106,
+        106,
+        106,
+        285
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 238,
+      "stopBehind": 202,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S4_H3/extra0/1": {
+      "n": 445,
+      "nowWinUtility": 224,
+      "delayWinUtility": 224,
+      "capWinUtility": 220,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        5,
+        5,
+        5,
+        5,
+        0
+      ],
+      "equal": [
+        440,
+        440,
+        440,
+        440,
+        445
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 164,
+      "stopBehind": 161,
+      "stopTie": 120,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S4_H3/extra25/1": {
+      "n": 445,
+      "nowWinUtility": 244.75,
+      "delayWinUtility": 237.875,
+      "capWinUtility": 152,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        159,
+        159,
+        159,
+        159,
+        44
+      ],
+      "equal": [
+        286,
+        286,
+        286,
+        286,
+        401
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 235,
+      "stopBehind": 208,
+      "stopTie": 2,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S4_H3/share/1": {
+      "n": 445,
+      "nowWinUtility": 264.125,
+      "delayWinUtility": 249.5,
+      "capWinUtility": 69.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        324,
+        324,
+        324,
+        324,
+        92
+      ],
+      "equal": [
+        121,
+        121,
+        121,
+        121,
+        353
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 245,
+      "stopBehind": 196,
+      "stopTie": 4,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH50/sum/1": {
+      "n": 445,
+      "nowWinUtility": 301.125,
+      "delayWinUtility": 282,
+      "capWinUtility": 60.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        340,
+        340,
+        340,
+        340,
+        105
+      ],
+      "equal": [
+        105,
+        105,
+        105,
+        105,
+        340
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 239,
+      "stopBehind": 202,
+      "stopTie": 4,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH50/role50/1": {
+      "n": 445,
+      "nowWinUtility": 286.75,
+      "delayWinUtility": 267.5,
+      "capWinUtility": 83.5,
+      "positive": [
+        5,
+        1,
+        1,
+        1,
+        0
+      ],
+      "negative": [
+        295,
+        295,
+        299,
+        299,
+        137
+      ],
+      "equal": [
+        145,
+        149,
+        145,
+        145,
+        308
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 239,
+      "stopBehind": 201,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH50/role25/1": {
+      "n": 445,
+      "nowWinUtility": 286.5,
+      "delayWinUtility": 269.5,
+      "capWinUtility": 79.5,
+      "positive": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "negative": [
+        301,
+        301,
+        301,
+        301,
+        128
+      ],
+      "equal": [
+        143,
+        143,
+        143,
+        143,
+        317
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 238,
+      "stopBehind": 202,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH50/role75/1": {
+      "n": 445,
+      "nowWinUtility": 288.5,
+      "delayWinUtility": 264.5,
+      "capWinUtility": 83.5,
+      "positive": [
+        5,
+        1,
+        1,
+        1,
+        0
+      ],
+      "negative": [
+        291,
+        295,
+        299,
+        299,
+        156
+      ],
+      "equal": [
+        149,
+        149,
+        145,
+        145,
+        289
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 239,
+      "stopBehind": 201,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH50/extra0/1": {
+      "n": 445,
+      "nowWinUtility": 224,
+      "delayWinUtility": 224,
+      "capWinUtility": 220,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        5,
+        5,
+        5,
+        5,
+        0
+      ],
+      "equal": [
+        440,
+        440,
+        440,
+        440,
+        445
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 164,
+      "stopBehind": 161,
+      "stopTie": 120,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH50/extra25/1": {
+      "n": 445,
+      "nowWinUtility": 260,
+      "delayWinUtility": 251.25,
+      "capWinUtility": 157.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        149,
+        149,
+        149,
+        149,
+        47
+      ],
+      "equal": [
+        296,
+        296,
+        296,
+        296,
+        398
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 232,
+      "stopBehind": 211,
+      "stopTie": 2,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH50/share/1": {
+      "n": 445,
+      "nowWinUtility": 302.25,
+      "delayWinUtility": 279,
+      "capWinUtility": 75.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        310,
+        310,
+        310,
+        310,
+        114
+      ],
+      "equal": [
+        135,
+        135,
+        135,
+        135,
+        331
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 239,
+      "stopBehind": 202,
+      "stopTie": 4,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH150/sum/1": {
+      "n": 445,
+      "nowWinUtility": 257.625,
+      "delayWinUtility": 241.25,
+      "capWinUtility": 85.5,
+      "positive": [
+        5,
+        1,
+        1,
+        1,
+        0
+      ],
+      "negative": [
+        294,
+        294,
+        298,
+        298,
+        94
+      ],
+      "equal": [
+        146,
+        150,
+        146,
+        146,
+        351
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 255,
+      "stopBehind": 186,
+      "stopTie": 4,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH150/role50/1": {
+      "n": 445,
+      "nowWinUtility": 286.75,
+      "delayWinUtility": 267.5,
+      "capWinUtility": 83.5,
+      "positive": [
+        5,
+        1,
+        1,
+        1,
+        0
+      ],
+      "negative": [
+        295,
+        295,
+        299,
+        299,
+        137
+      ],
+      "equal": [
+        145,
+        149,
+        145,
+        145,
+        308
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 239,
+      "stopBehind": 201,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH150/role25/1": {
+      "n": 445,
+      "nowWinUtility": 286.5,
+      "delayWinUtility": 269.5,
+      "capWinUtility": 79.5,
+      "positive": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "negative": [
+        301,
+        301,
+        301,
+        301,
+        128
+      ],
+      "equal": [
+        143,
+        143,
+        143,
+        143,
+        317
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 238,
+      "stopBehind": 202,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH150/role75/1": {
+      "n": 445,
+      "nowWinUtility": 288.5,
+      "delayWinUtility": 264.5,
+      "capWinUtility": 83.5,
+      "positive": [
+        5,
+        1,
+        1,
+        1,
+        0
+      ],
+      "negative": [
+        291,
+        295,
+        299,
+        299,
+        156
+      ],
+      "equal": [
+        149,
+        149,
+        145,
+        145,
+        289
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 239,
+      "stopBehind": 201,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH150/extra0/1": {
+      "n": 445,
+      "nowWinUtility": 224,
+      "delayWinUtility": 224,
+      "capWinUtility": 220,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        5,
+        5,
+        5,
+        5,
+        0
+      ],
+      "equal": [
+        440,
+        440,
+        440,
+        440,
+        445
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 164,
+      "stopBehind": 161,
+      "stopTie": 120,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH150/extra25/1": {
+      "n": 445,
+      "nowWinUtility": 242,
+      "delayWinUtility": 232.5,
+      "capWinUtility": 164.5,
+      "positive": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        135,
+        136,
+        137,
+        137,
+        50
+      ],
+      "equal": [
+        309,
+        309,
+        308,
+        308,
+        395
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 240,
+      "stopBehind": 203,
+      "stopTie": 2,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH150/share/1": {
+      "n": 445,
+      "nowWinUtility": 260.25,
+      "delayWinUtility": 246.25,
+      "capWinUtility": 66.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        322,
+        322,
+        322,
+        322,
+        77
+      ],
+      "equal": [
+        123,
+        123,
+        123,
+        123,
+        368
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 253,
+      "stopBehind": 188,
+      "stopTie": 4,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H2/sum/0": {
+      "n": 493,
+      "nowWinUtility": 305.125,
+      "delayWinUtility": 280.5,
+      "capWinUtility": 93,
+      "positive": [
+        0,
+        0,
+        8,
+        129,
+        129
+      ],
+      "negative": [
+        360,
+        352,
+        289,
+        231,
+        143
+      ],
+      "equal": [
+        133,
+        141,
+        196,
+        133,
+        221
+      ],
+      "runnerEarlyCertainPositive": 129,
+      "stopAhead": 286,
+      "stopBehind": 204,
+      "stopTie": 3,
+      "positiveByStop": [
+        0,
+        0,
+        129
+      ]
+    },
+    "S1_H2/role50/0": {
+      "n": 493,
+      "nowWinUtility": 312.5,
+      "delayWinUtility": 280,
+      "capWinUtility": 111.5,
+      "positive": [
+        8,
+        9,
+        10,
+        70,
+        70
+      ],
+      "negative": [
+        332,
+        330,
+        287,
+        270,
+        130
+      ],
+      "equal": [
+        153,
+        154,
+        196,
+        153,
+        293
+      ],
+      "runnerEarlyCertainPositive": 70,
+      "stopAhead": 284,
+      "stopBehind": 209,
+      "stopTie": 0,
+      "positiveByStop": [
+        0,
+        0,
+        70
+      ]
+    },
+    "S1_H2/role25/0": {
+      "n": 493,
+      "nowWinUtility": 312.5,
+      "delayWinUtility": 280,
+      "capWinUtility": 111.5,
+      "positive": [
+        8,
+        9,
+        10,
+        70,
+        70
+      ],
+      "negative": [
+        332,
+        330,
+        287,
+        270,
+        130
+      ],
+      "equal": [
+        153,
+        154,
+        196,
+        153,
+        293
+      ],
+      "runnerEarlyCertainPositive": 70,
+      "stopAhead": 284,
+      "stopBehind": 209,
+      "stopTie": 0,
+      "positiveByStop": [
+        0,
+        0,
+        70
+      ]
+    },
+    "S1_H2/role75/0": {
+      "n": 493,
+      "nowWinUtility": 312.5,
+      "delayWinUtility": 280,
+      "capWinUtility": 111.5,
+      "positive": [
+        8,
+        9,
+        10,
+        70,
+        70
+      ],
+      "negative": [
+        332,
+        330,
+        287,
+        270,
+        130
+      ],
+      "equal": [
+        153,
+        154,
+        196,
+        153,
+        293
+      ],
+      "runnerEarlyCertainPositive": 70,
+      "stopAhead": 284,
+      "stopBehind": 209,
+      "stopTie": 0,
+      "positiveByStop": [
+        0,
+        0,
+        70
+      ]
+    },
+    "S1_H2/extra0/0": {
+      "n": 493,
+      "nowWinUtility": 248,
+      "delayWinUtility": 247.5,
+      "capWinUtility": 244,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        5,
+        5,
+        5,
+        5,
+        1
+      ],
+      "equal": [
+        488,
+        488,
+        488,
+        488,
+        492
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 183,
+      "stopBehind": 180,
+      "stopTie": 130,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H2/extra25/0": {
+      "n": 493,
+      "nowWinUtility": 272,
+      "delayWinUtility": 254.5,
+      "capWinUtility": 185,
+      "positive": [
+        0,
+        0,
+        2,
+        40,
+        40
+      ],
+      "negative": [
+        151,
+        149,
+        131,
+        111,
+        70
+      ],
+      "equal": [
+        342,
+        344,
+        360,
+        342,
+        383
+      ],
+      "runnerEarlyCertainPositive": 40,
+      "stopAhead": 257,
+      "stopBehind": 229,
+      "stopTie": 7,
+      "positiveByStop": [
+        0,
+        0,
+        40
+      ]
+    },
+    "S1_H2/share/0": {
+      "n": 493,
+      "nowWinUtility": 305.125,
+      "delayWinUtility": 280.5,
+      "capWinUtility": 93,
+      "positive": [
+        0,
+        0,
+        8,
+        129,
+        129
+      ],
+      "negative": [
+        360,
+        352,
+        289,
+        231,
+        143
+      ],
+      "equal": [
+        133,
+        141,
+        196,
+        133,
+        221
+      ],
+      "runnerEarlyCertainPositive": 129,
+      "stopAhead": 286,
+      "stopBehind": 204,
+      "stopTie": 3,
+      "positiveByStop": [
+        0,
+        0,
+        129
+      ]
+    },
+    "S1_H3/sum/0": {
+      "n": 493,
+      "nowWinUtility": 298.75,
+      "delayWinUtility": 281.5,
+      "capWinUtility": 81.5,
+      "positive": [
+        0,
+        0,
+        0,
+        98,
+        98
+      ],
+      "negative": [
+        348,
+        348,
+        258,
+        250,
+        139
+      ],
+      "equal": [
+        145,
+        145,
+        235,
+        145,
+        256
+      ],
+      "runnerEarlyCertainPositive": 98,
+      "stopAhead": 288,
+      "stopBehind": 205,
+      "stopTie": 0,
+      "positiveByStop": [
+        0,
+        0,
+        98
+      ]
+    },
+    "S1_H3/role50/0": {
+      "n": 493,
+      "nowWinUtility": 314.625,
+      "delayWinUtility": 280.5,
+      "capWinUtility": 95.5,
+      "positive": [
+        4,
+        4,
+        8,
+        56,
+        56
+      ],
+      "negative": [
+        329,
+        325,
+        294,
+        277,
+        132
+      ],
+      "equal": [
+        160,
+        164,
+        191,
+        160,
+        305
+      ],
+      "runnerEarlyCertainPositive": 56,
+      "stopAhead": 283,
+      "stopBehind": 210,
+      "stopTie": 0,
+      "positiveByStop": [
+        0,
+        0,
+        56
+      ]
+    },
+    "S1_H3/role25/0": {
+      "n": 493,
+      "nowWinUtility": 314.375,
+      "delayWinUtility": 280.5,
+      "capWinUtility": 91.5,
+      "positive": [
+        0,
+        0,
+        10,
+        56,
+        56
+      ],
+      "negative": [
+        338,
+        328,
+        299,
+        282,
+        137
+      ],
+      "equal": [
+        155,
+        165,
+        184,
+        155,
+        300
+      ],
+      "runnerEarlyCertainPositive": 56,
+      "stopAhead": 283,
+      "stopBehind": 210,
+      "stopTie": 0,
+      "positiveByStop": [
+        0,
+        0,
+        56
+      ]
+    },
+    "S1_H3/role75/0": {
+      "n": 493,
+      "nowWinUtility": 311.125,
+      "delayWinUtility": 280.5,
+      "capWinUtility": 95.5,
+      "positive": [
+        8,
+        8,
+        11,
+        72,
+        72
+      ],
+      "negative": [
+        328,
+        325,
+        281,
+        264,
+        131
+      ],
+      "equal": [
+        157,
+        160,
+        201,
+        157,
+        290
+      ],
+      "runnerEarlyCertainPositive": 72,
+      "stopAhead": 284,
+      "stopBehind": 209,
+      "stopTie": 0,
+      "positiveByStop": [
+        0,
+        0,
+        72
+      ]
+    },
+    "S1_H3/extra0/0": {
+      "n": 493,
+      "nowWinUtility": 248,
+      "delayWinUtility": 247.5,
+      "capWinUtility": 244,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        5,
+        5,
+        5,
+        5,
+        1
+      ],
+      "equal": [
+        488,
+        488,
+        488,
+        488,
+        492
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 183,
+      "stopBehind": 180,
+      "stopTie": 130,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3/extra25/0": {
+      "n": 493,
+      "nowWinUtility": 272.875,
+      "delayWinUtility": 258,
+      "capWinUtility": 179.5,
+      "positive": [
+        0,
+        0,
+        0,
+        35,
+        35
+      ],
+      "negative": [
+        157,
+        157,
+        126,
+        122,
+        76
+      ],
+      "equal": [
+        336,
+        336,
+        367,
+        336,
+        382
+      ],
+      "runnerEarlyCertainPositive": 35,
+      "stopAhead": 264,
+      "stopBehind": 227,
+      "stopTie": 2,
+      "positiveByStop": [
+        0,
+        0,
+        35
+      ]
+    },
+    "S1_H3/share/0": {
+      "n": 493,
+      "nowWinUtility": 298.75,
+      "delayWinUtility": 273.5,
+      "capWinUtility": 81.5,
+      "positive": [
+        0,
+        0,
+        0,
+        90,
+        90
+      ],
+      "negative": [
+        350,
+        350,
+        268,
+        260,
+        149
+      ],
+      "equal": [
+        143,
+        143,
+        225,
+        143,
+        254
+      ],
+      "runnerEarlyCertainPositive": 90,
+      "stopAhead": 287,
+      "stopBehind": 206,
+      "stopTie": 0,
+      "positiveByStop": [
+        0,
+        0,
+        90
+      ]
+    },
+    "S4_H3/sum/0": {
+      "n": 493,
+      "nowWinUtility": 293.25,
+      "delayWinUtility": 276.5,
+      "capWinUtility": 78,
+      "positive": [
+        0,
+        0,
+        3,
+        98,
+        98
+      ],
+      "negative": [
+        357,
+        357,
+        267,
+        259,
+        141
+      ],
+      "equal": [
+        136,
+        136,
+        223,
+        136,
+        254
+      ],
+      "runnerEarlyCertainPositive": 98,
+      "stopAhead": 287,
+      "stopBehind": 206,
+      "stopTie": 0,
+      "positiveByStop": [
+        0,
+        0,
+        98
+      ]
+    },
+    "S4_H3/role50/0": {
+      "n": 493,
+      "nowWinUtility": 314,
+      "delayWinUtility": 272,
+      "capWinUtility": 88.5,
+      "positive": [
+        0,
+        0,
+        0,
+        49,
+        49
+      ],
+      "negative": [
+        350,
+        350,
+        318,
+        301,
+        145
+      ],
+      "equal": [
+        143,
+        143,
+        175,
+        143,
+        299
+      ],
+      "runnerEarlyCertainPositive": 49,
+      "stopAhead": 283,
+      "stopBehind": 210,
+      "stopTie": 0,
+      "positiveByStop": [
+        0,
+        0,
+        49
+      ]
+    },
+    "S4_H3/role25/0": {
+      "n": 493,
+      "nowWinUtility": 314,
+      "delayWinUtility": 272,
+      "capWinUtility": 88.5,
+      "positive": [
+        0,
+        0,
+        0,
+        49,
+        49
+      ],
+      "negative": [
+        350,
+        350,
+        318,
+        301,
+        145
+      ],
+      "equal": [
+        143,
+        143,
+        175,
+        143,
+        299
+      ],
+      "runnerEarlyCertainPositive": 49,
+      "stopAhead": 283,
+      "stopBehind": 210,
+      "stopTie": 0,
+      "positiveByStop": [
+        0,
+        0,
+        49
+      ]
+    },
+    "S4_H3/role75/0": {
+      "n": 493,
+      "nowWinUtility": 314,
+      "delayWinUtility": 272,
+      "capWinUtility": 88.5,
+      "positive": [
+        0,
+        0,
+        0,
+        49,
+        49
+      ],
+      "negative": [
+        350,
+        350,
+        318,
+        301,
+        145
+      ],
+      "equal": [
+        143,
+        143,
+        175,
+        143,
+        299
+      ],
+      "runnerEarlyCertainPositive": 49,
+      "stopAhead": 283,
+      "stopBehind": 210,
+      "stopTie": 0,
+      "positiveByStop": [
+        0,
+        0,
+        49
+      ]
+    },
+    "S4_H3/extra0/0": {
+      "n": 493,
+      "nowWinUtility": 248,
+      "delayWinUtility": 247.5,
+      "capWinUtility": 244,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        5,
+        5,
+        5,
+        5,
+        1
+      ],
+      "equal": [
+        488,
+        488,
+        488,
+        488,
+        492
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 183,
+      "stopBehind": 180,
+      "stopTie": 130,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S4_H3/extra25/0": {
+      "n": 493,
+      "nowWinUtility": 269.375,
+      "delayWinUtility": 261,
+      "capWinUtility": 170.5,
+      "positive": [
+        0,
+        0,
+        2,
+        46,
+        46
+      ],
+      "negative": [
+        176,
+        176,
+        134,
+        130,
+        71
+      ],
+      "equal": [
+        317,
+        317,
+        357,
+        317,
+        376
+      ],
+      "runnerEarlyCertainPositive": 46,
+      "stopAhead": 264,
+      "stopBehind": 227,
+      "stopTie": 2,
+      "positiveByStop": [
+        0,
+        0,
+        46
+      ]
+    },
+    "S4_H3/share/0": {
+      "n": 493,
+      "nowWinUtility": 293.25,
+      "delayWinUtility": 276.5,
+      "capWinUtility": 78,
+      "positive": [
+        0,
+        0,
+        3,
+        98,
+        98
+      ],
+      "negative": [
+        357,
+        357,
+        267,
+        259,
+        141
+      ],
+      "equal": [
+        136,
+        136,
+        223,
+        136,
+        254
+      ],
+      "runnerEarlyCertainPositive": 98,
+      "stopAhead": 287,
+      "stopBehind": 206,
+      "stopTie": 0,
+      "positiveByStop": [
+        0,
+        0,
+        98
+      ]
+    },
+    "S1_H3_KH50/sum/0": {
+      "n": 493,
+      "nowWinUtility": 326.75,
+      "delayWinUtility": 245.5,
+      "capWinUtility": 69.5,
+      "positive": [
+        0,
+        0,
+        0,
+        24,
+        24
+      ],
+      "negative": [
+        364,
+        364,
+        348,
+        340,
+        179
+      ],
+      "equal": [
+        129,
+        129,
+        145,
+        129,
+        290
+      ],
+      "runnerEarlyCertainPositive": 24,
+      "stopAhead": 275,
+      "stopBehind": 218,
+      "stopTie": 0,
+      "positiveByStop": [
+        0,
+        0,
+        24
+      ]
+    },
+    "S1_H3_KH50/role50/0": {
+      "n": 493,
+      "nowWinUtility": 314.625,
+      "delayWinUtility": 280.5,
+      "capWinUtility": 95.5,
+      "positive": [
+        4,
+        4,
+        8,
+        56,
+        56
+      ],
+      "negative": [
+        329,
+        325,
+        294,
+        277,
+        132
+      ],
+      "equal": [
+        160,
+        164,
+        191,
+        160,
+        305
+      ],
+      "runnerEarlyCertainPositive": 56,
+      "stopAhead": 283,
+      "stopBehind": 210,
+      "stopTie": 0,
+      "positiveByStop": [
+        0,
+        0,
+        56
+      ]
+    },
+    "S1_H3_KH50/role25/0": {
+      "n": 493,
+      "nowWinUtility": 314.375,
+      "delayWinUtility": 280.5,
+      "capWinUtility": 91.5,
+      "positive": [
+        0,
+        0,
+        10,
+        56,
+        56
+      ],
+      "negative": [
+        338,
+        328,
+        299,
+        282,
+        137
+      ],
+      "equal": [
+        155,
+        165,
+        184,
+        155,
+        300
+      ],
+      "runnerEarlyCertainPositive": 56,
+      "stopAhead": 283,
+      "stopBehind": 210,
+      "stopTie": 0,
+      "positiveByStop": [
+        0,
+        0,
+        56
+      ]
+    },
+    "S1_H3_KH50/role75/0": {
+      "n": 493,
+      "nowWinUtility": 311.125,
+      "delayWinUtility": 280.5,
+      "capWinUtility": 95.5,
+      "positive": [
+        8,
+        8,
+        11,
+        72,
+        72
+      ],
+      "negative": [
+        328,
+        325,
+        281,
+        264,
+        131
+      ],
+      "equal": [
+        157,
+        160,
+        201,
+        157,
+        290
+      ],
+      "runnerEarlyCertainPositive": 72,
+      "stopAhead": 284,
+      "stopBehind": 209,
+      "stopTie": 0,
+      "positiveByStop": [
+        0,
+        0,
+        72
+      ]
+    },
+    "S1_H3_KH50/extra0/0": {
+      "n": 493,
+      "nowWinUtility": 248,
+      "delayWinUtility": 247.5,
+      "capWinUtility": 244,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        5,
+        5,
+        5,
+        5,
+        1
+      ],
+      "equal": [
+        488,
+        488,
+        488,
+        488,
+        492
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 183,
+      "stopBehind": 180,
+      "stopTie": 130,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH50/extra25/0": {
+      "n": 493,
+      "nowWinUtility": 282.5,
+      "delayWinUtility": 243,
+      "capWinUtility": 176.5,
+      "positive": [
+        0,
+        0,
+        0,
+        6,
+        6
+      ],
+      "negative": [
+        158,
+        158,
+        156,
+        152,
+        88
+      ],
+      "equal": [
+        335,
+        335,
+        337,
+        335,
+        399
+      ],
+      "runnerEarlyCertainPositive": 6,
+      "stopAhead": 257,
+      "stopBehind": 234,
+      "stopTie": 2,
+      "positiveByStop": [
+        0,
+        0,
+        6
+      ]
+    },
+    "S1_H3_KH50/share/0": {
+      "n": 493,
+      "nowWinUtility": 327.25,
+      "delayWinUtility": 243.5,
+      "capWinUtility": 86.5,
+      "positive": [
+        0,
+        0,
+        0,
+        22,
+        22
+      ],
+      "negative": [
+        346,
+        346,
+        332,
+        324,
+        180
+      ],
+      "equal": [
+        147,
+        147,
+        161,
+        147,
+        291
+      ],
+      "runnerEarlyCertainPositive": 22,
+      "stopAhead": 278,
+      "stopBehind": 215,
+      "stopTie": 0,
+      "positiveByStop": [
+        0,
+        0,
+        22
+      ]
+    },
+    "S1_H3_KH150/sum/0": {
+      "n": 493,
+      "nowWinUtility": 283.75,
+      "delayWinUtility": 285.5,
+      "capWinUtility": 93.5,
+      "positive": [
+        4,
+        4,
+        22,
+        132,
+        132
+      ],
+      "negative": [
+        332,
+        317,
+        212,
+        204,
+        126
+      ],
+      "equal": [
+        157,
+        172,
+        259,
+        157,
+        235
+      ],
+      "runnerEarlyCertainPositive": 132,
+      "stopAhead": 290,
+      "stopBehind": 203,
+      "stopTie": 0,
+      "positiveByStop": [
+        0,
+        0,
+        132
+      ]
+    },
+    "S1_H3_KH150/role50/0": {
+      "n": 493,
+      "nowWinUtility": 314.625,
+      "delayWinUtility": 280.5,
+      "capWinUtility": 95.5,
+      "positive": [
+        4,
+        4,
+        8,
+        56,
+        56
+      ],
+      "negative": [
+        329,
+        325,
+        294,
+        277,
+        132
+      ],
+      "equal": [
+        160,
+        164,
+        191,
+        160,
+        305
+      ],
+      "runnerEarlyCertainPositive": 56,
+      "stopAhead": 283,
+      "stopBehind": 210,
+      "stopTie": 0,
+      "positiveByStop": [
+        0,
+        0,
+        56
+      ]
+    },
+    "S1_H3_KH150/role25/0": {
+      "n": 493,
+      "nowWinUtility": 314.375,
+      "delayWinUtility": 280.5,
+      "capWinUtility": 91.5,
+      "positive": [
+        0,
+        0,
+        10,
+        56,
+        56
+      ],
+      "negative": [
+        338,
+        328,
+        299,
+        282,
+        137
+      ],
+      "equal": [
+        155,
+        165,
+        184,
+        155,
+        300
+      ],
+      "runnerEarlyCertainPositive": 56,
+      "stopAhead": 283,
+      "stopBehind": 210,
+      "stopTie": 0,
+      "positiveByStop": [
+        0,
+        0,
+        56
+      ]
+    },
+    "S1_H3_KH150/role75/0": {
+      "n": 493,
+      "nowWinUtility": 311.125,
+      "delayWinUtility": 280.5,
+      "capWinUtility": 95.5,
+      "positive": [
+        8,
+        8,
+        11,
+        72,
+        72
+      ],
+      "negative": [
+        328,
+        325,
+        281,
+        264,
+        131
+      ],
+      "equal": [
+        157,
+        160,
+        201,
+        157,
+        290
+      ],
+      "runnerEarlyCertainPositive": 72,
+      "stopAhead": 284,
+      "stopBehind": 209,
+      "stopTie": 0,
+      "positiveByStop": [
+        0,
+        0,
+        72
+      ]
+    },
+    "S1_H3_KH150/extra0/0": {
+      "n": 493,
+      "nowWinUtility": 248,
+      "delayWinUtility": 247.5,
+      "capWinUtility": 244,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        5,
+        5,
+        5,
+        5,
+        1
+      ],
+      "equal": [
+        488,
+        488,
+        488,
+        488,
+        492
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 183,
+      "stopBehind": 180,
+      "stopTie": 130,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH150/extra25/0": {
+      "n": 493,
+      "nowWinUtility": 263.5,
+      "delayWinUtility": 261,
+      "capWinUtility": 183.5,
+      "positive": [
+        2,
+        2,
+        11,
+        53,
+        53
+      ],
+      "negative": [
+        144,
+        137,
+        97,
+        93,
+        60
+      ],
+      "equal": [
+        347,
+        354,
+        385,
+        347,
+        380
+      ],
+      "runnerEarlyCertainPositive": 53,
+      "stopAhead": 265,
+      "stopBehind": 226,
+      "stopTie": 2,
+      "positiveByStop": [
+        0,
+        0,
+        53
+      ]
+    },
+    "S1_H3_KH150/share/0": {
+      "n": 493,
+      "nowWinUtility": 287.5,
+      "delayWinUtility": 276.5,
+      "capWinUtility": 74.5,
+      "positive": [
+        0,
+        0,
+        13,
+        104,
+        104
+      ],
+      "negative": [
+        355,
+        345,
+        259,
+        251,
+        139
+      ],
+      "equal": [
+        138,
+        148,
+        221,
+        138,
+        250
+      ],
+      "runnerEarlyCertainPositive": 104,
+      "stopAhead": 285,
+      "stopBehind": 208,
+      "stopTie": 0,
+      "positiveByStop": [
+        0,
+        0,
+        104
+      ]
+    },
+    "S1_H2/sum/-1": {
+      "n": 627,
+      "nowWinUtility": 406.5,
+      "delayWinUtility": 375,
+      "capWinUtility": 126.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        318,
+        318,
+        318,
+        318,
+        63
+      ],
+      "equal": [
+        309,
+        309,
+        309,
+        309,
+        564
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 401,
+      "stopBehind": 215,
+      "stopTie": 11,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H2/role50/-1": {
+      "n": 627,
+      "nowWinUtility": 406,
+      "delayWinUtility": 384.5,
+      "capWinUtility": 141.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        302,
+        302,
+        302,
+        302,
+        31
+      ],
+      "equal": [
+        325,
+        325,
+        325,
+        325,
+        596
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 402,
+      "stopBehind": 217,
+      "stopTie": 8,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H2/role25/-1": {
+      "n": 627,
+      "nowWinUtility": 406,
+      "delayWinUtility": 384.5,
+      "capWinUtility": 141.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        302,
+        302,
+        302,
+        302,
+        31
+      ],
+      "equal": [
+        325,
+        325,
+        325,
+        325,
+        596
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 402,
+      "stopBehind": 217,
+      "stopTie": 8,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H2/role75/-1": {
+      "n": 627,
+      "nowWinUtility": 406,
+      "delayWinUtility": 384.5,
+      "capWinUtility": 141.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        302,
+        302,
+        302,
+        302,
+        31
+      ],
+      "equal": [
+        325,
+        325,
+        325,
+        325,
+        596
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 402,
+      "stopBehind": 217,
+      "stopTie": 8,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H2/extra0/-1": {
+      "n": 627,
+      "nowWinUtility": 315,
+      "delayWinUtility": 314,
+      "capWinUtility": 311.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        5,
+        5,
+        5,
+        5,
+        2
+      ],
+      "equal": [
+        622,
+        622,
+        622,
+        622,
+        625
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 234,
+      "stopBehind": 231,
+      "stopTie": 162,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H2/extra25/-1": {
+      "n": 627,
+      "nowWinUtility": 342.5,
+      "delayWinUtility": 332.5,
+      "capWinUtility": 240,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        122,
+        122,
+        122,
+        122,
+        20
+      ],
+      "equal": [
+        505,
+        505,
+        505,
+        505,
+        607
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 340,
+      "stopBehind": 282,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H2/share/-1": {
+      "n": 627,
+      "nowWinUtility": 406.5,
+      "delayWinUtility": 375,
+      "capWinUtility": 126.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        318,
+        318,
+        318,
+        318,
+        63
+      ],
+      "equal": [
+        309,
+        309,
+        309,
+        309,
+        564
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 401,
+      "stopBehind": 215,
+      "stopTie": 11,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3/sum/-1": {
+      "n": 627,
+      "nowWinUtility": 407.5,
+      "delayWinUtility": 376,
+      "capWinUtility": 113.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        308,
+        308,
+        308,
+        308,
+        39
+      ],
+      "equal": [
+        319,
+        319,
+        319,
+        319,
+        588
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 405,
+      "stopBehind": 217,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3/role50/-1": {
+      "n": 627,
+      "nowWinUtility": 406.5,
+      "delayWinUtility": 372.5,
+      "capWinUtility": 123.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        297,
+        297,
+        297,
+        297,
+        42
+      ],
+      "equal": [
+        330,
+        330,
+        330,
+        330,
+        585
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 404,
+      "stopBehind": 218,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3/role25/-1": {
+      "n": 627,
+      "nowWinUtility": 392.5,
+      "delayWinUtility": 363.5,
+      "capWinUtility": 123.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        283,
+        283,
+        283,
+        283,
+        37
+      ],
+      "equal": [
+        344,
+        344,
+        344,
+        344,
+        590
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 390,
+      "stopBehind": 232,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3/role75/-1": {
+      "n": 627,
+      "nowWinUtility": 406.5,
+      "delayWinUtility": 384.5,
+      "capWinUtility": 123.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        297,
+        297,
+        297,
+        297,
+        30
+      ],
+      "equal": [
+        330,
+        330,
+        330,
+        330,
+        597
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 404,
+      "stopBehind": 218,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3/extra0/-1": {
+      "n": 627,
+      "nowWinUtility": 315,
+      "delayWinUtility": 314,
+      "capWinUtility": 311.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        5,
+        5,
+        5,
+        5,
+        2
+      ],
+      "equal": [
+        622,
+        622,
+        622,
+        622,
+        625
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 234,
+      "stopBehind": 231,
+      "stopTie": 162,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3/extra25/-1": {
+      "n": 627,
+      "nowWinUtility": 350,
+      "delayWinUtility": 335,
+      "capWinUtility": 231.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        127,
+        127,
+        127,
+        127,
+        20
+      ],
+      "equal": [
+        500,
+        500,
+        500,
+        500,
+        607
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 347,
+      "stopBehind": 274,
+      "stopTie": 6,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3/share/-1": {
+      "n": 627,
+      "nowWinUtility": 401.5,
+      "delayWinUtility": 376,
+      "capWinUtility": 113.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        302,
+        302,
+        302,
+        302,
+        31
+      ],
+      "equal": [
+        325,
+        325,
+        325,
+        325,
+        596
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 399,
+      "stopBehind": 223,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S4_H3/sum/-1": {
+      "n": 627,
+      "nowWinUtility": 391.5,
+      "delayWinUtility": 378,
+      "capWinUtility": 107,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        305,
+        305,
+        305,
+        305,
+        21
+      ],
+      "equal": [
+        322,
+        322,
+        322,
+        322,
+        606
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 389,
+      "stopBehind": 233,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S4_H3/role50/-1": {
+      "n": 627,
+      "nowWinUtility": 384,
+      "delayWinUtility": 363.5,
+      "capWinUtility": 117.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        293,
+        293,
+        293,
+        293,
+        29
+      ],
+      "equal": [
+        334,
+        334,
+        334,
+        334,
+        598
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 381,
+      "stopBehind": 240,
+      "stopTie": 6,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S4_H3/role25/-1": {
+      "n": 627,
+      "nowWinUtility": 384,
+      "delayWinUtility": 363.5,
+      "capWinUtility": 117.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        293,
+        293,
+        293,
+        293,
+        29
+      ],
+      "equal": [
+        334,
+        334,
+        334,
+        334,
+        598
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 381,
+      "stopBehind": 240,
+      "stopTie": 6,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S4_H3/role75/-1": {
+      "n": 627,
+      "nowWinUtility": 384,
+      "delayWinUtility": 363.5,
+      "capWinUtility": 117.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        293,
+        293,
+        293,
+        293,
+        29
+      ],
+      "equal": [
+        334,
+        334,
+        334,
+        334,
+        598
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 381,
+      "stopBehind": 240,
+      "stopTie": 6,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S4_H3/extra0/-1": {
+      "n": 627,
+      "nowWinUtility": 315,
+      "delayWinUtility": 314,
+      "capWinUtility": 311.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        5,
+        5,
+        5,
+        5,
+        2
+      ],
+      "equal": [
+        622,
+        622,
+        622,
+        622,
+        625
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 234,
+      "stopBehind": 231,
+      "stopTie": 162,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S4_H3/extra25/-1": {
+      "n": 627,
+      "nowWinUtility": 353,
+      "delayWinUtility": 344.5,
+      "capWinUtility": 222.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        146,
+        146,
+        146,
+        146,
+        13
+      ],
+      "equal": [
+        481,
+        481,
+        481,
+        481,
+        614
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 351,
+      "stopBehind": 272,
+      "stopTie": 4,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S4_H3/share/-1": {
+      "n": 627,
+      "nowWinUtility": 391.5,
+      "delayWinUtility": 378,
+      "capWinUtility": 107,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        305,
+        305,
+        305,
+        305,
+        21
+      ],
+      "equal": [
+        322,
+        322,
+        322,
+        322,
+        606
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 389,
+      "stopBehind": 233,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH50/sum/-1": {
+      "n": 627,
+      "nowWinUtility": 375.5,
+      "delayWinUtility": 339,
+      "capWinUtility": 105.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        284,
+        284,
+        284,
+        284,
+        44
+      ],
+      "equal": [
+        343,
+        343,
+        343,
+        343,
+        583
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 373,
+      "stopBehind": 249,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH50/role50/-1": {
+      "n": 627,
+      "nowWinUtility": 406.5,
+      "delayWinUtility": 372.5,
+      "capWinUtility": 123.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        297,
+        297,
+        297,
+        297,
+        42
+      ],
+      "equal": [
+        330,
+        330,
+        330,
+        330,
+        585
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 404,
+      "stopBehind": 218,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH50/role25/-1": {
+      "n": 627,
+      "nowWinUtility": 392.5,
+      "delayWinUtility": 363.5,
+      "capWinUtility": 123.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        283,
+        283,
+        283,
+        283,
+        37
+      ],
+      "equal": [
+        344,
+        344,
+        344,
+        344,
+        590
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 390,
+      "stopBehind": 232,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH50/role75/-1": {
+      "n": 627,
+      "nowWinUtility": 406.5,
+      "delayWinUtility": 384.5,
+      "capWinUtility": 123.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        297,
+        297,
+        297,
+        297,
+        30
+      ],
+      "equal": [
+        330,
+        330,
+        330,
+        330,
+        597
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 404,
+      "stopBehind": 218,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH50/extra0/-1": {
+      "n": 627,
+      "nowWinUtility": 315,
+      "delayWinUtility": 314,
+      "capWinUtility": 311.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        5,
+        5,
+        5,
+        5,
+        2
+      ],
+      "equal": [
+        622,
+        622,
+        622,
+        622,
+        625
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 234,
+      "stopBehind": 231,
+      "stopTie": 162,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH50/extra25/-1": {
+      "n": 627,
+      "nowWinUtility": 332,
+      "delayWinUtility": 321,
+      "capWinUtility": 229.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        110,
+        110,
+        110,
+        110,
+        15
+      ],
+      "equal": [
+        517,
+        517,
+        517,
+        517,
+        612
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 330,
+      "stopBehind": 293,
+      "stopTie": 4,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH50/share/-1": {
+      "n": 627,
+      "nowWinUtility": 369.5,
+      "delayWinUtility": 336,
+      "capWinUtility": 122.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        261,
+        261,
+        261,
+        261,
+        39
+      ],
+      "equal": [
+        366,
+        366,
+        366,
+        366,
+        588
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 367,
+      "stopBehind": 255,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH150/sum/-1": {
+      "n": 627,
+      "nowWinUtility": 414.5,
+      "delayWinUtility": 392,
+      "capWinUtility": 124.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        304,
+        304,
+        304,
+        304,
+        30
+      ],
+      "equal": [
+        323,
+        323,
+        323,
+        323,
+        597
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 412,
+      "stopBehind": 210,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH150/role50/-1": {
+      "n": 627,
+      "nowWinUtility": 406.5,
+      "delayWinUtility": 372.5,
+      "capWinUtility": 123.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        297,
+        297,
+        297,
+        297,
+        42
+      ],
+      "equal": [
+        330,
+        330,
+        330,
+        330,
+        585
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 404,
+      "stopBehind": 218,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH150/role25/-1": {
+      "n": 627,
+      "nowWinUtility": 392.5,
+      "delayWinUtility": 363.5,
+      "capWinUtility": 123.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        283,
+        283,
+        283,
+        283,
+        37
+      ],
+      "equal": [
+        344,
+        344,
+        344,
+        344,
+        590
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 390,
+      "stopBehind": 232,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH150/role75/-1": {
+      "n": 627,
+      "nowWinUtility": 406.5,
+      "delayWinUtility": 384.5,
+      "capWinUtility": 123.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        297,
+        297,
+        297,
+        297,
+        30
+      ],
+      "equal": [
+        330,
+        330,
+        330,
+        330,
+        597
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 404,
+      "stopBehind": 218,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH150/extra0/-1": {
+      "n": 627,
+      "nowWinUtility": 315,
+      "delayWinUtility": 314,
+      "capWinUtility": 311.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        5,
+        5,
+        5,
+        5,
+        2
+      ],
+      "equal": [
+        622,
+        622,
+        622,
+        622,
+        625
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 234,
+      "stopBehind": 231,
+      "stopTie": 162,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH150/extra25/-1": {
+      "n": 627,
+      "nowWinUtility": 355,
+      "delayWinUtility": 343,
+      "capWinUtility": 236.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        126,
+        126,
+        126,
+        126,
+        16
+      ],
+      "equal": [
+        501,
+        501,
+        501,
+        501,
+        611
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 353,
+      "stopBehind": 270,
+      "stopTie": 4,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    },
+    "S1_H3_KH150/share/-1": {
+      "n": 627,
+      "nowWinUtility": 391.5,
+      "delayWinUtility": 384,
+      "capWinUtility": 100.5,
+      "positive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "negative": [
+        305,
+        305,
+        305,
+        305,
+        13
+      ],
+      "equal": [
+        322,
+        322,
+        322,
+        322,
+        614
+      ],
+      "runnerEarlyCertainPositive": 0,
+      "stopAhead": 389,
+      "stopBehind": 233,
+      "stopTie": 5,
+      "positiveByStop": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "examples": {
+    "S1_H2/sum": {
+      "B": 29,
+      "log": [
+        3,
+        3
+      ],
+      "t": 4,
+      "hunter": 1,
+      "now": 0.75,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S1_H2/extra25": {
+      "B": 29,
+      "log": [
+        3,
+        3
+      ],
+      "t": 4,
+      "hunter": 1,
+      "now": 0.75,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S1_H2/share": {
+      "B": 29,
+      "log": [
+        3,
+        3
+      ],
+      "t": 4,
+      "hunter": 1,
+      "now": 0.75,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S1_H3/sum": {
+      "B": 29,
+      "log": [
+        3,
+        3
+      ],
+      "t": 4,
+      "hunter": 1,
+      "now": 0.75,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S1_H3/extra25": {
+      "B": 29,
+      "log": [
+        3,
+        3
+      ],
+      "t": 4,
+      "hunter": 1,
+      "now": 0.75,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S1_H3/share": {
+      "B": 29,
+      "log": [
+        3,
+        3
+      ],
+      "t": 4,
+      "hunter": 1,
+      "now": 0.75,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S4_H3/sum": {
+      "B": 29,
+      "log": [
+        3,
+        3
+      ],
+      "t": 4,
+      "hunter": 1,
+      "now": 0.75,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S4_H3/extra25": {
+      "B": 29,
+      "log": [
+        3,
+        3
+      ],
+      "t": 4,
+      "hunter": 1,
+      "now": 0.75,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S4_H3/share": {
+      "B": 29,
+      "log": [
+        3,
+        3
+      ],
+      "t": 4,
+      "hunter": 1,
+      "now": 0.75,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S1_H3_KH150/sum": {
+      "B": 29,
+      "log": [
+        3,
+        3
+      ],
+      "t": 4,
+      "hunter": 1,
+      "now": 0.75,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S1_H3_KH150/extra25": {
+      "B": 29,
+      "log": [
+        3,
+        3
+      ],
+      "t": 4,
+      "hunter": 1,
+      "now": 0.75,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S1_H3_KH150/share": {
+      "B": 29,
+      "log": [
+        3,
+        3
+      ],
+      "t": 4,
+      "hunter": 1,
+      "now": 0.75,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S1_H2/role50": {
+      "B": 34,
+      "log": [
+        3,
+        6
+      ],
+      "t": 6,
+      "hunter": 1,
+      "now": 0.875,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S1_H2/role25": {
+      "B": 34,
+      "log": [
+        3,
+        6
+      ],
+      "t": 6,
+      "hunter": 1,
+      "now": 0.875,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S1_H2/role75": {
+      "B": 34,
+      "log": [
+        3,
+        6
+      ],
+      "t": 6,
+      "hunter": 1,
+      "now": 0.875,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S1_H3/role50": {
+      "B": 34,
+      "log": [
+        3,
+        6
+      ],
+      "t": 6,
+      "hunter": 1,
+      "now": 0.875,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S1_H3/role25": {
+      "B": 34,
+      "log": [
+        3,
+        6
+      ],
+      "t": 6,
+      "hunter": 1,
+      "now": 0.875,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S1_H3/role75": {
+      "B": 34,
+      "log": [
+        3,
+        6
+      ],
+      "t": 6,
+      "hunter": 1,
+      "now": 0.875,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S4_H3/role50": {
+      "B": 34,
+      "log": [
+        3,
+        6
+      ],
+      "t": 6,
+      "hunter": 1,
+      "now": 0.875,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S4_H3/role25": {
+      "B": 34,
+      "log": [
+        3,
+        6
+      ],
+      "t": 6,
+      "hunter": 1,
+      "now": 0.875,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S4_H3/role75": {
+      "B": 34,
+      "log": [
+        3,
+        6
+      ],
+      "t": 6,
+      "hunter": 1,
+      "now": 0.875,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S1_H3_KH50/sum": {
+      "B": 34,
+      "log": [
+        3,
+        6
+      ],
+      "t": 6,
+      "hunter": 1,
+      "now": 0.875,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S1_H3_KH50/role50": {
+      "B": 34,
+      "log": [
+        3,
+        6
+      ],
+      "t": 6,
+      "hunter": 1,
+      "now": 0.875,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S1_H3_KH50/role25": {
+      "B": 34,
+      "log": [
+        3,
+        6
+      ],
+      "t": 6,
+      "hunter": 1,
+      "now": 0.875,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S1_H3_KH50/role75": {
+      "B": 34,
+      "log": [
+        3,
+        6
+      ],
+      "t": 6,
+      "hunter": 1,
+      "now": 0.875,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S1_H3_KH50/share": {
+      "B": 34,
+      "log": [
+        3,
+        6
+      ],
+      "t": 6,
+      "hunter": 1,
+      "now": 0.875,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S1_H3_KH150/role50": {
+      "B": 34,
+      "log": [
+        3,
+        6
+      ],
+      "t": 6,
+      "hunter": 1,
+      "now": 0.875,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S1_H3_KH150/role25": {
+      "B": 34,
+      "log": [
+        3,
+        6
+      ],
+      "t": 6,
+      "hunter": 1,
+      "now": 0.875,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S1_H3_KH150/role75": {
+      "B": 34,
+      "log": [
+        3,
+        6
+      ],
+      "t": 6,
+      "hunter": 1,
+      "now": 0.875,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    },
+    "S1_H3_KH50/extra25": {
+      "B": 34,
+      "log": [
+        6,
+        6
+      ],
+      "t": 3,
+      "hunter": 1,
+      "now": 0.875,
+      "delay": 1,
+      "cap": 0,
+      "stop": 1
+    }
+  }
+}
