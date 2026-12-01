@@ -5,7 +5,7 @@ function runStrategic(){
  const methods=[{id:"sum"},{id:"role50",w:.5},{id:"extra25",lambda:.25},{id:"extra0",lambda:0}];
  const kernels=[{id:"lossy",capture:[[.25,.75],[.75,1]],nearAfterMiss:[[.15,.4],[.3,.6]],nearAfterWait:[[.1,.5],[.25,.75]]},{id:"sticky",capture:[[.25,.75],[.75,1]],nearAfterMiss:[[.3,.65],[.7,.9]],nearAfterWait:[[.3,.65],[.8,.95]]}];
  const modes=["fixed","A_opt","B_opt","equilibrium"];
- const names=["innings","captures","multiExtra","unusedTime","decisions","wait","withdraw","yield","strictWait","strictWithdraw","strictYield"];
+ const names=["innings","captures","multiExtra","unusedTime","decisions","wait","withdraw","yield","strictWait","strictWithdraw","strictYield","mixedYieldRequired","pureEvadeGapSum"];
  const {T,h,b,eps}=cfg;
  const unit=(n,i)=>Array.from({length:n},(_,j)=>i===j?1:0);
  const zero=()=>Array(names.length).fill(0);
@@ -35,7 +35,7 @@ function runStrategic(){
  const test=matrixGame([[1,0],[0,1],[.4,.4]],true,true);if(Math.abs(test.v-.5)>eps||Math.abs(test.row[0]-.5)>eps||Math.abs(test.col[0]-.5)>eps)throw Error("mixed fixture");
  const pure=matrixGame([[.7,.7],[.5,.6],[.2,.3]],true,true);if(Math.abs(pure.v-.7)>eps||pure.row[0]!==1||pure.col[0]!==1)throw Error("pure fixture");
  function solve(B,model,method,kernel,mode,first=0,stop="D016"){
-  const memo=new Map(),startMemo=new Map(),finishMemo=new Map(),examples={};
+  const memo=new Map(),startMemo=new Map(),finishMemo=new Map(),examples={},mixedYieldNodes=[];
   const R=log=>B-b-log.reduce((s,L)=>s+L+h,0);
   const score=L=>{const c=L<T?1:0,x=L/T;return [100*((1-model.q)*x+model.q*(1-c)),100*c*(model.beta+(1-model.beta)*(1-x))]};
   function terminal(log){
@@ -75,12 +75,22 @@ function runStrategic(){
    const flags=[qH[1]>qH[0]+eps,qH[2]>qH[0]+eps,qR[1]<qR[0]-eps];
    const detail={log,t,z,hunter,Rnow:R([...log,t]),Rcap:R([...log,T]),M,row,col,qH,qR};
    flags.forEach((f,i)=>{if(f){out.s[8+i]++;const name=names[8+i];if(!examples[name])examples[name]=detail}});
+   // Diagnose the local restriction to pure evade, allowing the hunter to best respond.
+   // This holds continuation values fixed; it is not the loss from a global policy restriction.
+   if(mode==="equilibrium"&&col[1]>eps){
+    const pureEvadeValue=Math.max(...M.map(r=>r[0])),pureYieldValue=Math.max(...M.map(r=>r[1]));
+    const pureEvadeGap=pureEvadeValue-v,pureYieldGap=pureYieldValue-v;
+    const interior=col[0]>eps,requiredMixed=interior&&pureEvadeGap>1e-7&&pureYieldGap>1e-7;
+    if(interior&&Math.abs(qR[0]-qR[1])>1e-7)throw Error("mixed indifference");
+    mixedYieldNodes.push({...detail,v,pureEvadeValue,pureYieldValue,pureEvadeGap,pureYieldGap,interior,requiredMixed});
+    if(requiredMixed){out.s[11]++;out.s[12]+=pureEvadeGap;}
+   }
    memo.set(key,out);return out;
   }
   const out=start([]);if(out.s[0]<2-eps||out.s[1]>out.s[0]+eps||out.s[3]<-eps||out.s[2]<-eps||out.s[2]>1+eps)throw Error("root invariants");
   if(stop==="D016"&&out.s[3]>=T+h+eps)throw Error("extra required");
   if(stop==="fixed2"&&(Math.abs(out.s[0]-2)>eps||out.s[2]!==0))throw Error("fixed horizon");
-  return {utilityA:out.v,stats:Object.fromEntries(names.map((k,i)=>[k,out.s[i]])),states:memo.size,examples};
+  return {utilityA:out.v,stats:Object.fromEntries(names.map((k,i)=>[k,out.s[i]])),states:memo.size,examples,mixedYieldNodes};
  }
  const rows=[],controls=[];
  for(const B of cfg.budgets)for(const k of kernels)for(const m of models)for(const a of methods){
@@ -94,6 +104,11 @@ function runStrategic(){
  const ref=rows.find(r=>r.B===B&&r.kernel===k.id&&r.model===m.id&&r.method===a.id);
  const swapped=Object.fromEntries(modes.map(mode=>[mode,solve(B,m,a,k,mode,1).utilityA]));
  for(const mode of modes){const counterpart=mode==="A_opt"?"B_opt":mode==="B_opt"?"A_opt":mode;if(Math.abs(swapped[mode]+ref.runs[counterpart].utilityA-1)>1e-7)throw Error("label symmetry")}
- return {cfg,models,methods,kernels,modes,rows,controls,validation:{mixed:test,pure,swap:{B,kernel:k.id,model:m.id,method:a.id,swapped},cases:rows.length,controls:controls.length}};
+ const mixedNodes=rows.flatMap(r=>r.runs.equilibrium.mixedYieldNodes);
+ const mixedByMethod=methods.map(a=>{const group=rows.filter(r=>r.method===a.id).map(r=>r.runs.equilibrium);return {method:a.id,nodes:group.reduce((s,r)=>s+r.mixedYieldNodes.length,0),casesWithNodes:group.filter(r=>r.mixedYieldNodes.length).length,casesWithPositiveExpectedVisits:group.filter(r=>r.stats.mixedYieldRequired>eps).length,maxExpectedVisits:Math.max(...group.map(r=>r.stats.mixedYieldRequired)),maxExpectedLocalGapSum:Math.max(...group.map(r=>r.stats.pureEvadeGapSum))}});
+ if(mixedNodes.length!==22||mixedNodes.some(n=>!n.requiredMixed)||mixedByMethod.map(x=>x.casesWithNodes).join(",")!=="3,0,2,0"||mixedByMethod.map(x=>x.casesWithPositiveExpectedVisits).join(",")!=="3,0,2,0")throw Error("review mixed-node regression");
+ if(controls.some(r=>r.run.mixedYieldNodes.length!==0||r.run.stats.mixedYieldRequired!==0))throw Error("fixed2 mixed control");
+ const mixedDiagnostics={nodes:mixedNodes.length,minPureEvadeGap:Math.min(...mixedNodes.map(n=>n.pureEvadeGap)),maxPureEvadeGap:Math.max(...mixedNodes.map(n=>n.pureEvadeGap)),minPureYieldGap:Math.min(...mixedNodes.map(n=>n.pureYieldGap)),byMethod:mixedByMethod};
+ return {cfg,models,methods,kernels,modes,rows,controls,validation:{mixed:test,pure,swap:{B,kernel:k.id,model:m.id,method:a.id,swapped},cases:rows.length,controls:controls.length},mixedDiagnostics};
 }
 console.log(JSON.stringify(runStrategic(), null, 2));
