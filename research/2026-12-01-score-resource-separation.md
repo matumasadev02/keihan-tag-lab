@@ -1,11 +1,11 @@
 # 勝利点とゲーム内資源の関係 — A・B・C案の比較
 
 - 作成日：2026-12-01
-- 状態：**未採用・採用前レビュー反映版（第3回）**
-- レビュー：[初回レビュー](https://github.com/matumasadev02/keihan-tag-lab/pull/12#pullrequestreview-6124106117)（`e55a5bc`、P2 4件・P3 1件・Q 1件）、[第2回レビュー（現実適用・フリーパス前提）](https://github.com/matumasadev02/keihan-tag-lab/pull/12#pullrequestreview-6124244342)（`aab4455`、P2 4件・P3 2件・Q 1件）、[第3回レビュー（合意境界・データ反例・実装可能性）](https://github.com/matumasadev02/keihan-tag-lab/pull/12#pullrequestreview-6124301527)（`769feb6`、P2 4件・P3 1件。本反映後の再確認は未実施）
+- 状態：**比較研究（採用前の記録を保持）**。2026-12-01にD017で8節項目1・2・4の条件付き完全分離原則を採用。項目3・5は研究方針。移動ポイント制・具体値・個別報酬や得点式は未採用。採用範囲は [正式仕様](../docs/rules.md)・[決定ログ](../decisions/2026-11-30-initial-design.md) を参照。本文はPR #12時点の比較・レビュー経緯として保持する。
+- レビュー：[初回レビュー](https://github.com/matumasadev02/keihan-tag-lab/pull/12#pullrequestreview-6124106117)（`e55a5bc`、P2 4件・P3 1件・Q 1件）、[第2回レビュー（現実適用・フリーパス前提）](https://github.com/matumasadev02/keihan-tag-lab/pull/12#pullrequestreview-6124244342)（`aab4455`、P2 4件・P3 2件・Q 1件）、[第3回レビュー（合意境界・データ反例・実装可能性）](https://github.com/matumasadev02/keihan-tag-lab/pull/12#pullrequestreview-6124301527)（`769feb6`、P2 4件・P3 1件。本反映後の再確認：[最終レビュー](https://github.com/matumasadev02/keihan-tag-lab/pull/12#pullrequestreview-6124353125)）
 - 前提：[現行ルール](../docs/rules.md)・[設計判断ログ](../decisions/2026-11-30-initial-design.md)（D001〜D016）
 - 関連：[協力協定草案](2026-12-01-hunter-cooperation-agreement-proposal.md)、[PR #10（F案、未マージ）](https://github.com/matumasadev02/keihan-tag-lab/pull/10)
-- 今回の論点は勝敗評価と消費資源の関係のみ。次の設計判断候補だが、採用合意・ID採番は行わない。
+- PR #12の論点は勝敗評価と消費資源の関係のみ。当時は採用合意・ID採番を行わず、後続D017で上記の原則のみ採用した。
 
 ## 1. 目的
 
