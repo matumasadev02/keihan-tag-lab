@@ -1,8 +1,8 @@
 # 2チーム制の最終得点集計と追加イニングの逆インセンティブ（未採用）
 
 - 作成日: 2026-12-01。前提版: main `a16f4dfdda6744ae3299b6b088f8d668f1e7a8d9`。
-- 関連: [Issue #16](https://github.com/matumasadev02/keihan-tag-lab/issues/16)、[イニング得点関数（PR #25）](2026-12-01-two-team-score-functions.md)、[得点と資源（PR #12・D017）](2026-12-01-score-resource-separation.md)、[正式仕様 D013〜D017](../docs/rules.md)、[数理実験 PR #28](https://github.com/matumasadev02/keihan-tag-lab/pull/28)（独立のexperiment PR、[実験条件・結果の固定版](https://github.com/matumasadev02/keihan-tag-lab/blob/6c509e3655490da2b3d078d9fbceedcebd771a99/experiments/scoring-inning-boundaries/README.md)）。
-- 本稿は集計候補と検証論点の比較。得点・資源の新規採用、D016の変更、決定IDの採番を行わない。PR #28のレビュー反映版を固定SHAで引用する。#28の独立再レビュー・先行マージを前提とし、その後に本PRの相対リンク `../experiments/scoring-inning-boundaries/README.md` を同期してからマージする。固定SHAは実験結果の再現に用いた版として併記する。#28の再修正で結果・条件が変わる場合は本稿も再検証する。
+- 関連: [Issue #16](https://github.com/matumasadev02/keihan-tag-lab/issues/16)、[イニング得点関数（PR #25）](2026-12-01-two-team-score-functions.md)、[得点と資源（PR #12・D017）](2026-12-01-score-resource-separation.md)、[正式仕様 D013〜D017](../docs/rules.md)、[数理実験 PR #28](https://github.com/matumasadev02/keihan-tag-lab/pull/28)（マージ済みのexperiment PR、[実験条件・結果](../experiments/scoring-inning-boundaries/README.md)、[実験条件・結果の固定版](https://github.com/matumasadev02/keihan-tag-lab/blob/6c509e3655490da2b3d078d9fbceedcebd771a99/experiments/scoring-inning-boundaries/README.md)）。
+- 本稿は集計候補と検証論点の比較。得点・資源の新規採用、D016の変更、決定IDの採番を行わない。PR #28は[独立再レビュー](https://github.com/matumasadev02/keihan-tag-lab/pull/28#pullrequestreview-6133544876)後にマージ済み（`40bee122727a72b82d13fa8cc97097a2e50ccfa3`）。実験文書・コード・結果JSONが引用した固定版と一致することを確認し、相対リンクを同期した。固定SHAは実験結果の再現に用いた版として併記する。将来、実験条件・結果を更新する場合は本稿との対応を再確認する。
 
 ## 1. 評価対象と仮定
 
@@ -128,4 +128,4 @@ B/Cでは役割別尺度で正規化するためK_Hのみ変更しても同じ�
 3. #17の3チーム協定・得点分配へは、2チームの役割尺度と追加誘因を基準として接続する。鬼の追跡機会は2チームと異なるため、単純移植はしない。#20の同時刻・中断裁定と #21のミッション報酬・対価は明示した仮定で分離する。安全・位置秘匿・判定可能性は採用時に別途検証する。
 4. #16は開いたまま。研究と実験の独立レビュー、追加反例検証、オーナーによる比較案・採用範囲の選択、正式設計判断PRを経て完了する。
 
-今回の検証: PR #25の式・反例とD013〜D017を照合し、PR #28の独立レビュー（初版のNode.js実行済み）と改訂版の数値結果・回帰反例を照合した。改訂版は同一JavaScript関数の再実行済み、Node CLIでの独立再実行は未実施。上記の解析・数値例・有限全列挙は仮定したモデル内の成果であり、対戦エンジン、LLM、実地、実際の確保時刻分布、ブランチCIは未検証。正式仕様・採用済み決定は変更しない。
+今回の検証: PR #25の式・反例とD013〜D017を照合し、PR #28の独立レビュー（初版のNode.js実行済み）と改訂版の数値結果・回帰反例を照合した。改訂版は同一JavaScript関数の再実行に加え、PR #28の独立再レビューでNode.js v18.20.4による再実行・全アサーション通過・出力23,820行の一致を確認した。実験コードのCI自動実行は未整備。上記の解析・数値例・有限全列挙は仮定したモデル内の成果であり、対戦エンジン、LLM、実地、実際の確保時刻分布、ブランチCIは未検証。正式仕様・採用済み決定は変更しない。
