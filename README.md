@@ -40,12 +40,14 @@ JR西日本・阪急電鉄・京阪電車の京阪3wayエリアを舞台に、�
 | [decisions/](decisions/) | 設計判断と経緯 |
 | [research/](research/) | 仮説・数理モデル・調査 |
 | [data/](data/) | 鉄道ネットワーク等 |
+| [scripts/](scripts/) | データ検証用CLI |
+| [tests/](tests/) | 構造検証・回帰テスト |
 | [engine/](engine/) | ゲームエンジン |
 | [simulation/](simulation/) | 対戦シミュレーター |
 | [experiments/](experiments/) | 実験設定・結果 |
 | [app/](app/) | Webアプリ |
 | [tmp/](tmp/) | 参考・暫定資料 |
 
-現在はルール設計段階であり、実装用ディレクトリは用途を示すREADMEのみ。
+現在はルール設計と鉄道データ検証基盤の整備段階であり、ゲームエンジン・シミュレーター・Webアプリの実装用ディレクトリは用途を示すREADMEのみ。構造検証の実行手順は[データ仕様](data/keihan-3way/README.md#6-構造検証ciissue-18)を参照。
 
 次の議題（進行案）: [勝敗条件・移行処理・位置公開方式](docs/rules.md) を整理し、対価・再要求制限は資源経済と合わせて検討した上で、時間パラメータを検討する。[初期レビューと対応状況](research/README.md#pr-1-のフォローアップ2026-11-30) を参照。
