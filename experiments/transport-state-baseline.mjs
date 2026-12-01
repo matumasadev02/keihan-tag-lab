@@ -13,6 +13,10 @@ function compare(stations,rail,walk){
   const local=e=>e.grade==="local",jr=e=>e.company==="jr"&&e.line==="jr_kyoto"&&e.grade==="rapid"&&jrPairs.has(pair(e.fromStationId,e.toStationId)),kh=e=>e.company==="keihan"&&e.line==="kh_main"&&e.grade==="semi_express"&&khPairs.has(pair(e.fromStationId,e.toStationId));
   // Hypothetical walking edges, NOT measured or proposed as adopted data.
   const synthetic=[{fromStationId:"kh_yodoyabashi",toStationId:"kh_kitahama",walkMinutes:10,distanceMeters:700},{fromStationId:"kh_kitahama",toStationId:"kh_temmabashi",walkMinutes:15,distanceMeters:1100}];
+  // This comparison needs the named baseline stations; reject incompatible inputs explicitly.
+  for(const id of ["jr_takatsuki","jr_kyoto","jr_osaka","kh_yodoyabashi","kh_kitahama","kh_temmabashi"]){
+    if(!index.has(id))throw new Error(`missing baseline station: ${id}`);
+  }
   const scenarios=[["all",rail,walk],["L",rail.filter(local),walk],["R",rail.filter(e=>local(e)||jr(e)),walk],["K",rail.filter(e=>local(e)||jr(e)||kh(e)),walk],["W1",rail.filter(e=>local(e)||jr(e)),[...walk,synthetic[0]]],["W2",rail.filter(e=>local(e)||jr(e)),[...walk,...synthetic]]];
   function metrics(name,re,we) {
     const n=ids.length,d=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?0:Infinity));
@@ -21,7 +25,7 @@ function compare(stations,rail,walk){
     const vals=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(Number.isFinite(d[i][j]))vals.push(d[i][j]);vals.sort((a,b)=>a-b);
     const seen=new Set(),components=[];for(let i=0;i<n;i++){if(seen.has(i))continue;const group=ids.filter((_,j)=>Number.isFinite(d[i][j]));for(const id of group)seen.add(index.get(id));components.push(group.length);}
     const route=(a,b)=>Number.isFinite(d[index.get(a)][index.get(b)])?d[index.get(a)][index.get(b)]:null;
-    return {name,rail:re.length,walk:we.length,components:components.sort((a,b)=>b-a),reachablePairs:vals.length,totalPairs:n*(n-1)/2,median:vals[Math.ceil(vals.length*.5)-1],p90:vals[Math.ceil(vals.length*.9)-1],max:vals.at(-1),takatsukiKyoto:route("jr_takatsuki","jr_kyoto"),osakaKyoto:route("jr_osaka","jr_kyoto"),kitahamaTemmabashi:route("kh_kitahama","kh_temmabashi"),yodoyabashiKitahama:route("kh_yodoyabashi","kh_kitahama")};
+    return {name,rail:re.length,walk:we.length,components:components.sort((a,b)=>b-a),reachablePairs:vals.length,totalPairs:n*(n-1)/2,median:vals[Math.ceil(vals.length*.5)-1]??null,p90:vals[Math.ceil(vals.length*.9)-1]??null,max:vals.at(-1)??null,takatsukiKyoto:route("jr_takatsuki","jr_kyoto"),osakaKyoto:route("jr_osaka","jr_kyoto"),kitahamaTemmabashi:route("kh_kitahama","kh_temmabashi"),yodoyabashiKitahama:route("kh_yodoyabashi","kh_kitahama")};
   }
   const refs=rail.filter(e=>!local(e)).map(e=>{
     const ls=rail.filter(l=>local(l)&&l.company===e.company&&l.line===e.line);
@@ -41,6 +45,8 @@ function earliestArrival({trips,walks=[],transfer},origin,destination,start){
   // Reference solver for finite, prevalidated synthetic trip timetables only.
   // Off-board context is station + arrival mode/platform. Fixed nonnegative
   // transfer costs and unrestricted waiting make earlier labels dominate.
+  // Consecutive walk links are allowed only as a research assumption here;
+  // production policy may require additional context and different labels.
   const q=[],best=new Map();
   const push=(state,t)=>{
     const k=JSON.stringify(state);
@@ -90,6 +96,9 @@ function toyCases(){
   // Start at B at 4 after rail arrival by adding an inbound leg from E.
   const inbound=trip("e0","s",[stop("E",0,0,"e"),stop("B",4,4,"p")]);
   const withinDeadline=(arrival,deadline)=>arrival!==null&&arrival<=deadline;
+  const short=trip("short","short",[stop("A",2,2,"a"),stop("B",4,4,"p")]);
+  const longEarly=trip("long0","long",[stop("A",0,0,"a"),stop("B",4,5,"q"),stop("C",9,9,"c")]);
+  const longLate=trip("long1","long",[stop("A",10,10,"a"),stop("B",14,15,"q"),stop("C",19,19,"c")]);
   return [
     ["same trip continuation includes scheduled dwell",solve([forward],"A","C"),9],
     ["different platform misses connection",solve([forward,fast0,fast1],"A","D"),17],
@@ -102,11 +111,20 @@ function toyCases(){
     ["boarding before deadline is insufficient",withinDeadline(solve([forward],"A","C"),8),false],
     ["unreachable does not satisfy deadline",withinDeadline(solve([forward],"A","C",1),9),false],
     ["missed last train remains unreachable",solve([forward],"A","C",1),null],
-    ["two parallel services do not imply through service",solve([trip("short","short",[stop("A",0,0,"a"),stop("B",4,4,"p")]),trip("long","long",[stop("A",10,10,"a"),stop("B",14,15,"p"),stop("C",19,19,"c")])],"A","C"),19]
+    ["parallel services cannot bypass a missed connection",solve([short,longEarly],"A","C",1),null],
+    ["parallel services require a later valid connection",solve([short,longEarly,longLate],"A","C",1),19],
+    ["consecutive walks are permitted in the reference assumption",solve([],"A","C",0,[{a:"A",b:"B",minutes:3},{a:"B",b:"C",minutes:4}]),7]
   ];
 }
 
-const baseline=compare(read("stations.json"),read("rail-edges.json"),read("walk-edges.json"));
+const stations=read("stations.json");
+const baseline=compare(stations,read("rail-edges.json"),read("walk-edges.json"));
+const isolated=compare(stations,[],[]).scenarios.filter(x=>["all","L","R","K"].includes(x.name));
+for(const x of isolated){
+  assert.equal(x.reachablePairs,0,`${x.name}: isolated graph`);
+  assert.deepEqual([x.median,x.p90,x.max],[null,null,null],`${x.name}: empty statistics`);
+}
+assert.throws(()=>compare([],[],[]),/missing baseline station/);
 const cases=toyCases();
 for(const [name,actual,expected] of cases)assert.equal(actual,expected,name);
-console.log(JSON.stringify({baseline,toyCases:cases.map(([name,actual,expected])=>({name,actual,expected})),passed:cases.length},null,2));
+console.log(JSON.stringify({baseline,toyCases:cases.map(([name,actual,expected])=>({name,actual,expected})),passed:cases.length,staticBoundaryChecks:"passed"},null,2));
