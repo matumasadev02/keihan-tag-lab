@@ -3,3 +3,6 @@
 比較実験の設定、乱数シード、ルール版、結果・評価を記録する予定。現段階では対戦・実地実験は未実施。以下の数理実験は仮定下の有限列挙。
 
 - [追加イニング境界の有限全列挙](scoring-inning-boundaries/README.md)（Issue #16、得点・集計別の反例探索、未採用）
+
+
+鉄道モデルの静的比較: [transport-state-baseline.mjs](transport-state-baseline.mjs) は入力データに依存する。PR #30の表を再現する場合は旧版 `7feb886` のデータディレクトリを明示する（[研究記録](../research/2026-12-01-transport-state-model.md#8-再現方法限界)）。
