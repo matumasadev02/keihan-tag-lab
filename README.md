@@ -26,6 +26,8 @@ JR西日本・阪急電鉄・京阪電車の京阪3wayエリアを舞台に、�
 
 設計判断・比較研究・実装は原則として作業ブランチとPRを通じて管理します。[リポジトリ運用方針](CONTRIBUTING.md)、[AI向け作業指針](AGENTS.md)、[PRテンプレート](.github/pull_request_template.md) を参照してください。研究PRのマージと正式なルール採用は区別します。
 
+[開発ロードマップ](docs/development-roadmap.md) にPhase・到達条件・直近の課題をまとめています。進捗は[Issue](https://github.com/matumasadev02/keihan-tag-lab/issues)・[PR](https://github.com/matumasadev02/keihan-tag-lab/pulls)・[Milestone](https://github.com/matumasadev02/keihan-tag-lab/milestones)で管理します。
+
 ## ディレクトリ構成
 
 | パス | 用途 |
