@@ -5,3 +5,4 @@
 - [初期ルール仕様](rules.md)
 - [用語集](../GLOSSARY.md)
 - [決定記録](../decisions/2026-11-30-initial-design.md)
+- [開発ロードマップ](development-roadmap.md)（進行計画であり、合意済みルール仕様とは区別する）
