@@ -4,7 +4,9 @@
 
 ## 設定・再現
 
-Node.js 18以降で `node experiments/scoring-action-restrictions/solve.mjs > /tmp/restrictions.json`。保存済み [results.json](results.json) と比較（数値許容誤差1e-7、差の件数閾値1e-9）。旧 #44 JSON（blob `0a0cd66fb37d14ce79c2a7d36d433ab5a444312c`）と #32 JSON（blob `fbaa9795de712e6d5b38b2c2e6f91bf535ab43cc`）を相対パスで読み込む。今回は保存するものと同じJavaScript関数をV8で実行。Node CLI独立再現・実験CIは未実施。
+Node.js 18以降で `node experiments/scoring-action-restrictions/solve.mjs > /tmp/restrictions.json`。保存済み [results.json](results.json) と比較（数値許容誤差1e-7、差の件数閾値1e-9）。旧 #44 JSON（blob `0a0cd66fb37d14ce79c2a7d36d433ab5a444312c`）と #32 JSON（blob `fbaa9795de712e6d5b38b2c2e6f91bf535ab43cc`）を相対パスで読み込む。今回は保存するものと同じJavaScript関数をV8で実行。初版は[独立レビュー①](https://github.com/matumasadev02/keihan-tag-lab/pull/47#pullrequestreview-6143812552)でNode.js v22.23.1の全13,824回・保存JSONバイト一致と別実装の最大絶対誤差2.22e-16、[独立レビュー②](https://github.com/matumasadev02/keihan-tag-lab/pull/47#pullrequestreview-6143832145)でNode.js v18.20.4の独立再現を確認。改訂版はV8で全条件を再実行し、旧結果の全既存項目が完全一致。改訂版CLI独立再現・実験CIは未実施。
+
+再現時は `node experiments/scoring-action-restrictions/solve.mjs --verify > /tmp/restrictions.json` で保存結果を自動照合する。一般数値許容差1e-7に加え、損失・効用差・公平性差・追加損失等の符号分類（±1e-9閾値）の完全一致と差の数値許容差1e-10、件数の完全一致を検査する。例えば B=22/lossy/S4_H3/extra25/original/D016 の noYield のB側損失7.305940580293324e-8は順位効用単位であり、正の損失として数える。対象値の1e-11以内の一致と正分類を回帰検査する。これは微小効果の再現性を確保する検査であり実地で重要な効果という意味ではない。
 
 PR #44の432基礎条件（予算・kernel・得点・集計・遷移操作・停止規則）を維持。初回A逃走、B鬼。各条件で無制約の均衡1件と5制約×3適用範囲=15件、計16件を解き、それぞれ初回交換（片側制約のチームも交換）で補数関係を検査。6,912本の条件付きゲームと6,912本の交換ゲーム、計13,824回の後退帰納。完全情報、順位効用、各回リセット等は従来仮定を維持。方策統計は計算せず値のみを比較する。
 
@@ -57,6 +59,21 @@ Aの順位効用（勝ち1、引分け0.5、負け0）の基準均衡をV、Aの
 単位は順位効用（1=100ポイント）。各最大値は別条件で達成し得る。損失あり条件はlossAまたはlossBが1e-9超。54条件は独立サンプルではない。双方制約による公平性の改善と個人の防衛損失を区別する。固定2回対照での最大片側損失は 0。extra0は追加回の順位価値を消す対照のみ。
 
 results.jsonの各行には同じ条件でのVと5制約のva/vb/vab・各差を記録する。summaryは集計×遷移×停止×制約の120群（各18条件）について最大値・符号・件数と最大損失/最大両側効用差の達成例を保持する。誤差範囲の微小な負値は丸めず保存し、閾値で判定する。
+
+### waitとwithdrawの代替関係（独立レビューP2反映）
+
+noWithdraw単独の価値冗長性はwaitが許可される場合に限る。waitを除外した条件でwithdrawも除外すると追加の片側防衛損失が生じ得る。同一条件で additionalA=lossA(noDelay)−lossA(noWait)、additionalB=lossB(noDelay)−lossB(noWait) を計算する（集合包含により非負）。双方については bothDelta=vab(noDelay)−vab(noWait)、biasDelta=biasDelta(noDelay)−biasDelta(noWait) を符号付きで別に比較する。片側の追加損失を単純に合算して双方の効果としない。
+
+| 集計 | 追加損失あり条件 | A側 | B側 | 最大追加片側損失 | 最小bothDelta | 最大bothDelta |
+|---|---:|---:|---:|---:|---:|---:|
+| sum | 12/54 | 0 | 12 | 0.001559951 | 0 | 0.001559951 |
+| role50 | 6/54 | 0 | 6 | 0.004386149 | 0 | 0.004386149 |
+| extra25 | 12/54 | 6 | 12 | 0.002583278 | 0 | 0.002583278 |
+| extra0 | 0/54 | 0 | 0 | 0 | 0 | 0 |
+
+D016の216条件中30条件で追加損失>1e-9。A/Bの両方に差がある条件は1件として数える（A側・B側の件数には重複がある）。固定2回対照216条件では追加損失0。具体例 B=22/lossy/S1_H2/role50/commonWait/D016、Bのみ制約ではnoWithdraw単独0、noWaitの防衛損失0.001997535065、noDelayで0.006383683568、増分0.004386148503（0.43861ポイント）。したがって個別制約の効果から同時制約の効果を加法的に推定できない。行動の冗長性は努力・移動・情報引継ぎ・安全等を含まない本モデルの性質。
+
+results.jsonのinteractionに全432条件の対応値、集計×停止規則8群の件数・最大損失・双方の符号付き差の範囲・達成条件を保存する。最大追加損失が閾値以下の場合の達成例はnullとし、従来summaryの例は再現性のため変更しない。微小なnoYield効果の判定は前述の検証手順で照合する。
 
 ## 検証と限界
 

@@ -116,11 +116,59 @@ function runRestrictions(reference,strategic){
    lossExample:label(a.find(x=>Math.max(x.value.lossA,x.value.lossB)===maxLoss)),
    deltaExample:label(a.find(x=>Math.abs(x.value.delta)===maxAbsDelta))});
  }
- return {cfg,restrictions,validation:{conditions:rows.length,solveCount,swapChecks,baselineChecks,oldFixedChecks,oldResponseChecks,monotonicityChecks,withdrawChecks,matrixChecks,tolerance:tol},summary,rows};
+ // Incremental effect of removing withdraw AFTER wait has already been removed.
+ const interactionRows=rows.map(x=>{
+  const w=x.results.find(y=>y.id==="noWait"),d=x.results.find(y=>y.id==="noDelay"),n=x.results.find(y=>y.id==="noWithdraw");
+  const additionalA=d.lossA-w.lossA,additionalB=d.lossB-w.lossB,bothDelta=d.vab-w.vab,biasDelta=d.biasDelta-w.biasDelta;
+  nonnegative(additionalA,"incremental A loss");nonnegative(additionalB,"incremental B loss");
+  return {B:x.B,kernel:x.kernel,model:x.model,method:x.method,nearMode:x.nearMode,stop:x.stop,additionalA,additionalB,bothDelta,biasDelta,waitLossA:w.lossA,waitLossB:w.lossB,delayLossA:d.lossA,delayLossB:d.lossB,withdrawLossA:n.lossA,withdrawLossB:n.lossB};
+ });
+ const interactionSummary=[];
+ for(const method of methods)for(const stop of stops){
+  const a=interactionRows.filter(x=>x.method===method.id&&x.stop===stop),maxAdditional=max(a,x=>Math.max(x.additionalA,x.additionalB));
+  interactionSummary.push({method:method.id,stop,n:a.length,
+   additionalCases:a.filter(x=>Math.max(x.additionalA,x.additionalB)>eps).length,
+   additionalCasesA:a.filter(x=>x.additionalA>eps).length,additionalCasesB:a.filter(x=>x.additionalB>eps).length,
+   maxAdditionalA:max(a,x=>x.additionalA),maxAdditionalB:max(a,x=>x.additionalB),maxAdditional,
+   minBothDelta:min(a,x=>x.bothDelta),maxBothDelta:max(a,x=>x.bothDelta),minBiasDelta:min(a,x=>x.biasDelta),maxBiasDelta:max(a,x=>x.biasDelta),
+   example:maxAdditional>eps?a.find(x=>Math.max(x.additionalA,x.additionalB)===maxAdditional):null});
+ }
+ const micro=rows.find(x=>x.B===22&&x.kernel==="lossy"&&x.model==="S4_H3"&&x.method==="extra25"&&x.nearMode==="original"&&x.stop==="D016").results.find(x=>x.id==="noYield");
+ // The classification threshold is smaller than the general value tolerance.
+ // Keep a targeted, tighter regression check on this positive micro-effect.
+ if(!(micro.lossB>eps)||Math.abs(micro.lossB-7.305940580293324e-8)>1e-11)throw Error("micro loss regression");
+ const interaction={threshold:eps,summary:interactionSummary,rows:interactionRows};
+ return {cfg,restrictions,validation:{conditions:rows.length,solveCount,swapChecks,baselineChecks,oldFixedChecks,oldResponseChecks,monotonicityChecks,withdrawChecks,matrixChecks,tolerance:tol},interaction,summary,rows};
+}
+
+
+// Reproduction checks: ordinary numeric tolerance is not sufficient for thresholded effects.
+function verifyReproduction(actual,expected){
+ const eps=1e-9,tol=1e-7,diffTol=1e-10;
+ const classify=x=>x>eps?1:x< -eps?-1:0;
+ const signed=new Set(["lossA","lossB","delta","biasDelta","additionalA","additionalB","bothDelta","waitLossA","waitLossB","delayLossA","delayLossB","withdrawLossA","withdrawLossB","minBothDelta","maxBothDelta","minBiasDelta","maxBiasDelta","maxLoss","maxLossA","maxLossB","maxAbsDelta","maxAdditional","maxAdditionalA","maxAdditionalB"]);
+ const counts=new Set(["n","B","mask","T","h","b","conditions","solveCount","swapChecks","baselineChecks","oldFixedChecks","oldResponseChecks","monotonicityChecks","withdrawChecks","matrixChecks","lossCases","biasImproved","biasWorsened","additionalCases","additionalCasesA","additionalCasesB"]);
+ let numbers=0,classificationChecks=0,exactCountChecks=0;
+ function walk(a,b,path,field){
+  if(typeof b==="number"){
+   if(typeof a!=="number"||!Number.isFinite(a)||!Number.isFinite(b))throw Error("numeric "+path);
+   numbers++;
+   if(counts.has(field)){exactCountChecks++;if(a!==b)throw Error("exact count "+path);}
+   if(signed.has(field)){classificationChecks++;if(classify(a)!==classify(b)||Math.abs(a-b)>diffTol)throw Error("effect classification/value "+path);}
+   else if(Math.abs(a-b)>tol)throw Error("numeric tolerance "+path);
+   return;
+  }
+  if(b===null||typeof b!=="object"){if(a!==b)throw Error("value "+path);return;}
+  if(a===null||typeof a!=="object"||Array.isArray(a)!==Array.isArray(b)||Object.keys(a).length!==Object.keys(b).length)throw Error("shape "+path);
+  for(const k of Object.keys(b)){if(!Object.hasOwn(a,k))throw Error("missing "+path+"."+k);walk(a[k],b[k],path+"."+k,k);}
+ }
+ walk(actual,expected,"result","");
+ return {numbers,classificationChecks,exactCountChecks};
 }
 
 import {readFileSync} from "node:fs";
 const read=path=>JSON.parse(readFileSync(new URL(path,import.meta.url),"utf8"));
 const data=runRestrictions(read("../scoring-incentive-isolation/results.json"),read("../strategic-scoring-game/results.json"));
+if(process.argv.includes("--verify"))console.error("Reproduction verified:",JSON.stringify(verifyReproduction(data,read("./results.json"))));
 const {rows,summary,...meta}=data;
 console.log(JSON.stringify(meta).slice(0,-1)+',"summary":[\n'+summary.map(x=>JSON.stringify(x)).join(",\n")+'\n],"rows":[\n'+rows.map(x=>JSON.stringify(x)).join(",\n")+'\n]}');
