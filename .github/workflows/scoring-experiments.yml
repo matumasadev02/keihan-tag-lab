@@ -28,6 +28,8 @@ jobs:
           node --check experiments/scoring-initial-opportunity/run.mjs
           node --check experiments/scoring-capture-sensitivity/solve.mjs
           node --check experiments/scoring-capture-sensitivity/run.mjs
+          node --check experiments/scoring-parameter-sensitivity/solve.mjs
+          node --check experiments/scoring-parameter-sensitivity/run.mjs
       - name: Reproduce inning-boundary enumeration
         run: |
           node experiments/scoring-inning-boundaries/enumerate.mjs > "$RUNNER_TEMP/scoring-boundaries.json"
