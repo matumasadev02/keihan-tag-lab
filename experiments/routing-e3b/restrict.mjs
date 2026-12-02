@@ -2,7 +2,7 @@
 const pair=(a,b)=>JSON.stringify([a,b].sort());
 const key=(d,s)=>JSON.stringify([d.company,s.line,d.grade,d.sourceServiceId,pair(s.fromStationId,s.toStationId)]);
 export function restrictScenario(scenario,config,name,slow=false){
- if(!config.comparisonCases.includes(name))throw Error("unknown case");
+ if(![...config.comparisonCases,"ALLY","ALLT"].includes(name))throw Error("unknown case");
  const full=name.startsWith("ALL"),allowed=new Set();
  for(const g of config.railGroups.filter(g=>name.includes(g.id)))for(let i=1;i<g.stops.length;i++)
   allowed.add(JSON.stringify([g.company,g.line,g.grade,g.serviceId,pair(g.stops[i-1],g.stops[i])]));
