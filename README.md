@@ -8,7 +8,8 @@ JR西日本・阪急電鉄・京阪電車の京阪3wayエリアを舞台に、�
 |---|---|
 | [データ仕様](data/keihan-3way/README.md) | グラフの無向解釈、直通・乗換ルール、スキーマ、徒歩収録基準 |
 | [駅](data/keihan-3way/stations.json) | 59駅のID、駅名、事業者、所属路線、緯度・経度 |
-| [鉄道接続](data/keihan-3way/rail-edges.json) | 108件の接続。接続駅、事業者、路線、列車種別、所要時間、運転間隔 |
+| [鉄道接続](data/keihan-3way/rail-edges.json) | 122件の接続。接続駅、事業者、路線、列車種別、所要時間、運転間隔 |
+| [阪急運行パターン](data/keihan-3way/hankyu-service-patterns.json) | 方向別停車列・盤面写像・系統別間隔・出典（暫定） |
 | [徒歩接続](data/keihan-3way/walk-edges.json) | 21件の接続。接続駅、距離、所要時間、補足 |
 
 鉄道の所要時間・運転間隔と徒歩の所要時間は机上用の近似値です。

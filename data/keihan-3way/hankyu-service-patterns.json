@@ -1,0 +1,537 @@
+{
+  "version": 1,
+  "status": "representative approximation; not a trip timetable",
+  "checkedOn": "2026-12-01",
+  "referencePeriod": "weekday 12:00–14:59; excludes transition/extra trains",
+  "physicalScope": "Hankyu Kyoto and Senri lines only; Osaka Metro through trains clipped at K11; station codes describe stops, not all track pass-through nodes",
+  "directionPolicy": "reverse of verified stop pattern; no measured direction-specific segment times",
+  "sources": {
+    "routeMap": "https://www.hankyu.co.jp/station/pdf/map_railway_kyoto.pdf",
+    "umeda": "https://www.hankyu.co.jp/station/html/HK-01_ky_2_w.html",
+    "takatsuki": "https://www.hankyu.co.jp/station/html/HK-72_ky_1_w.html",
+    "kitasenri": "https://www.hankyu.co.jp/station/html/HK-95_se_1_w.html",
+    "tenroku": "https://www.hankyu.co.jp/station/html/K-11_se_2_w.html",
+    "kawaramachi": "https://www.hankyu.co.jp/station/html/HK-86_ky_1_w.html",
+    "minase": "https://www.hankyu.co.jp/station/html/HK-74_ky_2_w.html",
+    "awajiKyoto": "https://www.hankyu.co.jp/station/html/HK-63_ky_2_w.html",
+    "awajiUmeda": "https://www.hankyu.co.jp/station/html/HK-63_ky_1_w.html",
+    "awajiKita": "https://www.hankyu.co.jp/station/html/HK-63_se_2_w.html",
+    "awajiTenroku": "https://www.hankyu.co.jp/station/html/HK-63_se_1_w.html",
+    "semiSample": "https://www.hankyu.co.jp/station/timetable.php?DW=0&SF=6020&TM=1208&TX=1950100-384-KY11036&stationName=%E6%B0%B4%E7%84%A1%E7%80%AC"
+  },
+  "boardStationByPhysicalStop": {
+    "HK01": "hk_osaka_umeda",
+    "HK03": "hk_juso",
+    "HK63": "hk_awaji",
+    "HK68": "hk_minami_ibaraki",
+    "HK69": "hk_ibarakishi",
+    "HK72": "hk_takatsukishi",
+    "HK74": "hk_minase",
+    "HK75": "hk_oyamazaki",
+    "HK77": "hk_nagaoka_tenjin",
+    "HK81": "hk_katsura",
+    "HK84": "hk_omiya",
+    "HK85": "hk_karasuma",
+    "HK86": "hk_kyoto_kawaramachi",
+    "K11": "hk_tenjinbashisuji6",
+    "HK89": "hk_suita",
+    "HK93": "hk_minami_senri",
+    "HK95": "hk_kita_senri"
+  },
+  "patterns": [
+    {
+      "serviceId": "hk_local_umeda_takatsuki",
+      "grade": "local",
+      "physicalTerminals": [
+        "大阪梅田",
+        "高槻市"
+      ],
+      "headwayMinutes": 20,
+      "headwayBasis": "weekday representative service interval, not actual departure phases",
+      "sourceIds": [
+        "routeMap",
+        "umeda",
+        "takatsuki"
+      ],
+      "timeBasis": "legacy symmetric estimates, not independently measured",
+      "directions": [
+        {
+          "directionId": "outbound",
+          "physicalStops": [
+            "HK01",
+            "HK03",
+            "HK61",
+            "HK62",
+            "HK63",
+            "HK64",
+            "HK65",
+            "HK66",
+            "HK67",
+            "HK68",
+            "HK69",
+            "HK70",
+            "HK71",
+            "HK72"
+          ],
+          "boardStops": [
+            "hk_osaka_umeda",
+            "hk_juso",
+            "hk_awaji",
+            "hk_minami_ibaraki",
+            "hk_ibarakishi",
+            "hk_takatsukishi"
+          ]
+        },
+        {
+          "directionId": "inbound",
+          "physicalStops": [
+            "HK72",
+            "HK71",
+            "HK70",
+            "HK69",
+            "HK68",
+            "HK67",
+            "HK66",
+            "HK65",
+            "HK64",
+            "HK63",
+            "HK62",
+            "HK61",
+            "HK03",
+            "HK01"
+          ],
+          "boardStops": [
+            "hk_takatsukishi",
+            "hk_ibarakishi",
+            "hk_minami_ibaraki",
+            "hk_awaji",
+            "hk_juso",
+            "hk_osaka_umeda"
+          ]
+        }
+      ],
+      "projectedTravelMinutes": [
+        3,
+        6,
+        9,
+        3,
+        6
+      ]
+    },
+    {
+      "serviceId": "hk_local_umeda_kitasenri",
+      "grade": "local",
+      "physicalTerminals": [
+        "大阪梅田",
+        "北千里"
+      ],
+      "headwayMinutes": 20,
+      "headwayBasis": "weekday representative service interval, not actual departure phases",
+      "sourceIds": [
+        "routeMap",
+        "umeda",
+        "kitasenri"
+      ],
+      "timeBasis": "legacy symmetric estimates, not independently measured",
+      "directions": [
+        {
+          "directionId": "outbound",
+          "physicalStops": [
+            "HK01",
+            "HK03",
+            "HK61",
+            "HK62",
+            "HK63",
+            "HK88",
+            "HK89",
+            "HK90",
+            "HK91",
+            "HK92",
+            "HK93",
+            "HK94",
+            "HK95"
+          ],
+          "boardStops": [
+            "hk_osaka_umeda",
+            "hk_juso",
+            "hk_awaji",
+            "hk_suita",
+            "hk_minami_senri",
+            "hk_kita_senri"
+          ]
+        },
+        {
+          "directionId": "inbound",
+          "physicalStops": [
+            "HK95",
+            "HK94",
+            "HK93",
+            "HK92",
+            "HK91",
+            "HK90",
+            "HK89",
+            "HK88",
+            "HK63",
+            "HK62",
+            "HK61",
+            "HK03",
+            "HK01"
+          ],
+          "boardStops": [
+            "hk_kita_senri",
+            "hk_minami_senri",
+            "hk_suita",
+            "hk_awaji",
+            "hk_juso",
+            "hk_osaka_umeda"
+          ]
+        }
+      ],
+      "projectedTravelMinutes": [
+        3,
+        6,
+        5,
+        8,
+        5
+      ]
+    },
+    {
+      "serviceId": "hk_local_tengachaya_takatsuki",
+      "grade": "local",
+      "physicalTerminals": [
+        "天下茶屋",
+        "高槻市"
+      ],
+      "headwayMinutes": 20,
+      "headwayBasis": "weekday representative service interval, not actual departure phases",
+      "sourceIds": [
+        "routeMap",
+        "tenroku",
+        "takatsuki"
+      ],
+      "timeBasis": "legacy symmetric estimates, not independently measured",
+      "directions": [
+        {
+          "directionId": "outbound",
+          "physicalStops": [
+            "K11",
+            "HK87",
+            "HK63",
+            "HK64",
+            "HK65",
+            "HK66",
+            "HK67",
+            "HK68",
+            "HK69",
+            "HK70",
+            "HK71",
+            "HK72"
+          ],
+          "boardStops": [
+            "hk_tenjinbashisuji6",
+            "hk_awaji",
+            "hk_minami_ibaraki",
+            "hk_ibarakishi",
+            "hk_takatsukishi"
+          ]
+        },
+        {
+          "directionId": "inbound",
+          "physicalStops": [
+            "HK72",
+            "HK71",
+            "HK70",
+            "HK69",
+            "HK68",
+            "HK67",
+            "HK66",
+            "HK65",
+            "HK64",
+            "HK63",
+            "HK87",
+            "K11"
+          ],
+          "boardStops": [
+            "hk_takatsukishi",
+            "hk_ibarakishi",
+            "hk_minami_ibaraki",
+            "hk_awaji",
+            "hk_tenjinbashisuji6"
+          ]
+        }
+      ],
+      "projectedTravelMinutes": [
+        6,
+        9,
+        3,
+        6
+      ]
+    },
+    {
+      "serviceId": "hk_local_tengachaya_kitasenri",
+      "grade": "local",
+      "physicalTerminals": [
+        "天下茶屋",
+        "北千里"
+      ],
+      "headwayMinutes": 20,
+      "headwayBasis": "weekday representative service interval, not actual departure phases",
+      "sourceIds": [
+        "routeMap",
+        "tenroku",
+        "kitasenri"
+      ],
+      "timeBasis": "legacy symmetric estimates, not independently measured",
+      "directions": [
+        {
+          "directionId": "outbound",
+          "physicalStops": [
+            "K11",
+            "HK87",
+            "HK63",
+            "HK88",
+            "HK89",
+            "HK90",
+            "HK91",
+            "HK92",
+            "HK93",
+            "HK94",
+            "HK95"
+          ],
+          "boardStops": [
+            "hk_tenjinbashisuji6",
+            "hk_awaji",
+            "hk_suita",
+            "hk_minami_senri",
+            "hk_kita_senri"
+          ]
+        },
+        {
+          "directionId": "inbound",
+          "physicalStops": [
+            "HK95",
+            "HK94",
+            "HK93",
+            "HK92",
+            "HK91",
+            "HK90",
+            "HK89",
+            "HK88",
+            "HK63",
+            "HK87",
+            "K11"
+          ],
+          "boardStops": [
+            "hk_kita_senri",
+            "hk_minami_senri",
+            "hk_suita",
+            "hk_awaji",
+            "hk_tenjinbashisuji6"
+          ]
+        }
+      ],
+      "projectedTravelMinutes": [
+        6,
+        5,
+        8,
+        5
+      ]
+    },
+    {
+      "serviceId": "hk_semi_express_umeda_kawaramachi",
+      "grade": "semi_express",
+      "physicalTerminals": [
+        "大阪梅田",
+        "京都河原町"
+      ],
+      "headwayMinutes": 10,
+      "headwayBasis": "weekday representative service interval, not actual departure phases",
+      "sourceIds": [
+        "routeMap",
+        "umeda",
+        "kawaramachi",
+        "minase",
+        "semiSample"
+      ],
+      "timeBasis": "single outbound published sample; departure-to-departure, terminal arrival; symmetric approximation inbound",
+      "directions": [
+        {
+          "directionId": "outbound",
+          "physicalStops": [
+            "HK01",
+            "HK03",
+            "HK61",
+            "HK63",
+            "HK64",
+            "HK68",
+            "HK69",
+            "HK72",
+            "HK73",
+            "HK74",
+            "HK75",
+            "HK76",
+            "HK77",
+            "HK78",
+            "HK79",
+            "HK80",
+            "HK81",
+            "HK82",
+            "HK83",
+            "HK84",
+            "HK85",
+            "HK86"
+          ],
+          "boardStops": [
+            "hk_osaka_umeda",
+            "hk_juso",
+            "hk_awaji",
+            "hk_minami_ibaraki",
+            "hk_ibarakishi",
+            "hk_takatsukishi",
+            "hk_minase",
+            "hk_oyamazaki",
+            "hk_nagaoka_tenjin",
+            "hk_katsura",
+            "hk_omiya",
+            "hk_karasuma",
+            "hk_kyoto_kawaramachi"
+          ]
+        },
+        {
+          "directionId": "inbound",
+          "physicalStops": [
+            "HK86",
+            "HK85",
+            "HK84",
+            "HK83",
+            "HK82",
+            "HK81",
+            "HK80",
+            "HK79",
+            "HK78",
+            "HK77",
+            "HK76",
+            "HK75",
+            "HK74",
+            "HK73",
+            "HK72",
+            "HK69",
+            "HK68",
+            "HK64",
+            "HK63",
+            "HK61",
+            "HK03",
+            "HK01"
+          ],
+          "boardStops": [
+            "hk_kyoto_kawaramachi",
+            "hk_karasuma",
+            "hk_omiya",
+            "hk_katsura",
+            "hk_nagaoka_tenjin",
+            "hk_oyamazaki",
+            "hk_minase",
+            "hk_takatsukishi",
+            "hk_ibarakishi",
+            "hk_minami_ibaraki",
+            "hk_awaji",
+            "hk_juso",
+            "hk_osaka_umeda"
+          ]
+        }
+      ],
+      "projectedTravelMinutes": [
+        3,
+        6,
+        8,
+        2,
+        8,
+        5,
+        3,
+        4,
+        12,
+        7,
+        2,
+        2
+      ]
+    },
+    {
+      "serviceId": "hk_express_umeda_kawaramachi",
+      "grade": "express",
+      "physicalTerminals": [
+        "大阪梅田",
+        "京都河原町"
+      ],
+      "headwayMinutes": 10,
+      "headwayBasis": "weekday representative service interval, not actual departure phases",
+      "sourceIds": [
+        "routeMap",
+        "umeda",
+        "kawaramachi"
+      ],
+      "timeBasis": "legacy symmetric estimates, not independently measured",
+      "directions": [
+        {
+          "directionId": "outbound",
+          "physicalStops": [
+            "HK01",
+            "HK03",
+            "HK63",
+            "HK69",
+            "HK72",
+            "HK77",
+            "HK81",
+            "HK85",
+            "HK86"
+          ],
+          "boardStops": [
+            "hk_osaka_umeda",
+            "hk_juso",
+            "hk_awaji",
+            "hk_ibarakishi",
+            "hk_takatsukishi",
+            "hk_nagaoka_tenjin",
+            "hk_katsura",
+            "hk_karasuma",
+            "hk_kyoto_kawaramachi"
+          ]
+        },
+        {
+          "directionId": "inbound",
+          "physicalStops": [
+            "HK86",
+            "HK85",
+            "HK81",
+            "HK77",
+            "HK72",
+            "HK69",
+            "HK63",
+            "HK03",
+            "HK01"
+          ],
+          "boardStops": [
+            "hk_kyoto_kawaramachi",
+            "hk_karasuma",
+            "hk_katsura",
+            "hk_nagaoka_tenjin",
+            "hk_takatsukishi",
+            "hk_ibarakishi",
+            "hk_awaji",
+            "hk_juso",
+            "hk_osaka_umeda"
+          ]
+        }
+      ],
+      "projectedTravelMinutes": [
+        3,
+        5,
+        10,
+        5,
+        8,
+        6,
+        6,
+        2
+      ]
+    }
+  ]
+}

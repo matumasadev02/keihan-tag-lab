@@ -1,7 +1,7 @@
 # 得点・追加イニングに対する戦略的意思決定モデル（未採用）
 
 - 作成日: 2026-12-01。基準版: main `a6b6544293a004fe85ac40533f5ba63cf0b8e3c7`。関連 [Issue #16](https://github.com/matumasadev02/keihan-tag-lab/issues/16)、[得点関数 PR #25](2026-12-01-two-team-score-functions.md)、[集計研究 PR #29](2026-12-01-scoring-and-inning-incentives.md)、[有限列挙 PR #28](../experiments/scoring-inning-boundaries/README.md)。
-- 別実験PR [#32](https://github.com/matumasadev02/keihan-tag-lab/pull/32)、[固定実験版](https://github.com/matumasadev02/keihan-tag-lab/blob/faa54d4dcf0ad6b07dd5b94686ea58f29996bf1d/experiments/strategic-scoring-game/README.md)。先に#32を独立レビュー・マージし、実験結果が変われば本稿を再検証し、相対リンクを同期する。
+- 実験PR [#32](https://github.com/matumasadev02/keihan-tag-lab/pull/32)、[固定実験版](https://github.com/matumasadev02/keihan-tag-lab/blob/faa54d4dcf0ad6b07dd5b94686ea58f29996bf1d/experiments/strategic-scoring-game/README.md)。#32は独立再レビュー後、2026-12-02にmainへマージ済み（`fdad1831bdd9555f4714efffb1f44b10c780c927`）。[実験README](../experiments/strategic-scoring-game/README.md)・[結果JSON](../experiments/strategic-scoring-game/results.json)・[実験コード](../experiments/strategic-scoring-game/solve.mjs)はmain `6d825914e33891dd48ce0cb2c8c9eb212a2b62a8` と固定実験版で各blob SHAが一致。研究の基準版・数値は変更しない。
 - D013〜D017を維持する比較研究。採用判断・数値・D016変更・実装仕様の確定は行わない。
 
 ## 1. 目的
@@ -105,4 +105,4 @@ B=22, lossy, S1/H3・role50 の双方最適で、Aの効用.498542、期待総�
 - **3チームへ**：#17では単純な2者零和ミニマックスを流用しない。協力・競争・得点分配・役割優先の非対称性を含む非零和/多者戦略の別モデルが必要。
 - **正式採用**：数理的な反例・公平性・競技価値・理解容易性・判定可能性の比較を示し、オーナーが合意した得点関数・集計・同点処理を設計判断PRに反映する。時間予算制の変更が必要ならD016の再合意を別途行う。#16の資源指標の境界はPR #29および#21に接続し、未決定を維持する。
 
-検証: PR #32の固定版のコード・結果と比較文書を照合。計算実行時のミニマックス上下値・逸脱、確率質量、時間予算・回数、既知行列解、片側最適応答の範囲、代表条件のラベル交換を確認した。#32の初版は独立レビューでNode.js v18.20.4による14,419行・全アサーション再現を確認。改訂版はJavaScript関数を再実行し、初版の全既存項目一致と22ノードの追加回帰検査を確認した。改訂版Node CLI・実験CI・LLM・鉄道上の対戦・実地は未検証。正式ルール・データ・判断ログへの変更なし。研究のマージは採用ではなくIssue #16の完了でもない。
+検証: PR #32の固定版のコード・結果と比較文書を照合。計算実行時のミニマックス上下値・逸脱、確率質量、時間予算・回数、既知行列解、片側最適応答の範囲、代表条件のラベル交換を確認した。#32の初版は独立レビューでNode.js v18.20.4による14,419行・全アサーション再現を確認。改訂版はJavaScript関数を再実行し、初版の全既存項目一致と22ノードの追加回帰検査を確認した。[改訂版の独立再レビュー](https://github.com/matumasadev02/keihan-tag-lab/pull/32#pullrequestreview-6142388066)ではNode.js v18.20.4による16,538行の結果再現・全アサーション通過を確認。#32のgraph-validationは成功（PR本文の記録）。今回の同期ではblob SHAの一致を確認したが、実験の独自再実行は行っていない。実験CI・LLM・鉄道上の対戦・実地は未検証。正式ルール・データ・判断ログへの変更なし。研究のマージは採用ではなくIssue #16の完了でもない。
