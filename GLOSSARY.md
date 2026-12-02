@@ -75,6 +75,54 @@
 | JR | JR西日本 | `jr` |
 | 阪急 | 阪急電鉄 | `hankyu` |
 
+## 鉄道データ・経路探索（研究・試作）
+
+Phase 2 のデータ整備（#19）および経路探索試作（#38、`engine/routing/`）で用いる用語です。正式な競技ルールや実ダイヤ・実地安全の保証を意味しません。
+
+| 用語 | 定義 | 状態 |
+|---|---|---|
+| 基礎移動網（無料基礎移動網） | 消費資源の残高ゼロでも移動可能とする区間集合の研究候補。全鉄道＋徒歩の無ポイント対照と区別して比較する。 | 未採用（研究候補、#19・#21） |
+| 代表運行系統 | 阪急京都線・千里線等で普通・準急・特急等の停車駅と系統を分離した運行パターンのデータ表現（`data/keihan-3way/hankyu-service-patterns.json`）。 | データ整備済み（#19、実ダイヤ未統合） |
+| 営業キロ・来歴データ | 路線別の累積営業キロ（整数m、原資料0.1km単位）と座標大円距離・出典・近似区分を分離して保持する補助メタデータ（`data/keihan-3way/distance-provenance.json`）。 | データ整備済み（#19、費用ルール未採用） |
+| E1a / E1b / E2 / E3 | 経路探索基盤（#38）の実装段階。E1a＝駅滞在始点の最早到着探索、E1b＝乗車中・徒歩中・非初期Off始点、E2＝共通周期ダイヤ生成、E3＝59駅時間依存比較。 | 試作（E1a・E1b実装済み、E2・E3未実装、未採用） |
+| `horizon` / `deadline` | 有限時刻表のシナリオ時刻閉区間 `[0, horizon]`（非負安全整数秒）と探索期限（省略時は `horizon`）。 | 試作（E1、#38、未採用） |
+| `tripId` / `serviceId` | `tripId` は個別の列車便を一意に識別し同一便継続を判定するキー。`serviceId` は運行系統・種別のグループ識別子であり、継続判定には使わない。 | 試作（E1、#38、未採用） |
+| `platformId`・緩衝時間（`buffers`） | 駅ローカルのホーム識別子と、乗車前に必要な最小緩衝秒数（`initial`・`walk`・`samePlatform`・`differentPlatform`）。`requiredBufferSeconds` は `waitSeconds` の内数。 | 試作（E1、#38、未採用） |
+| `Off` / `On`・開始モード（`start`） | 探索状態は駅滞在（`Off`）と乗車中（`On`）。E1bの明示開始 `start` は `off`（`arrivedAt` から経過緩衝 `readySince` を引き継ぐ）、`on-stop`（停車中 `[arrival, departure]`）、`on-segment`（駅間走行中 `[departure, next.arrival)`）、`walk`（有向徒歩リンク途中 `0 < remaining <= duration`）の4種。 | 試作（E1b、#38、未採用） |
+| `actions`（経路行動種別） | 探索結果の行動列：`board`（乗車）、`continue`（同一便継続、停車時間 dwell を含む）、`alight`（降車、唯一の0秒遷移）、`walk`（有向徒歩）、および途中開始時の残り移動のみを表す `resume-ride`・`resume-walk`。 | 試作（E1、#38、未採用） |
+| `walkStreak` / `walkTotal` | `walkStreak` は連続した有向徒歩リンクの本数（乗車でのみ0にリセット、待機ではリセットしない）。`walkTotal` は時刻0からの累積徒歩秒数（乗車しても保持）。上限は `maxWalkStreak`・`maxWalkTotal`。 | 試作（E1、#38、未採用） |
+| Pareto 支配 | 同一キー（`Off`: `(station, context.kind, platform)`、`On`: `(tripId, stopIndex)`）内で、時刻と有効な徒歩上限カウンタのすべてで劣るラベルを枝刈りする探索手法。 | 試作（E1、#38、未採用） |
+| suffix 指標 | E1bで探索開始時刻 `startTime` 以降の残り移動のみを集計する指標（`elapsedSeconds`・`waitSeconds`・`rideSeconds`・`walkSeconds`・`boardings`・`transfers`）。`finalWalkStreak`・`finalWalkTotal` は既往履歴を含む。 | 試作（E1b、#38、未採用） |
+
+## 戦略的得点モデル・数値実験（Issue #16・未採用）
+
+2チーム制の得点関数・集計方式・追加イニングの逆インセンティブを比較する有限確率ゲーム実験（`experiments/strategic-scoring-game/`・`scoring-incentive-isolation/`・`scoring-incentive-metrics/`・`scoring-action-restrictions/`）で用いる用語です。正式ルールへの採用を意味しません。
+
+| 用語 | 定義 | 状態 |
+|---|---|---|
+| 順位効用（`utilityA`）・先攻効果（bias） | 2チーム制（A＝初回逃走、B＝初回鬼）におけるAの期待順位効用 `V ∈ [0, 1]`（勝1・分0.5・負0；1＝100pt）。先攻効果は `|V − 0.5|`。初回役割交換で `V + swappedUtilityA = 1` を検証する。 | 研究・実験（未採用、#16） |
+| 得点モデル（`S1_H2` / `S1_H3` / `S4_H3`） | 逃走時間比 `x = L/T` と確保有無 `c` に、完走ボーナス重み `q` と確保基礎点重み `β` を組み合わせた3種の比較用得点式。 | 研究・実験（未採用、#16） |
+| 集計方式（`sum` / `role50` / `extra25` / `extra0`） | `sum`＝全回得点差の単純合算、`role50`＝逃走平均差と鬼平均差の50:50加重、`extra25`＝追加イニング重み `λ = 0.25`、`extra0`＝追加イニング重み `λ = 0`（追加の競技価値を消した比較対照）。 | 研究・実験（未採用、#16） |
+| `fixed2`（固定2回対照） | D016の追加イニング停止規則と対比するための2イニング固定終了モデル。D016の改定案ではなく比較対照のみ。 | 研究・比較対照（未採用、#16） |
+| 遷移カーネル・遷移操作 | `lossy`・`sticky` の2カーネル（確保確率と次ステップ近接確率）に対し、`original`（元分布）・`commonMiss`（待機後を失敗後に統一）・`commonWait`（失敗後を待機後に統一）の3操作で機会遷移差の影響を分離する。 | 研究・実験（未採用、#16） |
+| 行動集合（`attempt` / `wait` / `withdraw` / `evade` / `yield`） | 有限確率ゲームにおける鬼の行動（確保試行・待機・競技上の撤退）と逃走者の行動（回避・譲歩）。競技上の `withdraw` は安全離脱とは別。 | 研究・実験（未採用、#16） |
+| 厳密利益点（`strictWait` / `strictWithdraw` / `strictYield` / `anyStrict`） | 相手の均衡混合を固定したとき、非標準行動が標準行動（`attempt`・`evade`）より閾値 `1e-9` 超で厳密に高い局所効用を持つ状態。`anyStrict` は3行動の和集合（重複計上なし）。 | 研究・実験（未採用、#16） |
+| 必要混合（`requiredMixed`） | 逃走者が `evade`・`yield` を内点混合し、純粋 `evade`・純粋 `yield` のいずれも局所損失（`pureEvadeGap`・`pureYieldGap > 1e-7`）を生じる状態。 | 研究・実験（未採用、#16） |
+| 前向き発生指標（`count` / `matchProbability` / `affectedInnings` / `byRound`） | 期待訪問回数（`count`）、試合内で1回以上発生する確率（`matchProbability`）、該当イニング数期待値（`affectedInnings`）、回別の到達確率 `reach`・同時確率 `hit`・到達条件付き確率 `conditional`（`byRound`）。 | 研究・実験（未採用、#16） |
+| 局所改善幅 vs 試合全体の防衛損失 | 局所改善幅（`gapSum`・`conditionalMeanGap`・`maxReachedGap`）は相手混合固定での局所差。防衛損失（`lossA = V − va`・`lossB = vb − V`）は全試合を解き直した片側行動制約による効用低下。 | 研究・実験（未採用、#16） |
+| 行動制約（`noWait` / `noWithdraw` / `noDelay` / `noYield` / `standardOnly`） | 反事実モデル上で対象チームの指定行動を除外し再最適化する設定。両側制約では効用差 `delta = vab − V` と先攻効果変化 `biasDelta = |vab − 0.5| − |V − 0.5|` を計測。実地での強制・主観裁定の提案ではない。 | 研究・実験（未採用、#16） |
+| 対応のある差・交互作用（`contrasts`） | 同一基礎条件での停止差（`D016 − fixed2`）、遷移差（`original − common`）、および両者の差の差（交互作用）。 | 研究・実験（未採用、#16） |
+
+## 設計管理・検証・レビュー運用
+
+| 用語 | 定義 | 状態 |
+|---|---|---|
+| 設計判断ID（D001〜） | オーナーの明示的な採用合意を経て決定ログ（`decisions/`）へ採番される識別子。議論中の候補に未採番IDを確定扱いしない。 | 運用方針（[CONTRIBUTING.md](CONTRIBUTING.md)） |
+| 研究ギャップ（RG01〜RG14） | 鉄道グラフ・経路探索・競技盤面の技術課題の棚卸し識別子（[棚卸し](research/2026-12-01-rail-graph-audit.md)・[対応状況](research/2026-12-02-routing-engine-scope.md)）。 | 研究管理（#19） |
+| 独立参照解・旅程再生 | Pareto枝刈り等を用いない独立の全列挙ソルバーによる突合（参照解）と、出力された行動列の時刻・乗降・緩衝・指標を独立検証する検査（旅程再生）。 | 検証手法（`tests/`） |
+| レビュー重要度（P0〜P3 / Q） | P0＝安全性・プライバシー・致命的矛盾（修正必須）、P1＝数理誤り・重大な抜け道・仕様違反（原則マージ前修正）、P2＝設計改善・追加検証、P3＝表記・軽微改善、Q＝質問・未確定論点。 | 運用方針（[CONTRIBUTING.md](CONTRIBUTING.md)） |
+| COMMENTレビューと正式承認の区別 | 単独オーナー運用において別AIの独立レビューが同一アカウントから `COMMENTED` で投稿される場合、GitHubの承認状態と本文の技術評価・オーナーのマージ指示を区別する原則。 | 運用方針（[CONTRIBUTING.md](CONTRIBUTING.md)・[AGENTS.md](AGENTS.md)） |
+
 ## 用語の追加と変更
 
 新しい用語が必要になったら、該当する分類の表に用語と定義を追加します。適切な分類がなければ見出しを作ります。意味が決まっていない場合は状態欄に暫定と記載し、確定後に合意済みへ変更します。既存の定義を変更するときは、関連するルールやほかの用語との整合も確認します。
