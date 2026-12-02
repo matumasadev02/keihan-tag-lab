@@ -201,7 +201,31 @@ function summarize(wait,withdraw){
   if(a.length!==18||b.some(x=>!x))throw Error("group");
   const summary=rows=>({maxMatch:wait.eventNames.map((_,i)=>max(rows,x=>x.matchProbability[i])),maxCount:wait.eventNames.map((_,i)=>max(rows,x=>x.count[i])),maxAffectedInnings:wait.eventNames.map((_,i)=>max(rows,x=>x.affectedInnings[i])),maxGapSum:wait.gapNames.map((_,i)=>max(rows,x=>x.gapSum[i])),maxReachedGap:wait.gapNames.map((_,i)=>max(rows,x=>x.maxReachedGap[i])),maxWithdraw:max(rows,x=>x.selected[1])});
   const maxChange=field=>wait.eventNames.map((_,i)=>max(a,(x)=>Math.abs(x[field][i]-alt.get(key(x))[field][i])));
-  groups.push({method,nearMode,stop,wait:summary(a),withdraw:summary(b),maxAbsMatchChange:maxChange("matchProbability"),maxAbsCountChange:maxChange("count"),maxAbsAffectedInningsChange:maxChange("affectedInnings"),anyStrictProbabilityChanged:a.filter((x,i)=>Math.abs(x.matchProbability[3]-b[i].matchProbability[3])>eps).length,maxUtilityChange:max(a,x=>Math.abs(x.utilityA-alt.get(key(x)).utilityA))});
+  // Pair by condition and 1-based inning number. A missing inning has reach 0,
+  // but its conditional event probability is undefined, not zero.
+  const pairRound=a.flatMap((x,i)=>Array.from({length:Math.max(x.byRound.length,b[i].byRound.length)},(_,j)=>({conditionIndex:i,round:j+1,w:x.byRound[j],d:b[i].byRound[j]})));
+  const shared=pairRound.filter(p=>p.w?.reach>0&&p.d?.reach>0);
+  const dif=(x,y)=>Math.abs(x-y);
+  const maxOrZero=(items,f)=>items.length?max(items,f):0;
+  const perEvent=wait.eventNames.map((_,i)=>({
+   maxAbsConditionalChange:shared.length?max(shared,p=>dif(p.w.conditional[i],p.d.conditional[i])):null,
+   conditionalChangedConditions:new Set(shared.filter(p=>dif(p.w.conditional[i],p.d.conditional[i])>eps).map(p=>p.conditionIndex)).size,
+   conditionalChangedPairs:shared.filter(p=>dif(p.w.conditional[i],p.d.conditional[i])>eps).length,
+   maxAbsHitChange:maxOrZero(pairRound,p=>dif(p.w?.hit[i]??0,p.d?.hit[i]??0))
+  }));
+  const perRound=Array.from(new Set(pairRound.map(p=>p.round))).sort((x,y)=>x-y).map(round=>{
+   const pairs=pairRound.filter(p=>p.round===round),both=pairs.filter(p=>p.w?.reach>0&&p.d?.reach>0);
+   return {round,unionPairs:pairs.length,sharedPairs:both.length,waitOnlyPairs:pairs.filter(p=>!p.d).length,withdrawOnlyPairs:pairs.filter(p=>!p.w).length,
+    maxAbsReachChange:maxOrZero(pairs,p=>dif(p.w?.reach??0,p.d?.reach??0)),
+    maxAbsConditionalChange:wait.eventNames.map((_,i)=>both.length?max(both,p=>dif(p.w.conditional[i],p.d.conditional[i])):null),
+    conditionalChangedPairs:wait.eventNames.map((_,i)=>both.filter(p=>dif(p.w.conditional[i],p.d.conditional[i])>eps).length),
+    maxAbsHitChange:wait.eventNames.map((_,i)=>maxOrZero(pairs,p=>dif(p.w?.hit[i]??0,p.d?.hit[i]??0)))};
+  });
+  const gapChange=field=>wait.gapNames.map((_,i)=>max(a,(x)=>dif(x[field][i],alt.get(key(x))[field][i])));
+  const pairedSensitivity={maxAbsReachChange:maxOrZero(pairRound,p=>dif(p.w?.reach??0,p.d?.reach??0)),
+   unionRoundPairs:pairRound.length,sharedRoundPairs:shared.length,waitOnlyPairs:pairRound.filter(p=>!p.d).length,withdrawOnlyPairs:pairRound.filter(p=>!p.w).length,
+   perEvent,perRound,maxAbsGapSumChange:gapChange("gapSum"),maxAbsReachedGapChange:gapChange("maxReachedGap")};
+  groups.push({method,nearMode,stop,wait:summary(a),withdraw:summary(b),maxAbsMatchChange:maxChange("matchProbability"),maxAbsCountChange:maxChange("count"),maxAbsAffectedInningsChange:maxChange("affectedInnings"),anyStrictProbabilityChanged:a.filter((x,i)=>Math.abs(x.matchProbability[3]-b[i].matchProbability[3])>eps).length,maxUtilityChange:max(a,x=>Math.abs(x.utilityA-alt.get(key(x)).utilityA)),pairedSensitivity});
  }
  return {eventNames:wait.eventNames,gapNames:wait.gapNames,validation:[wait.validation,withdraw.validation],groups};
 }

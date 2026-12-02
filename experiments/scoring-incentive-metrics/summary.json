@@ -124,7 +124,290 @@
         0
       ],
       "anyStrictProbabilityChanged": 0,
-      "maxUtilityChange": 0
+      "maxUtilityChange": 0,
+      "pairedSensitivity": {
+        "maxAbsReachChange": 0.007167304687499931,
+        "unionRoundPairs": 108,
+        "sharedRoundPairs": 108,
+        "waitOnlyPairs": 0,
+        "withdrawOnlyPairs": 0,
+        "perEvent": [
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          }
+        ],
+        "perRound": [
+          {
+            "round": 1,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 2,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 3,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 4,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0.007167304687499931,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 5,
+            "unionPairs": 12,
+            "sharedPairs": 12,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 6,
+            "unionPairs": 12,
+            "sharedPairs": 12,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 7,
+            "unionPairs": 6,
+            "sharedPairs": 6,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 8,
+            "unionPairs": 6,
+            "sharedPairs": 6,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "maxAbsGapSumChange": [
+          0.000713225725572556,
+          0.000713225725572556,
+          0
+        ],
+        "maxAbsReachedGapChange": [
+          0.15454687499999997,
+          0.15454687499999997,
+          0
+        ]
+      }
     },
     {
       "method": "sum",
@@ -220,7 +503,116 @@
         0
       ],
       "anyStrictProbabilityChanged": 0,
-      "maxUtilityChange": 0
+      "maxUtilityChange": 0,
+      "pairedSensitivity": {
+        "maxAbsReachChange": 0,
+        "unionRoundPairs": 36,
+        "sharedRoundPairs": 36,
+        "waitOnlyPairs": 0,
+        "withdrawOnlyPairs": 0,
+        "perEvent": [
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          }
+        ],
+        "perRound": [
+          {
+            "round": 1,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 2,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "maxAbsGapSumChange": [
+          0,
+          0,
+          0
+        ],
+        "maxAbsReachedGapChange": [
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "method": "sum",
@@ -316,7 +708,290 @@
         0
       ],
       "anyStrictProbabilityChanged": 0,
-      "maxUtilityChange": 0
+      "maxUtilityChange": 0,
+      "pairedSensitivity": {
+        "maxAbsReachChange": 0.007054734064266155,
+        "unionRoundPairs": 108,
+        "sharedRoundPairs": 108,
+        "waitOnlyPairs": 0,
+        "withdrawOnlyPairs": 0,
+        "perEvent": [
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          }
+        ],
+        "perRound": [
+          {
+            "round": 1,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 2,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 3,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 4,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0.007054734064266155,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 5,
+            "unionPairs": 12,
+            "sharedPairs": 12,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 6,
+            "unionPairs": 12,
+            "sharedPairs": 12,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 7,
+            "unionPairs": 6,
+            "sharedPairs": 6,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 8,
+            "unionPairs": 6,
+            "sharedPairs": 6,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "maxAbsGapSumChange": [
+          0.0006904756980948148,
+          0.0006904756980948148,
+          0
+        ],
+        "maxAbsReachedGapChange": [
+          0.15454687499999997,
+          0.15454687499999997,
+          0
+        ]
+      }
     },
     {
       "method": "sum",
@@ -412,7 +1087,116 @@
         0
       ],
       "anyStrictProbabilityChanged": 0,
-      "maxUtilityChange": 0
+      "maxUtilityChange": 0,
+      "pairedSensitivity": {
+        "maxAbsReachChange": 0,
+        "unionRoundPairs": 36,
+        "sharedRoundPairs": 36,
+        "waitOnlyPairs": 0,
+        "withdrawOnlyPairs": 0,
+        "perEvent": [
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          }
+        ],
+        "perRound": [
+          {
+            "round": 1,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 2,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "maxAbsGapSumChange": [
+          0,
+          0,
+          0
+        ],
+        "maxAbsReachedGapChange": [
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "method": "sum",
@@ -508,7 +1292,290 @@
         0
       ],
       "anyStrictProbabilityChanged": 0,
-      "maxUtilityChange": 0
+      "maxUtilityChange": 0,
+      "pairedSensitivity": {
+        "maxAbsReachChange": 0.006983104761123626,
+        "unionRoundPairs": 108,
+        "sharedRoundPairs": 108,
+        "waitOnlyPairs": 0,
+        "withdrawOnlyPairs": 0,
+        "perEvent": [
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          }
+        ],
+        "perRound": [
+          {
+            "round": 1,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 2,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 3,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 4,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0.006983104761123626,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 5,
+            "unionPairs": 12,
+            "sharedPairs": 12,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 6,
+            "unionPairs": 12,
+            "sharedPairs": 12,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 7,
+            "unionPairs": 6,
+            "sharedPairs": 6,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 8,
+            "unionPairs": 6,
+            "sharedPairs": 6,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "maxAbsGapSumChange": [
+          0.0006888784962840379,
+          0.0006888784962840379,
+          0
+        ],
+        "maxAbsReachedGapChange": [
+          0.15671923828125,
+          0.15671923828125,
+          0
+        ]
+      }
     },
     {
       "method": "sum",
@@ -604,7 +1671,116 @@
         0
       ],
       "anyStrictProbabilityChanged": 0,
-      "maxUtilityChange": 0
+      "maxUtilityChange": 0,
+      "pairedSensitivity": {
+        "maxAbsReachChange": 0,
+        "unionRoundPairs": 36,
+        "sharedRoundPairs": 36,
+        "waitOnlyPairs": 0,
+        "withdrawOnlyPairs": 0,
+        "perEvent": [
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          }
+        ],
+        "perRound": [
+          {
+            "round": 1,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 2,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "maxAbsGapSumChange": [
+          0,
+          0,
+          0
+        ],
+        "maxAbsReachedGapChange": [
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "method": "role50",
@@ -700,7 +1876,290 @@
         0
       ],
       "anyStrictProbabilityChanged": 0,
-      "maxUtilityChange": 0
+      "maxUtilityChange": 0,
+      "pairedSensitivity": {
+        "maxAbsReachChange": 0.010479093750000112,
+        "unionRoundPairs": 108,
+        "sharedRoundPairs": 108,
+        "waitOnlyPairs": 0,
+        "withdrawOnlyPairs": 0,
+        "perEvent": [
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          }
+        ],
+        "perRound": [
+          {
+            "round": 1,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 2,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 3,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 4,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0.010479093750000112,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 5,
+            "unionPairs": 12,
+            "sharedPairs": 12,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 6,
+            "unionPairs": 12,
+            "sharedPairs": 12,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 7,
+            "unionPairs": 6,
+            "sharedPairs": 6,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 8,
+            "unionPairs": 6,
+            "sharedPairs": 6,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "maxAbsGapSumChange": [
+          0.0017676290384465,
+          0.0017676290384465,
+          0
+        ],
+        "maxAbsReachedGapChange": [
+          0.026249999999999885,
+          0.026249999999999885,
+          0
+        ]
+      }
     },
     {
       "method": "role50",
@@ -796,7 +2255,116 @@
         0
       ],
       "anyStrictProbabilityChanged": 0,
-      "maxUtilityChange": 0
+      "maxUtilityChange": 0,
+      "pairedSensitivity": {
+        "maxAbsReachChange": 0,
+        "unionRoundPairs": 36,
+        "sharedRoundPairs": 36,
+        "waitOnlyPairs": 0,
+        "withdrawOnlyPairs": 0,
+        "perEvent": [
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          }
+        ],
+        "perRound": [
+          {
+            "round": 1,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 2,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "maxAbsGapSumChange": [
+          0,
+          0,
+          0
+        ],
+        "maxAbsReachedGapChange": [
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "method": "role50",
@@ -892,7 +2460,290 @@
         0
       ],
       "anyStrictProbabilityChanged": 0,
-      "maxUtilityChange": 0
+      "maxUtilityChange": 0,
+      "pairedSensitivity": {
+        "maxAbsReachChange": 0.010081948935985685,
+        "unionRoundPairs": 108,
+        "sharedRoundPairs": 108,
+        "waitOnlyPairs": 0,
+        "withdrawOnlyPairs": 0,
+        "perEvent": [
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          }
+        ],
+        "perRound": [
+          {
+            "round": 1,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 2,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 3,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 4,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0.010081948935985685,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 5,
+            "unionPairs": 12,
+            "sharedPairs": 12,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 6,
+            "unionPairs": 12,
+            "sharedPairs": 12,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 7,
+            "unionPairs": 6,
+            "sharedPairs": 6,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 8,
+            "unionPairs": 6,
+            "sharedPairs": 6,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "maxAbsGapSumChange": [
+          0.0017307372551949233,
+          0.0017307372551949238,
+          0
+        ],
+        "maxAbsReachedGapChange": [
+          0.026249999999999885,
+          0.026249999999999885,
+          0
+        ]
+      }
     },
     {
       "method": "role50",
@@ -988,7 +2839,116 @@
         0
       ],
       "anyStrictProbabilityChanged": 0,
-      "maxUtilityChange": 0
+      "maxUtilityChange": 0,
+      "pairedSensitivity": {
+        "maxAbsReachChange": 0,
+        "unionRoundPairs": 36,
+        "sharedRoundPairs": 36,
+        "waitOnlyPairs": 0,
+        "withdrawOnlyPairs": 0,
+        "perEvent": [
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          }
+        ],
+        "perRound": [
+          {
+            "round": 1,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 2,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "maxAbsGapSumChange": [
+          0,
+          0,
+          0
+        ],
+        "maxAbsReachedGapChange": [
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "method": "role50",
@@ -1084,7 +3044,290 @@
         0
       ],
       "anyStrictProbabilityChanged": 0,
-      "maxUtilityChange": 0
+      "maxUtilityChange": 0,
+      "pairedSensitivity": {
+        "maxAbsReachChange": 0.010009518951415997,
+        "unionRoundPairs": 108,
+        "sharedRoundPairs": 108,
+        "waitOnlyPairs": 0,
+        "withdrawOnlyPairs": 0,
+        "perEvent": [
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          }
+        ],
+        "perRound": [
+          {
+            "round": 1,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 2,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 3,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 4,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0.010009518951415997,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 5,
+            "unionPairs": 12,
+            "sharedPairs": 12,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 6,
+            "unionPairs": 12,
+            "sharedPairs": 12,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 7,
+            "unionPairs": 6,
+            "sharedPairs": 6,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 8,
+            "unionPairs": 6,
+            "sharedPairs": 6,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "maxAbsGapSumChange": [
+          0.0017175493045344528,
+          0.001717549304534453,
+          0
+        ],
+        "maxAbsReachedGapChange": [
+          0.031230468750000018,
+          0.031230468750000018,
+          0
+        ]
+      }
     },
     {
       "method": "role50",
@@ -1180,7 +3423,116 @@
         0
       ],
       "anyStrictProbabilityChanged": 0,
-      "maxUtilityChange": 0
+      "maxUtilityChange": 0,
+      "pairedSensitivity": {
+        "maxAbsReachChange": 0,
+        "unionRoundPairs": 36,
+        "sharedRoundPairs": 36,
+        "waitOnlyPairs": 0,
+        "withdrawOnlyPairs": 0,
+        "perEvent": [
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          }
+        ],
+        "perRound": [
+          {
+            "round": 1,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 2,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "maxAbsGapSumChange": [
+          0,
+          0,
+          0
+        ],
+        "maxAbsReachedGapChange": [
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "method": "extra25",
@@ -1276,7 +3628,290 @@
         0
       ],
       "anyStrictProbabilityChanged": 0,
-      "maxUtilityChange": 0
+      "maxUtilityChange": 0,
+      "pairedSensitivity": {
+        "maxAbsReachChange": 0.0407812500000001,
+        "unionRoundPairs": 108,
+        "sharedRoundPairs": 108,
+        "waitOnlyPairs": 0,
+        "withdrawOnlyPairs": 0,
+        "perEvent": [
+          {
+            "maxAbsConditionalChange": 0.0023482628186336507,
+            "conditionalChangedConditions": 3,
+            "conditionalChangedPairs": 6,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0.00010260102704928026,
+            "conditionalChangedConditions": 2,
+            "conditionalChangedPairs": 4,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0.0023482628186336507,
+            "conditionalChangedConditions": 3,
+            "conditionalChangedPairs": 6,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0.0007409694012599777,
+            "conditionalChangedConditions": 2,
+            "conditionalChangedPairs": 3,
+            "maxAbsHitChange": 0
+          }
+        ],
+        "perRound": [
+          {
+            "round": 1,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 2,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 3,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 4,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0.0407812500000001,
+            "maxAbsConditionalChange": [
+              0.0023482628186336507,
+              0.00002055243552750042,
+              0,
+              0.0023482628186336507,
+              0.0007409694012599777
+            ],
+            "conditionalChangedPairs": [
+              3,
+              2,
+              0,
+              3,
+              2
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 5,
+            "unionPairs": 12,
+            "sharedPairs": 12,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0.00489375000000003,
+            "maxAbsConditionalChange": [
+              0.00018392516611421758,
+              0.00010260102704928026,
+              0,
+              0.00018392516611421758,
+              0
+            ],
+            "conditionalChangedPairs": [
+              2,
+              2,
+              0,
+              2,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 6,
+            "unionPairs": 12,
+            "sharedPairs": 12,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0.010195312499999998,
+            "maxAbsConditionalChange": [
+              0.0011281556557594108,
+              0,
+              0,
+              0.0011281556557594108,
+              0.0004073196521604712
+            ],
+            "conditionalChangedPairs": [
+              1,
+              0,
+              0,
+              1,
+              1
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 7,
+            "unionPairs": 6,
+            "sharedPairs": 6,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 8,
+            "unionPairs": 6,
+            "sharedPairs": 6,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "maxAbsGapSumChange": [
+          0,
+          0,
+          0
+        ],
+        "maxAbsReachedGapChange": [
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "method": "extra25",
@@ -1372,7 +4007,116 @@
         0
       ],
       "anyStrictProbabilityChanged": 0,
-      "maxUtilityChange": 0
+      "maxUtilityChange": 0,
+      "pairedSensitivity": {
+        "maxAbsReachChange": 0,
+        "unionRoundPairs": 36,
+        "sharedRoundPairs": 36,
+        "waitOnlyPairs": 0,
+        "withdrawOnlyPairs": 0,
+        "perEvent": [
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          }
+        ],
+        "perRound": [
+          {
+            "round": 1,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 2,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "maxAbsGapSumChange": [
+          0,
+          0,
+          0
+        ],
+        "maxAbsReachedGapChange": [
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "method": "extra25",
@@ -1468,7 +4212,290 @@
         0
       ],
       "anyStrictProbabilityChanged": 0,
-      "maxUtilityChange": 0
+      "maxUtilityChange": 0,
+      "pairedSensitivity": {
+        "maxAbsReachChange": 0.03999374999999994,
+        "unionRoundPairs": 108,
+        "sharedRoundPairs": 108,
+        "waitOnlyPairs": 0,
+        "withdrawOnlyPairs": 0,
+        "perEvent": [
+          {
+            "maxAbsConditionalChange": 0.002305362201874904,
+            "conditionalChangedConditions": 4,
+            "conditionalChangedPairs": 8,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0.00010063134270945143,
+            "conditionalChangedConditions": 2,
+            "conditionalChangedPairs": 4,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0.002305362201874904,
+            "conditionalChangedConditions": 4,
+            "conditionalChangedPairs": 8,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          }
+        ],
+        "perRound": [
+          {
+            "round": 1,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 2,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 3,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 4,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0.03999374999999994,
+            "maxAbsConditionalChange": [
+              0.002305362201874904,
+              0.000020156719765030903,
+              0,
+              0.002305362201874904,
+              0
+            ],
+            "conditionalChangedPairs": [
+              4,
+              2,
+              0,
+              4,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 5,
+            "unionPairs": 12,
+            "sharedPairs": 12,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0.004799250000000033,
+            "maxAbsConditionalChange": [
+              0.00018039426072452916,
+              0.00010063134270945143,
+              0,
+              0.00018039426072452916,
+              0
+            ],
+            "conditionalChangedPairs": [
+              2,
+              2,
+              0,
+              2,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 6,
+            "unionPairs": 12,
+            "sharedPairs": 12,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0.009998437500000013,
+            "maxAbsConditionalChange": [
+              0.001106861205330989,
+              0,
+              0,
+              0.001106861205330989,
+              0
+            ],
+            "conditionalChangedPairs": [
+              2,
+              0,
+              0,
+              2,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 7,
+            "unionPairs": 6,
+            "sharedPairs": 6,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 8,
+            "unionPairs": 6,
+            "sharedPairs": 6,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "maxAbsGapSumChange": [
+          0,
+          0,
+          0
+        ],
+        "maxAbsReachedGapChange": [
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "method": "extra25",
@@ -1564,7 +4591,116 @@
         0
       ],
       "anyStrictProbabilityChanged": 0,
-      "maxUtilityChange": 0
+      "maxUtilityChange": 0,
+      "pairedSensitivity": {
+        "maxAbsReachChange": 0,
+        "unionRoundPairs": 36,
+        "sharedRoundPairs": 36,
+        "waitOnlyPairs": 0,
+        "withdrawOnlyPairs": 0,
+        "perEvent": [
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          }
+        ],
+        "perRound": [
+          {
+            "round": 1,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 2,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "maxAbsGapSumChange": [
+          0,
+          0,
+          0
+        ],
+        "maxAbsReachedGapChange": [
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "method": "extra25",
@@ -1660,7 +4796,290 @@
         0
       ],
       "anyStrictProbabilityChanged": 0,
-      "maxUtilityChange": 0
+      "maxUtilityChange": 0,
+      "pairedSensitivity": {
+        "maxAbsReachChange": 0.04253735351562493,
+        "unionRoundPairs": 108,
+        "sharedRoundPairs": 108,
+        "waitOnlyPairs": 0,
+        "withdrawOnlyPairs": 0,
+        "perEvent": [
+          {
+            "maxAbsConditionalChange": 0.002406910506260282,
+            "conditionalChangedConditions": 3,
+            "conditionalChangedPairs": 6,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0.00010808385528017495,
+            "conditionalChangedConditions": 2,
+            "conditionalChangedPairs": 4,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0.002406910506260282,
+            "conditionalChangedConditions": 3,
+            "conditionalChangedPairs": 6,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          }
+        ],
+        "perRound": [
+          {
+            "round": 1,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 2,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 3,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 4,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0.04253735351562493,
+            "maxAbsConditionalChange": [
+              0.002406910506260282,
+              0.000021227645615615187,
+              0,
+              0.002406910506260282,
+              0
+            ],
+            "conditionalChangedPairs": [
+              3,
+              2,
+              0,
+              3,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 5,
+            "unionPairs": 12,
+            "sharedPairs": 12,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0.0051377147293092396,
+            "maxAbsConditionalChange": [
+              0.00019545750539244622,
+              0.00010808385528017495,
+              0,
+              0.00019545750539244622,
+              0
+            ],
+            "conditionalChangedPairs": [
+              2,
+              2,
+              0,
+              2,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 6,
+            "unionPairs": 12,
+            "sharedPairs": 12,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0.01063433837890626,
+            "maxAbsConditionalChange": [
+              0.001139913005990395,
+              0,
+              0,
+              0.001139913005990395,
+              0
+            ],
+            "conditionalChangedPairs": [
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 7,
+            "unionPairs": 6,
+            "sharedPairs": 6,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 8,
+            "unionPairs": 6,
+            "sharedPairs": 6,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "maxAbsGapSumChange": [
+          0,
+          0,
+          0
+        ],
+        "maxAbsReachedGapChange": [
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "method": "extra25",
@@ -1756,7 +5175,116 @@
         0
       ],
       "anyStrictProbabilityChanged": 0,
-      "maxUtilityChange": 0
+      "maxUtilityChange": 0,
+      "pairedSensitivity": {
+        "maxAbsReachChange": 0,
+        "unionRoundPairs": 36,
+        "sharedRoundPairs": 36,
+        "waitOnlyPairs": 0,
+        "withdrawOnlyPairs": 0,
+        "perEvent": [
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          }
+        ],
+        "perRound": [
+          {
+            "round": 1,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 2,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "maxAbsGapSumChange": [
+          0,
+          0,
+          0
+        ],
+        "maxAbsReachedGapChange": [
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "method": "extra0",
@@ -1852,7 +5380,290 @@
         0
       ],
       "anyStrictProbabilityChanged": 0,
-      "maxUtilityChange": 0
+      "maxUtilityChange": 0,
+      "pairedSensitivity": {
+        "maxAbsReachChange": 0,
+        "unionRoundPairs": 108,
+        "sharedRoundPairs": 108,
+        "waitOnlyPairs": 0,
+        "withdrawOnlyPairs": 0,
+        "perEvent": [
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          }
+        ],
+        "perRound": [
+          {
+            "round": 1,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 2,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 3,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 4,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 5,
+            "unionPairs": 12,
+            "sharedPairs": 12,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 6,
+            "unionPairs": 12,
+            "sharedPairs": 12,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 7,
+            "unionPairs": 6,
+            "sharedPairs": 6,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 8,
+            "unionPairs": 6,
+            "sharedPairs": 6,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "maxAbsGapSumChange": [
+          0,
+          0,
+          0
+        ],
+        "maxAbsReachedGapChange": [
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "method": "extra0",
@@ -1948,7 +5759,116 @@
         0
       ],
       "anyStrictProbabilityChanged": 0,
-      "maxUtilityChange": 0
+      "maxUtilityChange": 0,
+      "pairedSensitivity": {
+        "maxAbsReachChange": 0,
+        "unionRoundPairs": 36,
+        "sharedRoundPairs": 36,
+        "waitOnlyPairs": 0,
+        "withdrawOnlyPairs": 0,
+        "perEvent": [
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          }
+        ],
+        "perRound": [
+          {
+            "round": 1,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 2,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "maxAbsGapSumChange": [
+          0,
+          0,
+          0
+        ],
+        "maxAbsReachedGapChange": [
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "method": "extra0",
@@ -2044,7 +5964,290 @@
         0
       ],
       "anyStrictProbabilityChanged": 0,
-      "maxUtilityChange": 0
+      "maxUtilityChange": 0,
+      "pairedSensitivity": {
+        "maxAbsReachChange": 0,
+        "unionRoundPairs": 108,
+        "sharedRoundPairs": 108,
+        "waitOnlyPairs": 0,
+        "withdrawOnlyPairs": 0,
+        "perEvent": [
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          }
+        ],
+        "perRound": [
+          {
+            "round": 1,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 2,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 3,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 4,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 5,
+            "unionPairs": 12,
+            "sharedPairs": 12,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 6,
+            "unionPairs": 12,
+            "sharedPairs": 12,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 7,
+            "unionPairs": 6,
+            "sharedPairs": 6,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 8,
+            "unionPairs": 6,
+            "sharedPairs": 6,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "maxAbsGapSumChange": [
+          0,
+          0,
+          0
+        ],
+        "maxAbsReachedGapChange": [
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "method": "extra0",
@@ -2140,7 +6343,116 @@
         0
       ],
       "anyStrictProbabilityChanged": 0,
-      "maxUtilityChange": 0
+      "maxUtilityChange": 0,
+      "pairedSensitivity": {
+        "maxAbsReachChange": 0,
+        "unionRoundPairs": 36,
+        "sharedRoundPairs": 36,
+        "waitOnlyPairs": 0,
+        "withdrawOnlyPairs": 0,
+        "perEvent": [
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          }
+        ],
+        "perRound": [
+          {
+            "round": 1,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 2,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "maxAbsGapSumChange": [
+          0,
+          0,
+          0
+        ],
+        "maxAbsReachedGapChange": [
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "method": "extra0",
@@ -2236,7 +6548,290 @@
         0
       ],
       "anyStrictProbabilityChanged": 0,
-      "maxUtilityChange": 0
+      "maxUtilityChange": 0,
+      "pairedSensitivity": {
+        "maxAbsReachChange": 0,
+        "unionRoundPairs": 108,
+        "sharedRoundPairs": 108,
+        "waitOnlyPairs": 0,
+        "withdrawOnlyPairs": 0,
+        "perEvent": [
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          }
+        ],
+        "perRound": [
+          {
+            "round": 1,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 2,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 3,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 4,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 5,
+            "unionPairs": 12,
+            "sharedPairs": 12,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 6,
+            "unionPairs": 12,
+            "sharedPairs": 12,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 7,
+            "unionPairs": 6,
+            "sharedPairs": 6,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 8,
+            "unionPairs": 6,
+            "sharedPairs": 6,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "maxAbsGapSumChange": [
+          0,
+          0,
+          0
+        ],
+        "maxAbsReachedGapChange": [
+          0,
+          0,
+          0
+        ]
+      }
     },
     {
       "method": "extra0",
@@ -2332,7 +6927,116 @@
         0
       ],
       "anyStrictProbabilityChanged": 0,
-      "maxUtilityChange": 0
+      "maxUtilityChange": 0,
+      "pairedSensitivity": {
+        "maxAbsReachChange": 0,
+        "unionRoundPairs": 36,
+        "sharedRoundPairs": 36,
+        "waitOnlyPairs": 0,
+        "withdrawOnlyPairs": 0,
+        "perEvent": [
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          },
+          {
+            "maxAbsConditionalChange": 0,
+            "conditionalChangedConditions": 0,
+            "conditionalChangedPairs": 0,
+            "maxAbsHitChange": 0
+          }
+        ],
+        "perRound": [
+          {
+            "round": 1,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "round": 2,
+            "unionPairs": 18,
+            "sharedPairs": 18,
+            "waitOnlyPairs": 0,
+            "withdrawOnlyPairs": 0,
+            "maxAbsReachChange": 0,
+            "maxAbsConditionalChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "conditionalChangedPairs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "maxAbsHitChange": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "maxAbsGapSumChange": [
+          0,
+          0,
+          0
+        ],
+        "maxAbsReachedGapChange": [
+          0,
+          0,
+          0
+        ]
+      }
     }
   ]
 }

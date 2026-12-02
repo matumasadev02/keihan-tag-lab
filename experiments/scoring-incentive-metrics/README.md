@@ -14,7 +14,7 @@ node experiments/scoring-incentive-metrics/solve.mjs withdraw > /tmp/metrics-wit
 node experiments/scoring-incentive-metrics/solve.mjs summary > /tmp/metrics-summary.json
 ```
 
-保存結果 [wait](results-wait.json)、[withdraw](results-withdraw.json)、[summary](summary.json) と比較（数値許容誤差1e-7、厳密利益閾値1e-9）。旧結果JSON（blob `0a0cd66fb37d14ce79c2a7d36d433ab5a444312c`）を読み、全432条件の効用とwait設定の全11保存統計を回帰照合。今回は同一JavaScript関数をV8で実行。Node CLI独立再現と実験CIは未実施。
+保存結果 [wait](results-wait.json)、[withdraw](results-withdraw.json)、[summary](summary.json) と比較（数値許容誤差1e-7、厳密利益閾値1e-9）。旧結果JSON（blob `0a0cd66fb37d14ce79c2a7d36d433ab5a444312c`）を読み、全432条件の効用とwait設定の全11保存統計を回帰照合。今回は同一JavaScript関数をV8で実行。初版は[独立レビュー①](https://github.com/matumasadev02/keihan-tag-lab/pull/45#pullrequestreview-6143577727)でNode.js v22.23.1による3出力のバイト一致・別の後ろ向き再帰による検算（最大絶対誤差約1.11e-15）、[独立レビュー②](https://github.com/matumasadev02/keihan-tag-lab/pull/45#pullrequestreview-6143593450)でNode.js v18.20.4による独立再現を確認。今回の修正では保存済み2設定JSONから集計関数のみを再実行し、旧summary全項目の完全一致を検査した。改訂版のNode CLI独立再現・実験CIは未実施。
 
 ## 指標と解法
 
@@ -47,6 +47,32 @@ node experiments/scoring-incentive-metrics/solve.mjs summary > /tmp/metrics-summ
 | extra0 | commonWait | 0 | 0 | 0 | 0 | 0/18 |
 
 summary.jsonに固定2回対照を含む24群、各イベントの最大発生確率・回数・該当回数、局所改善幅、対応条件間の最大差を記録する。異なる最大値は異なる条件で達成され得る。初回交換は効用補数とイベント統計の一致を検査した。
+
+### 同値選択の対応差（独立レビューP2反映）
+
+同一(B, kernel, model, method, nearMode, stop)・同一回番号を対応させる。試合内anyStrict発生確率は全432対応条件で一致したが、回内条件付きanyStrict発生確率には10条件で1e-9超の差がある。回到達確率とhitの差は片側のみ到達する回も含め、不在回を0として計算する。一方conditionalは両方策でreach>0の回だけ比較し、片側不在を0に置き換えない。両方到達する回がない場合の最大条件付き差はnull。以下の数値は確率・順位効用の単位（1=100ポイント）であり、各最大値の達成条件は異なり得る。
+
+| 集計 | 遷移 | 最大到達確率差 | 最大条件付きanyStrict差 | 条件付き差あり | 最大局所改善幅の最大対応差（3行動中） | gapSumの最大対応差（3行動中） |
+|---|---|---:|---:|---:|---:|---:|
+| sum | original | 0.0071673 | 0 | 0/18 | 0.15454687 | 0.00071323 |
+| sum | commonMiss | 0.00705473 | 0 | 0/18 | 0.15454687 | 0.00069048 |
+| sum | commonWait | 0.0069831 | 0 | 0/18 | 0.15671924 | 0.00068888 |
+| role50 | original | 0.01047909 | 0 | 0/18 | 0.02625 | 0.00176763 |
+| role50 | commonMiss | 0.01008195 | 0 | 0/18 | 0.02625 | 0.00173074 |
+| role50 | commonWait | 0.01000952 | 0 | 0/18 | 0.03123047 | 0.00171755 |
+| extra25 | original | 0.04078125 | 0.00234826 | 3/18 | 0 | 0 |
+| extra25 | commonMiss | 0.03999375 | 0.00230536 | 4/18 | 0 | 0 |
+| extra25 | commonWait | 0.04253735 | 0.00240691 | 3/18 | 0 | 0 |
+| extra0 | original | 0 | 0 | 0/18 | 0 | 0 |
+| extra0 | commonMiss | 0 | 0 | 0/18 | 0 | 0 |
+| extra0 | commonWait | 0 | 0 | 0/18 | 0 | 0 |
+
+具体例（D016）:
+
+- B=18, sticky, S4/H3, extra25, commonWait：第4回到達確率 0.75208631 → 0.70954896、到達条件付きanyStrict 0.04014873 → 0.04255564。同じ試合内発生確率・期待訪問回数でも分母が変わる。
+- B=22, sticky, S1/H2, sum, commonWait：試合内anyStrict 0.00949073 は両方策で同じだが、wait/withdrawのmaxReachedGapはいずれも 0.1875 → 0.03078076。到達状態の違いにより最大改善幅も変わる。矢印はwait優先→withdraw優先。
+
+summary.jsonの各群にpairedSensitivityを追加。unionRoundPairs/sharedRoundPairs/waitOnlyPairs/withdrawOnlyPairsは対応回の数、maxAbsReachChangeは到達確率の最大絶対差。perEventはeventNames順で条件付き最大差・差のある条件数（重複回を除く）・対応回数・hit最大差、perRoundは1始まりの回番号別に同様の対応回数と最大差を記録する。差ありの閾値は1e-9。maxAbsGapSumChange/maxAbsReachedGapChangeはgapNames順で同一条件間の絶対差を最大化する（別条件の群最大値同士の差ではない）。局所指標の差を試合全体の制約価値差と混同しない。未調査の均衡選択への不変性は主張しない。
 
 ## 検証・残課題
 
