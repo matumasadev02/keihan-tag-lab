@@ -2,7 +2,7 @@ import {readFileSync} from "node:fs";
 import {performance} from "node:perf_hooks";
 import {loadGraph} from "../../scripts/validate-graph.mjs";
 import {generatePeriodicSchedule} from "../../engine/routing/periodic-schedule.mjs";
-import {compareScenario} from "../routing-time-dependent-baseline/compare.mjs";
+import {compareScenario} from "./compare.mjs";
 import {restrictScenario} from "./restrict.mjs";
 const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),"utf8"));
 const graph=loadGraph(),hankyu=read("../../data/keihan-3way/hankyu-service-patterns.json"),config=read("../base-mobility-candidates.json");
