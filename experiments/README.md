@@ -16,3 +16,11 @@
 
 
 基礎移動網・北浜徒歩候補（未採用）: [再現コード](base-mobility.mjs)、[候補](base-mobility-candidates.json)、[結果](base-mobility-results.json)、[研究記録・固定版再現手順](../research/2026-12-02-base-mobility-and-walks.md)。
+
+## 得点実験のCI・再現
+
+`Scoring experiments` ワークフローは、PRおよびmainへのpushで全5実験のエントリーポイントの構文検査と追加イニング境界の有限全列挙（保存JSONとの完全一致）を行う。これは軽量なスモーク検証であり、戦略的得点ソルバーの全条件を毎回再計算したことを意味しない。
+
+Actionsの手動実行（workflow_dispatch、main反映後に利用可能）では上記に加えて最新の行動制約実験を `node experiments/scoring-action-restrictions/solve.mjs --verify` で全条件再計算し、既存の参照結果と数値・符号分類・件数を照合する。旧実験JSONは参照入力として使用し、旧実験全件の再生成は行わない。ローカルでは各実験READMEの手順も参照する。
+
+今後の実験は固定条件の軽量回帰（正常例・反例・閾値境界）、全規模再現コマンド、保存結果・比較許容差・計算時間をPRに明記し、必要な自動検証を追加する。GitHubの必須チェック設定はこの変更では変更しない。
