@@ -1,0 +1,136 @@
+{
+  "status": "unadopted comparison; do not load as production edges or cost rules",
+  "baselineCommit": "1ecc17bf2fcd7e4707c6163d242fa98201abe1a1",
+  "checkedOn": "2026-12-02",
+  "railGroups": [
+    {
+      "id": "R",
+      "company": "jr",
+      "line": "jr_kyoto",
+      "grade": "rapid",
+      "serviceId": null,
+      "stops": [
+        "jr_takatsuki",
+        "jr_shimamoto",
+        "jr_yamazaki",
+        "jr_nagaokakyo",
+        "jr_kyoto"
+      ],
+      "basis": "representative daytime all-stop section, retains rapid service identity",
+      "sources": [
+        "https://www.jr-odekake.net/station/pdf/teisya_01.pdf",
+        "https://timetable.jr-odekake.net/station-timetable/2789011001?date=20261127"
+      ]
+    },
+    {
+      "id": "H",
+      "company": "hankyu",
+      "line": "hk_kyoto",
+      "grade": "semi_express",
+      "serviceId": "hk_semi_express_umeda_kawaramachi",
+      "stops": [
+        "hk_takatsukishi",
+        "hk_minase",
+        "hk_oyamazaki",
+        "hk_nagaoka_tenjin",
+        "hk_katsura",
+        "hk_omiya",
+        "hk_karasuma",
+        "hk_kyoto_kawaramachi"
+      ],
+      "basis": "all-stop section of the existing representative semi-express",
+      "sources": [
+        "https://www.hankyu.co.jp/station/pdf/map_railway_kyoto.pdf",
+        "https://www.hankyu.co.jp/station/html/HK-72_ky_2_w.html"
+      ]
+    },
+    {
+      "id": "K",
+      "company": "keihan",
+      "line": "kh_main",
+      "grade": "semi_express",
+      "serviceId": null,
+      "stops": [
+        "kh_yodoyabashi",
+        "kh_kitahama",
+        "kh_temmabashi"
+      ],
+      "basis": "adjacent physical stops with no representative local service, not a general semi-express exemption",
+      "sources": [
+        "https://www.keihan.co.jp/traffic/station/",
+        "https://www.keihan.co.jp/traffic/news/2026/detail/2026-08henkou.html"
+      ]
+    }
+  ],
+  "walkCandidates": [
+    {
+      "id": "Y",
+      "fromStationId": "kh_yodoyabashi",
+      "toStationId": "kh_kitahama",
+      "distanceMeters": 600,
+      "walkMinutes": 10,
+      "sourceDistanceMeters": 513,
+      "sourceWalkMinutes": 8,
+      "sourceEndpoints": [
+        [
+          34.692410667333,
+          135.50168493245
+        ],
+        [
+          34.691659879133,
+          135.50715647746
+        ]
+      ],
+      "sourceUrl": "https://mapfan.com/directions/points/34.692410667333,135.50168493245,%E6%B7%80%E5%B1%8B%E6%A9%8B%E9%A7%85%EF%BC%88%E4%BA%AC%E9%98%AA%E6%9C%AC%E7%B7%9A%EF%BC%89,SCH,J,YX7,/34.691659879133,135.50715647746,%E5%8C%97%E6%B5%9C%E9%A7%85%EF%BC%88%E4%BA%AC%E9%98%AA%E6%9C%AC%E7%B7%9A%EF%BC%89,SCH,J,1X7,/types/walk/settings/now,4,101",
+      "sourceDisplayedDate": "09/22 (year not displayed)",
+      "basis": "route search 4 km/h, endpoints differ from board coordinates; 600 m / 10 min conservative sensitivity input, not measured",
+      "slowMinutes": 15
+    },
+    {
+      "id": "T",
+      "fromStationId": "kh_kitahama",
+      "toStationId": "kh_temmabashi",
+      "distanceMeters": 1000,
+      "walkMinutes": 15,
+      "sourceDistanceMeters": 985,
+      "sourceWalkMinutes": 15,
+      "sourceEndpoints": [
+        [
+          34.691659879133,
+          135.50715647746
+        ],
+        [
+          34.690271251412,
+          135.51643271007
+        ]
+      ],
+      "sourceUrl": "https://mapfan.com/directions/points/34.691659879133,135.50715647746,%E5%8C%97%E6%B5%9C%E9%A7%85%EF%BC%88%E4%BA%AC%E9%98%AA%E6%9C%AC%E7%B7%9A%EF%BC%89,SCH,J,1X7,/34.690271251412,135.51643271007,%E5%A4%A9%E6%BA%80%E6%A9%8B%E9%A7%85%EF%BC%88%E4%BA%AC%E9%98%AA%E4%B8%AD%E4%B9%8B%E5%B3%B6%E7%B7%9A%EF%BC%89,SCH,J,SA6,/types/walk/settings/now,4,101",
+      "sourceDisplayedDate": "09/02 (year not displayed)",
+      "basis": "route search 4 km/h, Keihan Nakanoshima line destination, rounded distance; no access/exit verification",
+      "slowMinutes": 20
+    }
+  ],
+  "comparisonCases": [
+    "L",
+    "R",
+    "H",
+    "RH",
+    "RHK",
+    "RHY",
+    "RHT",
+    "RHYT",
+    "RHKYT",
+    "ALL",
+    "ALLYT"
+  ],
+  "deadlineMinutes": [
+    30,
+    60
+  ],
+  "limitations": [
+    "undirected optimistic static graph; wait, transfers, fares and onboard state ignored",
+    "walk chains allowed for comparison only",
+    "Y/T same-company candidate links are not adopted in current walk-edges.json",
+    "safety exit separate from competitive restrictions"
+  ]
+}
