@@ -1,6 +1,6 @@
 # E1: finite timetable earliest arrival (prototype; #38)
 
-This is a deterministic research primitive, not an adopted game rule, a live journey planner, a safety guarantee or a cost/capture/observation engine. Contract: [PR #42 scope](../../research/2026-12-02-routing-engine-scope.md). E1a supports initial station starts; E1b adds explicit noninitial Off, onboard dwell/running and mid-walk starts. Inputs represent hypothetical authoritative states, never GPS-derived facts. E2 generates common periodic trips; E3 compares 59 stations. No production graph or decisions changed.
+This is a deterministic research primitive, not an adopted game rule, a live journey planner, a safety guarantee or a cost/capture/observation engine. Contract: [PR #42 scope](../../research/2026-12-02-routing-engine-scope.md). E1a supports initial station starts; E1b adds explicit noninitial Off, onboard dwell/running and mid-walk starts. Inputs represent hypothetical authoritative states, never GPS-derived facts. [E2 generates shared synthetic periodic trips](periodic-schedule.md); E3 compares 59 stations. No production graph or decisions changed.
 
 ## API
 
