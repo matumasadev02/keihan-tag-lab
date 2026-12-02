@@ -1,0 +1,477 @@
+{
+  "status": "unadopted",
+  "solverCommit": "4a488122ac136dcb32cd022a9890898cf4d078cc",
+  "tie": "wait",
+  "budgets": [
+    14,
+    18,
+    22
+  ],
+  "results": [
+    {
+      "initialNear": 0,
+      "validation": {
+        "conditions": 144,
+        "forwardChecks": 288,
+        "swapChecks": 144,
+        "referenceUtilityChecks": 0,
+        "referenceStatisticsChecks": 0,
+        "tolerance": 1e-7
+      },
+      "groups": [
+        {
+          "method": "sum",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0.06994113281250014,
+          "minUtilityA": 0.43005886718749986,
+          "maxUtilityA": 0.527441009981993,
+          "maxAnyStrict": 0.041632511901855455,
+          "maxLocalGap": 0.09375
+        },
+        {
+          "method": "sum",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 1.1102230246251565e-16,
+          "minUtilityA": 0.4999999999999999,
+          "maxUtilityA": 0.4999999999999999,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0
+        },
+        {
+          "method": "role50",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0.06045023855209353,
+          "minUtilityA": 0.47695011349128413,
+          "maxUtilityA": 0.5604502385520935,
+          "maxAnyStrict": 0.10502193565959332,
+          "maxLocalGap": 0.10921875000000003
+        },
+        {
+          "method": "role50",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 1.1102230246251565e-16,
+          "minUtilityA": 0.4999999999999999,
+          "maxUtilityA": 0.4999999999999999,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0
+        },
+        {
+          "method": "extra25",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0.03483750000000013,
+          "minUtilityA": 0.46516249999999987,
+          "maxUtilityA": 0.5059208958099356,
+          "maxAnyStrict": 0.05624999999999998,
+          "maxLocalGap": 0.042700012207031235
+        },
+        {
+          "method": "extra25",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 1.1102230246251565e-16,
+          "minUtilityA": 0.4999999999999999,
+          "maxUtilityA": 0.4999999999999999,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0
+        },
+        {
+          "method": "extra0",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 1.1102230246251565e-16,
+          "minUtilityA": 0.4999999999999999,
+          "maxUtilityA": 0.4999999999999999,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0
+        },
+        {
+          "method": "extra0",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 1.1102230246251565e-16,
+          "minUtilityA": 0.4999999999999999,
+          "maxUtilityA": 0.4999999999999999,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0
+        }
+      ]
+    },
+    {
+      "initialNear": 0.25,
+      "validation": {
+        "conditions": 144,
+        "forwardChecks": 288,
+        "swapChecks": 144,
+        "referenceUtilityChecks": 0,
+        "referenceStatisticsChecks": 0,
+        "tolerance": 1e-7
+      },
+      "groups": [
+        {
+          "method": "sum",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0.11472659179687511,
+          "minUtilityA": 0.3852734082031249,
+          "maxUtilityA": 0.5047645508730212,
+          "maxAnyStrict": 0.07406249999999999,
+          "maxLocalGap": 0.140625
+        },
+        {
+          "method": "sum",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.5,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0
+        },
+        {
+          "method": "role50",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0.06520053084433075,
+          "minUtilityA": 0.4856917802277081,
+          "maxUtilityA": 0.5652005308443308,
+          "maxAnyStrict": 0.09965623275664848,
+          "maxLocalGap": 0.161484375
+        },
+        {
+          "method": "role50",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.5,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0
+        },
+        {
+          "method": "extra25",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0.052300195312500075,
+          "minUtilityA": 0.4476998046874999,
+          "maxUtilityA": 0.4976026017068422,
+          "maxAnyStrict": 0.07799326171874998,
+          "maxLocalGap": 0.12968750000000007
+        },
+        {
+          "method": "extra25",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.5,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0
+        },
+        {
+          "method": "extra0",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.5,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0
+        },
+        {
+          "method": "extra0",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.5,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0
+        }
+      ]
+    },
+    {
+      "initialNear": 0.5,
+      "validation": {
+        "conditions": 144,
+        "forwardChecks": 288,
+        "swapChecks": 144,
+        "referenceUtilityChecks": 144,
+        "referenceStatisticsChecks": 144,
+        "tolerance": 1e-7
+      },
+      "groups": [
+        {
+          "method": "sum",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0.16561343750000002,
+          "minUtilityA": 0.3343865625,
+          "maxUtilityA": 0.48480960714607324,
+          "maxAnyStrict": 0.24499999999999997,
+          "maxLocalGap": 0.19062500000000004
+        },
+        {
+          "method": "sum",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0
+        },
+        {
+          "method": "role50",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0.06023680567741385,
+          "minUtilityA": 0.49349829816185387,
+          "maxUtilityA": 0.5602368056774139,
+          "maxAnyStrict": 0.058244364224374276,
+          "maxLocalGap": 0.21374999999999988
+        },
+        {
+          "method": "role50",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0
+        },
+        {
+          "method": "extra25",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0.0810593750000001,
+          "minUtilityA": 0.4189406249999999,
+          "maxUtilityA": 0.4877778959399036,
+          "maxAnyStrict": 0.125,
+          "maxLocalGap": 0.2093750000000001
+        },
+        {
+          "method": "extra25",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0
+        },
+        {
+          "method": "extra0",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0
+        },
+        {
+          "method": "extra0",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0
+        }
+      ]
+    },
+    {
+      "initialNear": 0.75,
+      "validation": {
+        "conditions": 144,
+        "forwardChecks": 288,
+        "swapChecks": 144,
+        "referenceUtilityChecks": 0,
+        "referenceStatisticsChecks": 0,
+        "tolerance": 1e-7
+      },
+      "groups": [
+        {
+          "method": "sum",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0.22605981445312495,
+          "minUtilityA": 0.27394018554687505,
+          "maxUtilityA": 0.46155433652609285,
+          "maxAnyStrict": 0.37734375,
+          "maxLocalGap": 0.28437500000000004
+        },
+        {
+          "method": "sum",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.5,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0
+        },
+        {
+          "method": "role50",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0.04615096665322782,
+          "minUtilityA": 0.5009282467169284,
+          "maxUtilityA": 0.5461509666532278,
+          "maxAnyStrict": 0.02909179687499999,
+          "maxLocalGap": 0.266015625
+        },
+        {
+          "method": "role50",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.5,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0
+        },
+        {
+          "method": "extra25",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0.12656250000000002,
+          "minUtilityA": 0.3734375,
+          "maxUtilityA": 0.4718241301818318,
+          "maxAnyStrict": 0.29296875,
+          "maxLocalGap": 0.2890624999999999
+        },
+        {
+          "method": "extra25",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.5,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0
+        },
+        {
+          "method": "extra0",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.5,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0
+        },
+        {
+          "method": "extra0",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.5,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0
+        }
+      ]
+    },
+    {
+      "initialNear": 1,
+      "validation": {
+        "conditions": 144,
+        "forwardChecks": 288,
+        "swapChecks": 144,
+        "referenceUtilityChecks": 0,
+        "referenceStatisticsChecks": 0,
+        "tolerance": 1e-7
+      },
+      "groups": [
+        {
+          "method": "sum",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0.3017305078125,
+          "minUtilityA": 0.1982694921875,
+          "maxUtilityA": 0.4246630886392756,
+          "maxAnyStrict": 0.61125,
+          "maxLocalGap": 0.37812500000000004
+        },
+        {
+          "method": "sum",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0,
+          "minUtilityA": 0.5,
+          "maxUtilityA": 0.5,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0
+        },
+        {
+          "method": "role50",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0.026464604873657205,
+          "minUtilityA": 0.4976195447985633,
+          "maxUtilityA": 0.5264646048736572,
+          "maxAnyStrict": 0.010498924391995665,
+          "maxLocalGap": 0.31828124999999996
+        },
+        {
+          "method": "role50",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0,
+          "minUtilityA": 0.5,
+          "maxUtilityA": 0.5,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0
+        },
+        {
+          "method": "extra25",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0.195721875,
+          "minUtilityA": 0.304278125,
+          "maxUtilityA": 0.457828125,
+          "maxAnyStrict": 0.5625,
+          "maxLocalGap": 0.37812500000000004
+        },
+        {
+          "method": "extra25",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0,
+          "minUtilityA": 0.5,
+          "maxUtilityA": 0.5,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0
+        },
+        {
+          "method": "extra0",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0,
+          "minUtilityA": 0.5,
+          "maxUtilityA": 0.5,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0
+        },
+        {
+          "method": "extra0",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0,
+          "minUtilityA": 0.5,
+          "maxUtilityA": 0.5,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0
+        }
+      ]
+    }
+  ]
+}
