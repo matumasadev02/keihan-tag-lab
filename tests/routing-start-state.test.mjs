@@ -156,12 +156,16 @@ test("start classes, deadlines, caps and destinations match independent enumerat
   const t=l.duration-rem;starts.push([walk(rem,1,t,l.linkId),t]);
  }
  for(const station of input.stations)for(const ctx of [off(station,"initial",0),off(station,"walk",4,1,2),off(station,"alight",4,0,2,"p"),off(station,"alight",4,0,2,"q")])starts.push([ctx,8]);
+ const engine=createRoutingEngine(input);
+ const reversed=createRoutingEngine({...input,stations:[...input.stations].reverse(),trips:[...input.trips].reverse(),walks:[...input.walks].reverse()});
  let n=0;
  for(const [start,t] of starts)for(const destination of input.stations)for(const deadline of [t,Math.min(input.horizon,t+4),input.horizon])for(const caps of [{},{maxWalkStreak:1},{maxWalkTotal:4},{maxWalkStreak:0,maxWalkTotal:0}]){
-  const query=q(start,t,destination,{deadline,...caps}),r=createRoutingEngine(input).earliestArrival(query);
-  assert.equal(r?.arrivalTime??null,reference(input,query),JSON.stringify(query));replay(input,query,r);n++;
+  const query=q(start,t,destination,{deadline,...caps}),r=engine.earliestArrival(query);
+  assert.equal(r?.arrivalTime??null,reference(input,query),JSON.stringify(query));
+  assert.deepEqual(reversed.earliestArrival(query),r);
+  replay(input,query,r);n++;
  }
- assert.equal(n,starts.length*60);
+ assert.equal(n,3000);
 });
 test("invalid or ambiguous start rejected",()=>{
  const engine=createRoutingEngine(input);
@@ -182,4 +186,43 @@ test("forced walking beyond safe-integer horizon is unreachable",()=>{
  const H=Number.MAX_SAFE_INTEGER;
  const engine=createRoutingEngine({horizon:H,stations:["A","B"],buffers:input.buffers,trips:[],walks:[{linkId:"ab",fromStationId:"A",toStationId:"B",duration:4}]});
  assert.equal(engine.earliestArrival(q(walk(2,1,2),H-1,"B")),null);
+});
+
+test("running history must fit before departure, independently of caps or deadline",()=>{
+ const engine=createRoutingEngine(input);
+ // A departs at 2, B arrives at 6, query starts at 4.
+ const valid=q(on("on-segment",0,2),4,"B");
+ const r=engine.earliestArrival(valid);
+ assert.equal(r.arrivalTime,6);
+ assert.equal(r.finalWalkTotal,2);
+ replay(input,valid,r);
+ assert.equal(engine.earliestArrival({...valid,maxWalkTotal:2}).arrivalTime,6);
+ assert.equal(engine.earliestArrival({...valid,maxWalkTotal:1}),null);
+ assert.equal(engine.earliestArrival({...valid,deadline:5}),null);
+ for(const limits of [{},{maxWalkTotal:3},{maxWalkTotal:2},{maxWalkTotal:0},{deadline:5}]){
+  assert.throws(()=>engine.earliestArrival(q(on("on-segment",0,3),4,"B",limits)),/invalid onboard walking history/);
+ }
+});
+test("running history at exact departure, including a later segment",()=>{
+ const engine=createRoutingEngine(input);
+ const valid=q(on("on-segment",1,8),8,"D",{maxWalkTotal:8});
+ const r=engine.earliestArrival(valid);
+ assert.equal(r.arrivalTime,15);
+ assert.equal(r.finalWalkTotal,8);
+ replay(input,valid,r);
+ // Just before C arrival, 9 seconds could fit within the query clock
+ // but not before B departure at 8.
+ assert.throws(()=>engine.earliestArrival(q(on("on-segment",1,9),10,"D")),/invalid onboard walking history/);
+});
+test("on-stop may represent boarding during dwell, not necessarily before arrival",()=>{
+ const engine=createRoutingEngine(input);
+ // B arrival 6, departure 8, boardable; at t=7 walking history 7
+ // is not ruled out by the necessary clock bounds alone.
+ const valid=q(on("on-stop",1,7),7,"D",{maxWalkTotal:7});
+ const r=engine.earliestArrival(valid);
+ assert.equal(r.arrivalTime,15);
+ assert.equal(r.finalWalkTotal,7);
+ replay(input,valid,r);
+ assert.equal(engine.earliestArrival({...valid,maxWalkTotal:6}),null);
+ assert.throws(()=>engine.earliestArrival(q(on("on-stop",1,8),7,"D")),TypeError);
 });

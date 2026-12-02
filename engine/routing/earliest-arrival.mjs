@@ -75,6 +75,9 @@ export function createRoutingEngine(input){
    }else{
     const next=tr.stops[i+1];
     req(next&&stop.departure<=startTime&&startTime<next.arrival,"outside running segment");
+    // Walking cannot accrue during an already committed running segment.
+    // Validate history before evaluating deadline or optional caps.
+    req(w<=stop.departure,"invalid onboard walking history");
     root={mode:"on",tripId:tr.tripId,index:i+1,t:next.arrival,s,w};
     prefix={kind:"resume-ride",tripId:tr.tripId,serviceId:tr.serviceId,fromIndex:i,toIndex:i+1,from:stop.stationId,to:next.stationId,start:startTime,end:next.arrival};
    }
