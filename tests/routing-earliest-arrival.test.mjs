@@ -83,7 +83,7 @@ function validateJourney(input,q,r){
   }else if(a.kind==="board"){
    const tr=input.trips.find(x=>x.tripId===a.tripId),from=tr?.stops[a.fromIndex],to=tr?.stops[a.toIndex];
    const b=context==="initial"?input.buffers.initial:context==="walk"?input.buffers.walk:platform===from?.platformId?input.buffers.samePlatform:input.buffers.differentPlatform;
-   assert(tripId===null&&from?.canBoard&&from.stationId===station&&a.from===station&&a.to===to?.stationId&&a.toIndex===a.fromIndex+1&&a.departure===from.departure&&a.departure-t>=b&&a.requiredBuffer===b&&a.end===to.arrival,"board invalid");
+   assert(tripId===null&&from?.canBoard&&from.stationId===station&&a.from===station&&a.to===to?.stationId&&a.toIndex===a.fromIndex+1&&a.departure===from.departure&&a.departure-t>=b&&a.requiredBuffer===b&&a.serviceId===tr.serviceId&&a.end===to.arrival,"board invalid");
    tripId=tr.tripId;index=a.toIndex;station=to.stationId;s=0;boards++;wait+=a.departure-t;buffer+=b;ride+=a.end-a.departure;
   }else if(a.kind==="continue"){
    const tr=input.trips.find(x=>x.tripId===tripId),from=tr?.stops[index],to=tr?.stops[index+1];
@@ -96,6 +96,7 @@ function validateJourney(input,q,r){
  }
  assert(tripId===null&&station===q.destination&&t===r.arrivalTime&&t<=(q.deadline??input.horizon),"destination mismatch");
  assert(r.elapsedSeconds===t-q.startTime&&wait+ride+w===r.elapsedSeconds,"elapsed mismatch");
+ assert(r.finalWalkStreak===s&&r.finalWalkTotal===w,"final walking history");
  const m=r.metrics;assert(m.waitSeconds===wait&&m.requiredBufferSeconds===buffer&&m.rideSeconds===ride&&m.walkSeconds===w&&m.boardings===boards&&m.transfers===Math.max(0,boards-1),"metric mismatch");
 }
 
