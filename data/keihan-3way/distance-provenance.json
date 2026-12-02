@@ -1,0 +1,407 @@
+{
+  "version": 1,
+  "status": "reference data; not adopted game cost or measured track length",
+  "baselineCommit": "6d825914e33891dd48ce0cb2c8c9eb212a2b62a8",
+  "sources": {
+    "keihan_km": {
+      "kind": "operator",
+      "url": "https://www.keihan.co.jp/traffic/ticket/information/kirotei.html",
+      "checkedOn": "2026-12-02",
+      "scope": "京阪本線・鴨東線、宇治線の累積営業キロ"
+    },
+    "jr_kyoto_km": {
+      "kind": "secondary",
+      "url": "https://kippu-navi.com/data/lines/%E6%9D%B1%E6%B5%B7%E9%81%93%E6%9C%AC%E7%B7%9A",
+      "checkedOn": "2026-12-02",
+      "scope": "東海道本線・JR時刻表2025年10月号を出典とする公開転記"
+    },
+    "jr_loop_km": {
+      "kind": "secondary",
+      "url": "https://kippu-navi.com/data/lines/%E5%A4%A7%E9%98%AA%E7%92%B0%E7%8A%B6%E7%B7%9A",
+      "checkedOn": "2026-12-02",
+      "scope": "大阪環状線・JR時刻表2025年10月号を出典とする公開転記"
+    },
+    "jr_east_km": {
+      "kind": "secondary",
+      "url": "https://kippu-navi.com/data/lines/%E3%81%8A%E3%81%8A%E3%81%95%E3%81%8B%E6%9D%B1%E7%B7%9A",
+      "checkedOn": "2026-12-02",
+      "scope": "おおさか東線・JR時刻表2025年10月号を出典とする公開転記"
+    },
+    "jr_sagano_km": {
+      "kind": "secondary",
+      "url": "https://express22.xsrv.jp/maintarminal/jrsagano/",
+      "checkedOn": "2026-12-02",
+      "scope": "嵯峨野線の営業距離欄のみ"
+    },
+    "jr_nara_km": {
+      "kind": "secondary",
+      "url": "https://express22.xsrv.jp/maintarminal/jrnara/",
+      "checkedOn": "2026-12-02",
+      "scope": "奈良線の営業キロ欄のみ。旧停車種別情報は採用しない"
+    },
+    "hk_kyoto_km": {
+      "kind": "secondary",
+      "url": "https://express22.xsrv.jp/maintarminal/hkykyoto/",
+      "checkedOn": "2026-12-02",
+      "scope": "大阪梅田基準の営業キロ欄の盤面駅のみ。非盤面駅の区間欄や運行情報は転用しない"
+    },
+    "hk_senri_km": {
+      "kind": "secondary",
+      "url": "https://express22.xsrv.jp/maintarminal/hankyusenrilineguide/",
+      "checkedOn": "2026-12-02",
+      "scope": "千里線の営業キロ欄のみ"
+    },
+    "hk_arashiyama_km": {
+      "kind": "secondary",
+      "url": "https://express22.xsrv.jp/maintarminal/hankyuarashiyamalineguide/",
+      "checkedOn": "2026-12-02",
+      "scope": "嵐山線の営業キロ欄のみ"
+    },
+    "legacy": {
+      "kind": "repository",
+      "path": "research/2026-11-30-keihan-3way-graph-proposal.md",
+      "scope": "以前の調査・近似。個別一次資料照合の代替ではない"
+    },
+    "hankyu_pattern": {
+      "kind": "repository",
+      "path": "data/keihan-3way/hankyu-service-patterns.json",
+      "scope": "阪急運行パターン・時分根拠の既存記録"
+    },
+    "shimamoto_walk": {
+      "kind": "repository",
+      "path": "research/2026-11-30-keihan-3way-graph-proposal.md",
+      "originalUrl": "https://www.hankyu.co.jp/railinfo/near/74.pdf",
+      "scope": "2024年3月現在の阪急公式案内とする既存記録。今回PDF再照合なし"
+    }
+  },
+  "lines": {
+    "jr_kyoto": {
+      "sourceId": "jr_kyoto_km",
+      "origin": "東京（東海道本線）",
+      "resolutionMeters": 100,
+      "chainageMeters": {
+        "jr_kyoto": 513600,
+        "jr_nagaokakyo": 523700,
+        "jr_yamazaki": 527700,
+        "jr_shimamoto": 529900,
+        "jr_takatsuki": 535200,
+        "jr_ibaraki": 541800,
+        "jr_suita": 548800,
+        "jr_shinosaka": 552600,
+        "jr_osaka": 556400
+      }
+    },
+    "jr_loop_north": {
+      "sourceId": "jr_loop_km",
+      "origin": "天王寺（鶴橋・京橋経由）",
+      "resolutionMeters": 100,
+      "chainageMeters": {
+        "jr_kyobashi": 6500,
+        "jr_sakuranomiya": 8300,
+        "jr_tenma": 9100,
+        "jr_osaka": 10700
+      }
+    },
+    "jr_osaka_east": {
+      "sourceId": "jr_east_km",
+      "origin": "久宝寺",
+      "resolutionMeters": 100,
+      "chainageMeters": {
+        "jr_noe": 12600,
+        "jr_awaji": 16900,
+        "jr_shinosaka": 20200
+      }
+    },
+    "jr_sagano": {
+      "sourceId": "jr_sagano_km",
+      "origin": "京都",
+      "resolutionMeters": 100,
+      "chainageMeters": {
+        "jr_kyoto": 0,
+        "jr_nijo": 4200,
+        "jr_uzumasa": 8600,
+        "jr_saga_arashiyama": 10300
+      }
+    },
+    "jr_nara": {
+      "sourceId": "jr_nara_km",
+      "origin": "京都",
+      "resolutionMeters": 100,
+      "chainageMeters": {
+        "jr_kyoto": 0,
+        "jr_tofukuji": 1100,
+        "jr_inari": 2700,
+        "jr_rokujizo": 9600,
+        "jr_uji": 14900
+      }
+    },
+    "hk_kyoto": {
+      "sourceId": "hk_kyoto_km",
+      "origin": "大阪梅田（運行上の通算、十三以西を含む）",
+      "resolutionMeters": 100,
+      "chainageMeters": {
+        "hk_osaka_umeda": 0,
+        "hk_juso": 2400,
+        "hk_awaji": 6600,
+        "hk_minami_ibaraki": 15300,
+        "hk_ibarakishi": 17200,
+        "hk_takatsukishi": 23000,
+        "hk_minase": 28100,
+        "hk_oyamazaki": 30100,
+        "hk_nagaoka_tenjin": 34100,
+        "hk_katsura": 40400,
+        "hk_omiya": 45700,
+        "hk_karasuma": 46800,
+        "hk_kyoto_kawaramachi": 47700
+      }
+    },
+    "hk_senri": {
+      "sourceId": "hk_senri_km",
+      "origin": "天神橋筋六丁目",
+      "resolutionMeters": 100,
+      "chainageMeters": {
+        "hk_tenjinbashisuji6": 0,
+        "hk_awaji": 3500,
+        "hk_suita": 6000,
+        "hk_minami_senri": 10200,
+        "hk_kita_senri": 13600
+      }
+    },
+    "hk_arashiyama": {
+      "sourceId": "hk_arashiyama_km",
+      "origin": "桂",
+      "resolutionMeters": 100,
+      "chainageMeters": {
+        "hk_katsura": 0,
+        "hk_arashiyama": 4100
+      }
+    },
+    "kh_main": {
+      "sourceId": "keihan_km",
+      "origin": "淀屋橋",
+      "resolutionMeters": 100,
+      "chainageMeters": {
+        "kh_yodoyabashi": 0,
+        "kh_kitahama": 500,
+        "kh_temmabashi": 1300,
+        "kh_kyobashi": 3000,
+        "kh_noe": 4600,
+        "kh_moriguchishi": 8300,
+        "kh_neyagawashi": 15000,
+        "kh_hirakatashi": 21800,
+        "kh_kuzuha": 27700,
+        "kh_yodo": 35300,
+        "kh_chushojima": 39700,
+        "kh_tambabashi": 41300,
+        "kh_fushimi_inari": 44600,
+        "kh_tofukuji": 46100,
+        "kh_shichijo": 47000,
+        "kh_gion_shijo": 48600,
+        "kh_sanjo": 49300
+      }
+    },
+    "kh_oto": {
+      "sourceId": "keihan_km",
+      "origin": "淀屋橋（本線から通算）",
+      "resolutionMeters": 100,
+      "chainageMeters": {
+        "kh_sanjo": 49300,
+        "kh_demachiyanagi": 51600
+      }
+    },
+    "kh_uji": {
+      "sourceId": "keihan_km",
+      "origin": "中書島",
+      "resolutionMeters": 100,
+      "chainageMeters": {
+        "kh_chushojima": 0,
+        "kh_rokujizo": 3100,
+        "kh_uji": 7600
+      }
+    }
+  },
+  "fieldProvenance": {
+    "coordinates": {
+      "default": {
+        "status": "legacy_unverified",
+        "sourceIds": [
+          "legacy"
+        ],
+        "note": "盤面駅座標。出入口・ホームの測量値ではない。個別原典未照合"
+      }
+    },
+    "railTimes": {
+      "default": {
+        "travelMinutes": {
+          "status": "legacy_approximation",
+          "sourceIds": [
+            "legacy"
+          ]
+        },
+        "headwayMinutes": {
+          "status": "representative_approximation",
+          "sourceIds": [
+            "legacy"
+          ]
+        },
+        "direction": "symmetric_model",
+        "validFrom": null,
+        "validTo": null,
+        "period": "representative weekday daytime; not a full timetable"
+      },
+      "overrides": [
+        {
+          "match": {
+            "company": "hankyu",
+            "serviceId": "hk_semi_express_umeda_kawaramachi"
+          },
+          "travelMinutes": {
+            "status": "single_sample_symmetric_approximation",
+            "sourceIds": [
+              "hankyu_pattern"
+            ]
+          },
+          "headwayMinutes": {
+            "status": "representative_approximation",
+            "sourceIds": [
+              "hankyu_pattern"
+            ]
+          },
+          "period": "weekday 12:00–14:59"
+        },
+        {
+          "match": {
+            "company": "hankyu",
+            "line": "hk_kyoto",
+            "grade": "local"
+          },
+          "headwayMinutes": {
+            "status": "representative_approximation",
+            "sourceIds": [
+              "hankyu_pattern"
+            ]
+          },
+          "period": "weekday 12:00–14:59"
+        },
+        {
+          "match": {
+            "company": "hankyu",
+            "line": "hk_senri",
+            "grade": "local"
+          },
+          "headwayMinutes": {
+            "status": "representative_approximation",
+            "sourceIds": [
+              "hankyu_pattern"
+            ]
+          },
+          "period": "weekday 12:00–14:59"
+        },
+        {
+          "match": {
+            "company": "hankyu",
+            "line": "hk_kyoto",
+            "grade": "express"
+          },
+          "headwayMinutes": {
+            "status": "representative_approximation",
+            "sourceIds": [
+              "hankyu_pattern"
+            ]
+          },
+          "period": "weekday 12:00–14:59"
+        },
+        {
+          "match": {
+            "company": "jr",
+            "line": "jr_nara",
+            "grade": "rapid"
+          },
+          "travelMinutes": {
+            "status": "allocated_approximation",
+            "sourceIds": [
+              "legacy"
+            ]
+          }
+        },
+        {
+          "match": {
+            "company": "keihan",
+            "grade": "rapid_express"
+          },
+          "travelMinutes": {
+            "status": "allocated_approximation",
+            "sourceIds": [
+              "legacy"
+            ]
+          }
+        },
+        {
+          "match": {
+            "company": "keihan"
+          },
+          "headwayMinutes": {
+            "status": "representative_approximation",
+            "sourceIds": [
+              "legacy"
+            ]
+          },
+          "validFrom": "2026-08-22",
+          "period": "representative daytime after timetable change"
+        }
+      ],
+      "overridePolicy": "ordered shallow field merge; later matches override earlier; source refs are previous records, not independent timetable verification"
+    },
+    "walk": {
+      "default": {
+        "distanceMeters": {
+          "status": "legacy_unverified",
+          "sourceIds": [
+            "legacy"
+          ]
+        },
+        "walkMinutes": {
+          "status": "legacy_unverified",
+          "sourceIds": [
+            "legacy"
+          ]
+        },
+        "note": "no verified exit-to-exit route or safety clearance"
+      },
+      "overrides": [
+        {
+          "fromStationId": "jr_shimamoto",
+          "toStationId": "hk_minase",
+          "distanceMeters": {
+            "status": "documented_operator_approximation_not_rechecked",
+            "sourceIds": [
+              "shimamoto_walk"
+            ]
+          },
+          "walkMinutes": {
+            "status": "documented_operator_approximation_not_rechecked",
+            "sourceIds": [
+              "shimamoto_walk"
+            ]
+          }
+        },
+        {
+          "fromStationId": "jr_tofukuji",
+          "toStationId": "kh_tofukuji",
+          "distanceMeters": {
+            "status": "legacy_unverified",
+            "sourceIds": [
+              "legacy"
+            ]
+          },
+          "walkMinutes": {
+            "status": "model_transfer_buffer",
+            "sourceIds": [
+              "legacy"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
