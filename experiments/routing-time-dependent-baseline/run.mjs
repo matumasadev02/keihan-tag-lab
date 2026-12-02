@@ -1,0 +1,16 @@
+import {readFileSync} from "node:fs";
+import {performance} from "node:perf_hooks";
+import {loadGraph} from "../../scripts/validate-graph.mjs";
+import {generatePeriodicSchedule} from "../../engine/routing/periodic-schedule.mjs";
+import {compareScenario} from "./compare.mjs";
+const graph=loadGraph();
+const hankyu=JSON.parse(readFileSync(new URL("../../data/keihan-3way/hankyu-service-patterns.json",import.meta.url),"utf8"));
+const seed=process.argv[2]===undefined?20261202:Number(process.argv[2]);
+const startTime=process.argv[3]===undefined?3600:Number(process.argv[3]);
+const buffer=process.argv[4]===undefined?180:Number(process.argv[4]);
+const options={horizon:23400,firstDeparture:0,lastDeparture:23400,dwellSeconds:20,seed,buffers:{initial:0,walk:120,samePlatform:60,differentPlatform:buffer}};
+const begin=performance.now(),scenario=generatePeriodicSchedule(graph,hankyu,options),generated=performance.now();
+const result=compareScenario(scenario.input,startTime);
+const done=performance.now();
+console.error(JSON.stringify({generationMs:generated-begin,searchMs:done-generated,rssBytes:process.memoryUsage().rss,heapUsedBytes:process.memoryUsage().heapUsed}));
+console.log(JSON.stringify({status:"unadopted baseline",options,phases:scenario.manifest.phases,counts:scenario.manifest.counts,comparison:result},null,2));
