@@ -1,0 +1,1020 @@
+{
+  "baselineCommit": "1ecc17bf2fcd7e4707c6163d242fa98201abe1a1",
+  "groupSizes": {
+    "R": 4,
+    "H": 7,
+    "K": 2
+  },
+  "walkChecks": [
+    {
+      "id": "Y",
+      "greatCircleMeters": 540,
+      "sourceDistanceMeters": 513,
+      "modelDistanceMeters": 600
+    },
+    {
+      "id": "T",
+      "greatCircleMeters": 919,
+      "sourceDistanceMeters": 985,
+      "modelDistanceMeters": 1000
+    }
+  ],
+  "rows": {
+    "L": {
+      "rail": 55,
+      "walk": 21,
+      "totalPairs": 1711,
+      "reachablePairs": 1278,
+      "within": {
+        "30": 478,
+        "60": 777
+      },
+      "median": 45,
+      "p90": 91,
+      "max": 137,
+      "p90DetourRatio": 2.526,
+      "components": [
+        51,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "isolated": [
+        "hk_karasuma",
+        "kh_kitahama"
+      ],
+      "articulation": [
+        "hk_arashiyama",
+        "hk_minami_senri",
+        "hk_suita",
+        "jr_kyoto",
+        "jr_nijo",
+        "jr_saga_arashiyama",
+        "jr_uzumasa",
+        "kh_chushojima",
+        "kh_gion_shijo",
+        "kh_hirakatashi",
+        "kh_kuzuha",
+        "kh_kyobashi",
+        "kh_moriguchishi",
+        "kh_neyagawashi",
+        "kh_noe",
+        "kh_sanjo",
+        "kh_shichijo",
+        "kh_yodo"
+      ],
+      "bridges": [
+        [
+          "hk_arashiyama",
+          "hk_katsura"
+        ],
+        [
+          "hk_arashiyama",
+          "jr_saga_arashiyama"
+        ],
+        [
+          "hk_kita_senri",
+          "hk_minami_senri"
+        ],
+        [
+          "hk_kyoto_kawaramachi",
+          "kh_gion_shijo"
+        ],
+        [
+          "hk_minami_senri",
+          "hk_suita"
+        ],
+        [
+          "hk_minase",
+          "jr_shimamoto"
+        ],
+        [
+          "hk_nagaoka_tenjin",
+          "jr_nagaokakyo"
+        ],
+        [
+          "hk_omiya",
+          "jr_nijo"
+        ],
+        [
+          "hk_oyamazaki",
+          "jr_yamazaki"
+        ],
+        [
+          "jr_kyoto",
+          "jr_nijo"
+        ],
+        [
+          "jr_nijo",
+          "jr_uzumasa"
+        ],
+        [
+          "jr_saga_arashiyama",
+          "jr_uzumasa"
+        ],
+        [
+          "kh_chushojima",
+          "kh_yodo"
+        ],
+        [
+          "kh_demachiyanagi",
+          "kh_sanjo"
+        ],
+        [
+          "kh_gion_shijo",
+          "kh_sanjo"
+        ],
+        [
+          "kh_gion_shijo",
+          "kh_shichijo"
+        ],
+        [
+          "kh_hirakatashi",
+          "kh_kuzuha"
+        ],
+        [
+          "kh_hirakatashi",
+          "kh_neyagawashi"
+        ],
+        [
+          "kh_kuzuha",
+          "kh_yodo"
+        ],
+        [
+          "kh_kyobashi",
+          "kh_temmabashi"
+        ],
+        [
+          "kh_moriguchishi",
+          "kh_neyagawashi"
+        ],
+        [
+          "kh_moriguchishi",
+          "kh_noe"
+        ]
+      ],
+      "routes": {
+        "jrTakatsukiKyoto": 91,
+        "hkTakatsukiKawaramachi": 98,
+        "yodoyabashiKitahama": null,
+        "kitahamaTemmabashi": null
+      }
+    },
+    "R": {
+      "rail": 59,
+      "walk": 21,
+      "totalPairs": 1711,
+      "reachablePairs": 1596,
+      "within": {
+        "30": 589,
+        "60": 1308
+      },
+      "median": 39,
+      "p90": 67,
+      "max": 109,
+      "p90DetourRatio": 1.698,
+      "components": [
+        57,
+        1,
+        1
+      ],
+      "isolated": [
+        "hk_karasuma",
+        "kh_kitahama"
+      ],
+      "articulation": [
+        "hk_arashiyama",
+        "hk_minami_senri",
+        "hk_suita",
+        "jr_kyoto",
+        "jr_nagaokakyo",
+        "jr_nijo",
+        "jr_saga_arashiyama",
+        "jr_shimamoto",
+        "jr_uzumasa",
+        "jr_yamazaki",
+        "kh_gion_shijo",
+        "kh_kyobashi",
+        "kh_sanjo",
+        "kh_shichijo"
+      ],
+      "bridges": [
+        [
+          "hk_arashiyama",
+          "hk_katsura"
+        ],
+        [
+          "hk_arashiyama",
+          "jr_saga_arashiyama"
+        ],
+        [
+          "hk_kita_senri",
+          "hk_minami_senri"
+        ],
+        [
+          "hk_kyoto_kawaramachi",
+          "kh_gion_shijo"
+        ],
+        [
+          "hk_minami_senri",
+          "hk_suita"
+        ],
+        [
+          "hk_minase",
+          "jr_shimamoto"
+        ],
+        [
+          "hk_nagaoka_tenjin",
+          "jr_nagaokakyo"
+        ],
+        [
+          "hk_omiya",
+          "jr_nijo"
+        ],
+        [
+          "hk_oyamazaki",
+          "jr_yamazaki"
+        ],
+        [
+          "jr_kyoto",
+          "jr_nijo"
+        ],
+        [
+          "jr_nijo",
+          "jr_uzumasa"
+        ],
+        [
+          "jr_saga_arashiyama",
+          "jr_uzumasa"
+        ],
+        [
+          "kh_demachiyanagi",
+          "kh_sanjo"
+        ],
+        [
+          "kh_gion_shijo",
+          "kh_sanjo"
+        ],
+        [
+          "kh_gion_shijo",
+          "kh_shichijo"
+        ],
+        [
+          "kh_kyobashi",
+          "kh_temmabashi"
+        ]
+      ],
+      "routes": {
+        "jrTakatsukiKyoto": 23,
+        "hkTakatsukiKawaramachi": 47,
+        "yodoyabashiKitahama": null,
+        "kitahamaTemmabashi": null
+      }
+    },
+    "H": {
+      "rail": 62,
+      "walk": 21,
+      "totalPairs": 1711,
+      "reachablePairs": 1653,
+      "within": {
+        "30": 602,
+        "60": 1233
+      },
+      "median": 41,
+      "p90": 71,
+      "max": 102,
+      "p90DetourRatio": 1.884,
+      "components": [
+        58,
+        1
+      ],
+      "isolated": [
+        "kh_kitahama"
+      ],
+      "articulation": [
+        "hk_minami_senri",
+        "hk_minase",
+        "hk_nagaoka_tenjin",
+        "hk_oyamazaki",
+        "hk_suita",
+        "kh_gion_shijo",
+        "kh_kyobashi",
+        "kh_sanjo"
+      ],
+      "bridges": [
+        [
+          "hk_kita_senri",
+          "hk_minami_senri"
+        ],
+        [
+          "hk_minami_senri",
+          "hk_suita"
+        ],
+        [
+          "hk_minase",
+          "jr_shimamoto"
+        ],
+        [
+          "hk_nagaoka_tenjin",
+          "jr_nagaokakyo"
+        ],
+        [
+          "hk_oyamazaki",
+          "jr_yamazaki"
+        ],
+        [
+          "kh_demachiyanagi",
+          "kh_sanjo"
+        ],
+        [
+          "kh_gion_shijo",
+          "kh_sanjo"
+        ],
+        [
+          "kh_kyobashi",
+          "kh_temmabashi"
+        ]
+      ],
+      "routes": {
+        "jrTakatsukiKyoto": 59,
+        "hkTakatsukiKawaramachi": 35,
+        "yodoyabashiKitahama": null,
+        "kitahamaTemmabashi": null
+      }
+    },
+    "RH": {
+      "rail": 66,
+      "walk": 21,
+      "totalPairs": 1711,
+      "reachablePairs": 1653,
+      "within": {
+        "30": 688,
+        "60": 1441
+      },
+      "median": 35,
+      "p90": 63,
+      "max": 90,
+      "p90DetourRatio": 1.458,
+      "components": [
+        58,
+        1
+      ],
+      "isolated": [
+        "kh_kitahama"
+      ],
+      "articulation": [
+        "hk_minami_senri",
+        "hk_suita",
+        "kh_gion_shijo",
+        "kh_kyobashi",
+        "kh_sanjo"
+      ],
+      "bridges": [
+        [
+          "hk_kita_senri",
+          "hk_minami_senri"
+        ],
+        [
+          "hk_minami_senri",
+          "hk_suita"
+        ],
+        [
+          "kh_demachiyanagi",
+          "kh_sanjo"
+        ],
+        [
+          "kh_gion_shijo",
+          "kh_sanjo"
+        ],
+        [
+          "kh_kyobashi",
+          "kh_temmabashi"
+        ]
+      ],
+      "routes": {
+        "jrTakatsukiKyoto": 23,
+        "hkTakatsukiKawaramachi": 35,
+        "yodoyabashiKitahama": null,
+        "kitahamaTemmabashi": null
+      }
+    },
+    "RHK": {
+      "rail": 68,
+      "walk": 21,
+      "totalPairs": 1711,
+      "reachablePairs": 1711,
+      "within": {
+        "30": 717,
+        "60": 1486
+      },
+      "median": 35,
+      "p90": 63,
+      "max": 86,
+      "p90DetourRatio": 1.444,
+      "components": [
+        59
+      ],
+      "isolated": [],
+      "articulation": [
+        "hk_minami_senri",
+        "hk_suita",
+        "kh_gion_shijo",
+        "kh_sanjo"
+      ],
+      "bridges": [
+        [
+          "hk_kita_senri",
+          "hk_minami_senri"
+        ],
+        [
+          "hk_minami_senri",
+          "hk_suita"
+        ],
+        [
+          "kh_demachiyanagi",
+          "kh_sanjo"
+        ],
+        [
+          "kh_gion_shijo",
+          "kh_sanjo"
+        ]
+      ],
+      "routes": {
+        "jrTakatsukiKyoto": 23,
+        "hkTakatsukiKawaramachi": 35,
+        "yodoyabashiKitahama": 2,
+        "kitahamaTemmabashi": 2
+      }
+    },
+    "RHY": {
+      "rail": 66,
+      "walk": 22,
+      "totalPairs": 1711,
+      "reachablePairs": 1711,
+      "within": {
+        "30": 690,
+        "60": 1469
+      },
+      "median": 36,
+      "p90": 65,
+      "max": 100,
+      "p90DetourRatio": 1.486,
+      "components": [
+        59
+      ],
+      "isolated": [],
+      "articulation": [
+        "hk_minami_senri",
+        "hk_suita",
+        "kh_gion_shijo",
+        "kh_kyobashi",
+        "kh_sanjo",
+        "kh_yodoyabashi"
+      ],
+      "bridges": [
+        [
+          "hk_kita_senri",
+          "hk_minami_senri"
+        ],
+        [
+          "hk_minami_senri",
+          "hk_suita"
+        ],
+        [
+          "kh_demachiyanagi",
+          "kh_sanjo"
+        ],
+        [
+          "kh_gion_shijo",
+          "kh_sanjo"
+        ],
+        [
+          "kh_kitahama",
+          "kh_yodoyabashi"
+        ],
+        [
+          "kh_kyobashi",
+          "kh_temmabashi"
+        ]
+      ],
+      "routes": {
+        "jrTakatsukiKyoto": 23,
+        "hkTakatsukiKawaramachi": 35,
+        "yodoyabashiKitahama": 10,
+        "kitahamaTemmabashi": 44
+      },
+      "slowWalk": {
+        "rail": 66,
+        "walk": 22,
+        "totalPairs": 1711,
+        "reachablePairs": 1711,
+        "within": {
+          "30": 689,
+          "60": 1464
+        },
+        "median": 36,
+        "p90": 65,
+        "max": 105,
+        "p90DetourRatio": 1.486,
+        "components": [
+          59
+        ],
+        "isolated": [],
+        "articulation": [
+          "hk_minami_senri",
+          "hk_suita",
+          "kh_gion_shijo",
+          "kh_kyobashi",
+          "kh_sanjo",
+          "kh_yodoyabashi"
+        ],
+        "bridges": [
+          [
+            "hk_kita_senri",
+            "hk_minami_senri"
+          ],
+          [
+            "hk_minami_senri",
+            "hk_suita"
+          ],
+          [
+            "kh_demachiyanagi",
+            "kh_sanjo"
+          ],
+          [
+            "kh_gion_shijo",
+            "kh_sanjo"
+          ],
+          [
+            "kh_kitahama",
+            "kh_yodoyabashi"
+          ],
+          [
+            "kh_kyobashi",
+            "kh_temmabashi"
+          ]
+        ],
+        "routes": {
+          "jrTakatsukiKyoto": 23,
+          "hkTakatsukiKawaramachi": 35,
+          "yodoyabashiKitahama": 15,
+          "kitahamaTemmabashi": 49
+        }
+      }
+    },
+    "RHT": {
+      "rail": 66,
+      "walk": 22,
+      "totalPairs": 1711,
+      "reachablePairs": 1711,
+      "within": {
+        "30": 698,
+        "60": 1473
+      },
+      "median": 36,
+      "p90": 64,
+      "max": 90,
+      "p90DetourRatio": 1.478,
+      "components": [
+        59
+      ],
+      "isolated": [],
+      "articulation": [
+        "hk_minami_senri",
+        "hk_suita",
+        "kh_gion_shijo",
+        "kh_kyobashi",
+        "kh_sanjo",
+        "kh_temmabashi"
+      ],
+      "bridges": [
+        [
+          "hk_kita_senri",
+          "hk_minami_senri"
+        ],
+        [
+          "hk_minami_senri",
+          "hk_suita"
+        ],
+        [
+          "kh_demachiyanagi",
+          "kh_sanjo"
+        ],
+        [
+          "kh_gion_shijo",
+          "kh_sanjo"
+        ],
+        [
+          "kh_kitahama",
+          "kh_temmabashi"
+        ],
+        [
+          "kh_kyobashi",
+          "kh_temmabashi"
+        ]
+      ],
+      "routes": {
+        "jrTakatsukiKyoto": 23,
+        "hkTakatsukiKawaramachi": 35,
+        "yodoyabashiKitahama": 49,
+        "kitahamaTemmabashi": 15
+      },
+      "slowWalk": {
+        "rail": 66,
+        "walk": 22,
+        "totalPairs": 1711,
+        "reachablePairs": 1711,
+        "within": {
+          "30": 694,
+          "60": 1469
+        },
+        "median": 36,
+        "p90": 65,
+        "max": 94,
+        "p90DetourRatio": 1.486,
+        "components": [
+          59
+        ],
+        "isolated": [],
+        "articulation": [
+          "hk_minami_senri",
+          "hk_suita",
+          "kh_gion_shijo",
+          "kh_kyobashi",
+          "kh_sanjo",
+          "kh_temmabashi"
+        ],
+        "bridges": [
+          [
+            "hk_kita_senri",
+            "hk_minami_senri"
+          ],
+          [
+            "hk_minami_senri",
+            "hk_suita"
+          ],
+          [
+            "kh_demachiyanagi",
+            "kh_sanjo"
+          ],
+          [
+            "kh_gion_shijo",
+            "kh_sanjo"
+          ],
+          [
+            "kh_kitahama",
+            "kh_temmabashi"
+          ],
+          [
+            "kh_kyobashi",
+            "kh_temmabashi"
+          ]
+        ],
+        "routes": {
+          "jrTakatsukiKyoto": 23,
+          "hkTakatsukiKawaramachi": 35,
+          "yodoyabashiKitahama": 54,
+          "kitahamaTemmabashi": 20
+        }
+      }
+    },
+    "RHYT": {
+      "rail": 66,
+      "walk": 23,
+      "totalPairs": 1711,
+      "reachablePairs": 1711,
+      "within": {
+        "30": 702,
+        "60": 1473
+      },
+      "median": 36,
+      "p90": 64,
+      "max": 89,
+      "p90DetourRatio": 1.476,
+      "components": [
+        59
+      ],
+      "isolated": [],
+      "articulation": [
+        "hk_minami_senri",
+        "hk_suita",
+        "kh_gion_shijo",
+        "kh_sanjo"
+      ],
+      "bridges": [
+        [
+          "hk_kita_senri",
+          "hk_minami_senri"
+        ],
+        [
+          "hk_minami_senri",
+          "hk_suita"
+        ],
+        [
+          "kh_demachiyanagi",
+          "kh_sanjo"
+        ],
+        [
+          "kh_gion_shijo",
+          "kh_sanjo"
+        ]
+      ],
+      "routes": {
+        "jrTakatsukiKyoto": 23,
+        "hkTakatsukiKawaramachi": 35,
+        "yodoyabashiKitahama": 10,
+        "kitahamaTemmabashi": 15
+      },
+      "slowWalk": {
+        "rail": 66,
+        "walk": 23,
+        "totalPairs": 1711,
+        "reachablePairs": 1711,
+        "within": {
+          "30": 695,
+          "60": 1469
+        },
+        "median": 36,
+        "p90": 65,
+        "max": 94,
+        "p90DetourRatio": 1.486,
+        "components": [
+          59
+        ],
+        "isolated": [],
+        "articulation": [
+          "hk_minami_senri",
+          "hk_suita",
+          "kh_gion_shijo",
+          "kh_sanjo"
+        ],
+        "bridges": [
+          [
+            "hk_kita_senri",
+            "hk_minami_senri"
+          ],
+          [
+            "hk_minami_senri",
+            "hk_suita"
+          ],
+          [
+            "kh_demachiyanagi",
+            "kh_sanjo"
+          ],
+          [
+            "kh_gion_shijo",
+            "kh_sanjo"
+          ]
+        ],
+        "routes": {
+          "jrTakatsukiKyoto": 23,
+          "hkTakatsukiKawaramachi": 35,
+          "yodoyabashiKitahama": 15,
+          "kitahamaTemmabashi": 20
+        }
+      }
+    },
+    "RHKYT": {
+      "rail": 68,
+      "walk": 23,
+      "totalPairs": 1711,
+      "reachablePairs": 1711,
+      "within": {
+        "30": 717,
+        "60": 1486
+      },
+      "median": 35,
+      "p90": 63,
+      "max": 86,
+      "p90DetourRatio": 1.444,
+      "components": [
+        59
+      ],
+      "isolated": [],
+      "articulation": [
+        "hk_minami_senri",
+        "hk_suita",
+        "kh_gion_shijo",
+        "kh_sanjo"
+      ],
+      "bridges": [
+        [
+          "hk_kita_senri",
+          "hk_minami_senri"
+        ],
+        [
+          "hk_minami_senri",
+          "hk_suita"
+        ],
+        [
+          "kh_demachiyanagi",
+          "kh_sanjo"
+        ],
+        [
+          "kh_gion_shijo",
+          "kh_sanjo"
+        ]
+      ],
+      "routes": {
+        "jrTakatsukiKyoto": 23,
+        "hkTakatsukiKawaramachi": 35,
+        "yodoyabashiKitahama": 2,
+        "kitahamaTemmabashi": 2
+      },
+      "slowWalk": {
+        "rail": 68,
+        "walk": 23,
+        "totalPairs": 1711,
+        "reachablePairs": 1711,
+        "within": {
+          "30": 717,
+          "60": 1486
+        },
+        "median": 35,
+        "p90": 63,
+        "max": 86,
+        "p90DetourRatio": 1.444,
+        "components": [
+          59
+        ],
+        "isolated": [],
+        "articulation": [
+          "hk_minami_senri",
+          "hk_suita",
+          "kh_gion_shijo",
+          "kh_sanjo"
+        ],
+        "bridges": [
+          [
+            "hk_kita_senri",
+            "hk_minami_senri"
+          ],
+          [
+            "hk_minami_senri",
+            "hk_suita"
+          ],
+          [
+            "kh_demachiyanagi",
+            "kh_sanjo"
+          ],
+          [
+            "kh_gion_shijo",
+            "kh_sanjo"
+          ]
+        ],
+        "routes": {
+          "jrTakatsukiKyoto": 23,
+          "hkTakatsukiKawaramachi": 35,
+          "yodoyabashiKitahama": 2,
+          "kitahamaTemmabashi": 2
+        }
+      }
+    },
+    "ALL": {
+      "rail": 122,
+      "walk": 21,
+      "totalPairs": 1711,
+      "reachablePairs": 1711,
+      "within": {
+        "30": 909,
+        "60": 1699
+      },
+      "median": 29,
+      "p90": 48,
+      "max": 73,
+      "p90DetourRatio": 1,
+      "components": [
+        59
+      ],
+      "isolated": [],
+      "articulation": [
+        "hk_minami_senri",
+        "hk_suita",
+        "kh_gion_shijo",
+        "kh_sanjo"
+      ],
+      "bridges": [
+        [
+          "hk_kita_senri",
+          "hk_minami_senri"
+        ],
+        [
+          "hk_minami_senri",
+          "hk_suita"
+        ],
+        [
+          "kh_demachiyanagi",
+          "kh_sanjo"
+        ],
+        [
+          "kh_gion_shijo",
+          "kh_sanjo"
+        ]
+      ],
+      "routes": {
+        "jrTakatsukiKyoto": 13,
+        "hkTakatsukiKawaramachi": 22,
+        "yodoyabashiKitahama": 2,
+        "kitahamaTemmabashi": 2
+      }
+    },
+    "ALLYT": {
+      "rail": 122,
+      "walk": 23,
+      "totalPairs": 1711,
+      "reachablePairs": 1711,
+      "within": {
+        "30": 909,
+        "60": 1699
+      },
+      "median": 29,
+      "p90": 48,
+      "max": 73,
+      "p90DetourRatio": 1,
+      "components": [
+        59
+      ],
+      "isolated": [],
+      "articulation": [
+        "hk_minami_senri",
+        "hk_suita",
+        "kh_gion_shijo",
+        "kh_sanjo"
+      ],
+      "bridges": [
+        [
+          "hk_kita_senri",
+          "hk_minami_senri"
+        ],
+        [
+          "hk_minami_senri",
+          "hk_suita"
+        ],
+        [
+          "kh_demachiyanagi",
+          "kh_sanjo"
+        ],
+        [
+          "kh_gion_shijo",
+          "kh_sanjo"
+        ]
+      ],
+      "routes": {
+        "jrTakatsukiKyoto": 13,
+        "hkTakatsukiKawaramachi": 22,
+        "yodoyabashiKitahama": 2,
+        "kitahamaTemmabashi": 2
+      },
+      "slowWalk": {
+        "rail": 122,
+        "walk": 23,
+        "totalPairs": 1711,
+        "reachablePairs": 1711,
+        "within": {
+          "30": 909,
+          "60": 1699
+        },
+        "median": 29,
+        "p90": 48,
+        "max": 73,
+        "p90DetourRatio": 1,
+        "components": [
+          59
+        ],
+        "isolated": [],
+        "articulation": [
+          "hk_minami_senri",
+          "hk_suita",
+          "kh_gion_shijo",
+          "kh_sanjo"
+        ],
+        "bridges": [
+          [
+            "hk_kita_senri",
+            "hk_minami_senri"
+          ],
+          [
+            "hk_minami_senri",
+            "hk_suita"
+          ],
+          [
+            "kh_demachiyanagi",
+            "kh_sanjo"
+          ],
+          [
+            "kh_gion_shijo",
+            "kh_sanjo"
+          ]
+        ],
+        "routes": {
+          "jrTakatsukiKyoto": 13,
+          "hkTakatsukiKawaramachi": 22,
+          "yodoyabashiKitahama": 2,
+          "kitahamaTemmabashi": 2
+        }
+      }
+    }
+  }
+}

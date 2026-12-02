@@ -7,3 +7,6 @@
 - [戦略的得点モデルの有限確率ゲーム](strategic-scoring-game/README.md)（Issue #16、最適応答・ミニマックスの比較、未採用）
 
 鉄道モデルの静的比較: [transport-state-baseline.mjs](transport-state-baseline.mjs) は入力データに依存する。PR #30の表を再現する場合は旧版 `7feb886` のデータディレクトリを明示する（[研究記録](../research/2026-12-01-transport-state-model.md#8-再現方法限界)）。
+
+
+基礎移動網・北浜徒歩候補（未採用）: [再現コード](base-mobility.mjs)、[候補](base-mobility-candidates.json)、[結果](base-mobility-results.json)、[研究記録・固定版再現手順](../research/2026-12-02-base-mobility-and-walks.md)。
