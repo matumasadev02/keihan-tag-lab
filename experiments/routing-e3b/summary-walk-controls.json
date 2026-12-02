@@ -1,0 +1,309 @@
+{
+  "sourceCommit": "81aa8142e934c9dbf67d2bf92807cae0f72e3367",
+  "status": "unadopted baseline",
+  "options": {
+    "horizon": 23400,
+    "firstDeparture": 0,
+    "lastDeparture": 23400,
+    "dwellSeconds": 20,
+    "seed": 20261202,
+    "buffers": {
+      "initial": 0,
+      "walk": 120,
+      "samePlatform": 60,
+      "differentPlatform": 180
+    }
+  },
+  "phases": [
+    {
+      "key": "[\"[\\\"explicit\\\",\\\"hk_express_umeda_kawaramachi\\\"]\",\"inbound\"]",
+      "phaseSeconds": 337
+    },
+    {
+      "key": "[\"[\\\"explicit\\\",\\\"hk_express_umeda_kawaramachi\\\"]\",\"outbound\"]",
+      "phaseSeconds": 402
+    },
+    {
+      "key": "[\"[\\\"explicit\\\",\\\"hk_local_tengachaya_kitasenri\\\"]\",\"inbound\"]",
+      "phaseSeconds": 676
+    },
+    {
+      "key": "[\"[\\\"explicit\\\",\\\"hk_local_tengachaya_kitasenri\\\"]\",\"outbound\"]",
+      "phaseSeconds": 665
+    },
+    {
+      "key": "[\"[\\\"explicit\\\",\\\"hk_local_tengachaya_takatsuki\\\"]\",\"inbound\"]",
+      "phaseSeconds": 461
+    },
+    {
+      "key": "[\"[\\\"explicit\\\",\\\"hk_local_tengachaya_takatsuki\\\"]\",\"outbound\"]",
+      "phaseSeconds": 62
+    },
+    {
+      "key": "[\"[\\\"explicit\\\",\\\"hk_local_umeda_kitasenri\\\"]\",\"inbound\"]",
+      "phaseSeconds": 719
+    },
+    {
+      "key": "[\"[\\\"explicit\\\",\\\"hk_local_umeda_kitasenri\\\"]\",\"outbound\"]",
+      "phaseSeconds": 452
+    },
+    {
+      "key": "[\"[\\\"explicit\\\",\\\"hk_local_umeda_takatsuki\\\"]\",\"inbound\"]",
+      "phaseSeconds": 722
+    },
+    {
+      "key": "[\"[\\\"explicit\\\",\\\"hk_local_umeda_takatsuki\\\"]\",\"outbound\"]",
+      "phaseSeconds": 435
+    },
+    {
+      "key": "[\"[\\\"explicit\\\",\\\"hk_semi_express_umeda_kawaramachi\\\"]\",\"inbound\"]",
+      "phaseSeconds": 424
+    },
+    {
+      "key": "[\"[\\\"explicit\\\",\\\"hk_semi_express_umeda_kawaramachi\\\"]\",\"outbound\"]",
+      "phaseSeconds": 5
+    },
+    {
+      "key": "[\"[\\\"explicit\\\",\\\"jr_kyoto_local_takatsuki\\\"]\",\"forward\"]",
+      "phaseSeconds": 235
+    },
+    {
+      "key": "[\"[\\\"explicit\\\",\\\"jr_kyoto_local_takatsuki\\\"]\",\"reverse\"]",
+      "phaseSeconds": 20
+    },
+    {
+      "key": "[\"[\\\"explicit\\\",\\\"kh_local_nakanoshima_demachiyanagi\\\"]\",\"forward\"]",
+      "phaseSeconds": 357
+    },
+    {
+      "key": "[\"[\\\"explicit\\\",\\\"kh_local_nakanoshima_demachiyanagi\\\"]\",\"reverse\"]",
+      "phaseSeconds": 210
+    },
+    {
+      "key": "[\"[\\\"explicit\\\",\\\"kh_local_nakanoshima_kayashima\\\"]\",\"forward\"]",
+      "phaseSeconds": 933
+    },
+    {
+      "key": "[\"[\\\"explicit\\\",\\\"kh_local_nakanoshima_kayashima\\\"]\",\"reverse\"]",
+      "phaseSeconds": 658
+    },
+    {
+      "key": "[\"[\\\"explicit\\\",\\\"kh_rapid_express_hirakatashi\\\"]\",\"forward\"]",
+      "phaseSeconds": 165
+    },
+    {
+      "key": "[\"[\\\"explicit\\\",\\\"kh_rapid_express_hirakatashi\\\"]\",\"reverse\"]",
+      "phaseSeconds": 1010
+    },
+    {
+      "key": "[\"[\\\"fallback\\\",\\\"hankyu\\\",\\\"hk_arashiyama\\\",\\\"local\\\"]\",\"forward\"]",
+      "phaseSeconds": 459
+    },
+    {
+      "key": "[\"[\\\"fallback\\\",\\\"hankyu\\\",\\\"hk_arashiyama\\\",\\\"local\\\"]\",\"reverse\"]",
+      "phaseSeconds": 372
+    },
+    {
+      "key": "[\"[\\\"fallback\\\",\\\"jr\\\",\\\"jr_kyoto\\\",\\\"rapid\\\"]\",\"forward\"]",
+      "phaseSeconds": 283
+    },
+    {
+      "key": "[\"[\\\"fallback\\\",\\\"jr\\\",\\\"jr_kyoto\\\",\\\"rapid\\\"]\",\"reverse\"]",
+      "phaseSeconds": 268
+    },
+    {
+      "key": "[\"[\\\"fallback\\\",\\\"jr\\\",\\\"jr_kyoto\\\",\\\"special_rapid\\\"]\",\"forward\"]",
+      "phaseSeconds": 51
+    },
+    {
+      "key": "[\"[\\\"fallback\\\",\\\"jr\\\",\\\"jr_kyoto\\\",\\\"special_rapid\\\"]\",\"reverse\"]",
+      "phaseSeconds": 40
+    },
+    {
+      "key": "[\"[\\\"fallback\\\",\\\"jr\\\",\\\"jr_loop_north\\\",\\\"local\\\"]\",\"forward\"]",
+      "phaseSeconds": 78
+    },
+    {
+      "key": "[\"[\\\"fallback\\\",\\\"jr\\\",\\\"jr_loop_north\\\",\\\"local\\\"]\",\"reverse\"]",
+      "phaseSeconds": 13
+    },
+    {
+      "key": "[\"[\\\"fallback\\\",\\\"jr\\\",\\\"jr_nara\\\",\\\"local\\\"]\",\"forward\"]",
+      "phaseSeconds": 372
+    },
+    {
+      "key": "[\"[\\\"fallback\\\",\\\"jr\\\",\\\"jr_nara\\\",\\\"local\\\"]\",\"reverse\"]",
+      "phaseSeconds": 503
+    },
+    {
+      "key": "[\"[\\\"fallback\\\",\\\"jr\\\",\\\"jr_nara\\\",\\\"rapid\\\"]\",\"forward\"]",
+      "phaseSeconds": 47
+    },
+    {
+      "key": "[\"[\\\"fallback\\\",\\\"jr\\\",\\\"jr_nara\\\",\\\"rapid\\\"]\",\"reverse\"]",
+      "phaseSeconds": 256
+    },
+    {
+      "key": "[\"[\\\"fallback\\\",\\\"jr\\\",\\\"jr_osaka_east\\\",\\\"local\\\"]\",\"forward\"]",
+      "phaseSeconds": 837
+    },
+    {
+      "key": "[\"[\\\"fallback\\\",\\\"jr\\\",\\\"jr_osaka_east\\\",\\\"local\\\"]\",\"reverse\"]",
+      "phaseSeconds": 794
+    },
+    {
+      "key": "[\"[\\\"fallback\\\",\\\"jr\\\",\\\"jr_sagano\\\",\\\"local\\\"]\",\"forward\"]",
+      "phaseSeconds": 469
+    },
+    {
+      "key": "[\"[\\\"fallback\\\",\\\"jr\\\",\\\"jr_sagano\\\",\\\"local\\\"]\",\"reverse\"]",
+      "phaseSeconds": 194
+    },
+    {
+      "key": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"express\\\"]\",\"forward\"]",
+      "phaseSeconds": 562
+    },
+    {
+      "key": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"express\\\"]\",\"reverse\"]",
+      "phaseSeconds": 521
+    },
+    {
+      "key": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"semi_express\\\"]\",\"forward\"]",
+      "phaseSeconds": 1047
+    },
+    {
+      "key": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"semi_express\\\"]\",\"reverse\"]",
+      "phaseSeconds": 704
+    },
+    {
+      "key": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_uji\\\",\\\"local\\\"]\",\"forward\"]",
+      "phaseSeconds": 401
+    },
+    {
+      "key": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_uji\\\",\\\"local\\\"]\",\"reverse\"]",
+      "phaseSeconds": 622
+    }
+  ],
+  "results": [
+    {
+      "name": "ALLY",
+      "slow": false,
+      "limits": {},
+      "trips": 1165,
+      "walkLinks": 44,
+      "summary": {
+        "startTime": 3600,
+        "horizon": 23400,
+        "totalPairs": 3422,
+        "deadlines": [
+          1800,
+          3600
+        ],
+        "m0": {
+          "reachable": 3422,
+          "unreachable": 0,
+          "within": {
+            "1800": 1898,
+            "3600": 3405
+          },
+          "p50": 1660,
+          "p90": 2740,
+          "p95": 2960,
+          "max": 4240
+        },
+        "m2": {
+          "reachable": 3422,
+          "unreachable": 0,
+          "within": {
+            "1800": 941,
+            "3600": 2636
+          },
+          "p50": 2631,
+          "p90": 4163,
+          "p95": 4523,
+          "max": 6912
+        }
+      }
+    },
+    {
+      "name": "ALLT",
+      "slow": false,
+      "limits": {},
+      "trips": 1165,
+      "walkLinks": 44,
+      "summary": {
+        "startTime": 3600,
+        "horizon": 23400,
+        "totalPairs": 3422,
+        "deadlines": [
+          1800,
+          3600
+        ],
+        "m0": {
+          "reachable": 3422,
+          "unreachable": 0,
+          "within": {
+            "1800": 1898,
+            "3600": 3405
+          },
+          "p50": 1660,
+          "p90": 2740,
+          "p95": 2960,
+          "max": 4240
+        },
+        "m2": {
+          "reachable": 3422,
+          "unreachable": 0,
+          "within": {
+            "1800": 941,
+            "3600": 2636
+          },
+          "p50": 2642,
+          "p90": 4163,
+          "p95": 4523,
+          "max": 6912
+        }
+      }
+    },
+    {
+      "name": "RHYT",
+      "slow": true,
+      "limits": {},
+      "trips": 877,
+      "walkLinks": 46,
+      "summary": {
+        "startTime": 3600,
+        "horizon": 23400,
+        "totalPairs": 3422,
+        "deadlines": [
+          1800,
+          3600
+        ],
+        "m0": {
+          "reachable": 3422,
+          "unreachable": 0,
+          "within": {
+            "1800": 1476,
+            "3600": 3034
+          },
+          "p50": 2040,
+          "p90": 3700,
+          "p95": 4000,
+          "max": 5420
+        },
+        "m2": {
+          "reachable": 3422,
+          "unreachable": 0,
+          "within": {
+            "1800": 673,
+            "3600": 1909
+          },
+          "p50": 3355,
+          "p90": 5363,
+          "p95": 5940,
+          "max": 8190
+        }
+      }
+    }
+  ]
+}
