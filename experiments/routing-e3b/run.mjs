@@ -10,6 +10,9 @@ const name=process.argv[2]??"ALL",seed=Number(process.argv[3]??20261202),startTi
 if(!["warm","cold"].includes(window)||!["normal","slow"].includes(walk))throw Error("invalid variant");
 const options={horizon:23400,firstDeparture:window==="cold"?startTime:0,lastDeparture:23400,dwellSeconds:20,seed,buffers:{initial:0,walk:120,samePlatform:60,differentPlatform:buffer}};
 const begin=performance.now(),scenario=generatePeriodicSchedule(graph,hankyu,options),restricted=restrictScenario(scenario,config,name,walk==="slow"),generated=performance.now();
-const comparison=compareScenario(restricted.input,startTime);
+const maxWalkStreak=process.argv[8]===undefined?undefined:Number(process.argv[8]);
+const maxWalkTotal=process.argv[9]===undefined?undefined:Number(process.argv[9]);
+const walkLimits={...(maxWalkStreak===undefined?{}:{maxWalkStreak}),...(maxWalkTotal===undefined?{}:{maxWalkTotal})};
+const comparison=compareScenario(restricted.input,startTime,[1800,3600],walkLimits);
 console.error(JSON.stringify({generationMs:generated-begin,searchMs:performance.now()-generated,rssBytes:process.memoryUsage().rss}));
-console.log(JSON.stringify({name,options,walk,phases:scenario.manifest.phases,originalCounts:scenario.manifest.counts,restrictedTrips:restricted.input.trips.length,walkLinks:restricted.input.walks.length,comparison,provenance:restricted.provenance},null,2));
+console.log(JSON.stringify({name,options,walk,walkLimits,phases:scenario.manifest.phases,originalCounts:scenario.manifest.counts,restrictedTrips:restricted.input.trips.length,walkLinks:restricted.input.walks.length,comparison,provenance:restricted.provenance},null,2));
