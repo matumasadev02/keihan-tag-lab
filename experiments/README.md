@@ -10,6 +10,8 @@
 
 - [逆誘因の発生確率・効用改善幅・同値選択感度](scoring-incentive-metrics/README.md)（Issue #16、前向き確率伝播、未採用）
 
+- [試合全体の片側・両側行動制約](scoring-action-restrictions/README.md)（Issue #16、全試合の再最適化による防衛損失、未採用）
+
 鉄道モデルの静的比較: [transport-state-baseline.mjs](transport-state-baseline.mjs) は入力データに依存する。PR #30の表を再現する場合は旧版 `7feb886` のデータディレクトリを明示する（[研究記録](../research/2026-12-01-transport-state-model.md#8-再現方法限界)）。
 
 
