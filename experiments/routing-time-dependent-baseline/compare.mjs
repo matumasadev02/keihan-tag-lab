@@ -1,9 +1,10 @@
 // E3a: unadopted full-network time-dependent baseline.
 import {createRoutingEngine} from "../../engine/routing/earliest-arrival.mjs";
 
-export function compareScenario(input, startTime, deadlineSeconds = [1800,3600]) {
+export function compareScenario(input, startTime, deadlineSeconds = [1800,3600], walkLimits = {}) {
   if (!Number.isSafeInteger(startTime) || startTime < 0 || startTime > input.horizon ||
       deadlineSeconds.some(x => !Number.isSafeInteger(x) || x < 0)) throw new TypeError("invalid comparison time");
+  if (!walkLimits || typeof walkLimits !== 'object' || Array.isArray(walkLimits) || Object.keys(walkLimits).some(k=>!['maxWalkStreak','maxWalkTotal'].includes(k)||!Number.isSafeInteger(walkLimits[k])||walkLimits[k]<0)) throw new TypeError('invalid walk limits');
   const engine = createRoutingEngine(input);
   const ids = [...input.stations].sort(), n = ids.length;
   const index = new Map(ids.map((id,i)=>[id,i]));
@@ -18,7 +19,7 @@ export function compareScenario(input, startTime, deadlineSeconds = [1800,3600])
   for(let k=0;k<n;k++)for(let i=0;i<n;i++)for(let j=0;j<n;j++)d[i][j]=Math.min(d[i][j],d[i][k]+d[k][j]);
   const rows=[];
   for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(i!==j){
-    const r=engine.earliestArrival({origin:ids[i],destination:ids[j],startTime});
+    const r=engine.earliestArrival({origin:ids[i],destination:ids[j],startTime,...walkLimits});
     const m0=Number.isFinite(d[i][j])?d[i][j]:null;
     if(r && (m0===null || r.elapsedSeconds<m0))throw Error("static relaxation violated");
     rows.push({origin:ids[i],destination:ids[j],m0,m2:r?.elapsedSeconds??null,
