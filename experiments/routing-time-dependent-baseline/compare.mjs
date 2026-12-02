@@ -3,7 +3,7 @@ import {createRoutingEngine} from "../../engine/routing/earliest-arrival.mjs";
 
 export function compareScenario(input, startTime, deadlineSeconds = [1800,3600]) {
   if (!Number.isSafeInteger(startTime) || startTime < 0 || startTime > input.horizon ||
-      deadlineSeconds.some(x => !Number.isSafeInteger(x) || x < 0)) throw new TypeError("invalid comparison time");
+      !Array.isArray(deadlineSeconds) || Array.from(deadlineSeconds).some(x => !Number.isSafeInteger(x) || x < 0)) throw new TypeError("invalid comparison time");
   const engine = createRoutingEngine(input);
   const ids = [...input.stations].sort(), n = ids.length;
   const index = new Map(ids.map((id,i)=>[id,i]));
