@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {restrictScenario} from "../experiments/routing-e3b/restrict.mjs";
-import {compareScenario} from "../experiments/routing-time-dependent-baseline/compare.mjs";
+import {compareScenario} from "../experiments/routing-e3b/compare.mjs";
 test("restriction retains absolute time and excludes a forbidden middle segment",()=>{
  const ids=["A","B","C","D"],stops=ids.map((stationId,i)=>({stationId,platformId:"p",arrival:20*i,departure:20*i,canBoard:i<3,canAlight:i>0}));
  const t={tripId:"original",serviceId:"s",stops};
