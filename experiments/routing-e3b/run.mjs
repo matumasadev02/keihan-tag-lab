@@ -1,0 +1,15 @@
+import {readFileSync} from "node:fs";
+import {performance} from "node:perf_hooks";
+import {loadGraph} from "../../scripts/validate-graph.mjs";
+import {generatePeriodicSchedule} from "../../engine/routing/periodic-schedule.mjs";
+import {compareScenario} from "../routing-time-dependent-baseline/compare.mjs";
+import {restrictScenario} from "./restrict.mjs";
+const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),"utf8"));
+const graph=loadGraph(),hankyu=read("../../data/keihan-3way/hankyu-service-patterns.json"),config=read("../base-mobility-candidates.json");
+const name=process.argv[2]??"ALL",seed=Number(process.argv[3]??20261202),startTime=Number(process.argv[4]??3600),buffer=Number(process.argv[5]??180),window=process.argv[6]??"warm",walk=process.argv[7]??"normal";
+if(!["warm","cold"].includes(window)||!["normal","slow"].includes(walk))throw Error("invalid variant");
+const options={horizon:23400,firstDeparture:window==="cold"?startTime:0,lastDeparture:23400,dwellSeconds:20,seed,buffers:{initial:0,walk:120,samePlatform:60,differentPlatform:buffer}};
+const begin=performance.now(),scenario=generatePeriodicSchedule(graph,hankyu,options),restricted=restrictScenario(scenario,config,name,walk==="slow"),generated=performance.now();
+const comparison=compareScenario(restricted.input,startTime);
+console.error(JSON.stringify({generationMs:generated-begin,searchMs:performance.now()-generated,rssBytes:process.memoryUsage().rss}));
+console.log(JSON.stringify({name,options,walk,phases:scenario.manifest.phases,originalCounts:scenario.manifest.counts,restrictedTrips:restricted.input.trips.length,walkLinks:restricted.input.walks.length,comparison,provenance:restricted.provenance},null,2));
