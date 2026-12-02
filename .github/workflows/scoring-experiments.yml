@@ -1,0 +1,44 @@
+name: Scoring experiments
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scoring-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check syntax of scoring experiment entry points
+        run: |
+          node --check experiments/scoring-inning-boundaries/enumerate.mjs
+          node --check experiments/strategic-scoring-game/solve.mjs
+          node --check experiments/scoring-incentive-isolation/solve.mjs
+          node --check experiments/scoring-incentive-metrics/solve.mjs
+          node --check experiments/scoring-action-restrictions/solve.mjs
+      - name: Reproduce inning-boundary enumeration
+        run: |
+          node experiments/scoring-inning-boundaries/enumerate.mjs > "$RUNNER_TEMP/scoring-boundaries.json"
+          cmp experiments/scoring-inning-boundaries/results.json "$RUNNER_TEMP/scoring-boundaries.json"
+  scoring-full:
+    if: github.event_name == 'workflow_dispatch'
+    needs: scoring-smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify full action-restriction experiment
+        run: node experiments/scoring-action-restrictions/solve.mjs --verify > "$RUNNER_TEMP/scoring-restrictions.json"
