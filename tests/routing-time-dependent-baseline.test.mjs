@@ -11,3 +11,7 @@ test("ordered pairs, finite waiting, directed reachability, denominator and dead
  const late=compareScenario(input,21,[30]);assert.equal(late.m0.reachable,1);assert.equal(late.m2.reachable,0);assert.equal(late.m2.p50,null);
  assert.throws(()=>compareScenario(input,101),TypeError);
 });
+
+test('deadline array validation',()=>{
+ for(const invalid of [null,{},30,'30',[,30],[-1],[1.5]]) assert.throws(()=>compareScenario(input,10,invalid),{name:'TypeError',message:'invalid comparison time'});
+});
