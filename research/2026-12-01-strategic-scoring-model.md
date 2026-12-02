@@ -1,7 +1,7 @@
 # 得点・追加イニングに対する戦略的意思決定モデル（未採用）
 
 - 作成日: 2026-12-01。基準版: main `a6b6544293a004fe85ac40533f5ba63cf0b8e3c7`。関連 [Issue #16](https://github.com/matumasadev02/keihan-tag-lab/issues/16)、[得点関数 PR #25](2026-12-01-two-team-score-functions.md)、[集計研究 PR #29](2026-12-01-scoring-and-inning-incentives.md)、[有限列挙 PR #28](../experiments/scoring-inning-boundaries/README.md)。
-- 実験PR [#32](https://github.com/matumasadev02/keihan-tag-lab/pull/32)、[固定実験版](https://github.com/matumasadev02/keihan-tag-lab/blob/faa54d4dcf0ad6b07dd5b94686ea58f29996bf1d/experiments/strategic-scoring-game/README.md)。#32は独立再レビュー後、2026-12-02にmainへマージ済み（`fdad1831bdd9555f4714efffb1f44b10c780c927`）。[実験README](../experiments/strategic-scoring-game/README.md)・[結果JSON](../experiments/strategic-scoring-game/results.json)・[実験コード](../experiments/strategic-scoring-game/solve.mjs)はmain `6d825914e33891dd48ce0cb2c8c9eb212a2b62a8` と固定実験版で各blob SHAが一致。研究の基準版・数値は変更しない。相対リンクはmainに統合後有効となる（未同期のPRブランチでは固定実験版を参照）。
+- 実験PR [#32](https://github.com/matumasadev02/keihan-tag-lab/pull/32)、[固定実験版](https://github.com/matumasadev02/keihan-tag-lab/blob/faa54d4dcf0ad6b07dd5b94686ea58f29996bf1d/experiments/strategic-scoring-game/README.md)。#32は独立再レビュー後、2026-12-02にmainへマージ済み（`fdad1831bdd9555f4714efffb1f44b10c780c927`）。[実験README](../experiments/strategic-scoring-game/README.md)・[結果JSON](../experiments/strategic-scoring-game/results.json)・[実験コード](../experiments/strategic-scoring-game/solve.mjs)はmain `6d825914e33891dd48ce0cb2c8c9eb212a2b62a8` と固定実験版で各blob SHAが一致。研究の基準版・数値は変更しない。最新mainを取り込んだPRブランチでも相対リンクの参照先を確認した。
 - D013〜D017を維持する比較研究。採用判断・数値・D016変更・実装仕様の確定は行わない。
 
 ## 1. 目的
