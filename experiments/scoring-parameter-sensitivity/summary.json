@@ -1,0 +1,5570 @@
+{
+  "status": "unadopted",
+  "sourceCommit": "6d0d18d907c50360c5974a3aa41b6f213f3c2495",
+  "tie": "wait",
+  "results": [
+    {
+      "axis": "baseline",
+      "validation": {
+        "conditions": 144,
+        "forwardChecks": 288,
+        "swapChecks": 144,
+        "referenceUtilityChecks": 144,
+        "referenceStatisticsChecks": 144,
+        "tolerance": 1e-7
+      },
+      "groups": [
+        {
+          "factor": "all",
+          "method": "sum",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0.16561343750000002,
+          "minUtilityA": 0.3343865625,
+          "maxUtilityA": 0.48480960714607324,
+          "maxAnyStrict": 0.24499999999999997,
+          "maxLocalGap": 0.19062500000000004,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "all",
+          "method": "sum",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "all",
+          "method": "role50",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0.06023680567741385,
+          "minUtilityA": 0.49349829816185387,
+          "maxUtilityA": 0.5602368056774139,
+          "maxAnyStrict": 0.058244364224374276,
+          "maxLocalGap": 0.21374999999999988,
+          "worstStrict": [
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            }
+          ]
+        },
+        {
+          "factor": "all",
+          "method": "role50",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "all",
+          "method": "extra25",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0.0810593750000001,
+          "minUtilityA": 0.4189406249999999,
+          "maxUtilityA": 0.4877778959399036,
+          "maxAnyStrict": 0.125,
+          "maxLocalGap": 0.2093750000000001,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "all",
+          "method": "extra25",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "all",
+          "method": "extra0",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "all",
+          "method": "extra0",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "axis": "weights",
+      "validation": {
+        "conditions": 360,
+        "forwardChecks": 720,
+        "swapChecks": 360,
+        "referenceUtilityChecks": 144,
+        "referenceStatisticsChecks": 144,
+        "tolerance": 1e-7
+      },
+      "groups": [
+        {
+          "factor": "all",
+          "method": "sum",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0.16561343750000002,
+          "minUtilityA": 0.3343865625,
+          "maxUtilityA": 0.48480960714607324,
+          "maxAnyStrict": 0.24499999999999997,
+          "maxLocalGap": 0.19062500000000004,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "all",
+          "method": "sum",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "all",
+          "method": "role50",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0.06023680567741385,
+          "minUtilityA": 0.49349829816185387,
+          "maxUtilityA": 0.5602368056774139,
+          "maxAnyStrict": 0.058244364224374276,
+          "maxLocalGap": 0.21374999999999988,
+          "worstStrict": [
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            }
+          ]
+        },
+        {
+          "factor": "all",
+          "method": "role50",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "all",
+          "method": "extra25",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0.0810593750000001,
+          "minUtilityA": 0.4189406249999999,
+          "maxUtilityA": 0.4877778959399036,
+          "maxAnyStrict": 0.125,
+          "maxLocalGap": 0.2093750000000001,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "all",
+          "method": "extra25",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "all",
+          "method": "extra0",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "all",
+          "method": "extra0",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "all",
+          "method": "role25",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0.06023680567741385,
+          "minUtilityA": 0.49349829816185387,
+          "maxUtilityA": 0.5602368056774139,
+          "maxAnyStrict": 0.058244364224374276,
+          "maxLocalGap": 0.21374999999999988,
+          "worstStrict": [
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            }
+          ]
+        },
+        {
+          "factor": "all",
+          "method": "role25",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "all",
+          "method": "role75",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0.06023680567741385,
+          "minUtilityA": 0.49349829816185387,
+          "maxUtilityA": 0.5602368056774139,
+          "maxAnyStrict": 0.058244364224374276,
+          "maxLocalGap": 0.21374999999999988,
+          "worstStrict": [
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            }
+          ]
+        },
+        {
+          "factor": "all",
+          "method": "role75",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "all",
+          "method": "extra10",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0.0810593750000001,
+          "minUtilityA": 0.4189406249999999,
+          "maxUtilityA": 0.4933090768246632,
+          "maxAnyStrict": 0.125,
+          "maxLocalGap": 0.19062500000000004,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "all",
+          "method": "extra10",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "all",
+          "method": "extra50",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0.12742343750000001,
+          "minUtilityA": 0.3725765625,
+          "maxUtilityA": 0.49586477279663077,
+          "maxAnyStrict": 0.125,
+          "maxLocalGap": 0.2093750000000001,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "all",
+          "method": "extra50",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "all",
+          "method": "extra75",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0.12215093750000006,
+          "minUtilityA": 0.37784906249999994,
+          "maxUtilityA": 0.48230867512623127,
+          "maxAnyStrict": 0.125,
+          "maxLocalGap": 0.19062500000000004,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "all",
+          "method": "extra75",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "all",
+          "method": "extra100",
+          "stop": "D016",
+          "conditions": 18,
+          "maxAbsFirstEffect": 0.16561343750000002,
+          "minUtilityA": 0.3343865625,
+          "maxUtilityA": 0.48480960714607324,
+          "maxAnyStrict": 0.24499999999999997,
+          "maxLocalGap": 0.19062500000000004,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "all",
+          "method": "extra100",
+          "stop": "fixed2",
+          "conditions": 18,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "axis": "scores",
+      "validation": {
+        "conditions": 336,
+        "forwardChecks": 672,
+        "swapChecks": 336,
+        "referenceUtilityChecks": 144,
+        "referenceStatisticsChecks": 144,
+        "tolerance": 1e-7
+      },
+      "groups": [
+        {
+          "factor": "S1_H2",
+          "method": "sum",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.06993062500000002,
+          "minUtilityA": 0.430069375,
+          "maxUtilityA": 0.48480960714607324,
+          "maxAnyStrict": 0.01266088485717773,
+          "maxLocalGap": 0.1875,
+          "worstStrict": [
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            }
+          ]
+        },
+        {
+          "factor": "S1_H2",
+          "method": "sum",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            }
+          ]
+        },
+        {
+          "factor": "S1_H2",
+          "method": "role50",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.056244310736656145,
+          "minUtilityA": 0.49349829816185387,
+          "maxUtilityA": 0.5562443107366561,
+          "maxAnyStrict": 0.058244364224374276,
+          "maxLocalGap": 0.21374999999999988,
+          "worstStrict": [
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            }
+          ]
+        },
+        {
+          "factor": "S1_H2",
+          "method": "role50",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            }
+          ]
+        },
+        {
+          "factor": "S1_H2",
+          "method": "extra25",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.036390625000000065,
+          "minUtilityA": 0.46360937499999993,
+          "maxUtilityA": 0.4877778959399036,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            }
+          ]
+        },
+        {
+          "factor": "S1_H2",
+          "method": "extra25",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            }
+          ]
+        },
+        {
+          "factor": "S1_H2",
+          "method": "extra0",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            }
+          ]
+        },
+        {
+          "factor": "S1_H2",
+          "method": "extra0",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            }
+          ]
+        },
+        {
+          "factor": "S1_H3",
+          "method": "sum",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.06993062500000002,
+          "minUtilityA": 0.430069375,
+          "maxUtilityA": 0.4834635687152677,
+          "maxAnyStrict": 0.01266088485717773,
+          "maxLocalGap": 0.055247497558593706,
+          "worstStrict": [
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            }
+          ]
+        },
+        {
+          "factor": "S1_H3",
+          "method": "sum",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            }
+          ]
+        },
+        {
+          "factor": "S1_H3",
+          "method": "role50",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.06023680567741385,
+          "minUtilityA": 0.49854210838053736,
+          "maxUtilityA": 0.5602368056774139,
+          "maxAnyStrict": 0.021705144792795176,
+          "maxLocalGap": 0.15531250000000008,
+          "worstStrict": [
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            }
+          ]
+        },
+        {
+          "factor": "S1_H3",
+          "method": "role50",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            }
+          ]
+        },
+        {
+          "factor": "S1_H3",
+          "method": "extra25",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.036390625000000065,
+          "minUtilityA": 0.46360937499999993,
+          "maxUtilityA": 0.4853342545421958,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            }
+          ]
+        },
+        {
+          "factor": "S1_H3",
+          "method": "extra25",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            }
+          ]
+        },
+        {
+          "factor": "S1_H3",
+          "method": "extra0",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            }
+          ]
+        },
+        {
+          "factor": "S1_H3",
+          "method": "extra0",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            }
+          ]
+        },
+        {
+          "factor": "S4_H3",
+          "method": "sum",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.16561343750000002,
+          "minUtilityA": 0.3343865625,
+          "maxUtilityA": 0.45575391116091757,
+          "maxAnyStrict": 0.24499999999999997,
+          "maxLocalGap": 0.19062500000000004,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "S4_H3",
+          "method": "sum",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "S4_H3",
+          "method": "role50",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.06023680567741385,
+          "minUtilityA": 0.500758794727743,
+          "maxUtilityA": 0.5602368056774139,
+          "maxAnyStrict": 0.021705144792795176,
+          "maxLocalGap": 0.15531250000000008,
+          "worstStrict": [
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "S4_H3",
+          "method": "role50",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "S4_H3",
+          "method": "extra25",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.0810593750000001,
+          "minUtilityA": 0.4189406249999999,
+          "maxUtilityA": 0.4708116481587565,
+          "maxAnyStrict": 0.125,
+          "maxLocalGap": 0.2093750000000001,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "S4_H3",
+          "method": "extra25",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "S4_H3",
+          "method": "extra0",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "S4_H3",
+          "method": "extra0",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "q40_b20",
+          "method": "sum",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.16561343750000002,
+          "minUtilityA": 0.3343865625,
+          "maxUtilityA": 0.45614003561634303,
+          "maxAnyStrict": 0.24499999999999997,
+          "maxLocalGap": 0.19062500000000004,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "q40_b20"
+            }
+          ]
+        },
+        {
+          "factor": "q40_b20",
+          "method": "sum",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "q40_b20"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "q40_b20"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "q40_b20"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "q40_b20"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "q40_b20"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "q40_b20"
+            }
+          ]
+        },
+        {
+          "factor": "q40_b20",
+          "method": "role50",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.06023680567741385,
+          "minUtilityA": 0.5024943462237185,
+          "maxUtilityA": 0.5602368056774139,
+          "maxAnyStrict": 0.021705144792795176,
+          "maxLocalGap": 0.15531250000000008,
+          "worstStrict": [
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "q40_b20"
+            }
+          ]
+        },
+        {
+          "factor": "q40_b20",
+          "method": "role50",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "q40_b20"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "q40_b20"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "q40_b20"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "q40_b20"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "q40_b20"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "q40_b20"
+            }
+          ]
+        },
+        {
+          "factor": "q40_b20",
+          "method": "extra25",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.0810593750000001,
+          "minUtilityA": 0.4189406249999999,
+          "maxUtilityA": 0.4673592793089048,
+          "maxAnyStrict": 0.125,
+          "maxLocalGap": 0.2937500000000002,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "q40_b20"
+            }
+          ]
+        },
+        {
+          "factor": "q40_b20",
+          "method": "extra25",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "q40_b20"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "q40_b20"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "q40_b20"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "q40_b20"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "q40_b20"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "q40_b20"
+            }
+          ]
+        },
+        {
+          "factor": "q40_b20",
+          "method": "extra0",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "q40_b20"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "q40_b20"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "q40_b20"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "q40_b20"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "q40_b20"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "q40_b20"
+            }
+          ]
+        },
+        {
+          "factor": "q40_b20",
+          "method": "extra0",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "q40_b20"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "q40_b20"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "q40_b20"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "q40_b20"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "q40_b20"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "q40_b20"
+            }
+          ]
+        },
+        {
+          "factor": "q20_b00",
+          "method": "sum",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.06993062500000002,
+          "minUtilityA": 0.430069375,
+          "maxUtilityA": 0.4834635687152677,
+          "maxAnyStrict": 0.01266088485717773,
+          "maxLocalGap": 0.055247497558593706,
+          "worstStrict": [
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "q20_b00"
+            }
+          ]
+        },
+        {
+          "factor": "q20_b00",
+          "method": "sum",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "q20_b00"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "q20_b00"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "q20_b00"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "q20_b00"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "q20_b00"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "q20_b00"
+            }
+          ]
+        },
+        {
+          "factor": "q20_b00",
+          "method": "role50",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.06023680567741385,
+          "minUtilityA": 0.49854210838053736,
+          "maxUtilityA": 0.5602368056774139,
+          "maxAnyStrict": 0.021705144792795176,
+          "maxLocalGap": 0.15531250000000008,
+          "worstStrict": [
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "q20_b00"
+            }
+          ]
+        },
+        {
+          "factor": "q20_b00",
+          "method": "role50",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "q20_b00"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "q20_b00"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "q20_b00"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "q20_b00"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "q20_b00"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "q20_b00"
+            }
+          ]
+        },
+        {
+          "factor": "q20_b00",
+          "method": "extra25",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.036390625000000065,
+          "minUtilityA": 0.46360937499999993,
+          "maxUtilityA": 0.4853342545421958,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "q20_b00"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "q20_b00"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "q20_b00"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "q20_b00"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "q20_b00"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "q20_b00"
+            }
+          ]
+        },
+        {
+          "factor": "q20_b00",
+          "method": "extra25",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "q20_b00"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "q20_b00"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "q20_b00"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "q20_b00"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "q20_b00"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "q20_b00"
+            }
+          ]
+        },
+        {
+          "factor": "q20_b00",
+          "method": "extra0",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "q20_b00"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "q20_b00"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "q20_b00"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "q20_b00"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "q20_b00"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "q20_b00"
+            }
+          ]
+        },
+        {
+          "factor": "q20_b00",
+          "method": "extra0",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "q20_b00"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "q20_b00"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "q20_b00"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "q20_b00"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "q20_b00"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "q20_b00"
+            }
+          ]
+        },
+        {
+          "factor": "q20_b40",
+          "method": "sum",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.16561343750000002,
+          "minUtilityA": 0.3343865625,
+          "maxUtilityA": 0.45614003561634303,
+          "maxAnyStrict": 0.24499999999999997,
+          "maxLocalGap": 0.19062500000000004,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "q20_b40"
+            }
+          ]
+        },
+        {
+          "factor": "q20_b40",
+          "method": "sum",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "q20_b40"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "q20_b40"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "q20_b40"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "q20_b40"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "q20_b40"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "q20_b40"
+            }
+          ]
+        },
+        {
+          "factor": "q20_b40",
+          "method": "role50",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.06023680567741385,
+          "minUtilityA": 0.5024943462237185,
+          "maxUtilityA": 0.5602368056774139,
+          "maxAnyStrict": 0.021705144792795176,
+          "maxLocalGap": 0.15531250000000008,
+          "worstStrict": [
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "q20_b40"
+            }
+          ]
+        },
+        {
+          "factor": "q20_b40",
+          "method": "role50",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "q20_b40"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "q20_b40"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "q20_b40"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "q20_b40"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "q20_b40"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "q20_b40"
+            }
+          ]
+        },
+        {
+          "factor": "q20_b40",
+          "method": "extra25",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.0810593750000001,
+          "minUtilityA": 0.4189406249999999,
+          "maxUtilityA": 0.4673592793089048,
+          "maxAnyStrict": 0.125,
+          "maxLocalGap": 0.2937500000000002,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "q20_b40"
+            }
+          ]
+        },
+        {
+          "factor": "q20_b40",
+          "method": "extra25",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "q20_b40"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "q20_b40"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "q20_b40"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "q20_b40"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "q20_b40"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "q20_b40"
+            }
+          ]
+        },
+        {
+          "factor": "q20_b40",
+          "method": "extra0",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "q20_b40"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "q20_b40"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "q20_b40"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "q20_b40"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "q20_b40"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "q20_b40"
+            }
+          ]
+        },
+        {
+          "factor": "q20_b40",
+          "method": "extra0",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "q20_b40"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "q20_b40"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "q20_b40"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "q20_b40"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "q20_b40"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "q20_b40"
+            }
+          ]
+        },
+        {
+          "factor": "q00_b40",
+          "method": "sum",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.16561343750000002,
+          "minUtilityA": 0.3343865625,
+          "maxUtilityA": 0.45575391116091757,
+          "maxAnyStrict": 0.24499999999999997,
+          "maxLocalGap": 0.19062500000000004,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "q00_b40"
+            }
+          ]
+        },
+        {
+          "factor": "q00_b40",
+          "method": "sum",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "q00_b40"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "q00_b40"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "q00_b40"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "q00_b40"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "q00_b40"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "q00_b40"
+            }
+          ]
+        },
+        {
+          "factor": "q00_b40",
+          "method": "role50",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.06023680567741385,
+          "minUtilityA": 0.500758794727743,
+          "maxUtilityA": 0.5602368056774139,
+          "maxAnyStrict": 0.021705144792795176,
+          "maxLocalGap": 0.15531250000000008,
+          "worstStrict": [
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "q00_b40"
+            }
+          ]
+        },
+        {
+          "factor": "q00_b40",
+          "method": "role50",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "q00_b40"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "q00_b40"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "q00_b40"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "q00_b40"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "q00_b40"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "q00_b40"
+            }
+          ]
+        },
+        {
+          "factor": "q00_b40",
+          "method": "extra25",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.0810593750000001,
+          "minUtilityA": 0.4189406249999999,
+          "maxUtilityA": 0.4708116481587565,
+          "maxAnyStrict": 0.125,
+          "maxLocalGap": 0.2093750000000001,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "q00_b40"
+            }
+          ]
+        },
+        {
+          "factor": "q00_b40",
+          "method": "extra25",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "q00_b40"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "q00_b40"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "q00_b40"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "q00_b40"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "q00_b40"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "q00_b40"
+            }
+          ]
+        },
+        {
+          "factor": "q00_b40",
+          "method": "extra0",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "q00_b40"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "q00_b40"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "q00_b40"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "q00_b40"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "q00_b40"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "q00_b40"
+            }
+          ]
+        },
+        {
+          "factor": "q00_b40",
+          "method": "extra0",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 14,
+              "kernel": "lossy",
+              "model": "q00_b40"
+            },
+            {
+              "B": 14,
+              "kernel": "sticky",
+              "model": "q00_b40"
+            },
+            {
+              "B": 18,
+              "kernel": "lossy",
+              "model": "q00_b40"
+            },
+            {
+              "B": 18,
+              "kernel": "sticky",
+              "model": "q00_b40"
+            },
+            {
+              "B": 22,
+              "kernel": "lossy",
+              "model": "q00_b40"
+            },
+            {
+              "B": 22,
+              "kernel": "sticky",
+              "model": "q00_b40"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "axis": "time",
+      "validation": {
+        "conditions": 288,
+        "forwardChecks": 576,
+        "swapChecks": 288,
+        "referenceUtilityChecks": 0,
+        "referenceStatisticsChecks": 0,
+        "tolerance": 1e-7
+      },
+      "groups": [
+        {
+          "factor": "15",
+          "method": "sum",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.13582275781250008,
+          "minUtilityA": 0.3641772421874999,
+          "maxUtilityA": 0.5122351139783858,
+          "maxAnyStrict": 0.26149999999999995,
+          "maxLocalGap": 0.2093750000000001,
+          "worstStrict": [
+            {
+              "B": 15,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "15",
+          "method": "sum",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 15,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 15,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 15,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 15,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 15,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 15,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "15",
+          "method": "role50",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.02341484511271119,
+          "minUtilityA": 0.5053134999999999,
+          "maxUtilityA": 0.5234148451127112,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 15,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 15,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 15,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 15,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 15,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 15,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "15",
+          "method": "role50",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 15,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 15,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 15,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 15,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 15,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 15,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "15",
+          "method": "extra25",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.05365859375000004,
+          "minUtilityA": 0.44634140624999996,
+          "maxUtilityA": 0.5052156686782836,
+          "maxAnyStrict": 0.12499999999999997,
+          "maxLocalGap": 0.2093750000000001,
+          "worstStrict": [
+            {
+              "B": 15,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "15",
+          "method": "extra25",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 15,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 15,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 15,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 15,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 15,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 15,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "15",
+          "method": "extra0",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 15,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 15,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 15,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 15,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 15,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 15,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "15",
+          "method": "extra0",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 15,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 15,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 15,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 15,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 15,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 15,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "16",
+          "method": "sum",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.06793434414062505,
+          "minUtilityA": 0.43206565585937495,
+          "maxUtilityA": 0.48979931853013103,
+          "maxAnyStrict": 0.08137499999999998,
+          "maxLocalGap": 0.19062500000000004,
+          "worstStrict": [
+            {
+              "B": 16,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "16",
+          "method": "sum",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 16,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 16,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 16,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 16,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 16,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 16,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "16",
+          "method": "role50",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.026709384352434418,
+          "minUtilityA": 0.5111485625,
+          "maxUtilityA": 0.5267093843524344,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 16,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 16,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 16,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 16,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 16,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 16,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "16",
+          "method": "role50",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 16,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 16,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 16,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 16,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 16,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 16,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "16",
+          "method": "extra25",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.04357241406250001,
+          "minUtilityA": 0.4564275859375,
+          "maxUtilityA": 0.48872325718402854,
+          "maxAnyStrict": 0.025312499999999995,
+          "maxLocalGap": 0.06875000000000009,
+          "worstStrict": [
+            {
+              "B": 16,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "16",
+          "method": "extra25",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 16,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 16,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 16,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 16,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 16,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 16,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "16",
+          "method": "extra0",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 16,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 16,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 16,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 16,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 16,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 16,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "16",
+          "method": "extra0",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 16,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 16,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 16,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 16,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 16,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 16,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "17",
+          "method": "sum",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.09690462625000007,
+          "minUtilityA": 0.40309537374999993,
+          "maxUtilityA": 0.4793853954179212,
+          "maxAnyStrict": 0.14638031249999994,
+          "maxLocalGap": 0.2093750000000001,
+          "worstStrict": [
+            {
+              "B": 17,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "17",
+          "method": "sum",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 17,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 17,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 17,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 17,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 17,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 17,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "17",
+          "method": "role50",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.029340772169089036,
+          "minUtilityA": 0.5190019282812499,
+          "maxUtilityA": 0.529340772169089,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 17,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 17,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 17,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 17,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 17,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 17,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "17",
+          "method": "role50",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 17,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 17,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 17,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 17,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 17,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 17,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "17",
+          "method": "extra25",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.05693566210937506,
+          "minUtilityA": 0.44306433789062494,
+          "maxUtilityA": 0.4816687371302395,
+          "maxAnyStrict": 0.05343749999999999,
+          "maxLocalGap": 0.2093750000000001,
+          "worstStrict": [
+            {
+              "B": 17,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "17",
+          "method": "extra25",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 17,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 17,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 17,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 17,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 17,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 17,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "17",
+          "method": "extra0",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 17,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 17,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 17,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 17,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 17,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 17,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "17",
+          "method": "extra0",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 17,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 17,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 17,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 17,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 17,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 17,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "19",
+          "method": "sum",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.09765498516015636,
+          "minUtilityA": 0.40234501483984364,
+          "maxUtilityA": 0.4908630052089392,
+          "maxAnyStrict": 0.1464378125,
+          "maxLocalGap": 0.2093750000000001,
+          "worstStrict": [
+            {
+              "B": 19,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "19",
+          "method": "sum",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 19,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 19,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 19,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 19,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 19,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 19,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "19",
+          "method": "role50",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.010469340407226468,
+          "minUtilityA": 0.4962436099429114,
+          "maxUtilityA": 0.5104693404072265,
+          "maxAnyStrict": 0.06857153177261352,
+          "maxLocalGap": 0.21375,
+          "worstStrict": [
+            {
+              "B": 19,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            }
+          ]
+        },
+        {
+          "factor": "19",
+          "method": "role50",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 19,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 19,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 19,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 19,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 19,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 19,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "19",
+          "method": "extra25",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.04911936190917976,
+          "minUtilityA": 0.45088063809082024,
+          "maxUtilityA": 0.5000497722666295,
+          "maxAnyStrict": 0.08403593749999999,
+          "maxLocalGap": 0.2093750000000001,
+          "worstStrict": [
+            {
+              "B": 19,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "19",
+          "method": "extra25",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 19,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 19,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 19,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 19,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 19,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 19,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "19",
+          "method": "extra0",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 19,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 19,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 19,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 19,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 19,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 19,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "19",
+          "method": "extra0",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 19,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 19,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 19,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 19,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 19,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 19,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "20",
+          "method": "sum",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.06885128530078133,
+          "minUtilityA": 0.43114871469921867,
+          "maxUtilityA": 0.4754593057049646,
+          "maxAnyStrict": 0.09796075781250001,
+          "maxLocalGap": 0.19062500000000004,
+          "worstStrict": [
+            {
+              "B": 20,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "20",
+          "method": "sum",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 20,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 20,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 20,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 20,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 20,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 20,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "20",
+          "method": "role50",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.011246742854003844,
+          "minUtilityA": 0.49062361042925184,
+          "maxUtilityA": 0.5112467428540038,
+          "maxAnyStrict": 0.05252950781249999,
+          "maxLocalGap": 0.1875,
+          "worstStrict": [
+            {
+              "B": 20,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            }
+          ]
+        },
+        {
+          "factor": "20",
+          "method": "role50",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 20,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 20,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 20,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 20,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 20,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 20,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "20",
+          "method": "extra25",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.03940514990429694,
+          "minUtilityA": 0.46059485009570306,
+          "maxUtilityA": 0.4896505244720719,
+          "maxAnyStrict": 0.04849975781249998,
+          "maxLocalGap": 0.19062500000000004,
+          "worstStrict": [
+            {
+              "B": 20,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "20",
+          "method": "extra25",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 20,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 20,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 20,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 20,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 20,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 20,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "20",
+          "method": "extra0",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 20,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 20,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 20,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 20,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 20,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 20,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "20",
+          "method": "extra0",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 20,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 20,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 20,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 20,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 20,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 20,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "21",
+          "method": "sum",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.08431130139506848,
+          "minUtilityA": 0.4156886986049315,
+          "maxUtilityA": 0.48223981057415666,
+          "maxAnyStrict": 0.12365941406249999,
+          "maxLocalGap": 0.2093750000000001,
+          "worstStrict": [
+            {
+              "B": 21,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "21",
+          "method": "sum",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 21,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 21,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 21,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 21,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 21,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 21,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "21",
+          "method": "role50",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.01236200575539842,
+          "minUtilityA": 0.4876379942446016,
+          "maxUtilityA": 0.5047294385766112,
+          "maxAnyStrict": 0.026677992187499982,
+          "maxLocalGap": 0.4593750000000001,
+          "worstStrict": [
+            {
+              "B": 21,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            }
+          ]
+        },
+        {
+          "factor": "21",
+          "method": "role50",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 21,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 21,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 21,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 21,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 21,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 21,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "21",
+          "method": "extra25",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 0.044410053989453135,
+          "minUtilityA": 0.45558994601054686,
+          "maxUtilityA": 0.48598961702704757,
+          "maxAnyStrict": 0.060033117187499985,
+          "maxLocalGap": 0.2093750000000001,
+          "worstStrict": [
+            {
+              "B": 21,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "21",
+          "method": "extra25",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 21,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 21,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 21,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 21,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 21,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 21,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "21",
+          "method": "extra0",
+          "stop": "D016",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 21,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 21,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 21,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 21,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 21,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 21,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        },
+        {
+          "factor": "21",
+          "method": "extra0",
+          "stop": "fixed2",
+          "conditions": 6,
+          "maxAbsFirstEffect": 5.551115123125783e-17,
+          "minUtilityA": 0.49999999999999994,
+          "maxUtilityA": 0.49999999999999994,
+          "maxAnyStrict": 0,
+          "maxLocalGap": 0,
+          "worstStrict": [
+            {
+              "B": 21,
+              "kernel": "lossy",
+              "model": "S1_H2"
+            },
+            {
+              "B": 21,
+              "kernel": "lossy",
+              "model": "S1_H3"
+            },
+            {
+              "B": 21,
+              "kernel": "lossy",
+              "model": "S4_H3"
+            },
+            {
+              "B": 21,
+              "kernel": "sticky",
+              "model": "S1_H2"
+            },
+            {
+              "B": 21,
+              "kernel": "sticky",
+              "model": "S1_H3"
+            },
+            {
+              "B": 21,
+              "kernel": "sticky",
+              "model": "S4_H3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
