@@ -1,0 +1,35 @@
+import {spawn} from "node:child_process";
+import {readFileSync,writeSync} from "node:fs";
+import {fileURLToPath} from "node:url";
+import {enumerate,configs,limits} from "./solve.mjs";
+const write=x=>writeSync(1,JSON.stringify(x)+"\n");
+const rssMiB=()=>process.memoryUsage().rss/1048576;
+if(process.argv[2]==="--worker"){
+ const c=JSON.parse(process.argv[3]);
+ const result=enumerate(c,{rss:rssMiB,onProgress:p=>write({progress:p})});
+ write({result});
+}else{
+ const [B,model,share]=process.argv.slice(2);
+ const c=configs([Number(B)]).find(x=>x.model===model&&x.share===Number(share));
+ if(!c||![13,16,19].includes(c.B))throw Error("usage: node run.mjs <13|16|19> <M0|M1|M2> <0|2|3|5>");
+ const start=Date.now(),child=spawn(process.execPath,["--max-old-space-size=768",fileURLToPath(import.meta.url),"--worker",JSON.stringify(c)],{stdio:["ignore","pipe","pipe"]});
+ let buf="",err="",last={states:0,expanded:0,edges:0,terminalEdges:0,terminalStates:0,profiles:0,maxDepth:0,maxRssMiB:null},peak=null,result,reason=null,protocolError=null;
+ const stop=r=>{if(!reason){reason=r;child.kill("SIGKILL");}};
+ child.stdout.setEncoding("utf8");
+ child.stdout.on("data",s=>{buf+=s;let k;while((k=buf.indexOf("\n"))>=0){const line=buf.slice(0,k);buf=buf.slice(k+1);try{const x=JSON.parse(line);if(x.progress)last=x.progress;else if(x.result)result=x.result;else throw Error("unknown worker message");}catch(e){protocolError=e;child.kill("SIGKILL");}}});
+ child.stderr.setEncoding("utf8");child.stderr.on("data",s=>{err=(err+s).slice(-12000);});
+ const monitor=setInterval(()=>{
+  if(Date.now()-start>=limits.ms){stop("external-time");return;}
+  // Linux CI exposes process RSS. On other OS the worker RSS check remains active.
+  if(process.platform==="linux"&&child.pid){try{const m=readFileSync("/proc/"+child.pid+"/status","utf8").match(/^VmRSS:\s+(\d+)\s+kB/m);if(m){const v=Number(m[1])/1024;peak=Math.max(peak??0,v);if(v>=limits.rssMiB)stop("external-rss");}}catch(e){if(e.code!=="ENOENT"&&e.code!=="ESRCH"){protocolError=e;child.kill("SIGKILL");}}}
+ },250);
+ child.on("error",e=>{clearInterval(monitor);console.error(e);process.exitCode=1;});
+ child.on("close",(code,signal)=>{
+  clearInterval(monitor);if(protocolError){console.error(protocolError);process.exitCode=1;return;}
+  if(!reason&&code!==0&&/heap out of memory|allocation failed.*heap/i.test(err))reason="external-heap";
+  if(reason){write({...c,status:"unresolved",reason,countsAreLowerBounds:true,...last,maxRssMiB:last.maxRssMiB===null&&peak===null?null:Math.max(last.maxRssMiB??0,peak??0),elapsedMs:Date.now()-start});return;}
+  if(code!==0||!result||buf.trim()){console.error("worker failed",code,signal,err);process.exitCode=1;return;}
+  const maxRssMiB=result.maxRssMiB===null&&peak===null?null:Math.max(result.maxRssMiB??0,peak??0);
+  write({...result,maxRssMiB,elapsedMs:Date.now()-start});
+ });
+}
