@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
 import {outcomes,nextRunners,rank,evaluate,grid,runGrid} from "../experiments/three-team-fixed-policy/solve.mjs";
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-10,`${a} vs ${b}`);
 test("independent hazards and unique attribution",()=>{
@@ -24,4 +25,11 @@ test("boundary deterministic cases and all fixed-policy rows",()=>{
  const a=evaluate({B:14,hazards:[.25,.5,.75],initial:0}),b=evaluate({B:14,hazards:[.75,.25,.5],initial:1});
  for(const k of ["utility","winShare","runnerCounts","hunterCounts","runnerPoints","hunterPoints","captureByTeam"])for(let i=0;i<3;i++)close(a[k][i],b[k][(i+1)%3]);
  assert.throws(()=>evaluate({B:9,hazards:[0,0,0]}));
+});
+
+test("all 60 saved rows reproduce",()=>{
+ const expected=JSON.parse(readFileSync(new URL("../experiments/three-team-fixed-policy/results.json",import.meta.url),"utf8")).rows;
+ const actual=runGrid();assert.equal(expected.length,60);
+ const check=(a,b)=>{if(typeof b==="number"){close(a,b);return;}if(b===null||typeof b!=="object"){assert.equal(a,b);return;}assert.deepEqual(Object.keys(a).sort(),Object.keys(b).sort());for(const k of Object.keys(b))check(a[k],b[k]);};
+ check(actual,expected);
 });
