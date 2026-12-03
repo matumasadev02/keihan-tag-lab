@@ -32,4 +32,4 @@
 
 ## 再現・限界
 
-`node experiments/three-team-stage-vulnerabilities/run.mjs`、`node --test tests/three-team-stage-vulnerabilities.test.mjs`。保存 [results.json](results.json) は60行と証人。V8で保存全行一致、独立した行動ベクトル全候補走査432ゲームとの件数・NE・優勝不能集合一致を確認。Node CIと独立レビューは別確認。3B-3bで継続価値、追加巡・確保遅延、複数/混合均衡の扱いを研究し、3Cで協定・便乗・解除と比較。共同改善は交渉の実現可能性ではない。#17 Open維持。
+`node experiments/three-team-stage-vulnerabilities/run.mjs`、`node --test tests/three-team-stage-vulnerabilities.test.mjs`。保存 [results.json](results.json) は60行と証人。V8で保存全行一致、独立した行動ベクトル全候補走査432ゲームとの件数・NE・優勝不能集合一致を確認。[独立レビュー](https://github.com/matumasadev02/keihan-tag-lab/pull/87#pullrequestreview-6164112868)（対象HEAD d66494f、マージ済み）は、60行（各効用43,110状態条件）のローカル再計算・保存JSONバイト一致。 これは当時の検証範囲であり、今回の保守PRのCI成功を先取りしない。3B-3bで継続価値、追加巡・確保遅延、複数/混合均衡の扱いを研究し、3Cで協定・便乗・解除と比較。共同改善は交渉の実現可能性ではない。#17 Open維持。
