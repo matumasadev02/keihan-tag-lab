@@ -1,0 +1,43 @@
+name: Three-team agreement reachability
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  references:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check experiments/three-team-agreement-reachability/solve.mjs
+      - run: node --check experiments/three-team-agreement-reachability/run.mjs
+      - run: node --check experiments/three-team-agreement-reachability/verify.mjs
+      - run: node --test tests/three-team-agreement-reachability.test.mjs
+  enumerate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        B: [13, 16, 19]
+        model: [M0, M1, M2]
+        share: [0, 2, 3, 5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node experiments/three-team-agreement-reachability/run.mjs ${{ matrix.B }} ${{ matrix.model }} ${{ matrix.share }} > "$RUNNER_TEMP/reachability.json"
+          cat "$RUNNER_TEMP/reachability.json"
+          node experiments/three-team-agreement-reachability/verify.mjs "$RUNNER_TEMP/reachability.json"
