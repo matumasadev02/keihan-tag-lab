@@ -38,3 +38,6 @@ Actionsの手動実行（workflow_dispatch、main反映後に利用可能）で�
 ## D018採用後の具体得点関数（#16）
 
 - [paired / role50 の得点関数比較](scoring-d018-score-functions/README.md)（#82、7モデル・80条件、得点関数は未採用）。専用 `D018 score function reproduction` は Node22 で構文検査と固定ログ集計・保存全80行・全集計・メタデータを照合する。既存 `Scoring experiments` の成功だけではこの照合済みとみなさない。
+
+- [得点関数の追加感度](scoring-d018-score-sensitivity/README.md)（#86、162条件、未採用）
+- [順位逆転構造・確保基礎点感度](scoring-d018-rank-structure/README.md)（#16、固定ログ研究、未採用）
