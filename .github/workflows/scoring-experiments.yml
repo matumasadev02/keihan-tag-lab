@@ -41,6 +41,14 @@ jobs:
           node --check experiments/scoring-paired-long-horizon/compare.mjs
           node --check experiments/scoring-paired-long-horizon/run.mjs
           node --check experiments/scoring-paired-long-horizon/verify.mjs
+          node --check experiments/three-team-fixed-policy/solve.mjs
+          node --check experiments/three-team-fixed-policy/run.mjs
+          node --check experiments/three-team-cycle-aggregation/solve.mjs
+          node --check experiments/three-team-cycle-aggregation/run.mjs
+          node --check experiments/three-team-stage-equilibria/solve.mjs
+          node --check experiments/three-team-stage-equilibria/run.mjs
+      - name: Verify three-team fixed-policy and cycle references
+        run: node --test tests/three-team-fixed-policy.test.mjs tests/three-team-cycle-aggregation.test.mjs
       - name: Verify three-team stage equilibria
         run: node --test tests/three-team-stage-equilibria.test.mjs
       - name: Reproduce inning-boundary enumeration
