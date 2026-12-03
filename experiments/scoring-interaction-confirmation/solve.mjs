@@ -1,5 +1,19 @@
 // Scoped confirmation grid proposed in #63. Research only.
 const MODELS=[{id:"S1_H2",q:0,beta:0},{id:"S4_H3",q:.2,beta:.2}];
+// Opt-in models; the historical grid is unchanged.
+export const SCORE_MODELS=Object.freeze([{id:"S1_H2",q:0,beta:0},...[1,2,3].flatMap(n=>[{id:"S4_H3_"+n,q:n/10,beta:n/10},{id:"S1_H3_"+n,q:0,beta:n/10}])].map(Object.freeze));
+// Exact integer units: one unit = 2 points on K=100, T=5, q/beta in tenths.
+export function pairedScore(log,id,first=0){
+ const m=SCORE_MODELS.find(x=>x.id===id);
+ if(!m||![0,1].includes(first)||!Array.isArray(log)||log.length<2||log.length%2||!log.every(L=>Number.isInteger(L)&&L>=1&&L<=5))throw Error("invalid paired score");
+ const q=Math.round(10*m.q),b=Math.round(10*m.beta),points=[0,0];
+ for(let i=0;i<log.length;i++){const L=log[i],r=(first+i)%2,c=L<5?1:0;
+  points[r]+=(10-q)*L+q*5*(1-c);
+  points[1-r]+=c*(5*b+(10-b)*(5-L));
+ }
+ const units=points[0]-points[1];
+ return {units,margin:2*units/log.length,utility:units>0?1:units<0?0:.5,points:points.map(p=>2*p/log.length)};
+}
 const METHODS=[{id:"sum"},{id:"role50",w:.5},{id:"extra25",lambda:.25}];
 const KERNELS=[{id:"lossy",capture:[[.25,.75],[.75,1]],nearAfterMiss:[[.15,.4],[.3,.6]],nearAfterWait:[[.1,.5],[.25,.75]]},{id:"sticky",capture:[[.25,.75],[.75,1]],nearAfterMiss:[[.3,.65],[.7,.9]],nearAfterWait:[[.3,.65],[.8,.95]]}];
 export function grid(){
@@ -7,7 +21,10 @@ export function grid(){
 }
 export function evaluate(condition,nearMode="original",tie="wait",defense=false,trace=false,stopping="D016"){
  const {p:initialNear,a:level,B}=condition;
- const model=MODELS.find(x=>x.id===condition.model),method=condition.method==='extra10'?{id:'extra10',lambda:.1}:METHODS.find(x=>x.id===condition.method),k=KERNELS.find(x=>x.id===condition.kernel);
+ const study=condition.scoreStudy===true;
+ if(condition.scoreStudy!==undefined&&!study)throw Error("invalid score study");
+ if(study&&(stopping!=="paired"||condition.method!=="role50"))throw Error("score study requires paired role50");
+ const model=(study?SCORE_MODELS:MODELS).find(x=>x.id===condition.model),method=condition.method==='extra10'?{id:'extra10',lambda:.1}:METHODS.find(x=>x.id===condition.method),k=KERNELS.find(x=>x.id===condition.kernel);
  if(![.25,.5,.75].includes(initialNear)||![.25,.5,.75].includes(level)||![18,19,21,22,24,26].includes(B)||!model||!method||!k||!["original","commonMiss","commonWait"].includes(nearMode)||!["wait","withdraw"].includes(tie)||typeof defense!=="boolean"||typeof trace!=="boolean"||!["D016","paired","fixedSlots","fixed2"].includes(stopping))throw Error("invalid condition");
  const cfg={T:5,h:1,b:2,eps:1e-9,initialNear};
  const scale=p=>level<=.5?2*level*p:p+(2*level-1)*(1-p);
@@ -54,7 +71,7 @@ export function evaluate(condition,nearMode="original",tie="wait",defense=false,
    const rs=[0,0],hs=[0,0],rn=[0,0],hn=[0,0];let d=0;
    log.forEach((L,i)=>{const r=(first+i)%2,g=1-r,[s,k]=score(L);rs[r]+=s;hs[g]+=k;rn[r]++;hn[g]++;d+=(r===0?1:-1)*(s-k)*(i>=2&&method.lambda!==undefined?method.lambda:1)});
    if(method.w!==undefined){if(rn.some(x=>!x)||hn.some(x=>!x))throw Error("missing role");d=method.w*(rs[0]/rn[0]-rs[1]/rn[1])/100+(1-method.w)*(hs[0]/hn[0]-hs[1]/hn[1])/100}
-   const stats=zero();stats[2]=log.length>=4?1:0;stats[3]=R(log);return {v:d>eps?1:d< -eps?0:.5,s:stats};
+   const stats=zero();stats[2]=log.length>=4?1:0;stats[3]=R(log);return {v:study?pairedScore(log,model.id,first).utility:d>eps?1:d< -eps?0:.5,s:stats};
   }
   function combine(terms){let v=0;const s=zero();let total=0;for(const [w,a] of terms){total+=w;v+=w*a.v;for(let i=0;i<s.length;i++)s[i]+=w*a.s[i]}if(Math.abs(total-1)>eps||v< -eps||v>1+eps)throw Error("probability");return {v,s}}
   const opt=team=>mode==="equilibrium"||mode===(team===0?"A_opt":"B_opt");
@@ -104,7 +121,7 @@ export function evaluate(condition,nearMode="original",tie="wait",defense=false,
   if(stop==="paired"&&out.s[3]>=2*(T+h)+eps)throw Error("pair required");
   if(stop==="fixed2"&&(Math.abs(out.s[0]-2)>eps||out.s[2]!==0))throw Error("fixed horizon");
   const stats=Object.fromEntries(names.map((k,i)=>[k,out.s[i]]));
-  const metrics=forward(policy,log=>terminal(log).v,R,B,kernel,stop,stats,out.v);
+  const metrics=forward(policy,log=>terminal(log).v,R,B,kernel,stop,stats,out.v,first);
   return {utilityA:out.v,stats,metrics};
  }
 
@@ -115,10 +132,10 @@ export function evaluate(condition,nearMode="original",tie="wait",defense=false,
  const zeros=()=>eventNames.map(()=>0);
  const close=(a,b,label)=>{if(!Number.isFinite(a)||!Number.isFinite(b)||Math.abs(a-b)>tol)throw Error(label+": "+a+" vs "+b)};
  const check=(p,label)=>{if(!Number.isFinite(p)||p< -tol||p>1+tol)throw Error(label+": "+p)};
- function forward(policy,terminalValue,R,B,kernel,stop,stats,utility){
+ function forward(policy,terminalValue,R,B,kernel,stop,stats,utility,first){
   const flows=new Map(),rounds=[],counts=zeros(),match=zeros(),gapSums=[0,0,0],maxGap=[0,0,0],selected=[0,0,0];
   let terminalMass=0,terminalUtility=0,decisions=0,captures=0,unused=0,active=0,idle=0,oddTerminalMass=0;
-  const witnesses=[null,null,null];
+  let tieMass=0,meanMargin=0,meanAbsMargin=0;const witnesses=[null,null,null];
   const key=(log,t,z)=>log.join(",")+"|"+t+"|"+z;
   const round=i=>rounds[i]??(rounds[i]={reach:0,hit:zeros()});
   function add(log,t,z,m,u,v){
@@ -132,6 +149,7 @@ export function evaluate(condition,nearMode="original",tie="wait",defense=false,
    if(m===0)return;
    if(!canStart(B,log)){
     terminalMass+=m;terminalUtility+=m*terminalValue(log);unused+=m*R(log);
+    if(study){const s=pairedScore(log,model.id,first);tieMass+=m*(s.units===0?1:0);meanMargin+=m*s.margin;meanAbsMargin+=m*Math.abs(s.margin)}
     const played=log.reduce((s,L)=>s+L,0);active+=m*played;idle+=m*(stop==='fixedSlots'?log.length*T-played:0);oddTerminalMass+=m*(log.length%2);if(stop==='paired'&&log.length%2!==0)throw Error('unpaired termination');return;
    }
    round(log.length).reach+=m;
@@ -183,7 +201,7 @@ export function evaluate(condition,nearMode="original",tie="wait",defense=false,
   for(let i=0;i<3;i++){if(gapSums[i]<0||gapSums[i]>counts[i]+tol||maxGap[i]>1+tol)throw Error("gap bounds")}
   for(let i=0;i<3;i++)if(match[3]+tol<match[i]||counts[3]+tol<counts[i])throw Error("union lower bound");
   if(match[3]>match.slice(0,3).reduce((a,b)=>a+b,0)+tol||counts[3]>counts.slice(0,3).reduce((a,b)=>a+b,0)+tol)throw Error("union upper bound");
-  return {count:counts,matchProbability:match,affectedInnings:affected,gapSum:gapSums,conditionalMeanGap:gapSums.map((g,i)=>counts[i]>0?g/counts[i]:null),maxReachedGap:maxGap,byRound,...(trace?{witnesses}:{}),...(stop!=="D016"?{clock:{active,idle,oddTerminalMass}}:{})};
+  return {...(study?{score:{tieMass,meanMargin,meanAbsMargin}}:{}),count:counts,matchProbability:match,affectedInnings:affected,gapSum:gapSums,conditionalMeanGap:gapSums.map((g,i)=>counts[i]>0?g/counts[i]:null),maxReachedGap:maxGap,byRound,...(trace?{witnesses}:{}),...(stop!=="D016"?{clock:{active,idle,oddTerminalMass}}:{})};
  }
  let matrixChecks=0;
  // Value of an m-by-n zero-sum game, 1<=m<=3 and 1<=n<=2.
@@ -213,7 +231,7 @@ export function evaluate(condition,nearMode="original",tie="wait",defense=false,
    const rs=[0,0],hs=[0,0],rn=[0,0],hn=[0,0];let d=0;
    log.forEach((L,i)=>{const c=L<T?1:0,x=L/T,s=100*((1-model.q)*x+model.q*(1-c)),k=100*c*(model.beta+(1-model.beta)*(1-x)),r=(first+i)%2,g=1-r;rs[r]+=s;hs[g]+=k;rn[r]++;hn[g]++;d+=(r===0?1:-1)*(s-k)*(i>=2&&method.lambda!==undefined?method.lambda:1)});
    if(method.w!==undefined){if(rn.some(x=>!x)||hn.some(x=>!x))throw Error("missing role");d=method.w*(rs[0]/rn[0]-rs[1]/rn[1])/100+(1-method.w)*(hs[0]/hn[0]-hs[1]/hn[1])/100}
-   return d>eps?1:d< -eps?0:.5;
+   return study?pairedScore(log,model.id,first).utility:d>eps?1:d< -eps?0:.5;
   }
   function start(log){
    const key=log.join(",");if(starts.has(key))return starts.get(key);
@@ -251,6 +269,7 @@ export function evaluate(condition,nearMode="original",tie="wait",defense=false,
  for(const name of ["count","matchProbability","affectedInnings","gapSum","maxReachedGap"])eq.metrics[name].forEach((v,i)=>close(v,swap.metrics[name][i],"swap "+name));
  if(eq.metrics.byRound.length!==swap.metrics.byRound.length)throw Error("swap round count");
  eq.metrics.byRound.forEach((x,i)=>{const y=swap.metrics.byRound[i];close(x.reach,y.reach,"swap reach");x.hit.forEach((v,j)=>close(v,y.hit[j],"swap hit"));});
+ if(study){close(eq.metrics.score.tieMass,swap.metrics.score.tieMass,'swap ties');close(eq.metrics.score.meanMargin,-swap.metrics.score.meanMargin,'swap margin');close(eq.metrics.score.meanAbsMargin,swap.metrics.score.meanAbsMargin,'swap abs margin');}
  const V=eq.utilityA,results=[];
  if(defense){
   close(restrictedValue(B,model,method,kernel,stop,0,0,0),V,"unrestricted value");
