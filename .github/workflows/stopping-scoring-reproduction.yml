@@ -1,0 +1,29 @@
+name: Stopping scoring reproduction
+on:
+  pull_request:
+    paths:
+      - 'experiments/scoring-interaction-confirmation/solve.mjs'
+      - 'experiments/scoring-residual-counterexamples/original-wait.json'
+      - 'experiments/scoring-stopping-boundary/**'
+      - '.github/workflows/stopping-scoring-reproduction.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        stop: [D016, paired, fixedSlots, fixed2]
+        variant: [{mode: original, tie: wait}, {mode: commonMiss, tie: wait}, {mode: commonWait, tie: wait}, {mode: original, tie: withdraw}]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify saved stopping experiment
+        run: node experiments/scoring-stopping-boundary/verify.mjs ${{ matrix.stop }} ${{ matrix.variant.mode }} ${{ matrix.variant.tie }}
