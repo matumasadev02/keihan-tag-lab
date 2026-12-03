@@ -90,3 +90,54 @@ test('review B: future and prestart are rejected without clamping',()=>{
 test('P3: unauthenticated claim does not trigger settlement exception',()=>{
   assert.equal(run([e(99,104,{gate:false,verdict:'pending'})]).reason,'cap');
 });
+
+test('P2-1: unresolved capture at a freeze tick can change the result',()=>{
+  const c={stop:{tick:50,kind:'capture'}};
+  assert.equal(run([e(50,50,{verdict:'pending'})],c).cause,'unresolved-evidence');
+  assert.equal(run([e(50,52,{latest:51})],c).cause,'unresolved-evidence');
+  assert.equal(run([e(50,50,{verdict:'invalid'})],c).cause,'invalid-freeze');
+  assert.equal(run([e(50)],c).reason,'capture');
+  assert.equal(run([e(51,51,{verdict:'pending'})],c).cause,'invalid-freeze');
+  assert.equal(run([e(50,50,{verdict:'pending'})],{...c,hard:50}).cause,'hard-deadline');
+  assert.equal(run([e(50,50,{verdict:'pending'})],{stop:{tick:50,kind:'safety'}}).cause,'safety');
+  assert.equal(run([e(100,100,{verdict:'pending'})],{stop:{tick:100,kind:'capture'}}).reason,'cap');
+});
+test('P2-2: interval rejection uses earliest admissible tick, inclusive deadline',()=>{
+  // [80,95] intersects receipt window [91,96]; deadline is 91+5+3=99.
+  const claim=(resolvedAt)=>e(80,96,{latest:95,verdict:'invalid',resolvedAt});
+  for(const t of [96,99]) {
+    const result=run([claim(t)]);
+    assert.equal(result.reason,'cap');
+    assert.equal(result.audit[0].reason,'invalid');
+  }
+  assert.equal(run([claim(100)]).cause,'unresolved-evidence');
+  // Non-clipped lower bound is preserved; verified interval never becomes a point.
+  assert.equal(run([e(93,96,{latest:95,verdict:'invalid',resolvedAt:101})]).reason,'cap');
+  assert.equal(run([e(93,96,{latest:95,verdict:'invalid',resolvedAt:102})]).cause,'unresolved-evidence');
+  assert.equal(run([e(80,96,{latest:95})]).cause,'unresolved-evidence');
+  // Exact evidence retains the previous t_e+W+V deadline.
+  assert.equal(run([e(90,93,{verdict:'invalid',resolvedAt:98})]).reason,'cap');
+  assert.equal(run([e(90,93,{verdict:'invalid',resolvedAt:99})]).cause,'unresolved-evidence');
+});
+test('P2-3: redundant uncertain achievements do not erase proven completion',()=>{
+  const c={missions:[m('m',0,40),m('other',40,80)]};
+  const proven=a(20,'m',{id:'a1',seq:2});
+  const redundant=a(25,'m',{id:'a2',seq:3,verdict:'pending'});
+  const earlier=a(19,'m',{id:'a0',seq:4,verdict:'pending'});
+  const other=a(45,'other',{id:'a3',seq:5,verdict:'pending'});
+  const xs=[proven,redundant,earlier];
+  for(const p of perms(xs)) {
+    const result=run(p,c);
+    assert.equal(result.reason,'cap');
+    assert.equal(result.missionResults.find(x=>x.id==='m').status,'achieved');
+  }
+  assert.equal(run([redundant],c).cause,'unresolved-evidence');
+  const distinct=run([...xs,other],c);
+  assert.equal(distinct.cause,'unresolved-evidence');
+  assert.equal(distinct.missionResults.find(x=>x.id==='m').status,'achieved');
+  assert.equal(distinct.missionResults.find(x=>x.id==='other').status,'unresolved');
+  // A verified claim after the effective terminal cannot make an earlier claim redundant.
+  const captured=run([e(22),a(25,'m',{id:'a4',seq:6}),earlier],c);
+  assert.equal(captured.cause,'unresolved-evidence');
+  assert.equal(captured.missionResults.find(x=>x.id==='m').status,'unresolved');
+});

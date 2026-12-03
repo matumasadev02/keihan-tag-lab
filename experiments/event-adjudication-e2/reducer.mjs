@@ -111,10 +111,13 @@ export function adjudicate(c, events) {
     const last=Math.min(hi,e.kind==='achieve'?m.deadline-1:cap-1,
       e.kind==='achieve'?bound-1:bound);
     if(first>last) {note(e,'outside-competition');continue;}
-    if(e.verdict==='invalid'&&e.resolvedAt<=add(e.tick,W,V)) {note(e,'invalid');continue;}
+    // Earliest admissible tick, not the raw interval start: lo+W >= receipt.
+    // For exact admissible evidence lo === tick, so its deadline is unchanged.
+    const resolutionDeadline=add(lo,W,V);
+    if(e.verdict==='invalid'&&e.resolvedAt<=resolutionDeadline) {note(e,'invalid');continue;}
     // Only a verified exact time with a recorded timely resolution is positive evidence.
     const exact=e.tick===e.latest;
-    const valid=exact&&e.verdict==='verified'&&e.resolvedAt<=add(e.tick,W,V);
+    const valid=exact&&e.verdict==='verified'&&e.resolvedAt<=resolutionDeadline;
     candidates.push({...e,first,last,valid});
   }
   audit.sort((a,b)=>cmp(JSON.stringify(a),JSON.stringify(b)));
@@ -130,9 +133,18 @@ export function adjudicate(c, events) {
     bound===cap?'cap':'exception';
   // Exception at same tick outranks capture; prior verified capture remains intact.
   if(reason==='capture'&&terminal===bound&&explicitException) reason='exception';
+  // A capture-induced freeze can still resolve as a capture at the freeze tick.
+  // Safety/hard deadline and the half-open cap keep their higher same-tick priority.
+  const captureAtTerminalCanMatter=reason==='capture'||
+    (stop?.kind==='capture'&&stop.tick===terminal&&terminal===bound&&
+      bound<cap&&!explicitException);
+  // E2 only observes binary mission completion, not completion time or side effects.
+  // An already proven completion makes another claim for that target redundant.
+  const achievedTargets=new Set(candidates.filter(e=>e.kind==='achieve'&&e.valid&&
+    e.tick<terminal).map(e=>e.target));
   const uncertain=candidates.filter(e=>!e.valid&&
-    (e.kind==='capture'?e.first<terminal||(e.first===terminal&&reason==='capture'):
-      e.first<terminal));
+    (e.kind==='capture'?e.first<terminal||(e.first===terminal&&captureAtTerminalCanMatter):
+      e.first<terminal&&!achievedTargets.has(e.target)));
   // A possibly result-changing admissible claim remains unresolved, not a fabricated normal result.
   if(uncertain.length) reason='exception';
   const cause=uncertain.length?'unresolved-evidence':reason==='exception'?
