@@ -17,7 +17,7 @@ test("96 factorial rows reproduce; all subgames verified; matched reference and 
   if(x.priority==="captor"&&x.bonus===1&&x.objective==="roleRank"&&x.policy!=="fixed-three"){const y=old.find(y=>["B","policy","bonus","objective","mode","selection"].every(k=>y[k]===x[k]));assert.ok(y);for(const k of common)near(x.forward[k],y.forward[k]);x.utility.forEach((v,j)=>near(v,y.utility[j]));matched++;}
   if(x.B===12&&x.policy==="fixed-three"){const y=rows.find(y=>y.policy==="cycle-captor"&&["B","priority","bonus","objective","mode","selection"].every(k=>y[k]===x[k]));assert.ok(y);for(const k of common)near(x.forward[k],y.forward[k]);x.utility.forEach((v,j)=>near(v,y.utility[j]));control++;}
  }
- assert.equal(matched,8);assert.equal(control,8);
+ assert.equal(matched,8);assert.equal(control,16);
  const focal=rows.filter(x=>x.B===16&&x.policy==="baseline"&&x.selection==="wait"&&x.bonus===1&&x.objective==="roleRank");
  near(focal.find(x=>x.priority==="captor").forward.strictDelayProbability,.030583620071411133);
  near(focal.find(x=>x.priority==="uniform").forward.strictDelayProbability,.001659393310546875);
