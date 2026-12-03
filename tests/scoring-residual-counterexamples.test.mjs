@@ -1,6 +1,5 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
 import {grid,evaluate} from "../experiments/scoring-interaction-confirmation/solve.mjs";
 import {residualGrid} from "../experiments/scoring-residual-counterexamples/compare.mjs";
 const c={p:.75,a:.75,B:21,model:"S1_H2",kernel:"sticky",method:"role50"};
