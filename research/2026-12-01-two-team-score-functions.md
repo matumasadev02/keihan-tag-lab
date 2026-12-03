@@ -1,4 +1,6 @@
-# 2チーム制の逃走・確保得点関数の比較（未採用）
+# 2チーム制の逃走・確保得点関数の比較（研究時点の記録）
+
+> 後続判断D019：S1/H2の式の形のみ2チーム通常完遂の基礎得点として採用。D018の集計・追加ペアを維持。以下は当時の比較研究であり、数値や他候補は未採用。現行の採用範囲は[正式仕様](../docs/rules.md)と[判断ログ](../decisions/2026-11-30-initial-design.md#決定事項)を参照。
 
 - 作成日: 2026-12-01
 - 状態: 未採用の比較研究。関連 [Issue #16](https://github.com/matumasadev02/keihan-tag-lab/issues/16)、[Issue #15](https://github.com/matumasadev02/keihan-tag-lab/issues/15)、[勝利点と資源の比較](2026-12-01-score-resource-separation.md)
