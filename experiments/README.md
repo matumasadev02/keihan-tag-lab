@@ -12,6 +12,7 @@
 
 - [試合全体の片側・両側行動制約](scoring-action-restrictions/README.md)（Issue #16、全試合の再最適化による防衛損失、未採用）
 
+- [3A：3チーム独立競争・固定方策参照](three-team-fixed-policy/README.md)（#17、未採用）
 - [長時間対戦の追加ペア開始境界](scoring-paired-long-horizon/README.md)（#16、未採用）
 - [追加回開始境界・停止規則の比較](scoring-stopping-boundary/README.md)（#16、未採用）
 - [得点候補の残存反例](scoring-residual-counterexamples/README.md)（#16、未採用）
@@ -29,7 +30,7 @@
 
 ## 得点実験のCI・再現
 
-`Scoring experiments` ワークフローは、PRおよびmainへのpushで得点実験12種類のエントリーポイントの構文検査と追加イニング境界の有限全列挙（保存JSONとの完全一致）を行う。これは軽量なスモーク検証であり、戦略的得点ソルバーの全条件を毎回再計算したことを意味しない。
+`Scoring experiments` ワークフローは、PRおよびmainへのpushで得点実験13種類のエントリーポイントの構文検査と追加イニング境界の有限全列挙（保存JSONとの完全一致）を行う。これは軽量なスモーク検証であり、戦略的得点ソルバーの全条件を毎回再計算したことを意味しない。
 
 Actionsの手動実行（workflow_dispatch、main反映後に利用可能）では上記に加えて最新の行動制約実験を `node experiments/scoring-action-restrictions/solve.mjs --verify` で全条件再計算し、既存の参照結果と数値・符号分類・件数を照合する。旧実験JSONは参照入力として使用し、旧実験全件の再生成は行わない。ローカルでは各実験READMEの手順も参照する。
 
