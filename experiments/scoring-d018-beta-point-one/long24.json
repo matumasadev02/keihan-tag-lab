@@ -1,0 +1,292 @@
+{
+  "id": "long24",
+  "settings": {
+    "mode": "original",
+    "tie": "wait",
+    "defense": true,
+    "budgets": [
+      24
+    ],
+    "high": true
+  },
+  "rows": [
+    {
+      "B": 24,
+      "p": 0.75,
+      "a": 0.75,
+      "kernel": "lossy",
+      "model": "S4_H3_1",
+      "method": "role50",
+      "scoreStudy": true,
+      "utilityA": 0.49999999999999994,
+      "strict": 0,
+      "gap": 0,
+      "witnesses": [
+        null,
+        null,
+        null
+      ],
+      "defense": 0,
+      "restrictions": [
+        {
+          "id": "noWait",
+          "mask": 1,
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0,
+          "bothValue": 0.49999999999999994
+        },
+        {
+          "id": "noWithdraw",
+          "mask": 2,
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0,
+          "bothValue": 0.49999999999999994
+        },
+        {
+          "id": "noDelay",
+          "mask": 3,
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0,
+          "bothValue": 0.49999999999999994
+        },
+        {
+          "id": "noYield",
+          "mask": 4,
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0,
+          "bothValue": 0.49999999999999994
+        },
+        {
+          "id": "standardOnly",
+          "mask": 7,
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0,
+          "bothValue": 0.49999999999999994
+        }
+      ],
+      "innings": 5.719281529007427,
+      "captures": 5.680989762780419,
+      "extra": 0.9997773771574461,
+      "tieMass": 0.36616619863341293,
+      "meanMargin": -6.38378239159465e-16,
+      "meanAbsMargin": 7.742698206148508,
+      "reach": [
+        1,
+        1,
+        0.9997773771574461,
+        0.9997773771574447,
+        0.8598633873462678,
+        0.8598633873462687
+      ],
+      "clock": {
+        "active": 7.285987053649196,
+        "idle": 0,
+        "oddTerminalMass": 0
+      },
+      "unused": 8.994731417343383
+    },
+    {
+      "B": 24,
+      "p": 0.75,
+      "a": 0.75,
+      "kernel": "sticky",
+      "model": "S4_H3_1",
+      "method": "role50",
+      "scoreStudy": true,
+      "utilityA": 0.5,
+      "strict": 0,
+      "gap": 0,
+      "witnesses": [
+        null,
+        null,
+        null
+      ],
+      "defense": 1.1102230246251565e-16,
+      "restrictions": [
+        {
+          "id": "noWait",
+          "mask": 1,
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16,
+          "bothValue": 0.5000000000000001
+        },
+        {
+          "id": "noWithdraw",
+          "mask": 2,
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16,
+          "bothValue": 0.5000000000000001
+        },
+        {
+          "id": "noDelay",
+          "mask": 3,
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16,
+          "bothValue": 0.5000000000000001
+        },
+        {
+          "id": "noYield",
+          "mask": 4,
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16,
+          "bothValue": 0.5000000000000001
+        },
+        {
+          "id": "standardOnly",
+          "mask": 7,
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16,
+          "bothValue": 0.5000000000000001
+        }
+      ],
+      "innings": 5.77736135559082,
+      "captures": 5.756373285041213,
+      "extra": 0.9999195388793944,
+      "tieMass": 0.3775939163109662,
+      "meanMargin": 6.245004513516506e-17,
+      "meanAbsMargin": 6.760548874817922,
+      "reach": [
+        1,
+        0.9999999999999999,
+        0.9999195388793944,
+        0.9999195388793947,
+        0.8887611389160156,
+        0.888761138916016
+      ],
+      "clock": {
+        "active": 7.226892292581463,
+        "idle": 0,
+        "oddTerminalMass": 0
+      },
+      "unused": 8.99574635182774
+    }
+  ],
+  "summary": {
+    "n": 2,
+    "first": 5.551115123125783e-17,
+    "strict": 0,
+    "gap": 0,
+    "defense": 1.1102230246251565e-16,
+    "tieMin": 0.36616619863341293,
+    "tieMax": 0.3775939163109662,
+    "marginMin": 6.760548874817922,
+    "marginMax": 7.742698206148508,
+    "maxOddMass": 0,
+    "maxFourthPair": 0
+  },
+  "comparison": [
+    {
+      "model": "S1_H2",
+      "n": 2,
+      "delta": {
+        "utilityA": {
+          "min": 0,
+          "max": 0,
+          "abs": 0
+        },
+        "strict": {
+          "min": 0,
+          "max": 0,
+          "abs": 0
+        },
+        "gap": {
+          "min": 0,
+          "max": 0,
+          "abs": 0
+        },
+        "tieMass": {
+          "min": -0.00014546533447601373,
+          "max": -0.00006005018006449703,
+          "abs": 0.00014546533447601373
+        },
+        "meanAbsMargin": {
+          "min": -0.6704399958321163,
+          "max": -0.6469179368236571,
+          "abs": 0.6704399958321163
+        },
+        "extra": {
+          "min": 0,
+          "max": 0,
+          "abs": 0
+        },
+        "innings": {
+          "min": 0,
+          "max": 0,
+          "abs": 0
+        },
+        "captures": {
+          "min": 0,
+          "max": 0,
+          "abs": 0
+        },
+        "defense": {
+          "min": -5.551115123125783e-17,
+          "max": 1.1102230246251565e-16,
+          "abs": 1.1102230246251565e-16
+        }
+      }
+    },
+    {
+      "model": "S4_H3_2",
+      "n": 2,
+      "delta": {
+        "utilityA": {
+          "min": 0,
+          "max": 0,
+          "abs": 0
+        },
+        "strict": {
+          "min": 0,
+          "max": 0,
+          "abs": 0
+        },
+        "gap": {
+          "min": 0,
+          "max": 0,
+          "abs": 0
+        },
+        "tieMass": {
+          "min": 0,
+          "max": 0,
+          "abs": 0
+        },
+        "meanAbsMargin": {
+          "min": 0.6468864179228735,
+          "max": 0.6703444623761454,
+          "abs": 0.6703444623761454
+        },
+        "extra": {
+          "min": 0,
+          "max": 0,
+          "abs": 0
+        },
+        "innings": {
+          "min": 0,
+          "max": 0,
+          "abs": 0
+        },
+        "captures": {
+          "min": 0,
+          "max": 0,
+          "abs": 0
+        },
+        "defense": {
+          "min": 0,
+          "max": 0,
+          "abs": 0
+        }
+      }
+    }
+  ],
+  "baselineOverlap": 0
+}

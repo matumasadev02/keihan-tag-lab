@@ -41,3 +41,5 @@ Actionsの手動実行（workflow_dispatch、main反映後に利用可能）で�
 
 - [得点関数の追加感度](scoring-d018-score-sensitivity/README.md)（#86、162条件、未採用）
 - [順位逆転構造・確保基礎点感度](scoring-d018-rank-structure/README.md)（#16、固定ログ研究、未採用）
+
+- [S4/H3 β=.1の追加内生均衡感度](scoring-d018-beta-point-one/README.md)（#16、70条件・うち新規62、未採用）
