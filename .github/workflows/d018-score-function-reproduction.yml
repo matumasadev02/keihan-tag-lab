@@ -1,0 +1,24 @@
+name: D018 score function reproduction
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce-d018-score-functions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax and all saved rows
+        run: |
+          node --check experiments/scoring-d018-score-functions/compare.mjs
+          node --check experiments/scoring-d018-score-functions/run.mjs
+          node --test tests/scoring-d018-score-functions.test.mjs

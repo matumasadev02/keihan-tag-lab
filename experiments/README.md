@@ -34,3 +34,7 @@
 Actionsの手動実行（workflow_dispatch、main反映後に利用可能）では上記に加えて最新の行動制約実験を `node experiments/scoring-action-restrictions/solve.mjs --verify` で全条件再計算し、既存の参照結果と数値・符号分類・件数を照合する。旧実験JSONは参照入力として使用し、旧実験全件の再生成は行わない。ローカルでは各実験READMEの手順も参照する。
 
 今後の実験は固定条件の軽量回帰（正常例・反例・閾値境界）、全規模再現コマンド、保存結果・比較許容差・計算時間をPRに明記し、必要な自動検証を追加する。GitHubの必須チェック設定はこの変更では変更しない。
+
+## D018採用後の具体得点関数（#16）
+
+- [paired / role50 の得点関数比較](scoring-d018-score-functions/README.md)（#82、7モデル・80条件、得点関数は未採用）。専用 `D018 score function reproduction` は Node22 で構文検査と固定ログ集計・保存全80行・全集計・メタデータを照合する。既存 `Scoring experiments` の成功だけではこの照合済みとみなさない。
