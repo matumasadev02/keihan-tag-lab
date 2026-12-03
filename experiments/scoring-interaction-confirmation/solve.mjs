@@ -5,14 +5,16 @@ const KERNELS=[{id:"lossy",capture:[[.25,.75],[.75,1]],nearAfterMiss:[[.15,.4],[
 export function grid(){
  const rows=[];for(const p of [.25,.75])for(const a of [.25,.75])for(const B of [18,19,21])for(const model of MODELS)for(const kernel of KERNELS)for(const method of METHODS)rows.push({p,a,B,model:model.id,kernel:kernel.id,method:method.id});return rows;
 }
-export function evaluate(condition,nearMode="original",tie="wait",defense=false,trace=false){
+export function evaluate(condition,nearMode="original",tie="wait",defense=false,trace=false,stopping="D016"){
  const {p:initialNear,a:level,B}=condition;
  const model=MODELS.find(x=>x.id===condition.model),method=condition.method==='extra10'?{id:'extra10',lambda:.1}:METHODS.find(x=>x.id===condition.method),k=KERNELS.find(x=>x.id===condition.kernel);
- if(![.25,.5,.75].includes(initialNear)||![.25,.5,.75].includes(level)||![18,19,21].includes(B)||!model||!method||!k||!["original","commonMiss","commonWait"].includes(nearMode)||!["wait","withdraw"].includes(tie)||typeof defense!=="boolean"||typeof trace!=="boolean")throw Error("invalid condition");
+ if(![.25,.5,.75].includes(initialNear)||![.25,.5,.75].includes(level)||![18,19,21].includes(B)||!model||!method||!k||!["original","commonMiss","commonWait"].includes(nearMode)||!["wait","withdraw"].includes(tie)||typeof defense!=="boolean"||typeof trace!=="boolean"||!["D016","paired","fixedSlots","fixed2"].includes(stopping))throw Error("invalid condition");
  const cfg={T:5,h:1,b:2,eps:1e-9,initialNear};
  const scale=p=>level<=.5?2*level*p:p+(2*level-1)*(1-p);
  const kernel={...k,capture:k.capture.map(row=>row.map(scale)),nearAfterMiss:nearMode==="commonWait"?k.nearAfterWait:k.nearAfterMiss,nearAfterWait:nearMode==="commonMiss"?k.nearAfterMiss:k.nearAfterWait};
- const stop="D016";
+ const stop=stopping;
+ const remaining=(B,log)=>B-cfg.b-log.reduce((sum,L)=>sum+(stop==="fixedSlots"?cfg.T:L)+cfg.h,0);
+ const canStart=(B,log)=>remaining(B,log)>=(stop==="paired"&&log.length%2===0?2:1)*(cfg.T+cfg.h)&&!(stop==="fixed2"&&log.length===2);
  const modes=["fixed","A_opt","B_opt","equilibrium"];
  const names=["innings","captures","multiExtra","unusedTime","decisions","wait","withdraw","yield","strictWait","strictWithdraw","strictYield","mixedYieldRequired","pureEvadeGapSum"];
  const {T,h,b,eps}=cfg;
@@ -45,7 +47,7 @@ export function evaluate(condition,nearMode="original",tie="wait",defense=false,
  const pure=matrixGame([[.7,.7],[.5,.6],[.2,.3]],true,true);if(Math.abs(pure.v-.7)>eps||pure.row[0]!==1||pure.col[0]!==1)throw Error("pure fixture");
  function solve(B,model,method,kernel,mode,first=0,stop="D016"){
   const memo=new Map(),startMemo=new Map(),finishMemo=new Map(),examples={},mixedYieldNodes=[],policy=new Map();
-  const R=log=>B-b-log.reduce((s,L)=>s+L+h,0);
+  const R=log=>remaining(B,log);
   const score=L=>{const c=L<T?1:0,x=L/T;return [100*((1-model.q)*x+model.q*(1-c)),100*c*(model.beta+(1-model.beta)*(1-x))]};
   function terminal(log){
    if(log.length<2||R(log)<0)throw Error("reservation");
@@ -58,7 +60,7 @@ export function evaluate(condition,nearMode="original",tie="wait",defense=false,
   const opt=team=>mode==="equilibrium"||mode===(team===0?"A_opt":"B_opt");
   function start(log){
    const key=log.join(",");if(startMemo.has(key))return startMemo.get(key);let out;
-   if(R(log)<T+h||(stop==="fixed2"&&log.length===2))out=terminal(log);
+   if(!canStart(B,log))out=terminal(log);
    else out=combine([[cfg.initialNear,node(log,1,1)],[1-cfg.initialNear,node(log,1,0)]]);
    startMemo.set(key,out);return out;
   }
@@ -98,7 +100,8 @@ export function evaluate(condition,nearMode="original",tie="wait",defense=false,
    memo.set(key,out);return out;
   }
   const out=start([]);if(out.s[0]<2-eps||out.s[1]>out.s[0]+eps||out.s[3]<-eps||out.s[2]<-eps||out.s[2]>1+eps)throw Error("root invariants");
-  if(stop==="D016"&&out.s[3]>=T+h+eps)throw Error("extra required");
+  if((stop==="D016"||stop==="fixedSlots")&&out.s[3]>=T+h+eps)throw Error("extra required");
+  if(stop==="paired"&&out.s[3]>=2*(T+h)+eps)throw Error("pair required");
   if(stop==="fixed2"&&(Math.abs(out.s[0]-2)>eps||out.s[2]!==0))throw Error("fixed horizon");
   const stats=Object.fromEntries(names.map((k,i)=>[k,out.s[i]]));
   const metrics=forward(policy,log=>terminal(log).v,R,B,kernel,stop,stats,out.v);
@@ -114,7 +117,7 @@ export function evaluate(condition,nearMode="original",tie="wait",defense=false,
  const check=(p,label)=>{if(!Number.isFinite(p)||p< -tol||p>1+tol)throw Error(label+": "+p)};
  function forward(policy,terminalValue,R,B,kernel,stop,stats,utility){
   const flows=new Map(),rounds=[],counts=zeros(),match=zeros(),gapSums=[0,0,0],maxGap=[0,0,0],selected=[0,0,0];
-  let terminalMass=0,terminalUtility=0,decisions=0,captures=0,unused=0;
+  let terminalMass=0,terminalUtility=0,decisions=0,captures=0,unused=0,active=0,idle=0,oddTerminalMass=0;
   const witnesses=[null,null,null];
   const key=(log,t,z)=>log.join(",")+"|"+t+"|"+z;
   const round=i=>rounds[i]??(rounds[i]={reach:0,hit:zeros()});
@@ -127,8 +130,9 @@ export function evaluate(condition,nearMode="original",tie="wait",defense=false,
   }
   function start(log,m,u){
    if(m===0)return;
-   if(R(log)<T+h||(stop==="fixed2"&&log.length===2)){
-    terminalMass+=m;terminalUtility+=m*terminalValue(log);unused+=m*R(log);return;
+   if(!canStart(B,log)){
+    terminalMass+=m;terminalUtility+=m*terminalValue(log);unused+=m*R(log);
+    const played=log.reduce((s,L)=>s+L,0);active+=m*played;idle+=m*(stop==='fixedSlots'?log.length*T-played:0);oddTerminalMass+=m*(log.length%2);if(stop==='paired'&&log.length%2!==0)throw Error('unpaired termination');return;
    }
    round(log.length).reach+=m;
    for(const [z,p] of [[1,cfg.initialNear],[0,1-cfg.initialNear]])add(log,1,z,p*m,u.map(x=>p*x),zeros().map(()=>p*m));
@@ -168,6 +172,7 @@ export function evaluate(condition,nearMode="original",tie="wait",defense=false,
   ["wait","withdraw","yield"].forEach((k,i)=>close(selected[i],stats[k],"selected "+k));
   ["strictWait","strictWithdraw","strictYield","mixedYieldRequired"].forEach((k,i)=>close(counts[i===3?4:i],stats[k],"event count "+k));
   close(rounds.reduce((s,x)=>s+x.reach,0),stats.innings,"round reach");
+  close(active+idle+h*stats.innings+unused+b,B,"clock accounting");
   const affected=zeros();
   const byRound=rounds.map((x,i)=>{
    check(x.reach,"round reach");if(i>0&&x.reach>rounds[i-1].reach+tol)throw Error("round reach order");
@@ -178,7 +183,7 @@ export function evaluate(condition,nearMode="original",tie="wait",defense=false,
   for(let i=0;i<3;i++){if(gapSums[i]<0||gapSums[i]>counts[i]+tol||maxGap[i]>1+tol)throw Error("gap bounds")}
   for(let i=0;i<3;i++)if(match[3]+tol<match[i]||counts[3]+tol<counts[i])throw Error("union lower bound");
   if(match[3]>match.slice(0,3).reduce((a,b)=>a+b,0)+tol||counts[3]>counts.slice(0,3).reduce((a,b)=>a+b,0)+tol)throw Error("union upper bound");
-  return {count:counts,matchProbability:match,affectedInnings:affected,gapSum:gapSums,conditionalMeanGap:gapSums.map((g,i)=>counts[i]>0?g/counts[i]:null),maxReachedGap:maxGap,byRound,...(trace?{witnesses}:{})};
+  return {count:counts,matchProbability:match,affectedInnings:affected,gapSum:gapSums,conditionalMeanGap:gapSums.map((g,i)=>counts[i]>0?g/counts[i]:null),maxReachedGap:maxGap,byRound,...(trace?{witnesses}:{}),...(stop!=="D016"?{clock:{active,idle,oddTerminalMass}}:{})};
  }
  let matrixChecks=0;
  // Value of an m-by-n zero-sum game, 1<=m<=3 and 1<=n<=2.
@@ -202,7 +207,7 @@ export function evaluate(condition,nearMode="original",tie="wait",defense=false,
  close(matrixValue([[.3]]),.3,"single cell fixture");
  function restrictedValue(B,model,method,kernel,stop,maskA,maskB,first){
   const memo=new Map(),starts=new Map(),finishes=new Map(),masks=[maskA,maskB];
-  const R=log=>B-b-log.reduce((s,L)=>s+L+h,0);
+  const R=log=>remaining(B,log);
   function terminal(log){
    if(log.length<2||R(log)<0)throw Error("reservation");
    const rs=[0,0],hs=[0,0],rn=[0,0],hn=[0,0];let d=0;
@@ -212,7 +217,7 @@ export function evaluate(condition,nearMode="original",tie="wait",defense=false,
   }
   function start(log){
    const key=log.join(",");if(starts.has(key))return starts.get(key);
-   const v=R(log)<T+h||(stop==="fixed2"&&log.length===2)?terminal(log):initialNear*node(log,1,1)+(1-initialNear)*node(log,1,0);
+   const v=!canStart(B,log)?terminal(log):initialNear*node(log,1,1)+(1-initialNear)*node(log,1,0);
    starts.set(key,v);return v;
   }
   function finish(log,L){
@@ -259,7 +264,7 @@ export function evaluate(condition,nearMode="original",tie="wait",defense=false,
    results.push({id,mask,lossA:V-va,lossB:vb-V,bothDelta:both-V,bothValue:both});
   }
  }
- return {...condition,nearMode,tie,utilityA:V,swappedUtilityA:swap.utilityA,stats:eq.stats,metrics:eq.metrics,defense:results,matrixChecks};
+ return {...condition,nearMode,tie,...(stop!=="D016"?{stop}:{}),utilityA:V,swappedUtilityA:swap.utilityA,stats:eq.stats,metrics:eq.metrics,defense:results,matrixChecks};
 }
 export function runGrid(nearMode="original",tie="wait",defense=false){
  return grid().map(c=>evaluate(c,nearMode,tie,defense));
