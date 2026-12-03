@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {deterministic,limits} from "./solve.mjs";
+const row=JSON.parse(readFileSync(process.argv[2],"utf8"));
+const file=row.B!==19?"results":row.model==="M2"?"B19-M2":"B19-M0-M1";
+const saved=JSON.parse(readFileSync(new URL(file+".json",import.meta.url),"utf8")).rows;
+const expected=saved.find(x=>x.B===row.B&&x.model===row.model&&x.share===row.share);
+assert.ok(expected,"missing reference");
+assert.equal(row.status,"complete","execution did not complete");
+assert.deepEqual(deterministic(row),expected);
+assert.ok(Number.isFinite(row.elapsedMs)&&row.elapsedMs>=0);
+assert.ok(Number.isFinite(row.maxRssMiB)&&row.maxRssMiB<limits.rssMiB);
+console.log(JSON.stringify({B:row.B,model:row.model,share:row.share,states:row.states,terminalStates:row.terminalStates,edges:row.edges,elapsedMs:row.elapsedMs,maxRssMiB:row.maxRssMiB}));
