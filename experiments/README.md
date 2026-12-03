@@ -43,3 +43,19 @@ Actionsの手動実行（workflow_dispatch、main反映後に利用可能）で�
 - [順位逆転構造・確保基礎点感度](scoring-d018-rank-structure/README.md)（#16、固定ログ研究、未採用）
 
 - [S4/H3 β=.1の追加内生均衡感度](scoring-d018-beta-point-one/README.md)（#16、70条件・うち新規62、未採用）
+
+## 3チーム制の独立競争・停止・得点・戦略（#17、未採用）
+
+[研究統合・3C比較基準・独立レビュー台帳](../research/2026-12-03-three-team-3b-synthesis.md) を参照。各実験の保存値は異なる仮定・条件に依存する。
+
+- [3A 固定方策参照](three-team-fixed-policy/README.md)（#79）
+- [3B-1 停止・集計](three-team-cycle-aggregation/README.md)（#83）
+- [3B-2 最終イニングの純粋均衡](three-team-stage-equilibria/README.md)（#85）
+- [3B-3a 共同逸脱・順位操作](three-team-stage-vulnerabilities/README.md)（#87）
+- [3B-3b-1 継続価値](three-team-continuation/README.md)（#89）
+- [3B-3b-2a 混合均衡](three-team-mixed-equilibria/README.md)（#91）
+- [3B-3b-2b 要因比較](three-team-incentive-isolation/README.md)（#94）
+- [3B-3b-2c-1 感度](three-team-incentive-sensitivity/README.md)（#96）
+- [3B-3b-2c-2 短縮巡](three-team-short-cycle/README.md)（#98）
+
+3A/3B-1/3B-2はScoring experimentsの対応回帰、3B-3a以降は専用CIで再現を確認した実験。独立レビューの具体的検証範囲と保留事項は台帳を参照。研究のマージは正式採用ではない。
