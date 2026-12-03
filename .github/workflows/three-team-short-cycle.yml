@@ -1,0 +1,29 @@
+name: Three-team short cycle
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [B13, B16, B19, references]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check experiments/three-team-short-cycle/solve.mjs
+      - run: node --check experiments/three-team-short-cycle/run.mjs
+      - if: matrix.group != 'references'
+        run: node --test --test-name-pattern="reproduce ${{ matrix.group }}" tests/three-team-short-cycle.test.mjs
+      - if: matrix.group == 'references'
+        run: node --test --test-name-pattern="reservation boundaries|matched references" tests/three-team-short-cycle.test.mjs
