@@ -82,4 +82,4 @@ B=18/21/22/24/26、T=5、h=1、b=2、ペア開始に12以上必要。各Bの全�
 S1/H2を説明容易な既定候補、S4/H3を確保・完走の重みを明示した有力代替とする。S4/H3を選ぶ場合はβ=.1を保守的な協議起点、.2を確保重視の対照とする。これらは価値選択であり、固定ログ頻度を最適化した推定値ではない。#82/#86の内生均衡検証はβ=.1/.3のB18限定、.2の追加格子に限る。β=.1の追加感度・時計境界、資源(#21)、例外終局・統合(#53)は未検証。採用はオーナー合意まで保留。
 
 ## 5. 再現
-`node experiments/scoring-d018-rank-structure/run.mjs` でJSON、`node experiments/scoring-d018-rank-structure/verify.mjs` で完全一致。独立のイニング別整数計算と閉形式・先攻交換・既存pairedScore（β=0,.1,.2,.3）を全ログで照合。V8初回計算済み、Node22 CIと独立レビューは作成時点では未確認。既存ソルバーと保存結果、正式仕様は変更しない。#16 Open維持。
+`node experiments/scoring-d018-rank-structure/run.mjs` でJSON、`node experiments/scoring-d018-rank-structure/verify.mjs` で完全一致。独立のイニング別整数計算と閉形式・先攻交換・既存pairedScore（β=0,.1,.2,.3）を全ログで照合。V8初回計算済み。#88（aa9d8eb）のNode22専用CI（run 47041778615）成功、独立レビューのNode18.20.4再計算で保存JSON Git blob SHA1一致。レビュー本文の補足：D,C同符号は固定βの逆転の必要条件であり閾値超過も必要、B18には4イニング終局も含まれる。既存ソルバーと保存結果、正式仕様は変更しない。#16 Open維持。
