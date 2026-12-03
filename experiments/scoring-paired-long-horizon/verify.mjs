@@ -14,7 +14,7 @@ assert.equal(longGrid(B).length,count);assert.equal(rows.length,count);assert.eq
 let numeric=0,exact=0,classified=0;
 const tol=1e-10,eps=1e-9,sign=x=>x>eps?1:x< -eps?-1:0;
 function check(a,b,path){
- if(typeof b==="number"){assert.ok(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=tol,path+" "+a+" vs "+b);numeric++;if(/(?:strict|gap|defense|oddTerminalMass)$/.test(path)){assert.equal(sign(a),sign(b),path+" classification");classified++;}return;}
+ if(typeof b==="number"){assert.ok(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=tol,path+" "+a+" vs "+b);numeric++;if(/(?:strict|gap|defense|oddTerminalMass)$/i.test(path)){assert.equal(sign(a),sign(b),path+" classification");classified++;}return;}
  if(b===null||typeof b!=="object"){assert.equal(a,b,path);exact++;return;}
  assert.ok(a!==null&&typeof a==="object"&&Array.isArray(a)===Array.isArray(b),path);assert.deepEqual(Object.keys(a).sort(),Object.keys(b).sort(),path+" keys");
  for(const k of Object.keys(b))check(a[k],b[k],Array.isArray(b)?path+"["+k+"]":path+"."+k);
