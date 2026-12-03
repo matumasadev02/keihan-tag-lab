@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {configs,evaluateShort,nextCap,shortKernel} from "../experiments/three-team-short-cycle/solve.mjs";
+import {configs,evaluateShort,nextCap,shortKernel,strictHunterAction} from "../experiments/three-team-short-cycle/solve.mjs";
 const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),"utf8")).rows;
 const near=(a,b)=>assert.ok(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=1e-10,`${a} vs ${b}`);
 const compare=(a,b)=>{if(typeof a==="number")near(a,b);else if(a&&typeof a==="object"){assert.deepEqual(Object.keys(a),Object.keys(b));for(const k of Object.keys(a))compare(a[k],b[k]);}else assert.equal(a,b);};
@@ -14,6 +14,17 @@ function independent(runner,action,mode){
  return counts;
 }
 test("reservation boundaries and all 96 one-tick kernels",()=>{
+ // Positive strict wait in a two-action short inning would be lost by reading index 2.
+ assert.equal(strictHunterAction(1,0,[.75,.25]),true);
+ assert.equal(strictHunterAction(1,0,[.25,.75]),false);
+ assert.equal(strictHunterAction(1,0,[.5,.5]),false);
+ assert.equal(strictHunterAction(1,1,[.25,.75]),false); // immediate, not delay
+ assert.equal(strictHunterAction(2,0,[.75,.1,.25]),true);
+ assert.equal(strictHunterAction(2,1,[.1,.75,.25]),true);
+ assert.equal(strictHunterAction(2,1,[.1,.25,.75]),false);
+ assert.equal(strictHunterAction(2,0,[.5+5e-11,.2,.5]),false);
+ assert.throws(()=>strictHunterAction(1,0,[.75,.25,0]));
+ assert.throws(()=>strictHunterAction(1,0,[.75,NaN]));
  for(let t=0;t<=20;t++){assert.equal(nextCap(t,"short-tail",3),t>=9?2:t>=6?1:0);assert.equal(nextCap(t,"cycle-captor",3),t>=9?2:0);assert.equal(nextCap(t,"fixed-three",3),0);assert.equal(nextCap(t,"short-tail",0),t>=9?2:0);}
  for(let i=0;i<3;i++)for(let m=0;m<8;m++)for(const mode of ["low","symmetric","asymmetric","high"]){const a=[0,1,2].map(j=>(m>>j)&1),x=shortKernel(i,a,mode,1);assert.equal(x.reduce((s,o)=>s+o.w,0),8192);assert.deepEqual(Object.fromEntries(x.map(o=>[JSON.stringify([o.L,o.c]),o.w])),independent(i,a,mode));}
 });
