@@ -1,0 +1,5558 @@
+{
+  "sourceCommit": "d5637baa65e4edfbef7a8807f63ff4e45ee7ed06",
+  "mode": "commonWait",
+  "tie": "wait",
+  "conditions": 96,
+  "groups": [
+    {
+      "method": "role50",
+      "n": 48,
+      "defenseComputed": true,
+      "strict": {
+        "value": 0.09494323477625843,
+        "condition": {
+          "p": 0.75,
+          "a": 0.25,
+          "B": 19,
+          "model": "S1_H2",
+          "kernel": "sticky"
+        }
+      },
+      "first": {
+        "value": 0.09120872516995371,
+        "condition": {
+          "p": 0.25,
+          "a": 0.25,
+          "B": 21,
+          "model": "S1_H2",
+          "kernel": "lossy"
+        }
+      },
+      "gap": {
+        "value": 0.773486328125,
+        "condition": {
+          "p": 0.75,
+          "a": 0.75,
+          "B": 21,
+          "model": "S1_H2",
+          "kernel": "sticky"
+        },
+        "witness": {
+          "action": "strictWait",
+          "log": [
+            2,
+            4
+          ],
+          "t": 4,
+          "z": 1,
+          "hunter": 1,
+          "Rnow": 6,
+          "Rcap": 5,
+          "mass": 0.0007548526829481122,
+          "gap": 0.773486328125,
+          "M": [
+            [
+              0.22651367187500004,
+              0.11601562500000007
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "row": [
+            0,
+            1,
+            0
+          ],
+          "col": [
+            1,
+            0
+          ],
+          "qH": [
+            0.22651367187500004,
+            1,
+            1
+          ],
+          "qR": [
+            1,
+            1
+          ]
+        },
+        "matchProbability": 0.001372662542536854,
+        "defense": [
+          {
+            "id": "noWait",
+            "mask": 1,
+            "lossA": 0,
+            "lossB": 0.00006225093267420156,
+            "bothDelta": 0.00006225093267420156,
+            "bothValue": 0.5290049988556356
+          },
+          {
+            "id": "noWithdraw",
+            "mask": 2,
+            "lossA": 0,
+            "lossB": 0,
+            "bothDelta": 0,
+            "bothValue": 0.5289427479229614
+          },
+          {
+            "id": "noDelay",
+            "mask": 3,
+            "lossA": 0,
+            "lossB": 0.00009859136581802375,
+            "bothDelta": 0.00009859136581802375,
+            "bothValue": 0.5290413392887794
+          },
+          {
+            "id": "noYield",
+            "mask": 4,
+            "lossA": 0,
+            "lossB": 0,
+            "bothDelta": 0,
+            "bothValue": 0.5289427479229614
+          },
+          {
+            "id": "standardOnly",
+            "mask": 7,
+            "lossA": 0,
+            "lossB": 0.00009859136581802375,
+            "bothDelta": 0.00008940681951630225,
+            "bothValue": 0.5290321547424777
+          }
+        ]
+      },
+      "defense": {
+        "value": 0.003156137925794944,
+        "condition": {
+          "p": 0.75,
+          "a": 0.25,
+          "B": 19,
+          "model": "S1_H2",
+          "kernel": "sticky"
+        }
+      }
+    },
+    {
+      "method": "extra10",
+      "n": 48,
+      "defenseComputed": true,
+      "strict": {
+        "value": 0.5381304821014404,
+        "condition": {
+          "p": 0.75,
+          "a": 0.75,
+          "B": 19,
+          "model": "S4_H3",
+          "kernel": "sticky"
+        }
+      },
+      "first": {
+        "value": 0.28437239486926325,
+        "condition": {
+          "p": 0.75,
+          "a": 0.75,
+          "B": 18,
+          "model": "S4_H3",
+          "kernel": "sticky"
+        }
+      },
+      "gap": {
+        "value": 0.6203613281249999,
+        "condition": {
+          "p": 0.75,
+          "a": 0.75,
+          "B": 19,
+          "model": "S4_H3",
+          "kernel": "sticky"
+        },
+        "witness": {
+          "action": "strictWait",
+          "log": [
+            3,
+            3
+          ],
+          "t": 2,
+          "z": 1,
+          "hunter": 1,
+          "Rnow": 6,
+          "Rcap": 3,
+          "mass": 0.0007254484248161313,
+          "gap": 0.6203613281249999,
+          "M": [
+            [
+              0.20463867187500007,
+              0.11601562500000007
+            ],
+            [
+              0.825,
+              0.8625
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "row": [
+            0,
+            1,
+            0
+          ],
+          "col": [
+            1,
+            0
+          ],
+          "qH": [
+            0.20463867187500007,
+            0.825,
+            0
+          ],
+          "qR": [
+            0.825,
+            0.8625
+          ]
+        },
+        "matchProbability": 0.5381304821014404,
+        "defense": [
+          {
+            "id": "noWait",
+            "mask": 1,
+            "lossA": 0.00592805292920684,
+            "lossB": 0.1728776505991806,
+            "bothDelta": 0.17063079529117564,
+            "bothValue": 0.45867848412251155
+          },
+          {
+            "id": "noWithdraw",
+            "mask": 2,
+            "lossA": 5.551115123125783e-17,
+            "lossB": -5.551115123125783e-17,
+            "bothDelta": -5.551115123125783e-17,
+            "bothValue": 0.28804768883133586
+          },
+          {
+            "id": "noDelay",
+            "mask": 3,
+            "lossA": 0.00592805292920684,
+            "lossB": 0.1728776505991806,
+            "bothDelta": 0.17063079529117564,
+            "bothValue": 0.45867848412251155
+          },
+          {
+            "id": "noYield",
+            "mask": 4,
+            "lossA": 5.551115123125783e-17,
+            "lossB": -5.551115123125783e-17,
+            "bothDelta": -5.551115123125783e-17,
+            "bothValue": 0.28804768883133586
+          },
+          {
+            "id": "standardOnly",
+            "mask": 7,
+            "lossA": 0.00592805292920684,
+            "lossB": 0.1728776505991806,
+            "bothDelta": 0.14748223181868042,
+            "bothValue": 0.43552992065001633
+          }
+        ]
+      },
+      "defense": {
+        "value": 0.1728776505991806,
+        "condition": {
+          "p": 0.75,
+          "a": 0.75,
+          "B": 19,
+          "model": "S4_H3",
+          "kernel": "sticky"
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "p": 0.25,
+      "a": 0.25,
+      "B": 18,
+      "model": "S1_H2",
+      "kernel": "lossy",
+      "method": "role50",
+      "utilityA": 0.506846845646167,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        }
+      ],
+      "innings": 2.825784594546568,
+      "extraProbability": 0.6719480384390168
+    },
+    {
+      "p": 0.25,
+      "a": 0.25,
+      "B": 18,
+      "model": "S1_H2",
+      "kernel": "lossy",
+      "method": "extra10",
+      "utilityA": 0.5075671427251163,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        }
+      ],
+      "innings": 2.825784594546568,
+      "extraProbability": 0.6719480384390168
+    },
+    {
+      "p": 0.25,
+      "a": 0.25,
+      "B": 18,
+      "model": "S1_H2",
+      "kernel": "sticky",
+      "method": "role50",
+      "utilityA": 0.5054824583836578,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 1.1102230246251565e-16,
+          "lossB": -1.1102230246251565e-16,
+          "bothDelta": -1.1102230246251565e-16
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 1.1102230246251565e-16,
+          "lossB": -1.1102230246251565e-16,
+          "bothDelta": -1.1102230246251565e-16
+        },
+        {
+          "id": "noDelay",
+          "lossA": 1.1102230246251565e-16,
+          "lossB": -1.1102230246251565e-16,
+          "bothDelta": -1.1102230246251565e-16
+        },
+        {
+          "id": "noYield",
+          "lossA": 1.1102230246251565e-16,
+          "lossB": -1.1102230246251565e-16,
+          "bothDelta": -1.1102230246251565e-16
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 1.1102230246251565e-16,
+          "lossB": -1.1102230246251565e-16,
+          "bothDelta": -1.1102230246251565e-16
+        }
+      ],
+      "innings": 3.0017132214136266,
+      "extraProbability": 0.7843776802129891
+    },
+    {
+      "p": 0.25,
+      "a": 0.25,
+      "B": 18,
+      "model": "S1_H2",
+      "kernel": "sticky",
+      "method": "extra10",
+      "utilityA": 0.5102194207921141,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        }
+      ],
+      "innings": 3.0017132214136266,
+      "extraProbability": 0.7843776802129891
+    },
+    {
+      "p": 0.25,
+      "a": 0.25,
+      "B": 18,
+      "model": "S4_H3",
+      "kernel": "lossy",
+      "method": "role50",
+      "utilityA": 0.5228298487006542,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        }
+      ],
+      "innings": 2.825784594546568,
+      "extraProbability": 0.6719480384390168
+    },
+    {
+      "p": 0.25,
+      "a": 0.25,
+      "B": 18,
+      "model": "S4_H3",
+      "kernel": "lossy",
+      "method": "extra10",
+      "utilityA": 0.5050121928880092,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        }
+      ],
+      "innings": 2.825784594546568,
+      "extraProbability": 0.6719480384390168
+    },
+    {
+      "p": 0.25,
+      "a": 0.25,
+      "B": 18,
+      "model": "S4_H3",
+      "kernel": "sticky",
+      "method": "role50",
+      "utilityA": 0.5244924256089641,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        }
+      ],
+      "innings": 3.0017132214136266,
+      "extraProbability": 0.7843776802129891
+    },
+    {
+      "p": 0.25,
+      "a": 0.25,
+      "B": 18,
+      "model": "S4_H3",
+      "kernel": "sticky",
+      "method": "extra10",
+      "utilityA": 0.5035501467295574,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        }
+      ],
+      "innings": 3.0017132214136266,
+      "extraProbability": 0.7843776802129891
+    },
+    {
+      "p": 0.25,
+      "a": 0.25,
+      "B": 19,
+      "model": "S1_H2",
+      "kernel": "lossy",
+      "method": "role50",
+      "utilityA": 0.4788544436934276,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        }
+      ],
+      "innings": 3.012909036936097,
+      "extraProbability": 0.7590931290989253
+    },
+    {
+      "p": 0.25,
+      "a": 0.25,
+      "B": 19,
+      "model": "S1_H2",
+      "kernel": "lossy",
+      "method": "extra10",
+      "utilityA": 0.5075648154083592,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        }
+      ],
+      "innings": 3.012909036936097,
+      "extraProbability": 0.7590931290989253
+    },
+    {
+      "p": 0.25,
+      "a": 0.25,
+      "B": 19,
+      "model": "S1_H2",
+      "kernel": "sticky",
+      "method": "role50",
+      "utilityA": 0.4781742213988227,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        }
+      ],
+      "innings": 3.22588712085025,
+      "extraProbability": 0.8698609347491113
+    },
+    {
+      "p": 0.25,
+      "a": 0.25,
+      "B": 19,
+      "model": "S1_H2",
+      "kernel": "sticky",
+      "method": "extra10",
+      "utilityA": 0.5104678527796874,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "noDelay",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "noYield",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "standardOnly",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        }
+      ],
+      "innings": 3.22588712085025,
+      "extraProbability": 0.8698609347491113
+    },
+    {
+      "p": 0.25,
+      "a": 0.25,
+      "B": 19,
+      "model": "S4_H3",
+      "kernel": "lossy",
+      "method": "role50",
+      "utilityA": 0.5027703655695595,
+      "strict": [
+        0.01664522266387939,
+        0.01664522266387939,
+        0,
+        0.01664522266387939,
+        0
+      ],
+      "gap": [
+        0.034510967373847956,
+        0.034510967373847956,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0.0006223129643072589,
+          "bothDelta": 0.0006223129643072589
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0.0006223129643072589,
+          "bothDelta": 0.0002872213681418545
+        }
+      ],
+      "innings": 3.0101314873173144,
+      "extraProbability": 0.7590931290989253
+    },
+    {
+      "p": 0.25,
+      "a": 0.25,
+      "B": 19,
+      "model": "S4_H3",
+      "kernel": "lossy",
+      "method": "extra10",
+      "utilityA": 0.5051102291467576,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "noDelay",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "noYield",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "standardOnly",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        }
+      ],
+      "innings": 3.012909036936097,
+      "extraProbability": 0.7590931290989253
+    },
+    {
+      "p": 0.25,
+      "a": 0.25,
+      "B": 19,
+      "model": "S4_H3",
+      "kernel": "sticky",
+      "method": "role50",
+      "utilityA": 0.5082113970453839,
+      "strict": [
+        0.02221511077880859,
+        0.02221511077880859,
+        0,
+        0.02221511077880859,
+        0
+      ],
+      "gap": [
+        0.025365088462829588,
+        0.025365088462829588,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0.0006104456042923534,
+          "bothDelta": 0.0006104456042923534
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0.0006104456042923534,
+          "bothDelta": 0.0002817441250579922
+        }
+      ],
+      "innings": 3.2228275533960167,
+      "extraProbability": 0.8698609347491113
+    },
+    {
+      "p": 0.25,
+      "a": 0.25,
+      "B": 19,
+      "model": "S4_H3",
+      "kernel": "sticky",
+      "method": "extra10",
+      "utilityA": 0.5034496067267769,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        }
+      ],
+      "innings": 3.22588712085025,
+      "extraProbability": 0.8698609347491113
+    },
+    {
+      "p": 0.25,
+      "a": 0.25,
+      "B": 21,
+      "model": "S1_H2",
+      "kernel": "lossy",
+      "method": "role50",
+      "utilityA": 0.4087912748300463,
+      "strict": [
+        0.011339557939767837,
+        0.011339557939767837,
+        0,
+        0.011339557939767837,
+        0
+      ],
+      "gap": [
+        0.09426269531249998,
+        0.09426269531249998,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "noDelay",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 0.0011756967262890328,
+          "bothDelta": 0.0011756967262890328
+        },
+        {
+          "id": "noYield",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "standardOnly",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 0.0011756967262890328,
+          "bothDelta": 0.0007179243492817511
+        }
+      ],
+      "innings": 3.503381258109908,
+      "extraProbability": 0.9999999999999998
+    },
+    {
+      "p": 0.25,
+      "a": 0.25,
+      "B": 21,
+      "model": "S1_H2",
+      "kernel": "lossy",
+      "method": "extra10",
+      "utilityA": 0.5498231547016074,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        }
+      ],
+      "innings": 3.5100969297934452,
+      "extraProbability": 0.9999999999999998
+    },
+    {
+      "p": 0.25,
+      "a": 0.25,
+      "B": 21,
+      "model": "S1_H2",
+      "kernel": "sticky",
+      "method": "role50",
+      "utilityA": 0.4296997980930801,
+      "strict": [
+        0.021567170047760008,
+        0.021567170047760008,
+        0,
+        0.021567170047760008,
+        0
+      ],
+      "gap": [
+        0.10444335937500004,
+        0.10444335937500004,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0.002204632635055215,
+          "bothDelta": 0.002204632635055215
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0.002204632635055215,
+          "bothDelta": 0.0016437740667443745
+        }
+      ],
+      "innings": 3.6944655390227763,
+      "extraProbability": 0.9999999999999998
+    },
+    {
+      "p": 0.25,
+      "a": 0.25,
+      "B": 21,
+      "model": "S1_H2",
+      "kernel": "sticky",
+      "method": "extra10",
+      "utilityA": 0.5246007759684681,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        }
+      ],
+      "innings": 3.710482830149923,
+      "extraProbability": 0.9999999999999998
+    },
+    {
+      "p": 0.25,
+      "a": 0.25,
+      "B": 21,
+      "model": "S4_H3",
+      "kernel": "lossy",
+      "method": "role50",
+      "utilityA": 0.42983120609876907,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        },
+        {
+          "id": "noDelay",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        },
+        {
+          "id": "noYield",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        }
+      ],
+      "innings": 3.5100969297934452,
+      "extraProbability": 0.9999999999999998
+    },
+    {
+      "p": 0.25,
+      "a": 0.25,
+      "B": 21,
+      "model": "S4_H3",
+      "kernel": "lossy",
+      "method": "extra10",
+      "utilityA": 0.523258671160344,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        }
+      ],
+      "innings": 3.5100969297934452,
+      "extraProbability": 0.9999999999999998
+    },
+    {
+      "p": 0.25,
+      "a": 0.25,
+      "B": 21,
+      "model": "S4_H3",
+      "kernel": "sticky",
+      "method": "role50",
+      "utilityA": 0.45999038967501016,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        }
+      ],
+      "innings": 3.710482830149923,
+      "extraProbability": 0.9999999999999998
+    },
+    {
+      "p": 0.25,
+      "a": 0.25,
+      "B": 21,
+      "model": "S4_H3",
+      "kernel": "sticky",
+      "method": "extra10",
+      "utilityA": 0.500759876315009,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        }
+      ],
+      "innings": 3.710482830149923,
+      "extraProbability": 0.9999999999999998
+    },
+    {
+      "p": 0.25,
+      "a": 0.75,
+      "B": 18,
+      "model": "S1_H2",
+      "kernel": "lossy",
+      "method": "role50",
+      "utilityA": 0.5054197565650198,
+      "strict": [
+        0.016137782323360446,
+        0,
+        0,
+        0.016137782323360446,
+        0
+      ],
+      "gap": [
+        0.1640625,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0.00020804389573991777,
+          "lossB": 0.0016630304173312904,
+          "bothDelta": 0.0014549865215913727
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.00020804389573991777,
+          "lossB": 0.0016630304173312904,
+          "bothDelta": 0.0014549865215913727
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.00020804389573991777,
+          "lossB": 0.0016630304173312904,
+          "bothDelta": 0.001151619274110005
+        }
+      ],
+      "innings": 4.802884960017392,
+      "extraProbability": 0.9982552133720761
+    },
+    {
+      "p": 0.25,
+      "a": 0.75,
+      "B": 18,
+      "model": "S1_H2",
+      "kernel": "lossy",
+      "method": "extra10",
+      "utilityA": 0.40443217617530125,
+      "strict": [
+        0.05709356237798929,
+        0,
+        0,
+        0.05709356237798929,
+        0
+      ],
+      "gap": [
+        0.02734375,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0.001784173824312174,
+          "bothDelta": 0.001784173824312174
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0.001784173824312174,
+          "bothDelta": 0.001784173824312174
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0.001784173824312174,
+          "bothDelta": 0.0015611520962731107
+        }
+      ],
+      "innings": 4.763631295781772,
+      "extraProbability": 0.9991817338958404
+    },
+    {
+      "p": 0.25,
+      "a": 0.75,
+      "B": 18,
+      "model": "S1_H2",
+      "kernel": "sticky",
+      "method": "role50",
+      "utilityA": 0.5017180189750022,
+      "strict": [
+        0.013291091918945307,
+        0,
+        0,
+        0.013291091918945307,
+        0
+      ],
+      "gap": [
+        0.22421875000000002,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0.000125793051160783,
+          "lossB": 0.002166076496348368,
+          "bothDelta": 0.002040283445187474
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.000125793051160783,
+          "lossB": 0.002166076496348368,
+          "bothDelta": 0.002040283445187474
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.000125793051160783,
+          "lossB": 0.002166076496348368,
+          "bothDelta": 0.00164907659266611
+        }
+      ],
+      "innings": 4.856879206735268,
+      "extraProbability": 0.9992388087395582
+    },
+    {
+      "p": 0.25,
+      "a": 0.75,
+      "B": 18,
+      "model": "S1_H2",
+      "kernel": "sticky",
+      "method": "extra10",
+      "utilityA": 0.3802630281955389,
+      "strict": [
+        0.2275770401954651,
+        0,
+        0,
+        0.2275770401954651,
+        0
+      ],
+      "gap": [
+        0.14765624999999993,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": -5.551115123125783e-17,
+          "lossB": 0.014268013652879663,
+          "bothDelta": 0.014268013652879663
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": -5.551115123125783e-17,
+          "lossB": 5.551115123125783e-17,
+          "bothDelta": 5.551115123125783e-17
+        },
+        {
+          "id": "noDelay",
+          "lossA": -5.551115123125783e-17,
+          "lossB": 0.014268013652879663,
+          "bothDelta": 0.014268013652879663
+        },
+        {
+          "id": "noYield",
+          "lossA": -5.551115123125783e-17,
+          "lossB": 5.551115123125783e-17,
+          "bothDelta": 5.551115123125783e-17
+        },
+        {
+          "id": "standardOnly",
+          "lossA": -5.551115123125783e-17,
+          "lossB": 0.014268013652879663,
+          "bothDelta": 0.013067900354974016
+        }
+      ],
+      "innings": 4.709815717745199,
+      "extraProbability": 0.999693931597844
+    },
+    {
+      "p": 0.25,
+      "a": 0.75,
+      "B": 18,
+      "model": "S4_H3",
+      "kernel": "lossy",
+      "method": "role50",
+      "utilityA": 0.5064779831528639,
+      "strict": [
+        0.010028376035392287,
+        0,
+        0,
+        0.010028376035392287,
+        0
+      ],
+      "gap": [
+        0.11672363281249987,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0.0009131548059139183,
+          "bothDelta": 0.0009131548059139183
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0.0009131548059139183,
+          "bothDelta": 0.0009131548059139183
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0.0009131548059139183,
+          "bothDelta": 0.0007399066316040592
+        }
+      ],
+      "innings": 4.8067411030730245,
+      "extraProbability": 0.9991817338958404
+    },
+    {
+      "p": 0.25,
+      "a": 0.75,
+      "B": 18,
+      "model": "S4_H3",
+      "kernel": "lossy",
+      "method": "extra10",
+      "utilityA": 0.3311535487003115,
+      "strict": [
+        0.2616967459261417,
+        0,
+        0,
+        0.2616967459261417,
+        0
+      ],
+      "gap": [
+        0.4175048828124999,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0.013634156485716808,
+          "lossB": 0.045887835652668685,
+          "bothDelta": 0.03225367916695182
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": -5.551115123125783e-17,
+          "lossB": 5.551115123125783e-17,
+          "bothDelta": 5.551115123125783e-17
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.013634156485716808,
+          "lossB": 0.045887835652668685,
+          "bothDelta": 0.03225367916695182
+        },
+        {
+          "id": "noYield",
+          "lossA": -5.551115123125783e-17,
+          "lossB": 5.551115123125783e-17,
+          "bothDelta": 5.551115123125783e-17
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.013634156485716808,
+          "lossB": 0.045887835652668685,
+          "bothDelta": 0.024972045185700287
+        }
+      ],
+      "innings": 4.6336716500382895,
+      "extraProbability": 0.9991817338958404
+    },
+    {
+      "p": 0.25,
+      "a": 0.75,
+      "B": 18,
+      "model": "S4_H3",
+      "kernel": "sticky",
+      "method": "role50",
+      "utilityA": 0.5022809587133737,
+      "strict": [
+        0.01265811681747436,
+        0,
+        0,
+        0.01265811681747436,
+        0
+      ],
+      "gap": [
+        0.20671875000000006,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0.0016944066170718752,
+          "bothDelta": 0.0016944066170718752
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0.0016944066170718752,
+          "bothDelta": 0.0016944066170718752
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0.0016944066170718752,
+          "bothDelta": 0.0014019899557576876
+        }
+      ],
+      "innings": 4.857334329593554,
+      "extraProbability": 0.999693931597844
+    },
+    {
+      "p": 0.25,
+      "a": 0.75,
+      "B": 18,
+      "model": "S4_H3",
+      "kernel": "sticky",
+      "method": "extra10",
+      "utilityA": 0.31198815313929246,
+      "strict": [
+        0.2581104493141174,
+        0,
+        0,
+        0.2581104493141174,
+        0
+      ],
+      "gap": [
+        0.5075,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0.014172168313991262,
+          "lossB": 0.05538952515200435,
+          "bothDelta": 0.04214288619729417
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.014172168313991262,
+          "lossB": 0.05538952515200435,
+          "bothDelta": 0.04214288619729417
+        },
+        {
+          "id": "noYield",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.014172168313991262,
+          "lossB": 0.05538952515200435,
+          "bothDelta": 0.031734301892132555
+        }
+      ],
+      "innings": 4.688823998976126,
+      "extraProbability": 0.999693931597844
+    },
+    {
+      "p": 0.25,
+      "a": 0.75,
+      "B": 19,
+      "model": "S1_H2",
+      "kernel": "lossy",
+      "method": "role50",
+      "utilityA": 0.48303511486285655,
+      "strict": [
+        0.007166113252639773,
+        0.0023229020432010304,
+        0,
+        0.007166113252639773,
+        0
+      ],
+      "gap": [
+        0.3736662292480468,
+        0.3736662292480468,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0.00048615058468659544,
+          "bothDelta": 0.00048615058468659544
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.00018794393214782712,
+          "lossB": 0.0009562888610442632,
+          "bothDelta": 0.0007683449288963251
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.00018794393214782712,
+          "lossB": 0.0009562888610442632,
+          "bothDelta": 0.0005890275130697176
+        }
+      ],
+      "innings": 5.199106905413736,
+      "extraProbability": 0.9995045102867857
+    },
+    {
+      "p": 0.25,
+      "a": 0.75,
+      "B": 19,
+      "model": "S1_H2",
+      "kernel": "lossy",
+      "method": "extra10",
+      "utilityA": 0.4708295090349407,
+      "strict": [
+        0.018940062344074256,
+        0,
+        0,
+        0.018940062344074256,
+        0
+      ],
+      "gap": [
+        0.02734375,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0.00022599789570088014,
+          "lossB": 0,
+          "bothDelta": -0.00022599789570088014
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.00022599789570088014,
+          "lossB": 0,
+          "bothDelta": -0.00022599789570088014
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.00022599789570088014,
+          "lossB": 0,
+          "bothDelta": -0.00021299311926115116
+        }
+      ],
+      "innings": 5.1911715373040535,
+      "extraProbability": 0.999827286677731
+    },
+    {
+      "p": 0.25,
+      "a": 0.75,
+      "B": 19,
+      "model": "S1_H2",
+      "kernel": "sticky",
+      "method": "role50",
+      "utilityA": 0.4777118102325113,
+      "strict": [
+        0.00507100453972816,
+        0.001299000859260558,
+        0,
+        0.00507100453972816,
+        0
+      ],
+      "gap": [
+        0.3871490478515625,
+        0.3871490478515625,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0.0005776130736022678,
+          "bothDelta": 0.0005776130736022678
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.00007262914645611573,
+          "lossB": 0.0008868320268695107,
+          "bothDelta": 0.0008142028804134505
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.00007262914645611573,
+          "lossB": 0.0008868320268695107,
+          "bothDelta": 0.0006492746459505483
+        }
+      ],
+      "innings": 5.264046098977327,
+      "extraProbability": 0.9998221477568153
+    },
+    {
+      "p": 0.25,
+      "a": 0.75,
+      "B": 19,
+      "model": "S1_H2",
+      "kernel": "sticky",
+      "method": "extra10",
+      "utilityA": 0.4648746565043757,
+      "strict": [
+        0.020580053329467766,
+        0,
+        0,
+        0.020580053329467766,
+        0
+      ],
+      "gap": [
+        0.08750000000000002,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0.0010058795521035724,
+          "lossB": 0,
+          "bothDelta": -0.0010058795521035724
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.0010058795521035724,
+          "lossB": 0,
+          "bothDelta": -0.0010058795521035724
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.0010058795521035724,
+          "lossB": 0,
+          "bothDelta": -0.0008730738703161545
+        }
+      ],
+      "innings": 5.253261827353759,
+      "extraProbability": 0.9999503639157865
+    },
+    {
+      "p": 0.25,
+      "a": 0.75,
+      "B": 19,
+      "model": "S4_H3",
+      "kernel": "lossy",
+      "method": "role50",
+      "utilityA": 0.4843243010361356,
+      "strict": [
+        0.022224108370468027,
+        0.017380897161029283,
+        0,
+        0.022224108370468027,
+        0
+      ],
+      "gap": [
+        0.1640625,
+        0.1640625,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 0.00048615058468665096,
+          "bothDelta": 0.00048615058468665096
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.0000825189673415716,
+          "lossB": 0.0006244101496068466,
+          "bothDelta": 0.0005418911822652195
+        },
+        {
+          "id": "noYield",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.0000825189673415716,
+          "lossB": 0.0006244101496068466,
+          "bothDelta": 0.0004264281982284124
+        }
+      ],
+      "innings": 5.190950791906081,
+      "extraProbability": 0.9995045102867857
+    },
+    {
+      "p": 0.25,
+      "a": 0.75,
+      "B": 19,
+      "model": "S4_H3",
+      "kernel": "lossy",
+      "method": "extra10",
+      "utilityA": 0.37955713781535616,
+      "strict": [
+        0.2295596076237038,
+        0,
+        0,
+        0.2295596076237038,
+        0
+      ],
+      "gap": [
+        0.41750488281249987,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0.003997774982899216,
+          "lossB": 0.05403021624506077,
+          "bothDelta": 0.05010217381918214
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.003997774982899216,
+          "lossB": 0.05403021624506077,
+          "bothDelta": 0.05010217381918214
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.003997774982899216,
+          "lossB": 0.05403021624506077,
+          "bothDelta": 0.03839694171747299
+        }
+      ],
+      "innings": 5.026008583535413,
+      "extraProbability": 0.999827286677731
+    },
+    {
+      "p": 0.25,
+      "a": 0.75,
+      "B": 19,
+      "model": "S4_H3",
+      "kernel": "sticky",
+      "method": "role50",
+      "utilityA": 0.47841488789702524,
+      "strict": [
+        0.016461567044258107,
+        0.012689563363790506,
+        0,
+        0.016461567044258107,
+        0
+      ],
+      "gap": [
+        0.18491210937500013,
+        0.1640625,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0.0005776130736023233,
+          "bothDelta": 0.0005776130736023233
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.000030778118676966226,
+          "lossB": 0.0006325337891577298,
+          "bothDelta": 0.0006017556704807636
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.000030778118676966226,
+          "lossB": 0.0006325337891577298,
+          "bothDelta": 0.0004820997977023622
+        }
+      ],
+      "innings": 5.258330788436532,
+      "extraProbability": 0.9998221477568153
+    },
+    {
+      "p": 0.25,
+      "a": 0.75,
+      "B": 19,
+      "model": "S4_H3",
+      "kernel": "sticky",
+      "method": "extra10",
+      "utilityA": 0.3458217476913097,
+      "strict": [
+        0.3415012216567993,
+        0,
+        0,
+        0.3415012216567993,
+        0
+      ],
+      "gap": [
+        0.5458496093749999,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0.006574633655254736,
+          "lossB": 0.08561863177360901,
+          "bothDelta": 0.08003990118770454
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.006574633655254736,
+          "lossB": 0.08561863177360901,
+          "bothDelta": 0.08003990118770454
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.006574633655254736,
+          "lossB": 0.08561863177360901,
+          "bothDelta": 0.06514776383182108
+        }
+      ],
+      "innings": 4.975397161657362,
+      "extraProbability": 0.9999503639157865
+    },
+    {
+      "p": 0.25,
+      "a": 0.75,
+      "B": 21,
+      "model": "S1_H2",
+      "kernel": "lossy",
+      "method": "role50",
+      "utilityA": 0.5130432080425972,
+      "strict": [
+        0.00648475573365344,
+        0.005558756631321743,
+        0,
+        0.00648475573365344,
+        0
+      ],
+      "gap": [
+        0.6909423828124999,
+        0.6909423828124999,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 1.1102230246251565e-16,
+          "lossB": 0.00042192113268124665,
+          "bothDelta": 0.00042192113268124665
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 1.1102230246251565e-16,
+          "lossB": -1.1102230246251565e-16,
+          "bothDelta": -1.1102230246251565e-16
+        },
+        {
+          "id": "noDelay",
+          "lossA": 1.1102230246251565e-16,
+          "lossB": 0.0007743016528410918,
+          "bothDelta": 0.0007743016528410918
+        },
+        {
+          "id": "noYield",
+          "lossA": 1.1102230246251565e-16,
+          "lossB": -1.1102230246251565e-16,
+          "bothDelta": -1.1102230246251565e-16
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 1.1102230246251565e-16,
+          "lossB": 0.0007743016528410918,
+          "bothDelta": 0.0006521573344046017
+        }
+      ],
+      "innings": 6.005955851630086,
+      "extraProbability": 1.0000000000000002
+    },
+    {
+      "p": 0.25,
+      "a": 0.75,
+      "B": 21,
+      "model": "S1_H2",
+      "kernel": "lossy",
+      "method": "extra10",
+      "utilityA": 0.4130793420269885,
+      "strict": [
+        0.09447249927238327,
+        0,
+        0,
+        0.09447249927238327,
+        0
+      ],
+      "gap": [
+        0.02734375,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0.0012844741124791725,
+          "lossB": 0,
+          "bothDelta": -0.0012844741124791725
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.0012844741124791725,
+          "lossB": 0,
+          "bothDelta": -0.0012844741124791725
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.0012844741124791725,
+          "lossB": 0,
+          "bothDelta": -0.0011934061604935708
+        }
+      ],
+      "innings": 5.951050707021583,
+      "extraProbability": 1.0000000000000002
+    },
+    {
+      "p": 0.25,
+      "a": 0.75,
+      "B": 21,
+      "model": "S1_H2",
+      "kernel": "sticky",
+      "method": "role50",
+      "utilityA": 0.5121929804359328,
+      "strict": [
+        0.004878889767453071,
+        0.004419475374743339,
+        0,
+        0.004878889767453071,
+        0
+      ],
+      "gap": [
+        0.698974609375,
+        0.698974609375,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0.0002745696140070697,
+          "bothDelta": 0.0002745696140070697
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0.0004949787123461613,
+          "bothDelta": 0.0004949787123461613
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0.0004949787123461613,
+          "bothDelta": 0.00043515768485402617
+        }
+      ],
+      "innings": 6.0832245351180125,
+      "extraProbability": 1.0000000000000002
+    },
+    {
+      "p": 0.25,
+      "a": 0.75,
+      "B": 21,
+      "model": "S1_H2",
+      "kernel": "sticky",
+      "method": "extra10",
+      "utilityA": 0.40939283136480464,
+      "strict": [
+        0.10218735541217029,
+        0,
+        0,
+        0.10218735541217029,
+        0
+      ],
+      "gap": [
+        0.08750000000000002,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0.004664674278371472,
+          "lossB": 0,
+          "bothDelta": -0.004664674278371472
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.004664674278371472,
+          "lossB": 0,
+          "bothDelta": -0.004664674278371472
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.004664674278371472,
+          "lossB": 0,
+          "bothDelta": -0.004044264313045276
+        }
+      ],
+      "innings": 6.0208279887306935,
+      "extraProbability": 1.0000000000000002
+    },
+    {
+      "p": 0.25,
+      "a": 0.75,
+      "B": 21,
+      "model": "S4_H3",
+      "kernel": "lossy",
+      "method": "role50",
+      "utilityA": 0.5142221088979694,
+      "strict": [
+        0.000845028697459588,
+        0,
+        0,
+        0.000845028697459588,
+        0
+      ],
+      "gap": [
+        0.5068847656249997,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0.00021019111876141583,
+          "bothDelta": 0.00021019111876141583
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0.00021019111876141583,
+          "bothDelta": 0.00021019111876141583
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0.00021019111876141583,
+          "bothDelta": 0.0001694588546329312
+        }
+      ],
+      "innings": 6.015209893267749,
+      "extraProbability": 1.0000000000000002
+    },
+    {
+      "p": 0.25,
+      "a": 0.75,
+      "B": 21,
+      "model": "S4_H3",
+      "kernel": "lossy",
+      "method": "extra10",
+      "utilityA": 0.3836847753866684,
+      "strict": [
+        0.14208848184348893,
+        0,
+        0,
+        0.14208848184348893,
+        0
+      ],
+      "gap": [
+        0.41750488281249987,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0.018611349696673385,
+          "lossB": 0.01264583650876161,
+          "bothDelta": -0.0059593555572979295
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.018611349696673385,
+          "lossB": 0.01264583650876161,
+          "bothDelta": -0.0059593555572979295
+        },
+        {
+          "id": "noYield",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.018611349696673385,
+          "lossB": 0.01264583650876161,
+          "bothDelta": -0.00481758875063909
+        }
+      ],
+      "innings": 5.914231390759246,
+      "extraProbability": 1.0000000000000002
+    },
+    {
+      "p": 0.25,
+      "a": 0.75,
+      "B": 21,
+      "model": "S4_H3",
+      "kernel": "sticky",
+      "method": "role50",
+      "utilityA": 0.5127784880954812,
+      "strict": [
+        0.0006985853478312487,
+        0,
+        0,
+        0.0006985853478312487,
+        0
+      ],
+      "gap": [
+        0.6049121093750001,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 0.00018465406564005526,
+          "bothDelta": 0.00018465406564005526
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "noDelay",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 0.00018465406564005526,
+          "bothDelta": 0.00018465406564005526
+        },
+        {
+          "id": "noYield",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "standardOnly",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 0.00018465406564005526,
+          "bothDelta": 0.00016123492125164063
+        }
+      ],
+      "innings": 6.090492025018838,
+      "extraProbability": 1.0000000000000002
+    },
+    {
+      "p": 0.25,
+      "a": 0.75,
+      "B": 21,
+      "model": "S4_H3",
+      "kernel": "sticky",
+      "method": "extra10",
+      "utilityA": 0.37178313862241763,
+      "strict": [
+        0.1904976562835276,
+        0,
+        0,
+        0.1904976562835276,
+        0
+      ],
+      "gap": [
+        0.5458496093749999,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0.025568964270931194,
+          "lossB": 0.022432607044293063,
+          "bothDelta": -0.0030159680227284102
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": -5.551115123125783e-17,
+          "lossB": 5.551115123125783e-17,
+          "bothDelta": 5.551115123125783e-17
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.025568964270931194,
+          "lossB": 0.022432607044293063,
+          "bothDelta": -0.0030159680227284102
+        },
+        {
+          "id": "noYield",
+          "lossA": -5.551115123125783e-17,
+          "lossB": 5.551115123125783e-17,
+          "bothDelta": 5.551115123125783e-17
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.025568964270931194,
+          "lossB": 0.022432607044293063,
+          "bothDelta": -0.0012207915510641376
+        }
+      ],
+      "innings": 5.943080452628533,
+      "extraProbability": 1.0000000000000002
+    },
+    {
+      "p": 0.75,
+      "a": 0.25,
+      "B": 18,
+      "model": "S1_H2",
+      "kernel": "lossy",
+      "method": "role50",
+      "utilityA": 0.5009343045535446,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        }
+      ],
+      "innings": 3.118082756041429,
+      "extraProbability": 0.7764097374361664
+    },
+    {
+      "p": 0.75,
+      "a": 0.25,
+      "B": 18,
+      "model": "S1_H2",
+      "kernel": "lossy",
+      "method": "extra10",
+      "utilityA": 0.5059247769051304,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "noDelay",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "noYield",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "standardOnly",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        }
+      ],
+      "innings": 3.118082756041429,
+      "extraProbability": 0.7764097374361664
+    },
+    {
+      "p": 0.75,
+      "a": 0.25,
+      "B": 18,
+      "model": "S1_H2",
+      "kernel": "sticky",
+      "method": "role50",
+      "utilityA": 0.5011212891924589,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        }
+      ],
+      "innings": 3.3460582467264084,
+      "extraProbability": 0.8801722922748474
+    },
+    {
+      "p": 0.75,
+      "a": 0.25,
+      "B": 18,
+      "model": "S1_H2",
+      "kernel": "sticky",
+      "method": "extra10",
+      "utilityA": 0.504773967039672,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        }
+      ],
+      "innings": 3.3460582467264084,
+      "extraProbability": 0.8801722922748474
+    },
+    {
+      "p": 0.75,
+      "a": 0.25,
+      "B": 18,
+      "model": "S4_H3",
+      "kernel": "lossy",
+      "method": "role50",
+      "utilityA": 0.5153973104701552,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "noDelay",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "noYield",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "standardOnly",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        }
+      ],
+      "innings": 3.118082756041429,
+      "extraProbability": 0.7764097374361664
+    },
+    {
+      "p": 0.75,
+      "a": 0.25,
+      "B": 18,
+      "model": "S4_H3",
+      "kernel": "lossy",
+      "method": "extra10",
+      "utilityA": 0.5021110262348835,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        }
+      ],
+      "innings": 3.118082756041429,
+      "extraProbability": 0.7764097374361664
+    },
+    {
+      "p": 0.75,
+      "a": 0.25,
+      "B": 18,
+      "model": "S4_H3",
+      "kernel": "sticky",
+      "method": "role50",
+      "utilityA": 0.5163755210039572,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "noDelay",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "noYield",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "standardOnly",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        }
+      ],
+      "innings": 3.3460582467264084,
+      "extraProbability": 0.8801722922748474
+    },
+    {
+      "p": 0.75,
+      "a": 0.25,
+      "B": 18,
+      "model": "S4_H3",
+      "kernel": "sticky",
+      "method": "extra10",
+      "utilityA": 0.49600008553541564,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        }
+      ],
+      "innings": 3.3460582467264084,
+      "extraProbability": 0.8801722922748474
+    },
+    {
+      "p": 0.75,
+      "a": 0.25,
+      "B": 19,
+      "model": "S1_H2",
+      "kernel": "lossy",
+      "method": "role50",
+      "utilityA": 0.4746712719078719,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        },
+        {
+          "id": "noDelay",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        },
+        {
+          "id": "noYield",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        }
+      ],
+      "innings": 3.316828896224881,
+      "extraProbability": 0.8358888297806025
+    },
+    {
+      "p": 0.75,
+      "a": 0.25,
+      "B": 19,
+      "model": "S1_H2",
+      "kernel": "lossy",
+      "method": "extra10",
+      "utilityA": 0.5069253405044324,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "noDelay",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "noYield",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "standardOnly",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        }
+      ],
+      "innings": 3.316828896224881,
+      "extraProbability": 0.8358888297806025
+    },
+    {
+      "p": 0.75,
+      "a": 0.25,
+      "B": 19,
+      "model": "S1_H2",
+      "kernel": "sticky",
+      "method": "role50",
+      "utilityA": 0.4842915204903125,
+      "strict": [
+        0.09494323477625843,
+        0.09494323477625843,
+        0,
+        0.09494323477625843,
+        0
+      ],
+      "gap": [
+        0.028104858398437516,
+        0.028104858398437516,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.003156137925794944,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -0.003156137925794944
+        },
+        {
+          "id": "noYield",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.003156137925794944,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -0.0018649989027957892
+        }
+      ],
+      "innings": 3.5736074633517854,
+      "extraProbability": 0.9050567652237413
+    },
+    {
+      "p": 0.75,
+      "a": 0.25,
+      "B": 19,
+      "model": "S1_H2",
+      "kernel": "sticky",
+      "method": "extra10",
+      "utilityA": 0.5068267083544925,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        }
+      ],
+      "innings": 3.59849193630068,
+      "extraProbability": 0.9299412381726352
+    },
+    {
+      "p": 0.75,
+      "a": 0.25,
+      "B": 19,
+      "model": "S4_H3",
+      "kernel": "lossy",
+      "method": "role50",
+      "utilityA": 0.49526819928414734,
+      "strict": [
+        0.022941155433654783,
+        0.022941155433654783,
+        0,
+        0.022941155433654783,
+        0
+      ],
+      "gap": [
+        0.04747340261936184,
+        0.04747340261936184,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0.001361368385568995,
+          "bothDelta": 0.001361368385568995
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0.001361368385568995,
+          "bothDelta": 0.0009075789237126264
+        }
+      ],
+      "innings": 3.309654016257798,
+      "extraProbability": 0.8358888297806025
+    },
+    {
+      "p": 0.75,
+      "a": 0.25,
+      "B": 19,
+      "model": "S4_H3",
+      "kernel": "lossy",
+      "method": "extra10",
+      "utilityA": 0.5037105015712315,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        }
+      ],
+      "innings": 3.316828896224881,
+      "extraProbability": 0.8358888297806025
+    },
+    {
+      "p": 0.75,
+      "a": 0.25,
+      "B": 19,
+      "model": "S4_H3",
+      "kernel": "sticky",
+      "method": "role50",
+      "utilityA": 0.5057772524940817,
+      "strict": [
+        0.029379692077636712,
+        0.029379692077636712,
+        0,
+        0.029379692077636712,
+        0
+      ],
+      "gap": [
+        0.031017909049987802,
+        0.031017909049987802,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0.0011391207709759987,
+          "bothDelta": 0.0011391207709759987
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0.0011391207709759987,
+          "bothDelta": 0.0007594138473173695
+        }
+      ],
+      "innings": 3.59111114939934,
+      "extraProbability": 0.9299412381726352
+    },
+    {
+      "p": 0.75,
+      "a": 0.25,
+      "B": 19,
+      "model": "S4_H3",
+      "kernel": "sticky",
+      "method": "extra10",
+      "utilityA": 0.4973913949868869,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        }
+      ],
+      "innings": 3.59849193630068,
+      "extraProbability": 0.9299412381726352
+    },
+    {
+      "p": 0.75,
+      "a": 0.25,
+      "B": 21,
+      "model": "S1_H2",
+      "kernel": "lossy",
+      "method": "role50",
+      "utilityA": 0.4255739217731527,
+      "strict": [
+        0.008861021286249162,
+        0.008861021286249162,
+        0,
+        0.008861021286249162,
+        0
+      ],
+      "gap": [
+        0.13981933593749996,
+        0.13981933593749996,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0.0013198810783989767,
+          "bothDelta": 0.0013198810783989767
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0.0013198810783989767,
+          "bothDelta": 0.0008752559673264604
+        }
+      ],
+      "innings": 3.8206182044876305,
+      "extraProbability": 0.9999999999999999
+    },
+    {
+      "p": 0.75,
+      "a": 0.25,
+      "B": 21,
+      "model": "S1_H2",
+      "kernel": "lossy",
+      "method": "extra10",
+      "utilityA": 0.5162004379350394,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        }
+      ],
+      "innings": 3.8274233743247597,
+      "extraProbability": 0.9999999999999999
+    },
+    {
+      "p": 0.75,
+      "a": 0.25,
+      "B": 21,
+      "model": "S1_H2",
+      "kernel": "sticky",
+      "method": "role50",
+      "utilityA": 0.4570693665005343,
+      "strict": [
+        0.024566673766496586,
+        0.01843575677871704,
+        0,
+        0.024566673766496586,
+        0
+      ],
+      "gap": [
+        0.15395507812499998,
+        0.15395507812499998,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0.00010083393607529523,
+          "bothDelta": 0.00010083393607529523
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0.0025993068293506116,
+          "bothDelta": 0.0025993068293506116
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0.0025993068293506116,
+          "bothDelta": 0.002076445620304457
+        }
+      ],
+      "innings": 4.11015927954751,
+      "extraProbability": 0.9999999999999998
+    },
+    {
+      "p": 0.75,
+      "a": 0.25,
+      "B": 21,
+      "model": "S1_H2",
+      "kernel": "sticky",
+      "method": "extra10",
+      "utilityA": 0.5050465457967984,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "noDelay",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "noYield",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "standardOnly",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        }
+      ],
+      "innings": 4.129430838374334,
+      "extraProbability": 0.9999999999999998
+    },
+    {
+      "p": 0.75,
+      "a": 0.25,
+      "B": 21,
+      "model": "S4_H3",
+      "kernel": "lossy",
+      "method": "role50",
+      "utilityA": 0.4426842715022289,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        }
+      ],
+      "innings": 3.8274233743247597,
+      "extraProbability": 0.9999999999999999
+    },
+    {
+      "p": 0.75,
+      "a": 0.25,
+      "B": 21,
+      "model": "S4_H3",
+      "kernel": "lossy",
+      "method": "extra10",
+      "utilityA": 0.50046878945279,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        }
+      ],
+      "innings": 3.8274233743247597,
+      "extraProbability": 0.9999999999999999
+    },
+    {
+      "p": 0.75,
+      "a": 0.25,
+      "B": 21,
+      "model": "S4_H3",
+      "kernel": "sticky",
+      "method": "role50",
+      "utilityA": 0.4806973725337822,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        }
+      ],
+      "innings": 4.129430838374334,
+      "extraProbability": 0.9999999999999998
+    },
+    {
+      "p": 0.75,
+      "a": 0.25,
+      "B": 21,
+      "model": "S4_H3",
+      "kernel": "sticky",
+      "method": "extra10",
+      "utilityA": 0.4895216374218242,
+      "strict": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gap": [
+        0,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        },
+        {
+          "id": "noDelay",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        },
+        {
+          "id": "noYield",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        }
+      ],
+      "innings": 4.129430838374334,
+      "extraProbability": 0.9999999999999998
+    },
+    {
+      "p": 0.75,
+      "a": 0.75,
+      "B": 18,
+      "model": "S1_H2",
+      "kernel": "lossy",
+      "method": "role50",
+      "utilityA": 0.5013577055185976,
+      "strict": [
+        0.005107303512096406,
+        0,
+        0,
+        0.005107303512096406,
+        0
+      ],
+      "gap": [
+        0.21875,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0.00009438741467993061,
+          "lossB": 0.000855091103791783,
+          "bothDelta": 0.0007607036891117414
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.00009438741467993061,
+          "lossB": 0.000855091103791783,
+          "bothDelta": 0.0007607036891117414
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.00009438741467993061,
+          "lossB": 0.000855091103791783,
+          "bothDelta": 0.0006079366164382094
+        }
+      ],
+      "innings": 5.191563133398388,
+      "extraProbability": 0.9994269963863679
+    },
+    {
+      "p": 0.75,
+      "a": 0.75,
+      "B": 18,
+      "model": "S1_H2",
+      "kernel": "lossy",
+      "method": "extra10",
+      "utilityA": 0.3598755662608682,
+      "strict": [
+        0.437448542124033,
+        0,
+        0,
+        0.437448542124033,
+        0
+      ],
+      "gap": [
+        0.08203125,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 5.551115123125783e-17,
+          "lossB": 0.03477374153212526,
+          "bothDelta": 0.03477374153212526
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        },
+        {
+          "id": "noDelay",
+          "lossA": 5.551115123125783e-17,
+          "lossB": 0.03477374153212526,
+          "bothDelta": 0.03477374153212526
+        },
+        {
+          "id": "noYield",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 5.551115123125783e-17,
+          "lossB": 0.03477374153212526,
+          "bothDelta": 0.03075810061809603
+        }
+      ],
+      "innings": 4.839746894567441,
+      "extraProbability": 0.9997318477097713
+    },
+    {
+      "p": 0.75,
+      "a": 0.75,
+      "B": 18,
+      "model": "S1_H2",
+      "kernel": "sticky",
+      "method": "role50",
+      "utilityA": 0.49639617182547113,
+      "strict": [
+        0.0032828624725341786,
+        0,
+        0,
+        0.0032828624725341786,
+        0
+      ],
+      "gap": [
+        0.27890625,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0.000037684799552129,
+          "lossB": 0.0008166073792310602,
+          "bothDelta": 0.0007789225796790977
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 2.220446049250313e-16,
+          "lossB": -2.220446049250313e-16,
+          "bothDelta": -2.220446049250313e-16
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.000037684799552129,
+          "lossB": 0.0008166073792310602,
+          "bothDelta": 0.0007789225796790977
+        },
+        {
+          "id": "noYield",
+          "lossA": 2.220446049250313e-16,
+          "lossB": -2.220446049250313e-16,
+          "bothDelta": -2.220446049250313e-16
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.000037684799552129,
+          "lossB": 0.0008166073792310602,
+          "bothDelta": 0.0006478407667976915
+        }
+      ],
+      "innings": 5.239236790375248,
+      "extraProbability": 0.9998293999893814
+    },
+    {
+      "p": 0.75,
+      "a": 0.75,
+      "B": 18,
+      "model": "S1_H2",
+      "kernel": "sticky",
+      "method": "extra10",
+      "utilityA": 0.2979933448374886,
+      "strict": [
+        0.4368810128211975,
+        0,
+        0,
+        0.4368810128211975,
+        0
+      ],
+      "gap": [
+        0.20234374999999993,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0.08628103248829705,
+          "bothDelta": 0.08628103248829705
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0.08628103248829705,
+          "bothDelta": 0.08628103248829705
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0.08628103248829705,
+          "bothDelta": 0.0735530142679438
+        }
+      ],
+      "innings": 4.886792904999985,
+      "extraProbability": 0.9999347968669087
+    },
+    {
+      "p": 0.75,
+      "a": 0.75,
+      "B": 18,
+      "model": "S4_H3",
+      "kernel": "lossy",
+      "method": "role50",
+      "utilityA": 0.5017634918838525,
+      "strict": [
+        0.004640081530809404,
+        0,
+        0,
+        0.004640081530809404,
+        0
+      ],
+      "gap": [
+        0.17141113281249987,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": -2.220446049250313e-16,
+          "lossB": 0.0005298647102309761,
+          "bothDelta": 0.0005298647102309761
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": -2.220446049250313e-16,
+          "lossB": 2.220446049250313e-16,
+          "bothDelta": 2.220446049250313e-16
+        },
+        {
+          "id": "noDelay",
+          "lossA": -2.220446049250313e-16,
+          "lossB": 0.0005298647102309761,
+          "bothDelta": 0.0005298647102309761
+        },
+        {
+          "id": "noYield",
+          "lossA": -2.220446049250313e-16,
+          "lossB": 2.220446049250313e-16,
+          "bothDelta": 2.220446049250313e-16
+        },
+        {
+          "id": "standardOnly",
+          "lossA": -2.220446049250313e-16,
+          "lossB": 0.0005298647102309761,
+          "bothDelta": 0.0004494535103127806
+        }
+      ],
+      "innings": 5.191867984721791,
+      "extraProbability": 0.9997318477097713
+    },
+    {
+      "p": 0.75,
+      "a": 0.75,
+      "B": 18,
+      "model": "S4_H3",
+      "kernel": "lossy",
+      "method": "extra10",
+      "utilityA": 0.2530093983485998,
+      "strict": [
+        0.4642013096868992,
+        0,
+        0,
+        0.4642013096868992,
+        0
+      ],
+      "gap": [
+        0.5268798828124999,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0.015398320855270153,
+          "lossB": 0.1256897412820226,
+          "bothDelta": 0.12162996995255698
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.015398320855270153,
+          "lossB": 0.1256897412820226,
+          "bothDelta": 0.12162996995255698
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.015398320855270153,
+          "lossB": 0.1256897412820226,
+          "bothDelta": 0.09200732299429804
+        }
+      ],
+      "innings": 4.818010270922613,
+      "extraProbability": 0.9997318477097713
+    },
+    {
+      "p": 0.75,
+      "a": 0.75,
+      "B": 18,
+      "model": "S4_H3",
+      "kernel": "sticky",
+      "method": "role50",
+      "utilityA": 0.49655323293653436,
+      "strict": [
+        0.0031396960258483876,
+        0,
+        0,
+        0.0031396960258483876,
+        0
+      ],
+      "gap": [
+        0.26140625000000006,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 1.1102230246251565e-16,
+          "lossB": 0.0006804025270858993,
+          "bothDelta": 0.0006804025270858993
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 1.1102230246251565e-16,
+          "lossB": -1.1102230246251565e-16,
+          "bothDelta": -1.1102230246251565e-16
+        },
+        {
+          "id": "noDelay",
+          "lossA": 1.1102230246251565e-16,
+          "lossB": 0.0006804025270858993,
+          "bothDelta": 0.0006804025270858993
+        },
+        {
+          "id": "noYield",
+          "lossA": 1.1102230246251565e-16,
+          "lossB": -1.1102230246251565e-16,
+          "bothDelta": -1.1102230246251565e-16
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 1.1102230246251565e-16,
+          "lossB": 0.0006804025270858993,
+          "bothDelta": 0.000576196006270957
+        }
+      ],
+      "innings": 5.239342187252776,
+      "extraProbability": 0.9999347968669087
+    },
+    {
+      "p": 0.75,
+      "a": 0.75,
+      "B": 18,
+      "model": "S4_H3",
+      "kernel": "sticky",
+      "method": "extra10",
+      "utilityA": 0.21562760513073675,
+      "strict": [
+        0.4585230492591858,
+        0,
+        0,
+        0.4585230492591858,
+        0
+      ],
+      "gap": [
+        0.616875,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0.014337373607140047,
+          "lossB": 0.15848013910287462,
+          "bothDelta": 0.15568630963923724
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.014337373607140047,
+          "lossB": 0.15848013910287462,
+          "bothDelta": 0.15568630963923724
+        },
+        {
+          "id": "noYield",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.014337373607140047,
+          "lossB": 0.15848013910287462,
+          "bothDelta": 0.11480421361066678
+        }
+      ],
+      "innings": 4.86920875039412,
+      "extraProbability": 0.9999347968669087
+    },
+    {
+      "p": 0.75,
+      "a": 0.75,
+      "B": 19,
+      "model": "S1_H2",
+      "kernel": "lossy",
+      "method": "role50",
+      "utilityA": 0.4829299157202494,
+      "strict": [
+        0.0020664591903984553,
+        0.000873071433193982,
+        0,
+        0.0020664591903984553,
+        0
+      ],
+      "gap": [
+        0.40088394165039065,
+        0.40088394165039065,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0.0002273990641613044,
+          "bothDelta": 0.0002273990641613044
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.00006607681184961356,
+          "lossB": 0.00046425000617350554,
+          "bothDelta": 0.00039817319432366993
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.00006607681184961356,
+          "lossB": 0.00046425000617350554,
+          "bothDelta": 0.00030886240881417004
+        }
+      ],
+      "innings": 5.552661184908282,
+      "extraProbability": 0.9998376293421162
+    },
+    {
+      "p": 0.75,
+      "a": 0.75,
+      "B": 19,
+      "model": "S1_H2",
+      "kernel": "lossy",
+      "method": "extra10",
+      "utilityA": 0.4832626388990201,
+      "strict": [
+        0.006987636744976043,
+        0,
+        0,
+        0.006987636744976043,
+        0
+      ],
+      "gap": [
+        0.13671875,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0.0008964398314711408,
+          "lossB": 0,
+          "bothDelta": -0.0008964398314711408
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.0008964398314711408,
+          "lossB": 0,
+          "bothDelta": -0.0008964398314711408
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.0008964398314711408,
+          "lossB": 0,
+          "bothDelta": -0.0007201632455690055
+        }
+      ],
+      "innings": 5.549148450472783,
+      "extraProbability": 0.9999434109744613
+    },
+    {
+      "p": 0.75,
+      "a": 0.75,
+      "B": 19,
+      "model": "S1_H2",
+      "kernel": "sticky",
+      "method": "role50",
+      "utilityA": 0.4762557252077294,
+      "strict": [
+        0.0010406666600704189,
+        0.0003506946873664854,
+        0,
+        0.0010406666600704189,
+        0
+      ],
+      "gap": [
+        0.4128778076171875,
+        0.4128778076171875,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0.0001776845674053562,
+          "bothDelta": 0.0001776845674053562
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.00001649725928798418,
+          "lossB": 0.0002889115767171768,
+          "bothDelta": 0.00027694411172962674
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.00001649725928798418,
+          "lossB": 0.0002889115767171768,
+          "bothDelta": 0.00022202991912484427
+        }
+      ],
+      "innings": 5.6220812153953315,
+      "extraProbability": 0.9999622304308415
+    },
+    {
+      "p": 0.75,
+      "a": 0.75,
+      "B": 19,
+      "model": "S1_H2",
+      "kernel": "sticky",
+      "method": "extra10",
+      "utilityA": 0.47858877701368796,
+      "strict": [
+        0.006980172157287596,
+        0,
+        0,
+        0.006980172157287596,
+        0
+      ],
+      "gap": [
+        0.19687500000000002,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0.001344837178476166,
+          "lossB": 0,
+          "bothDelta": -0.001344837178476166
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.001344837178476166,
+          "lossB": 0,
+          "bothDelta": -0.001344837178476166
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.001344837178476166,
+          "lossB": 0,
+          "bothDelta": -0.0011305436063557828
+        }
+      ],
+      "innings": 5.617402041496799,
+      "extraProbability": 0.9999896639947743
+    },
+    {
+      "p": 0.75,
+      "a": 0.75,
+      "B": 19,
+      "model": "S4_H3",
+      "kernel": "lossy",
+      "method": "role50",
+      "utilityA": 0.48346195723246393,
+      "strict": [
+        0.01278105615220964,
+        0.011587668395005166,
+        0,
+        0.01278105615220964,
+        0
+      ],
+      "gap": [
+        0.2734375,
+        0.2734375,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 5.551115123125783e-17,
+          "lossB": 0.0002273990641613044,
+          "bothDelta": 0.0002273990641613044
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.00004507009725995825,
+          "lossB": 0.0002950492072101296,
+          "bothDelta": 0.00024997910995000483
+        },
+        {
+          "id": "noYield",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.00004507009725995825,
+          "lossB": 0.0002950492072101296,
+          "bothDelta": 0.00020728982401951868
+        }
+      ],
+      "innings": 5.544552570770122,
+      "extraProbability": 0.9998376293421162
+    },
+    {
+      "p": 0.75,
+      "a": 0.75,
+      "B": 19,
+      "model": "S4_H3",
+      "kernel": "lossy",
+      "method": "extra10",
+      "utilityA": 0.35813729242362996,
+      "strict": [
+        0.5334294439017773,
+        0,
+        0,
+        0.5334294439017773,
+        0
+      ],
+      "gap": [
+        0.49235839843750007,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0.004778955050920131,
+          "lossB": 0.10029385234259708,
+          "bothDelta": 0.09824544867014001
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": -5.551115123125783e-17,
+          "lossB": 5.551115123125783e-17,
+          "bothDelta": 5.551115123125783e-17
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.004778955050920131,
+          "lossB": 0.10029385234259708,
+          "bothDelta": 0.09824544867014001
+        },
+        {
+          "id": "noYield",
+          "lossA": -5.551115123125783e-17,
+          "lossB": 5.551115123125783e-17,
+          "bothDelta": 5.551115123125783e-17
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.004778955050920131,
+          "lossB": 0.10029385234259708,
+          "bothDelta": 0.07815379621211771
+        }
+      ],
+      "innings": 5.062486919122206,
+      "extraProbability": 0.9999434109744613
+    },
+    {
+      "p": 0.75,
+      "a": 0.75,
+      "B": 19,
+      "model": "S4_H3",
+      "kernel": "sticky",
+      "method": "role50",
+      "utilityA": 0.47646475251426434,
+      "strict": [
+        0.007660869898796078,
+        0.006970897926092144,
+        0,
+        0.007660869898796078,
+        0
+      ],
+      "gap": [
+        0.2734375,
+        0.2734375,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0.0001776845674053562,
+          "bothDelta": 0.0001776845674053562
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.000010925676443118704,
+          "lossB": 0.00019522905488622566,
+          "bothDelta": 0.00018430337844310696
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.000010925676443118704,
+          "lossB": 0.00019522905488622566,
+          "bothDelta": 0.00015384060475875927
+        }
+      ],
+      "innings": 5.617457143771649,
+      "extraProbability": 0.9999622304308415
+    },
+    {
+      "p": 0.75,
+      "a": 0.75,
+      "B": 19,
+      "model": "S4_H3",
+      "kernel": "sticky",
+      "method": "extra10",
+      "utilityA": 0.2880476888313359,
+      "strict": [
+        0.5381304821014404,
+        0,
+        0,
+        0.5381304821014404,
+        0
+      ],
+      "gap": [
+        0.6203613281249999,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0.00592805292920684,
+          "lossB": 0.1728776505991806,
+          "bothDelta": 0.17063079529117564
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.00592805292920684,
+          "lossB": 0.1728776505991806,
+          "bothDelta": 0.17063079529117564
+        },
+        {
+          "id": "noYield",
+          "lossA": 5.551115123125783e-17,
+          "lossB": -5.551115123125783e-17,
+          "bothDelta": -5.551115123125783e-17
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.00592805292920684,
+          "lossB": 0.1728776505991806,
+          "bothDelta": 0.14748223181868042
+        }
+      ],
+      "innings": 5.120085053376793,
+      "extraProbability": 0.9999896639947743
+    },
+    {
+      "p": 0.75,
+      "a": 0.75,
+      "B": 21,
+      "model": "S1_H2",
+      "kernel": "lossy",
+      "method": "role50",
+      "utilityA": 0.5292388227145892,
+      "strict": [
+        0.002173598095059861,
+        0.0018700792930950413,
+        0,
+        0.002173598095059861,
+        0
+      ],
+      "gap": [
+        0.7657958984375001,
+        0.7657958984375001,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0.00014501113653997422,
+          "bothDelta": 0.00014501113653997422
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0.00022658461532731877,
+          "bothDelta": 0.00022658461532731877
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0.00022658461532731877,
+          "bothDelta": 0.00019727303377958805
+        }
+      ],
+      "innings": 6.438676987845803,
+      "extraProbability": 0.9999999999999999
+    },
+    {
+      "p": 0.75,
+      "a": 0.75,
+      "B": 21,
+      "model": "S1_H2",
+      "kernel": "lossy",
+      "method": "extra10",
+      "utilityA": 0.3148704083892893,
+      "strict": [
+        0.11019400042994179,
+        0,
+        0,
+        0.11019400042994179,
+        0
+      ],
+      "gap": [
+        0.13671875,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0.016124435487826994,
+          "lossB": -1.1102230246251565e-16,
+          "bothDelta": -0.016124435487826994
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 1.1102230246251565e-16,
+          "lossB": -1.1102230246251565e-16,
+          "bothDelta": -1.1102230246251565e-16
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.016124435487826994,
+          "lossB": -1.1102230246251565e-16,
+          "bothDelta": -0.016124435487826994
+        },
+        {
+          "id": "noYield",
+          "lossA": 1.1102230246251565e-16,
+          "lossB": -1.1102230246251565e-16,
+          "bothDelta": -1.1102230246251565e-16
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.016124435487826994,
+          "lossB": -1.1102230246251565e-16,
+          "bothDelta": -0.013644409223419196
+        }
+      ],
+      "innings": 6.352893002194895,
+      "extraProbability": 0.9999999999999999
+    },
+    {
+      "p": 0.75,
+      "a": 0.75,
+      "B": 21,
+      "model": "S1_H2",
+      "kernel": "sticky",
+      "method": "role50",
+      "utilityA": 0.5289427479229614,
+      "strict": [
+        0.001372662542536854,
+        0.0012724155063182111,
+        0,
+        0.001372662542536854,
+        0
+      ],
+      "gap": [
+        0.773486328125,
+        0.773486328125,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0.00006225093267420156,
+          "bothDelta": 0.00006225093267420156
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0.00009859136581802375,
+          "bothDelta": 0.00009859136581802375
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0.00009859136581802375,
+          "bothDelta": 0.00008940681951630225
+        }
+      ],
+      "innings": 6.519772947097805,
+      "extraProbability": 1
+    },
+    {
+      "p": 0.75,
+      "a": 0.75,
+      "B": 21,
+      "model": "S1_H2",
+      "kernel": "sticky",
+      "method": "extra10",
+      "utilityA": 0.30757822342941765,
+      "strict": [
+        0.12514350457169113,
+        0,
+        0,
+        0.12514350457169113,
+        0
+      ],
+      "gap": [
+        0.19687500000000002,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0.02604278099473445,
+          "lossB": 0,
+          "bothDelta": -0.02604278099473445
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.02604278099473445,
+          "lossB": 0,
+          "bothDelta": -0.02604278099473445
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.02604278099473445,
+          "lossB": 0,
+          "bothDelta": -0.021645998704989844
+        }
+      ],
+      "innings": 6.420565137394368,
+      "extraProbability": 1
+    },
+    {
+      "p": 0.75,
+      "a": 0.75,
+      "B": 21,
+      "model": "S4_H3",
+      "kernel": "lossy",
+      "method": "role50",
+      "utilityA": 0.5296004645944938,
+      "strict": [
+        0.000304585417707218,
+        0,
+        0,
+        0.000304585417707218,
+        0
+      ],
+      "gap": [
+        0.5817382812499999,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0.00007007270115966246,
+          "bothDelta": 0.00007007270115966246
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0.00007007270115966246,
+          "bothDelta": 0.00007007270115966246
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0.00007007270115966246,
+          "bothDelta": 0.00006089124606278862
+        }
+      ],
+      "innings": 6.4420361859811255,
+      "extraProbability": 0.9999999999999999
+    },
+    {
+      "p": 0.75,
+      "a": 0.75,
+      "B": 21,
+      "model": "S4_H3",
+      "kernel": "lossy",
+      "method": "extra10",
+      "utilityA": 0.29159353871263793,
+      "strict": [
+        0.15039946786554784,
+        0,
+        0,
+        0.15039946786554784,
+        0
+      ],
+      "gap": [
+        0.49235839843750007,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0.02965209876682451,
+          "lossB": 0.008092609137292262,
+          "bothDelta": -0.022483095513508577
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.02965209876682451,
+          "lossB": 0.008092609137292262,
+          "bothDelta": -0.022483095513508577
+        },
+        {
+          "id": "noYield",
+          "lossA": -1.1102230246251565e-16,
+          "lossB": 1.1102230246251565e-16,
+          "bothDelta": 1.1102230246251565e-16
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.02965209876682451,
+          "lossB": 0.008092609137292262,
+          "bothDelta": -0.018391537351243437
+        }
+      ],
+      "innings": 6.3163701670822645,
+      "extraProbability": 0.9999999999999999
+    },
+    {
+      "p": 0.75,
+      "a": 0.75,
+      "B": 21,
+      "model": "S4_H3",
+      "kernel": "sticky",
+      "method": "role50",
+      "utilityA": 0.5290616395048185,
+      "strict": [
+        0.00012526504656672465,
+        0,
+        0,
+        0.00012526504656672465,
+        0
+      ],
+      "gap": [
+        0.679423828125,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0,
+          "lossB": 0.000040397056409235965,
+          "bothDelta": 0.000040397056409235965
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0,
+          "lossB": 0.000040397056409235965,
+          "bothDelta": 0.000040397056409235965
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0,
+          "lossB": 0.000040397056409235965,
+          "bothDelta": 0.00003722700316821648
+        }
+      ],
+      "innings": 6.522100072640118,
+      "extraProbability": 1
+    },
+    {
+      "p": 0.75,
+      "a": 0.75,
+      "B": 21,
+      "model": "S4_H3",
+      "kernel": "sticky",
+      "method": "extra10",
+      "utilityA": 0.280520301266422,
+      "strict": [
+        0.17340036491221186,
+        0,
+        0,
+        0.17340036491221186,
+        0
+      ],
+      "gap": [
+        0.6203613281249999,
+        0,
+        0
+      ],
+      "defense": [
+        {
+          "id": "noWait",
+          "lossA": 0.042991314427311356,
+          "lossB": 0.015140827535487844,
+          "bothDelta": -0.030939689101049384
+        },
+        {
+          "id": "noWithdraw",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "noDelay",
+          "lossA": 0.042991314427311356,
+          "lossB": 0.015140827535487844,
+          "bothDelta": -0.030939689101049384
+        },
+        {
+          "id": "noYield",
+          "lossA": 0,
+          "lossB": 0,
+          "bothDelta": 0
+        },
+        {
+          "id": "standardOnly",
+          "lossA": 0.042991314427311356,
+          "lossB": 0.015140827535487844,
+          "bothDelta": -0.02293260248053175
+        }
+      ],
+      "innings": 6.375439540063076,
+      "extraProbability": 1
+    }
+  ]
+}
