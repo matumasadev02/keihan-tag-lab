@@ -1,0 +1,28 @@
+name: Long horizon scoring reproduction
+on:
+  pull_request:
+    paths:
+      - 'experiments/scoring-interaction-confirmation/solve.mjs'
+      - 'experiments/scoring-paired-long-horizon/**'
+      - '.github/workflows/long-horizon-scoring-reproduction.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        B: [22, 24, 26]
+        variant: [{stop: D016, mode: original, tie: wait}, {stop: paired, mode: original, tie: wait}, {stop: paired, mode: commonMiss, tie: wait}, {stop: paired, mode: commonWait, tie: wait}, {stop: paired, mode: original, tie: withdraw}]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify saved long horizon experiment
+        run: node experiments/scoring-paired-long-horizon/verify.mjs ${{ matrix.B }} ${{ matrix.variant.stop }} ${{ matrix.variant.mode }} ${{ matrix.variant.tie }}
