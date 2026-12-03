@@ -17,7 +17,7 @@ export function analyze(payoffs,win,rank,runner){
   for(const i of impossible){
    const alt=m^(1<<i),dw=win[alt].map((u,j)=>u-win[m][j]),dr=rank[alt].map((u,j)=>u-rank[m][j]),du=payoffs[alt][i]-payoffs[m][i],shift=Math.max(...dw.map(Math.abs));
    if(shift>0&&du===0){flags.neutralKingmaking=true;metrics.maxKingShift=Math.max(metrics.maxKingShift,shift);record("neutralKingmaking",m,alt,[i],dw);}
-   // These two categories are conditioned on win-objective NE, not a claim of rank-objective equilibrium.
+   // Compare rank changes even when the objective used to select NE is win share.
    if(shift>0&&dr[i]===0){flags.rankNeutralKingmaking=true;metrics.maxRankNeutralShift=Math.max(metrics.maxRankNeutralShift,shift);record("rankNeutralKingmaking",m,alt,[i],dw);}
    if(shift>0&&dr[i]>0){flags.rankGainKingmaking=true;metrics.maxRankGainShift=Math.max(metrics.maxRankGainShift,shift);record("rankGainKingmaking",m,alt,[i],dw);}
   }
