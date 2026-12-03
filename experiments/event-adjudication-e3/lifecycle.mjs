@@ -85,7 +85,12 @@ export function replayLifecycle({inning,start,terminal,reason,mainPlan}, events)
     const finishMain=(m,status,cause)=>end(m,'main',status,t,cause);
     if(t===terminal){
       for(const m of main.values())if(m.phase==='active')finishMain(m,terminalReason('active',m.deadline,t,reason),'inning-terminal');
-      const x=activeSub();if(x)end(x,'sub',terminalReason(x.phase,x.deadline,t,reason),t,'inning-terminal');
+      const x=activeSub();
+      if(x){
+        const status=terminalReason(x.phase,x.deadline,t,reason);
+        const attribution=reason==='cap'&&x.phase==='generating'&&x.deadline===t?'non-player':'undetermined';
+        end(x,'sub',status,t,'inning-terminal',attribution);
+      }
       break;
     }
     // First settle previous main at natural deadline (half-open) or verified achievement.
@@ -110,6 +115,18 @@ export function replayLifecycle({inning,start,terminal,reason,mainPlan}, events)
     }
     // D007: previous main ended before issuing next. Newly issued main cannot be acted on in same tick.
     for(const m of main.values())if(m.phase==='scheduled'&&m.start===t)m.phase='active';
+    // Authenticated external/system interrupts precede player operations.
+    // Authorization is an input contract, not checked here. Resolve multiple
+    // eligible interrupts by receipt seq; never interrupt a newly created slot.
+    x=activeSub();
+    for(const e of batch){
+      if(e.kind!=='sub-interrupt')continue;
+      used.add(e.seq);
+      if(x&&e.target===x.id&&x.phaseTick<t){
+        end(x,'sub','interrupted',t,e.cause??'external',e.attribution);
+        x=null;
+      } else note(e,'sub-not-eligible');
+    }
     x=activeSub();
     if(x?.phase==='active'&&x.phaseTick<t&&
       batch.some(e=>e.target===x.id&&e.kind==='sub-achieve')&&
@@ -133,9 +150,6 @@ export function replayLifecycle({inning,start,terminal,reason,mainPlan}, events)
         sub.set(s.id,s);held=s.id;schedule(s.deadline);continue;
       }
       if(!x||x.id!==e.target||x.phaseTick>=t){note(e,'sub-not-eligible');continue;}
-      if(e.kind==='sub-interrupt'){
-        end(x,'sub','interrupted',t,e.cause??'external',e.attribution);continue;
-      }
       if(e.kind==='generation-failed'&&x.phase==='generating'){
         end(x,'sub','invalid',t,e.cause??'generation-failed','non-player');continue;
       }

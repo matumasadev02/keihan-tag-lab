@@ -98,3 +98,64 @@ test('E25 public projection ignores private records and whitelists main fields a
   assert.deepEqual(Object.keys(views[0][0].main).sort(),['condition','deadline','id','kind']);
   assert.equal(publicFrame({inning:'i1',releaseTick:30,publicMain:null,publicPhase:'stopped',safetyStop:true}).safetyStop,true);
 });
+
+test('P2-1: authenticated interrupt precedes same-tick player actions in all receipt orders',()=>{
+  const kinds=['sub-interrupt','sub-achieve','abandon'];
+  const want={status:'interrupted',t:20,cause:'system',attribution:'non-player'};
+  for(const order of perms(kinds)){
+    const xs=[...active(),...order.map((k,i)=>e(4+i,20,k,'s1',k==='sub-interrupt'?{cause:'system',attribution:'non-player'}:{}))];
+    const result=run(xs);
+    assert.deepEqual(result.sub[0].result,want);
+    assert.equal(result.effects.filter(x=>x.type==='sub').length,1);
+    assert.equal(result.held,null);
+    for(const p of perms(xs))assert.deepEqual(run(p),result);
+  }
+  for(const kind of ['sub-achieve','abandon']){
+    for(const order of [[kind,'sub-interrupt'],['sub-interrupt',kind]]){
+      const r=run([...active(),...order.map((k,i)=>e(4+i,20,k,'s1',{cause:'system',attribution:'non-player'}))]);
+      assert.deepEqual(r.sub[0].result,want);
+    }
+  }
+});
+test('P2-1: interrupt precedence in generating and presented phases, target and seq guards',()=>{
+  for(const player of ['accept','reject']){
+    for(const order of [[player,'sub-interrupt'],['sub-interrupt',player]]){
+      const r=run([req(),offer(),...order.map((k,i)=>e(3+i,4,k))]);
+      assert.equal(status(r),'interrupted');
+    }
+  }
+  const generation=run([req(),offer(),e(3,2,'sub-interrupt')]);
+  assert.equal(status(generation),'interrupted');
+  const different=run([...active(),e(4,20,'sub-interrupt','other'),e(5,20,'sub-achieve')]);
+  assert.equal(status(different),'achieved');
+  const conflict=run([...active(),e(5,20,'sub-interrupt','s1',{cause:'second'}),
+    e(4,20,'sub-interrupt','s1',{cause:'first',attribution:'non-player'})]);
+  assert.equal(conflict.sub[0].result.cause,'first');
+  assert.equal(conflict.effects.filter(x=>x.type==='sub').length,1);
+  // Interrupt is not retargeted to a request made at the same tick.
+  const newSlot=run([...active(),e(4,20,'sub-interrupt'),e(5,20,'request','s2',{deadline:25}),e(6,20,'sub-interrupt','s2')]);
+  assert.equal(status(newSlot),'interrupted');assert.equal(status(newSlot,'s2'),'invalid');
+});
+test('P2-1: natural deadline, dependency and inning terminal remain above interrupt',()=>{
+  const interrupt=(t)=>e(5,t,'sub-interrupt','s1',{cause:'system',attribution:'non-player'});
+  assert.equal(status(run([req(),interrupt(10)])),'invalid');
+  assert.equal(status(run([...active({parent:'m1',onParentEnd:['achieved']}),e(4,20,'main-achieve','m1'),interrupt(20)])),'expired');
+  for(const [reason,want] of [['cap','failed'],['capture','expired'],['exception','interrupted']]){
+    const r=run([req(),offer({challengeLength:37}),accept(),interrupt(40)],{terminal:40,reason});
+    assert.equal(status(r),want);assert.equal(r.sub[0].result.cause,'inning-terminal');
+  }
+});
+test('P2-2: generating deadline at cap has same non-player attribution as natural timeout',()=>{
+  const natural=run([req({deadline:10})]).sub[0].result;
+  const atCap=run([req({deadline:10})],{terminal:10,reason:'cap'}).sub[0].result;
+  assert.equal(natural.status,'invalid');assert.equal(natural.attribution,'non-player');
+  assert.deepEqual(atCap,{status:'invalid',t:10,cause:'inning-terminal',attribution:'non-player'});
+  for(const [reason,want] of [['capture','expired'],['exception','interrupted']]){
+    const r=run([req({deadline:10})],{terminal:10,reason}).sub[0].result;
+    assert.equal(r.status,want);assert.equal(r.attribution,'undetermined');
+  }
+  const before=run([req({deadline:11})],{terminal:10,reason:'cap'}).sub[0].result;
+  assert.equal(before.status,'expired');assert.equal(before.attribution,'undetermined');
+  const presented=run([req(),offer()],{terminal:8,reason:'cap'}).sub[0].result;
+  assert.equal(presented.status,'offer-expired');assert.equal(presented.attribution,'undetermined');
+});
