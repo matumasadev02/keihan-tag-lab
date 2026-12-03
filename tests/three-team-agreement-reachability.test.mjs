@@ -46,3 +46,26 @@ test("saved zero-share counts match 3B and initial grid structure",()=>{
  let matched=0;for(const x of rows.filter(x=>x.share===0)){const y=old.find(y=>y.B===x.B&&y.mode===x.mode&&y.bonus===x.bonus&&y.objective==="roleRank"&&y.selection==="wait"&&(x.model==="M0"?y.policy==="baseline"&&y.priority==="captor":x.model==="M1"?y.policy==="cycle-captor"&&y.priority==="uniform":y.policy==="short-tail"&&y.priority==="uniform"&&y.reward==="prorated"));if(y){assert.equal(x.states,y.states);matched++;}}
  assert.equal(matched,8);assert.equal(rows.length,36);assert.ok(rows.every(x=>x.status==="complete"&&x.states===x.expanded&&x.states+x.terminalStates<=limits.states&&x.edges<=limits.edges&&sum(Object.values(x.depthCounts))===x.states));
 });
+
+test("B13 zero-share complete transition graph matches independent legacy recurrence",()=>{
+ for(const model of ["M0","M1","M2"]){
+  const c=cfg(13,model,0),queue=roots(c),seen=new Set(),term=new Set(),key=x=>JSON.stringify([x.t,x.i,x.n,x.R,x.H,x.cap,x.P]),tk=x=>JSON.stringify([x.t,x.n,x.R,x.H,x.P]);
+  function fold(es){const map={};for(const o of es){const k=JSON.stringify([o.L,o.c,o.state?key(o.state):tk(o.terminal),Boolean(o.state)]);map[k]=(map[k]??0)+o.w;}return map;}
+  while(queue.length){
+   const s=queue.pop(),k=key(s);if(seen.has(k))continue;seen.add(k);
+   for(const a of actions(s.i,s.cap)){
+    const expected=[],h=[0,1,2].filter(j=>j!==s.i);
+    for(const o of shortKernel(s.i,a,c.mode,s.cap)){
+     const n=s.n.map((v,j)=>v+Number(j===s.i)),R=s.R.map((v,j)=>v+(j===s.i?20*o.L+(o.c===null&&a[j]?10*s.cap:0):0)),H=s.H.map((v,j)=>v+(j===o.c?30*s.cap:0)),P=s.P.map((v,j)=>v+(j===s.i?s.cap:0)),t=s.t-o.L-1,N=sum(n);
+     const cap=model==="M0"?(t>=3?2:0):N%3?s.cap:t>=9?2:model==="M2"&&t>=6?1:0;
+     const next={t,n,R,H,P,cap};
+     if(!cap){expected.push({...o,w:2*o.w,terminal:next});term.add(tk(next));continue;}
+     const available=h.filter(j=>n[j]===(model==="M0"?0:Math.floor(N/3))),candidate=available.length?available:h,choices=model==="M0"&&candidate.includes(o.c)?[o.c]:candidate;
+     for(const i of choices){const state={...next,i};expected.push({...o,w:2*o.w/choices.length,state});if(!seen.has(key(state)))queue.push(state);}
+    }
+    assert.deepEqual(fold(edges(c,s,a)),fold(expected));
+   }
+  }
+  const x=saved().find(x=>x.B===13&&x.model===model&&x.share===0);assert.equal(seen.size,x.states);assert.equal(term.size,x.terminalStates);
+ }
+});
