@@ -26,7 +26,7 @@ test("independent action-vector scan agrees for 432 games",()=>{
  for(const B of [10,14,19])for(const policy of ["baseline","cycle-captor"]){const st=finalStates(B,policy);for(const s of [st[0],st[Math.floor(st.length/2)],st.at(-1)])for(const bonus of [0,1,2])for(const mode of ["symmetric","asymmetric"]){const g=stagePayoffs(s,{bonus,mode});for(const k of Object.keys(g)){const p=k.startsWith("sum")?"sum":"role",x=analyze(g[k],g[p+"Win"],g[p+"Rank"],s.i),y=reference(g[k],g[p+"Win"],g[p+"Rank"],s.i);assert.deepEqual(x.equilibria,y.eq);assert.deepEqual(x.impossible,y.impossible);for(const n of Object.keys(y.counts))assert.equal(x.metrics[n],y.counts[n],n);}}}
 });
 test("strict pair witness: Nash does not imply two-player stability",()=>{
- const s={t:4,i:2,n:[2,3,1],R:[2,4,2],H:[6,6,3]},g=stagePayoffs(s,{bonus:1,mode:"symmetric"});
+ const s={t:4,i:2,n:[2,3,1],R:[2,4,2],H:[6,6,3]};
  // Confirm the precise witness by looking across the preregistered bonus/mode grid.
  let found=false;for(const bonus of [0,1,2])for(const mode of ["symmetric","asymmetric"]){const p=stagePayoffs(s,{bonus,mode}),z=analyze(p.roleRank,p.roleWin,p.roleRank,s.i);if(z.evidence.strictPair){const e=z.evidence.strictPair;assert.ok(e.actors.every(i=>e.delta[i]>0));assert.ok(z.equilibria.includes(e.m));found=true;}}
  assert.ok(found);
