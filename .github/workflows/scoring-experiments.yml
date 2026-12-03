@@ -34,6 +34,9 @@ jobs:
           node --check experiments/scoring-interaction-confirmation/run.mjs
           node --check experiments/scoring-residual-counterexamples/compare.mjs
           node --check experiments/scoring-residual-counterexamples/run.mjs
+          node --check experiments/scoring-residual-counterexamples/verify.mjs
+          node --check experiments/scoring-stopping-boundary/compare.mjs
+          node --check experiments/scoring-stopping-boundary/run.mjs
       - name: Reproduce inning-boundary enumeration
         run: |
           node experiments/scoring-inning-boundaries/enumerate.mjs > "$RUNNER_TEMP/scoring-boundaries.json"

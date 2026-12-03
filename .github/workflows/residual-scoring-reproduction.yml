@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'experiments/scoring-interaction-confirmation/solve.mjs'
+      - 'experiments/scoring-interaction-confirmation/baseline.json'
       - 'experiments/scoring-residual-counterexamples/**'
       - '.github/workflows/residual-scoring-reproduction.yml'
   workflow_dispatch:
