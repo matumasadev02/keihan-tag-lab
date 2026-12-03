@@ -25,14 +25,15 @@ export function kernel(i,a,mode,cap){
  if(sum(out.map(x=>x.w))!==8192)throw Error("kernel mass");
  return out.filter(x=>x.w>0);
 }
-export function split(Q,share,c,hit,simultaneous){
- const H=[0,0,0];
+export function split(Q,share,runner,c,hit,simultaneous){
+ const H=[0,0,0],h=teams.filter(j=>j!==runner);
+ if(!teams.includes(runner)||!Number.isSafeInteger(Q)||Q<0||![0,2,3,5].includes(share)||!["attributed","equal"].includes(simultaneous)||share===0&&simultaneous==="equal")throw Error("invalid split");
  if(c===null){if(hit.length)throw Error("missing attribution");return H;}
- if(!hit.includes(c)||hit.length<1||hit.length>2||new Set(hit).size!==hit.length)throw Error("invalid capture attribution");
- if(!Number.isSafeInteger(Q)||Q<0||![0,2,3,5].includes(share)||!["attributed","equal"].includes(simultaneous)||share===0&&simultaneous==="equal")throw Error("invalid split");
+ if(!h.includes(c)||!hit.includes(c)||hit.length<1||hit.length>2||new Set(hit).size!==hit.length||hit.some(j=>!h.includes(j)))throw Error("invalid capture attribution");
  if(hit.length===2&&simultaneous==="equal"){for(const j of hit)H[j]=Q/2;}
- else {H[c]=Q*(10-share)/10;return {H,partner:Q*share/10};}
- return {H,partner:0};
+ else {H[c]=Q*(10-share)/10;H[h.find(j=>j!==c)]=Q*share/10;}
+ if(sum(H)!==Q||H.some(v=>!Number.isSafeInteger(v)||v<0))throw Error("score conservation");
+ return H;
 }
 export function roots(c){validate(c);return teams.map(i=>({t:c.B-1,i,n:[0,0,0],R:[0,0,0],H:[0,0,0],cap:2,P:[0,0,0]}));}
 export function edges(c,s,a,events=kernel(s.i,a,c.mode,s.cap)){
@@ -41,7 +42,7 @@ export function edges(c,s,a,events=kernel(s.i,a,c.mode,s.cap)){
  for(const {L,c:captor,hit,w} of events){
   const t2=t-L-1,n2=[...n],R2=[...R],H2=[...H],P2=[...P],Q=30*cap;
   n2[i]++;P2[i]+=cap;R2[i]+=20*L+(captor===null&&a[i]===1?10*cap*c.bonus:0);
-  const gain=[0,0,0];if(captor!==null){if(!h.includes(captor)||hit.some(j=>!h.includes(j)))throw Error("runner capture");const z=split(Q,c.share,captor,hit,c.simultaneous);for(const j of h)gain[j]=z.H[j]+(j!==captor?z.partner:0);if(sum(gain)!==Q||gain.some(v=>!Number.isSafeInteger(v)||v<0))throw Error("score conservation");for(const j of h)H2[j]+=gain[j];}
+  const gain=split(Q,c.share,i,captor,hit,c.simultaneous);for(const j of h)H2[j]+=gain[j];
   let cap2=cap;
   if(c.model==="M0")cap2=t2>=3?2:0;
   else if((N+1)%3===0)cap2=t2>=9?2:c.model==="M2"&&t2>=6?1:0;
@@ -56,6 +57,7 @@ export function edges(c,s,a,events=kernel(s.i,a,c.mode,s.cap)){
 }
 export function enumerate(c,{budget=limits,clock=()=>Date.now(),rss=()=>null,onProgress=()=>{}}={}){
  validate(c);
+ for(const k of Object.keys(limits))if(!Number.isFinite(budget[k])||budget[k]<=0)throw Error("invalid budget "+k);
  const start=clock(),seen=new Set(),queue=[],terminals=new Set(),depthCounts={},totals={states:0,expanded:0,edges:0,terminalEdges:0,terminalStates:0,profiles:0,maxDepth:0,maxRssMiB:null};
  const report=()=>({...totals,elapsedMs:Math.max(0,clock()-start)});
  const stop=reason=>{const e=Error(reason);e.limit=true;throw e;};
@@ -63,7 +65,7 @@ export function enumerate(c,{budget=limits,clock=()=>Date.now(),rss=()=>null,onP
   const m=rss();if(m!==null){if(!Number.isFinite(m)||m<0)throw Error("invalid RSS");totals.maxRssMiB=Math.max(totals.maxRssMiB??0,m);if(m>=budget.rssMiB)stop("rss");}
   if(clock()-start>=budget.ms)stop("time");
  }
- function add(s){const k=key(s);if(seen.has(k))return;if(seen.size>=budget.states)stop("states");seen.add(k);queue.push(s);totals.states=seen.size;}
+ function add(s){const k=key(s);if(seen.has(k))return;if(seen.size+terminals.size>=budget.states)stop("states");seen.add(k);queue.push(s);totals.states=seen.size;}
  const cached=Object.fromEntries([1,2].map(cap=>[cap,teams.map(i=>actions(i,cap).map(a=>({a,events:kernel(i,a,c.mode,cap)})))]));
  try{
   guard();for(const s of roots(c))add(s);
@@ -73,7 +75,7 @@ export function enumerate(c,{budget=limits,clock=()=>Date.now(),rss=()=>null,onP
     totals.profiles++;
     for(const o of edges(c,s,a,events)){
      if(totals.edges>=budget.edges)stop("edges");totals.edges++;
-     if(o.state)add(o.state);else{totals.terminalEdges++;const q=o.terminal;terminals.add(JSON.stringify([q.t,q.n,q.R,q.H,q.P]));totals.terminalStates=terminals.size;totals.maxDepth=Math.max(totals.maxDepth,sum(q.n));}
+     if(o.state)add(o.state);else{totals.terminalEdges++;const q=o.terminal;const k=JSON.stringify([q.t,q.n,q.R,q.H,q.P]);if(!terminals.has(k)){if(seen.size+terminals.size>=budget.states)stop("states");terminals.add(k);}totals.terminalStates=terminals.size;totals.maxDepth=Math.max(totals.maxDepth,sum(q.n));}
     }
    }
    totals.expanded++;if(totals.expanded%256===0)onProgress(report());
