@@ -40,6 +40,7 @@ jobs:
           node --check experiments/scoring-stopping-boundary/verify.mjs
           node --check experiments/scoring-paired-long-horizon/compare.mjs
           node --check experiments/scoring-paired-long-horizon/run.mjs
+          node --check experiments/scoring-paired-long-horizon/verify.mjs
       - name: Reproduce inning-boundary enumeration
         run: |
           node experiments/scoring-inning-boundaries/enumerate.mjs > "$RUNNER_TEMP/scoring-boundaries.json"
