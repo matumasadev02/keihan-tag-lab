@@ -12,9 +12,30 @@ test("exact points, ties, roles and capture boundary",()=>{
  assert.equal(grid().length,144);assert.equal(conditions().length,80);
  assert.throws(()=>evaluate(conditions()[0]));
 });
-test("fixed logs and saved endogenous results",()=>{
+function close(a,b,path="$"){
+ assert.equal(typeof a,typeof b,path+" type");
+ if(typeof a==="number"){
+  assert.ok(Number.isFinite(a)&&Number.isFinite(b),path+" finite");
+  assert.ok(Math.abs(a-b)<=1e-10,path+": "+a+" vs "+b);return;
+ }
+ if(a===null||b===null){assert.equal(a,b,path);return;}
+ if(typeof a==="object"){
+  assert.equal(Array.isArray(a),Array.isArray(b),path+" array");
+  assert.deepEqual(Object.keys(a).sort(),Object.keys(b).sort(),path+" keys");
+  for(const k of Object.keys(a))close(a[k],b[k],path+"."+k);
+  return;
+ }
+ assert.equal(a,b,path);
+}
+test("comparison rejects null coercion, shape differences and nonfinite numbers",()=>{
+ for(const [a,b] of [[0,null],[null,0],[{},[]],[{a:0},{}],[0,1e-8],[NaN,NaN],[Infinity,Infinity]])assert.throws(()=>close(a,b));
+ close({a:[0,null,1]}, {a:[1e-12,null,1]});
+});
+test("fixed logs and all saved endogenous rows",()=>{
  const saved=JSON.parse(readFileSync(new URL("../experiments/scoring-d018-score-functions/results.json",import.meta.url),"utf8"));
+ const mode="original",tie="wait",defense=true;
+ const rows=run(mode,tie,defense);
+ assert.equal(rows.length,80);
  assert.deepEqual(fixedSummary(fixedLogs()),saved.fixed);
- const rows=run();const close=(a,b)=>{if(typeof a==="number"){assert.ok(Math.abs(a-b)<1e-7);return;}if(a&&typeof a==="object"){assert.deepEqual(Object.keys(a),Object.keys(b));for(const k of Object.keys(a))close(a[k],b[k]);return;}assert.equal(a,b);};
- close(rows,saved.rows);close(summarize(rows),saved.summary);
+ close({mode,tie,defense,summary:summarize(rows),fixed:fixedSummary(fixedLogs()),rows},saved);
 });
