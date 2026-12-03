@@ -30,7 +30,7 @@ for(const name of names)test("reproduce "+name,()=>{
 test("matched prior rows and cycle counterexamples",()=>{
  const rows=names.flatMap(n=>read("../experiments/three-team-incentive-sensitivity/"+n+".json")),old=read("../experiments/three-team-incentive-isolation/results.json"),keys=["B","policy","priority","bonus","mode","objective","selection"];
  assert.equal(rows.length,80);assert.equal(rows.reduce((s,x)=>s+x.states,0),546300);assert.equal(rows.reduce((s,x)=>s+x.mixedStates,0),85);
- let matched=0;for(const x of rows){const y=old.find(y=>keys.every(k=>x[k]===y[k]));if(y){compare(x.forward,y.forward);matched++;}}
+ let matched=0;for(const x of rows){const y=old.find(y=>keys.every(k=>x[k]===y[k]));if(y){compare(x.forward,y.forward);compare(x.utility,y.utility);for(const k of ["states","zeroPure","multiplePure","mixedStates","strictDelayStates","strictWaitStates"])assert.equal(x[k],y[k],k);matched++;}}
  assert.equal(matched,12);
  for(const priority of ["captor","uniform"])for(const [B,bonus] of [[19,1],[16,2]]){const x=rows.find(x=>x.B===B&&x.bonus===bonus&&x.priority===priority&&x.policy==="cycle-captor"&&x.objective==="roleRank"&&x.mode==="asymmetric"&&x.selection==="wait");assert.ok(x.forward.strictDelayProbability>0);}
 });
