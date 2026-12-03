@@ -1,0 +1,34 @@
+name: D018 score sensitivity reproduction
+on:
+  pull_request:
+    paths:
+      - 'experiments/scoring-d018-score-sensitivity/**'
+      - 'experiments/scoring-d018-score-functions/**'
+      - 'experiments/scoring-interaction-confirmation/solve.mjs'
+      - '.github/workflows/d018-score-sensitivity-reproduction.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/scoring-d018-score-sensitivity/**'
+      - 'experiments/scoring-d018-score-functions/**'
+      - 'experiments/scoring-interaction-confirmation/solve.mjs'
+      - '.github/workflows/d018-score-sensitivity-reproduction.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: [commonMiss, commonWait, withdraw, long22, long24, long26]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node experiments/scoring-d018-score-sensitivity/verify.mjs ${{ matrix.batch }}
