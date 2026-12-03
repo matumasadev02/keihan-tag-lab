@@ -8,7 +8,7 @@ export function grid(){
 export function evaluate(condition,nearMode="original",tie="wait",defense=false,trace=false,stopping="D016"){
  const {p:initialNear,a:level,B}=condition;
  const model=MODELS.find(x=>x.id===condition.model),method=condition.method==='extra10'?{id:'extra10',lambda:.1}:METHODS.find(x=>x.id===condition.method),k=KERNELS.find(x=>x.id===condition.kernel);
- if(![.25,.5,.75].includes(initialNear)||![.25,.5,.75].includes(level)||![18,19,21].includes(B)||!model||!method||!k||!["original","commonMiss","commonWait"].includes(nearMode)||!["wait","withdraw"].includes(tie)||typeof defense!=="boolean"||typeof trace!=="boolean"||!["D016","paired","fixedSlots","fixed2"].includes(stopping))throw Error("invalid condition");
+ if(![.25,.5,.75].includes(initialNear)||![.25,.5,.75].includes(level)||![18,19,21,22,24,26].includes(B)||!model||!method||!k||!["original","commonMiss","commonWait"].includes(nearMode)||!["wait","withdraw"].includes(tie)||typeof defense!=="boolean"||typeof trace!=="boolean"||!["D016","paired","fixedSlots","fixed2"].includes(stopping))throw Error("invalid condition");
  const cfg={T:5,h:1,b:2,eps:1e-9,initialNear};
  const scale=p=>level<=.5?2*level*p:p+(2*level-1)*(1-p);
  const kernel={...k,capture:k.capture.map(row=>row.map(scale)),nearAfterMiss:nearMode==="commonWait"?k.nearAfterWait:k.nearAfterMiss,nearAfterWait:nearMode==="commonMiss"?k.nearAfterMiss:k.nearAfterWait};
