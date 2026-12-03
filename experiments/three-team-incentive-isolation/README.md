@@ -1,6 +1,6 @@
 # 3B-3b-2b 停止・確保者優先・集計・ミッション報酬の要因比較（#17、未採用）
 
-基準main 101d267dad26b5f8f51438f119aa2821579b19c9。[3B-3b-2a](../three-team-mixed-equilibria/README.md) の完全観測・18行動プロファイル・純粋優先/混合探索・全継続最適単独逸脱検査を再利用する。正式ルール変更なし。
+研究参照 #91 マージ 101d267dad26b5f8f51438f119aa2821579b19c9。PR #94 の実ベース main 9065503543a9101e83523fccd095da5311939200。[3B-3b-2a](../three-team-mixed-equilibria/README.md) の完全観測・18行動プロファイル・純粋優先/混合探索・全継続最適単独逸脱検査を再利用する。正式ルール変更なし。
 
 ## 比較設計
 - B=12,16、非対称確保確率（既存のID順依存対照）、順位効用のみ、停止方式3×候補内役割選択2×集計2×bonus2×選択2×予算2=96行。各変更後は全状態で再最適化し、同一方策の反実仮想ではない。
@@ -29,4 +29,4 @@ B16、baseline、roleRank、wait、bonus1、captorを基準に1要因変更:
 cycle/fixed-threeの役割不均等終局確率0。baseline基準.7266715914、一様化.6700277800。時間利用の代償は残り、確保者優先の廃止は捕獲動機やゲーム性への別影響も要検討。順位効用のみ、B12/16・非対称ハザード・報酬0/1に限定。首位効用、対称/他ハザード、長時間、短縮巡、協定、実地への一般化は不可。
 
 ## 再現
-`node experiments/three-team-incentive-isolation/run.mjs`、`node --test tests/three-team-incentive-isolation.test.mjs`。保存96行。V8で全行計算、#91共通8行の効用・前向き指標一致、B12 fixed-threeとcycleの16行一致（残時間制約で追加巡不可）。全状態の単独逸脱・時間・質量・効用保存を確認。Node CIと独立レビューは別確認。次は3B-3b-2cの長時間・確保確率・報酬・均衡選択の感度、必要に応じ短縮巡。#17 Open維持、正式採用なし。
+`node experiments/three-team-incentive-isolation/run.mjs`、`node --test tests/three-team-incentive-isolation.test.mjs`。保存96行。V8で全行計算、#91共通8行の効用・前向き指標一致、B12 fixed-threeとcycleの16行一致（残時間制約で追加巡不可）。全状態の単独逸脱・時間・質量・効用保存を確認。[独立レビュー](https://github.com/matumasadev02/keihan-tag-lab/pull/94#pullrequestreview-6170134851)（対象HEAD c00ac88、マージ済み）は、96行・96,012状態条件のローカル再計算・保存JSONバイト一致。 これは当時の検証範囲であり、今回の保守PRのCI成功を先取りしない。次は3B-3b-2cの長時間・確保確率・報酬・均衡選択の感度、必要に応じ短縮巡。#17 Open維持、正式採用なし。

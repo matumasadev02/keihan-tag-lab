@@ -24,4 +24,4 @@
 bonus=1、対称、B19のbaselineは3,801状態、順位効用sumの一意885/複数2,916、首位効用sumの一意513/複数3,288。cycle-captorは1,251状態、順位効用sumの一意351/複数900、首位効用sumの一意207/複数1,044。状態集合自体が違うため規則間の件数だけから優劣を主張しない。
 
 ## 再現
-`node experiments/three-team-stage-equilibria/run.mjs`、`node --test tests/three-team-stage-equilibria.test.mjs`。保存 [results.json](results.json) は集約60行と各分類の証人。V8で保存全行の再計算・完全一致、別方式の288プロファイル×512等確率結果の照合を確認。Node実行と独立レビューは別確認。3B-3では継続価値、待機/確保遅延、片側・共同逸脱、首位不能チームの順位操作、混合/多重均衡選択を分離。#17 Open維持。
+`node experiments/three-team-stage-equilibria/run.mjs`、`node --test tests/three-team-stage-equilibria.test.mjs`。保存 [results.json](results.json) は集約60行と各分類の証人。V8で保存全行の再計算・完全一致、別方式の288プロファイル×512等確率結果の照合を確認。[独立レビュー](https://github.com/matumasadev02/keihan-tag-lab/pull/85#pullrequestreview-6163928644)（対象HEAD e6ddf8f、マージ済み）は、60行・43,110状態条件ローカル再計算・独立512結果列挙。保存JSON直接照合はレビュー担当未実施、CI保存比較成功。 これは当時の検証範囲であり、今回の保守PRのCI成功を先取りしない。3B-3では継続価値、待機/確保遅延、片側・共同逸脱、首位不能チームの順位操作、混合/多重均衡選択を分離。#17 Open維持。

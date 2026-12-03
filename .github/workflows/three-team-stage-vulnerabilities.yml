@@ -17,5 +17,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node --check experiments/three-team-stage-vulnerabilities/solve.mjs
       - run: node --check experiments/three-team-stage-vulnerabilities/run.mjs
       - run: node --test tests/three-team-stage-vulnerabilities.test.mjs
