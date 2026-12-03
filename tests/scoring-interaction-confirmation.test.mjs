@@ -1,0 +1,20 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {grid,evaluate} from "../experiments/scoring-interaction-confirmation/solve.mjs";
+const refs=JSON.parse(readFileSync(new URL("../experiments/scoring-incentive-isolation/results.json",import.meta.url),"utf8")).rows;
+const key=x=>[x.p,x.a,x.B,x.model,x.kernel,x.method].join("|");
+test("bounded grid, baseline reference and restrictions",()=>{
+ const cs=grid();assert.equal(cs.length,144);assert.equal(new Set(cs.map(key)).size,144);
+ const c={p:.5,a:.5,B:18,model:"S4_H3",kernel:"lossy",method:"role50"};
+ const ref=refs.find(x=>x.B===c.B&&x.model===c.model&&x.kernel===c.kernel&&x.method===c.method&&x.nearMode==="original"&&x.stop==="D016");
+ assert.ok(ref);
+ const r=evaluate(c,"original","wait",true);
+ assert.ok(Math.abs(r.utilityA-ref.utilityA)<1e-7);
+ for(const name of ["strictWait","strictWithdraw","strictYield","wait","withdraw","yield","innings","multiExtra","unusedTime","mixedYieldRequired","pureEvadeGapSum"]) assert.ok(Math.abs(r.stats[name]-ref[name])<1e-7,name);
+ assert.equal(r.defense.length,5);
+ assert.ok(r.defense.every(x=>x.lossA>=-1e-7&&x.lossB>=-1e-7));
+ const a=evaluate(cs[0],"original","wait",true),b=evaluate(cs[0],"original","withdraw");
+ assert.ok(Math.abs(a.utilityA-b.utilityA)<1e-7);
+ assert.throws(()=>evaluate({...c,p:2}));
+});
