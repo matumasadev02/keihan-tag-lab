@@ -15,6 +15,14 @@ export function shortKernel(runner,action,mode,cap){
  const p=action[j]?v[m]:0,q=action[k]?v[2+m]:0;
  return [{L:1,c:j,w:64*(2*p*(8-q)+p*q)},{L:1,c:k,w:64*(2*(8-p)*q+p*q)},{L:1,c:null,w:128*(8-p)*(8-q)}].filter(o=>o.w>0);
 }
+// Compare only feasible non-immediate hunter actions against the cap-specific immediate action.
+export function strictHunterAction(cap,action,values,tol=1e-10){
+ const immediate=cap===1?1:cap===2?2:null;
+ if(immediate===null||values.length!==immediate+1||values.some(v=>!Number.isFinite(v)))throw Error("invalid hunter action values");
+ if(action!==0&&!(cap===2&&action===1))return false;
+ return values[action]>values[immediate]+tol;
+}
+
 export function evaluateShort({B,policy,priority,bonus,mode,objective,selection,reward}){
  const teams=[0,1,2],sum=a=>a.reduce((s,x)=>s+x,0);
  if(![10,13,16,19].includes(B)||!["cycle-captor","short-tail","fixed-three"].includes(policy)||!["fixed","prorated"].includes(reward)||!["captor","uniform"].includes(priority)||![0,1,2].includes(bonus)||!["low","symmetric","asymmetric","high"].includes(mode)||!["sumRank","sumWin","roleRank","roleWin"].includes(objective)||!["pursue","wait","runner-first"].includes(selection))throw Error("invalid config");
@@ -55,7 +63,7 @@ export function evaluateShort({B,policy,priority,bonus,mode,objective,selection,
   const v={u:checked.utility,p,weights,actionValues:checked.actionValues,mixed:!eq.length};
   for(const [action,count,example] of [[1,"strictDelayStates","delayExample"],[0,"strictWaitStates","waitExample"]]){
    if(cap===1&&action===1)continue;
-   const j=h.find(j=>p[j][action]>0&&checked.actionValues[j][action]>checked.actionValues[j][immediate]+tol);
+   const j=h.find(j=>p[j][action]>0&&strictHunterAction(cap,action,checked.actionValues[j],tol));
    if(j!==undefined){totals[count]++;if(!totals[example])totals[example]={state:s,team:j,p,actionValues:checked.actionValues,gain:checked.actionValues[j][action]-checked.actionValues[j][immediate]};}
   }
   memo.set(k,v);totals.states++;totals.zeroPure+=Number(!eq.length);totals.multiplePure+=Number(eq.length>1);totals.maxRegret=Math.max(totals.maxRegret,checked.maxRegret);
@@ -70,10 +78,10 @@ export function evaluateShort({B,policy,priority,bonus,mode,objective,selection,
  const forward={mass:0,innings:0,unused:0,active:0,captures:0,extra:0,unequal:0,strictDelayProbability:0,strictWaitProbability:0,mixedProbability:0,shortProbability:0,shortInnings:0,plannedRunner:[0,0,0],actualRunner:[0,0,0],missionAttempts:0,missionSuccess:0,utility:[0,0,0]};
  for(let t=B-1;t>=2;t--)for(const {s,p,seen} of buckets[t].values()){
   const v=memo.get(key(s));if(!v)throw Error("missing state");forward.innings+=p;forward.shortInnings+=p*Number(s.cap===1);forward.plannedRunner[s.i]+=p*s.cap;
-  for(let m=0;m<v.weights.length;m++){if(!v.weights[m])continue;const a=act[s.cap][s.i][m],h=teams.filter(j=>j!==s.i),immediate=s.cap===1?1:2;
+  for(let m=0;m<v.weights.length;m++){if(!v.weights[m])continue;const a=act[s.cap][s.i][m],h=teams.filter(j=>j!==s.i);
    forward.missionAttempts+=p*v.weights[m]*a[s.i];
-   const delay=s.cap===2&&h.some(j=>a[j]===1&&v.actionValues[j][1]>v.actionValues[j][immediate]+tol);
-   const wait=h.some(j=>a[j]===0&&v.actionValues[j][0]>v.actionValues[j][2]+tol);
+   const delay=s.cap===2&&h.some(j=>a[j]===1&&strictHunterAction(s.cap,1,v.actionValues[j],tol));
+   const wait=h.some(j=>a[j]===0&&strictHunterAction(s.cap,0,v.actionValues[j],tol));
    const mask=seen|Number(delay)|2*Number(wait)|4*Number(v.mixed);
    for(const o of edges(s,m)){const w=p*v.weights[m]*o.w/16384;forward.active+=w*o.L;forward.actualRunner[s.i]+=w*o.L;forward.missionSuccess+=w*Number(a[s.i]===1&&o.c===null);forward.captures+=w*Number(o.c!==null);if(o.state){add(o.state,w,mask);continue;}
     forward.mass+=w;forward.shortProbability+=w*Number(s.cap===1);forward.unused+=w*o.t2;const N=sum(s.n)+1;forward.extra+=w*Number(N>3);const n=s.n.map((x,j)=>x+Number(j===s.i));forward.unequal+=w*Number(n.some(x=>x!==n[0]));forward.strictDelayProbability+=w*Number(Boolean(mask&1));forward.strictWaitProbability+=w*Number(Boolean(mask&2));forward.mixedProbability+=w*Number(Boolean(mask&4));for(const j of teams)forward.utility[j]+=w*o.terminal[j];
