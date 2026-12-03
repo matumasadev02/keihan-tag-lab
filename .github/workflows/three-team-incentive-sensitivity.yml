@@ -1,0 +1,29 @@
+name: Three-team incentive sensitivity
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [baseline-captor, baseline-uniform, cycle-captor, cycle-uniform, references]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check experiments/three-team-incentive-sensitivity/solve.mjs
+      - run: node --check experiments/three-team-incentive-sensitivity/run.mjs
+      - if: matrix.group != 'references'
+        run: node --test --test-name-pattern="reproduce ${{ matrix.group }}" tests/three-team-incentive-sensitivity.test.mjs
+      - if: matrix.group == 'references'
+        run: node --test --test-name-pattern="kernel matches|matched prior" tests/three-team-incentive-sensitivity.test.mjs
