@@ -1,0 +1,21 @@
+name: Event adjudication E2
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  event-adjudication-e2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check experiments/event-adjudication-e2/reducer.mjs
+      - run: node --test tests/event-adjudication-e2.test.mjs
