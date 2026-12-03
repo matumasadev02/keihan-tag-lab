@@ -8,7 +8,7 @@ export function compare(a,b){if(a===null||b===null)throw Error("unranked role");
 
 export function evaluate({B,hazards,initial="uniform",policy="baseline"}){
  const teams=[0,1,2],T=2,h=1,b=1,Q=3,eps=1e-10,zero=()=>[0,0,0],sum=a=>a.reduce((s,x)=>s+x,0);
- if(![10,12,14].includes(B)||(!teams.includes(initial)&&initial!=="uniform")||!["baseline","cycle-captor","cycle-uniform","cycle-fixed"].includes(policy)||!Array.isArray(hazards)||hazards.length!==3||teams.some(i=>!Number.isFinite(hazards[i])||hazards[i]<0||hazards[i]>1))throw Error("invalid config");
+ if(![10,12,14,16,19].includes(B)||(!teams.includes(initial)&&initial!=="uniform")||!["baseline","cycle-captor","cycle-uniform","cycle-fixed"].includes(policy)||!Array.isArray(hazards)||hazards.length!==3||teams.some(i=>!Number.isFinite(hazards[i])||hazards[i]<0||hazards[i]>1))throw Error("invalid config");
  const close=(a,z)=>{if(!Number.isFinite(a)||Math.abs(a-z)>eps)throw Error(`invariant ${a} vs ${z}`);};
  // Independently enumerate each tick's four Bernoulli events.
  const kernel=teams.map(i=>{const [j,k]=teams.filter(t=>t!==i),out=[];let reach=1;for(let L=1;L<=T;L++){for(const J of [0,1])for(const K of [0,1]){const w=reach*(J?hazards[j]:1-hazards[j])*(K?hazards[k]:1-hazards[k]);if(!w)continue;if(J&&K){out.push([L,j,w/2],[L,k,w/2]);}else if(J||K)out.push([L,J?j:k,w]);}reach*=(1-hazards[j])*(1-hazards[k]);}if(reach)out.push([T,null,reach]);close(sum(out.map(x=>x[2])),1);return out;});
@@ -44,4 +44,4 @@ export function evaluate({B,hazards,initial="uniform",policy="baseline"}){
  return {B,hazards:[...hazards],initial,policy,...m};
 }
 
-export function runGrid(){return [10,12,14].flatMap(B=>[[0,0,0],[.25,.25,.25],[.5,.5,.5],[1,1,1],[.25,.5,.75]].flatMap(hazards=>["uniform",0,1,2].flatMap(initial=>["baseline","cycle-captor","cycle-uniform","cycle-fixed"].map(policy=>evaluate({B,hazards,initial,policy})))));}
+export function runGrid(){return [10,12,14,16,19].flatMap(B=>[[0,0,0],[.25,.25,.25],[.5,.5,.5],[1,1,1],[.25,.5,.75]].flatMap(hazards=>["uniform",0,1,2].flatMap(initial=>["baseline","cycle-captor","cycle-uniform","cycle-fixed"].map(policy=>evaluate({B,hazards,initial,policy})))));}
