@@ -43,7 +43,7 @@ export function evaluate({B,policy,bonus,mode,objective,selection}){
  const act=teams.map(profiles),kern=teams.map(i=>act[i].map(a=>kernel(i,a,mode))),memo=new Map(),key=s=>JSON.stringify([s.t,s.i,s.n,s.R,s.H]);
  const constant=objective.endsWith("Rank")?18n:12n;
  const num=(v,t)=>Number(v)/Number(12n*pow[d(t)]);
- const totals={states:0,zeroPure:0,multiplePure:0,strictDelay:0,strictWait:0,selectedFallback:0,maxRegret:0,terminalReferenceChecks:0};
+ const totals={states:0,zeroPure:0,multiplePure:0,strictDelay:0,strictWait:0,selectedFallback:0,maxRegret:0};
  function edges(s,m){
   const {t,i,n,R,H}=s,N=sum(n),a=act[i][m],h=teams.filter(j=>j!==i),needed=policy==="baseline"?3:(N+1)%3===0?9:3,out=[];
   for(const {L,c,w} of kern[i][m]){
@@ -72,7 +72,8 @@ export function evaluate({B,policy,bonus,mode,objective,selection}){
   const maxR=m=>z.regrets[m].reduce((v,x)=>x>v?x:v,0n);
   let chosen=fixed;
   if(selection!=="fixed"){
-   const options=z.eq.length?z.eq:a.map((_,m)=>m).filter(m=>maxR(m)===z.regrets.reduce((best,_,k)=>maxR(k)<best?maxR(k):best,maxR(0)));
+   const minRegret=z.regrets.reduce((best,_,k)=>maxR(k)<best?maxR(k):best,maxR(0));
+   const options=z.eq.length?z.eq:a.map((_,m)=>m).filter(m=>maxR(m)===minRegret);
    // Prefer higher or lower pursuit intensity; ties lexicographic by enumeration.
    chosen=options.reduce((best,m)=>{const x=sum(h.map(j=>a[m][j])),y=sum(h.map(j=>a[best][j]));return selection==="pursue"?x>y?m:best:x<y?m:best;},options[0]);
   }
