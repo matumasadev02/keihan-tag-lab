@@ -24,6 +24,6 @@ B16でcycle第2巡開始確率.083740、B19で1。B14以下では第2巡が成�
 
 ## 再現と限界
 - `node --test tests/three-team-cycle-aggregation.test.mjs`（保存400行・既存3A 60行の共通指標・境界・厳密分数）。
-- `node --input-type=module -e 'import {runGrid} from "./experiments/three-team-cycle-aggregation/solve.mjs"; console.log(JSON.stringify({rows:runGrid()}))'`
-- 保存 [results.json](results.json)。基準main c0d792040d5eacd0a5cc0a7e557f70cdb545edaf。作成時V8で240行、3Aの60行共通指標、拡張400行の再計算と旧240行完全一致を確認。Node CIと独立レビューは別途確認。
+- `node experiments/three-team-cycle-aggregation/run.mjs`（従来のワンライナーと同じ出力）
+- 保存 [results.json](results.json)。基準main c0d792040d5eacd0a5cc0a7e557f70cdb545edaf。作成時V8で240行、3Aの60行共通指標、拡張400行の再計算と旧240行完全一致を確認。[独立レビュー](https://github.com/matumasadev02/keihan-tag-lab/pull/83#pullrequestreview-6163694668)（対象HEAD a752b9c、マージ済み）は、400行（800集計評価）ローカル再計算・3A共通60行照合。レビュアーの保存JSON直接照合は未実施、当時のCI報告では保存比較成功。 これは当時の検証範囲であり、今回の保守PRのCI成功を先取りしない。
 - 3B-2で小さい3者段階ゲームの純粋NE/最適応答残差、純粋NEなし/複数NE、順位と首位効用の差、追跡・待機・安全な停止と共同逸脱を研究する。固定方策の順位変動から戦略的逆誘因の解消を結論しない。3C協定、#20/#21/#53との接続は後段。#17 Open維持、正式採用なし。
