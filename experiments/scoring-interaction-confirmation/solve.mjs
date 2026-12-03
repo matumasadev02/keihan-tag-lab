@@ -5,10 +5,10 @@ const KERNELS=[{id:"lossy",capture:[[.25,.75],[.75,1]],nearAfterMiss:[[.15,.4],[
 export function grid(){
  const rows=[];for(const p of [.25,.75])for(const a of [.25,.75])for(const B of [18,19,21])for(const model of MODELS)for(const kernel of KERNELS)for(const method of METHODS)rows.push({p,a,B,model:model.id,kernel:kernel.id,method:method.id});return rows;
 }
-export function evaluate(condition,nearMode="original",tie="wait",defense=false){
+export function evaluate(condition,nearMode="original",tie="wait",defense=false,trace=false){
  const {p:initialNear,a:level,B}=condition;
- const model=MODELS.find(x=>x.id===condition.model),method=METHODS.find(x=>x.id===condition.method),k=KERNELS.find(x=>x.id===condition.kernel);
- if(![.25,.5,.75].includes(initialNear)||![.25,.5,.75].includes(level)||![18,19,21].includes(B)||!model||!method||!k||!["original","commonMiss","commonWait"].includes(nearMode)||!["wait","withdraw"].includes(tie)||typeof defense!=="boolean")throw Error("invalid condition");
+ const model=MODELS.find(x=>x.id===condition.model),method=condition.method==='extra10'?{id:'extra10',lambda:.1}:METHODS.find(x=>x.id===condition.method),k=KERNELS.find(x=>x.id===condition.kernel);
+ if(![.25,.5,.75].includes(initialNear)||![.25,.5,.75].includes(level)||![18,19,21].includes(B)||!model||!method||!k||!["original","commonMiss","commonWait"].includes(nearMode)||!["wait","withdraw"].includes(tie)||typeof defense!=="boolean"||typeof trace!=="boolean")throw Error("invalid condition");
  const cfg={T:5,h:1,b:2,eps:1e-9,initialNear};
  const scale=p=>level<=.5?2*level*p:p+(2*level-1)*(1-p);
  const kernel={...k,capture:k.capture.map(row=>row.map(scale)),nearAfterMiss:nearMode==="commonWait"?k.nearAfterWait:k.nearAfterMiss,nearAfterWait:nearMode==="commonMiss"?k.nearAfterMiss:k.nearAfterWait};
@@ -115,6 +115,7 @@ export function evaluate(condition,nearMode="original",tie="wait",defense=false)
  function forward(policy,terminalValue,R,B,kernel,stop,stats,utility){
   const flows=new Map(),rounds=[],counts=zeros(),match=zeros(),gapSums=[0,0,0],maxGap=[0,0,0],selected=[0,0,0];
   let terminalMass=0,terminalUtility=0,decisions=0,captures=0,unused=0;
+  const witnesses=[null,null,null];
   const key=(log,t,z)=>log.join(",")+"|"+t+"|"+z;
   const round=i=>rounds[i]??(rounds[i]={reach:0,hit:zeros()});
   function add(log,t,z,m,u,v){
@@ -146,7 +147,7 @@ export function evaluate(condition,nearMode="original",tie="wait",defense=false)
    flags.push(flags.some(Boolean),required);
    for(let i=0;i<eventNames.length;i++){
     if(u[i]< -tol||v[i]< -tol||u[i]>m+tol||v[i]>m+tol)throw Error("survival mass");
-    if(flags[i]){counts[i]+=m;match[i]+=u[i];rd.hit[i]+=v[i];u[i]=0;v[i]=0;if(i<3){gapSums[i]+=m*gaps[i];maxGap[i]=Math.max(maxGap[i],gaps[i])}}
+    if(flags[i]){counts[i]+=m;match[i]+=u[i];rd.hit[i]+=v[i];u[i]=0;v[i]=0;if(i<3){gapSums[i]+=m*gaps[i];if(trace&&(witnesses[i]===null||gaps[i]>maxGap[i]))witnesses[i]={action:gapNames[i],log:[...log],t,z,hunter:d.hunter,Rnow:d.Rnow,Rcap:d.Rcap,mass:m,gap:gaps[i],M,row,col,qH,qR};maxGap[i]=Math.max(maxGap[i],gaps[i])}}
    }
    function advance(p,L,nextZ){
     if(p===0)return;
@@ -177,7 +178,7 @@ export function evaluate(condition,nearMode="original",tie="wait",defense=false)
   for(let i=0;i<3;i++){if(gapSums[i]<0||gapSums[i]>counts[i]+tol||maxGap[i]>1+tol)throw Error("gap bounds")}
   for(let i=0;i<3;i++)if(match[3]+tol<match[i]||counts[3]+tol<counts[i])throw Error("union lower bound");
   if(match[3]>match.slice(0,3).reduce((a,b)=>a+b,0)+tol||counts[3]>counts.slice(0,3).reduce((a,b)=>a+b,0)+tol)throw Error("union upper bound");
-  return {count:counts,matchProbability:match,affectedInnings:affected,gapSum:gapSums,conditionalMeanGap:gapSums.map((g,i)=>counts[i]>0?g/counts[i]:null),maxReachedGap:maxGap,byRound};
+  return {count:counts,matchProbability:match,affectedInnings:affected,gapSum:gapSums,conditionalMeanGap:gapSums.map((g,i)=>counts[i]>0?g/counts[i]:null),maxReachedGap:maxGap,byRound,...(trace?{witnesses}:{})};
  }
  let matrixChecks=0;
  // Value of an m-by-n zero-sum game, 1<=m<=3 and 1<=n<=2.
