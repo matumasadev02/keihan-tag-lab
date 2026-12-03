@@ -43,7 +43,7 @@ export function evaluate({B,policy,bonus,mode,objective,selection}){
  const act=teams.map(profiles),kern=teams.map(i=>act[i].map(a=>kernel(i,a,mode))),memo=new Map(),key=s=>JSON.stringify([s.t,s.i,s.n,s.R,s.H]);
  const constant=objective.endsWith("Rank")?18n:12n;
  const num=(v,t)=>Number(v)/Number(12n*pow[d(t)]);
- const totals={states:0,zeroPure:0,multiplePure:0,strictDelay:0,strictWait:0,selectedFallback:0,maxRegret:0};
+ const totals={states:0,zeroPure:0,multiplePure:0,strictDelay:0,strictWait:0,selectedFallback:0,maxRegret:0,examples:{}};
  function edges(s,m){
   const {t,i,n,R,H}=s,N=sum(n),a=act[i][m],h=teams.filter(j=>j!==i),needed=policy==="baseline"?3:(N+1)%3===0?9:3,out=[];
   for(const {L,c,w} of kern[i][m]){
@@ -80,6 +80,11 @@ export function evaluate({B,policy,bonus,mode,objective,selection}){
   const delay=h.some(j=>a[chosen][j]===1&&payoffs[chosen][j]>payoffs[a.findIndex(x=>x.every((v,k)=>v===(k===j?2:a[chosen][k])))][j]);
   const wait=h.some(j=>a[chosen][j]===0&&payoffs[chosen][j]>payoffs[a.findIndex(x=>x.every((v,k)=>v===(k===j?2:a[chosen][k])))][j]);
   const v={u:payoffs[chosen],chosen,eq:z.eq,delay,wait,regret:num(maxR(chosen),t),fallback:selection!=="fixed"&&!z.eq.length};
+  for(const [label,action] of [["strictDelay",1],["strictWait",0]])if(v[label==="strictDelay"?"delay":"wait"]&&!totals.examples[label]){
+   const j=h.find(j=>a[chosen][j]===action&&payoffs[chosen][j]>payoffs[a.findIndex(x=>x.every((x,k)=>x===(k===j?2:a[chosen][k])))][j]);
+   const alt=a.findIndex(x=>x.every((x,k)=>x===(k===j?2:a[chosen][k])));
+   totals.examples[label]={state:s,team:j,chosen:a[chosen],alternative:a[alt],gain:num(payoffs[chosen][j]-payoffs[alt][j],t),equilibria:z.eq.map(k=>a[k])};
+  }
   memo.set(k,v);totals.states++;totals.zeroPure+=Number(!z.eq.length);totals.multiplePure+=Number(z.eq.length>1);totals.strictDelay+=Number(delay);totals.strictWait+=Number(wait);totals.selectedFallback+=Number(v.fallback);totals.maxRegret=Math.max(totals.maxRegret,v.regret);
   return v;
  }
@@ -103,5 +108,5 @@ export function evaluate({B,policy,bonus,mode,objective,selection}){
 }
 
 export function runGrid(){
- return [10,12,16].flatMap(B=>["baseline","cycle-captor"].flatMap(policy=>["sumRank","roleRank","sumWin","roleWin"].flatMap(objective=>["fixed","pursue","wait"].map(selection=>evaluate({B,policy,bonus:1,mode:"symmetric",objective,selection})))));
+ return [10,12,16].flatMap(B=>["baseline","cycle-captor"].flatMap(policy=>[[1,"symmetric"],[0,"symmetric"],[1,"asymmetric"]].flatMap(([bonus,mode])=>["sumRank","roleRank","sumWin","roleWin"].flatMap(objective=>["fixed","pursue","wait"].map(selection=>evaluate({B,policy,bonus,mode,objective,selection}))))));
 }
