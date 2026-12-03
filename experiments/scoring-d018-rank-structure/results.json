@@ -1,0 +1,1771 @@
+{
+  "budgets": [
+    18,
+    21,
+    22,
+    24,
+    26
+  ],
+  "betas": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    50,
+    100
+  ],
+  "rows": [
+    {
+      "B": 18,
+      "family": "S4_H3",
+      "b": 0,
+      "n": 49,
+      "changes": 0,
+      "reversals": 0,
+      "oldTieNewWin": 0,
+      "oldWinNewTie": 0,
+      "ties": 9,
+      "example": null
+    },
+    {
+      "B": 18,
+      "family": "S4_H3",
+      "b": 5,
+      "n": 49,
+      "changes": 0,
+      "reversals": 0,
+      "oldTieNewWin": 0,
+      "oldWinNewTie": 0,
+      "ties": 9,
+      "example": null
+    },
+    {
+      "B": 18,
+      "family": "S4_H3",
+      "b": 10,
+      "n": 49,
+      "changes": 0,
+      "reversals": 0,
+      "oldTieNewWin": 0,
+      "oldWinNewTie": 0,
+      "ties": 9,
+      "example": null
+    },
+    {
+      "B": 18,
+      "family": "S4_H3",
+      "b": 15,
+      "n": 49,
+      "changes": 0,
+      "reversals": 0,
+      "oldTieNewWin": 0,
+      "oldWinNewTie": 0,
+      "ties": 9,
+      "example": null
+    },
+    {
+      "B": 18,
+      "family": "S4_H3",
+      "b": 20,
+      "n": 49,
+      "changes": 0,
+      "reversals": 0,
+      "oldTieNewWin": 0,
+      "oldWinNewTie": 0,
+      "ties": 9,
+      "example": null
+    },
+    {
+      "B": 18,
+      "family": "S4_H3",
+      "b": 25,
+      "n": 49,
+      "changes": 0,
+      "reversals": 0,
+      "oldTieNewWin": 0,
+      "oldWinNewTie": 0,
+      "ties": 9,
+      "example": null
+    },
+    {
+      "B": 18,
+      "family": "S4_H3",
+      "b": 30,
+      "n": 49,
+      "changes": 0,
+      "reversals": 0,
+      "oldTieNewWin": 0,
+      "oldWinNewTie": 0,
+      "ties": 9,
+      "example": null
+    },
+    {
+      "B": 18,
+      "family": "S4_H3",
+      "b": 50,
+      "n": 49,
+      "changes": 0,
+      "reversals": 0,
+      "oldTieNewWin": 0,
+      "oldWinNewTie": 0,
+      "ties": 9,
+      "example": null
+    },
+    {
+      "B": 18,
+      "family": "S4_H3",
+      "b": 100,
+      "n": 49,
+      "changes": 24,
+      "reversals": 0,
+      "oldTieNewWin": 0,
+      "oldWinNewTie": 24,
+      "ties": 33,
+      "example": null
+    },
+    {
+      "B": 18,
+      "family": "S1_H3",
+      "b": 0,
+      "n": 49,
+      "changes": 0,
+      "reversals": 0,
+      "oldTieNewWin": 0,
+      "oldWinNewTie": 0,
+      "ties": 9,
+      "example": null
+    },
+    {
+      "B": 18,
+      "family": "S1_H3",
+      "b": 5,
+      "n": 49,
+      "changes": 0,
+      "reversals": 0,
+      "oldTieNewWin": 0,
+      "oldWinNewTie": 0,
+      "ties": 9,
+      "example": null
+    },
+    {
+      "B": 18,
+      "family": "S1_H3",
+      "b": 10,
+      "n": 49,
+      "changes": 0,
+      "reversals": 0,
+      "oldTieNewWin": 0,
+      "oldWinNewTie": 0,
+      "ties": 9,
+      "example": null
+    },
+    {
+      "B": 18,
+      "family": "S1_H3",
+      "b": 15,
+      "n": 49,
+      "changes": 0,
+      "reversals": 0,
+      "oldTieNewWin": 0,
+      "oldWinNewTie": 0,
+      "ties": 9,
+      "example": null
+    },
+    {
+      "B": 18,
+      "family": "S1_H3",
+      "b": 20,
+      "n": 49,
+      "changes": 0,
+      "reversals": 0,
+      "oldTieNewWin": 0,
+      "oldWinNewTie": 0,
+      "ties": 9,
+      "example": null
+    },
+    {
+      "B": 18,
+      "family": "S1_H3",
+      "b": 25,
+      "n": 49,
+      "changes": 0,
+      "reversals": 0,
+      "oldTieNewWin": 0,
+      "oldWinNewTie": 0,
+      "ties": 9,
+      "example": null
+    },
+    {
+      "B": 18,
+      "family": "S1_H3",
+      "b": 30,
+      "n": 49,
+      "changes": 0,
+      "reversals": 0,
+      "oldTieNewWin": 0,
+      "oldWinNewTie": 0,
+      "ties": 9,
+      "example": null
+    },
+    {
+      "B": 18,
+      "family": "S1_H3",
+      "b": 50,
+      "n": 49,
+      "changes": 0,
+      "reversals": 0,
+      "oldTieNewWin": 0,
+      "oldWinNewTie": 0,
+      "ties": 9,
+      "example": null
+    },
+    {
+      "B": 18,
+      "family": "S1_H3",
+      "b": 100,
+      "n": 49,
+      "changes": 0,
+      "reversals": 0,
+      "oldTieNewWin": 0,
+      "oldWinNewTie": 0,
+      "ties": 9,
+      "example": null
+    },
+    {
+      "B": 21,
+      "family": "S4_H3",
+      "b": 0,
+      "n": 265,
+      "changes": 0,
+      "reversals": 0,
+      "oldTieNewWin": 0,
+      "oldWinNewTie": 0,
+      "ties": 39,
+      "example": null
+    },
+    {
+      "B": 21,
+      "family": "S4_H3",
+      "b": 5,
+      "n": 265,
+      "changes": 8,
+      "reversals": 0,
+      "oldTieNewWin": 8,
+      "oldWinNewTie": 0,
+      "ties": 31,
+      "example": null
+    },
+    {
+      "B": 21,
+      "family": "S4_H3",
+      "b": 10,
+      "n": 265,
+      "changes": 8,
+      "reversals": 0,
+      "oldTieNewWin": 8,
+      "oldWinNewTie": 0,
+      "ties": 31,
+      "example": null
+    },
+    {
+      "B": 21,
+      "family": "S4_H3",
+      "b": 15,
+      "n": 265,
+      "changes": 8,
+      "reversals": 0,
+      "oldTieNewWin": 8,
+      "oldWinNewTie": 0,
+      "ties": 31,
+      "example": null
+    },
+    {
+      "B": 21,
+      "family": "S4_H3",
+      "b": 20,
+      "n": 265,
+      "changes": 12,
+      "reversals": 4,
+      "oldTieNewWin": 8,
+      "oldWinNewTie": 0,
+      "ties": 31,
+      "example": {
+        "log": [
+          1,
+          3,
+          5,
+          4
+        ],
+        "d": -1,
+        "e": -6,
+        "c": -1,
+        "baselineMargin": -10,
+        "margin": 2
+      }
+    },
+    {
+      "B": 21,
+      "family": "S4_H3",
+      "b": 25,
+      "n": 265,
+      "changes": 12,
+      "reversals": 4,
+      "oldTieNewWin": 8,
+      "oldWinNewTie": 0,
+      "ties": 31,
+      "example": {
+        "log": [
+          1,
+          3,
+          5,
+          4
+        ],
+        "d": -1,
+        "e": -6,
+        "c": -1,
+        "baselineMargin": -10,
+        "margin": 5
+      }
+    },
+    {
+      "B": 21,
+      "family": "S4_H3",
+      "b": 30,
+      "n": 265,
+      "changes": 14,
+      "reversals": 6,
+      "oldTieNewWin": 8,
+      "oldWinNewTie": 0,
+      "ties": 31,
+      "example": {
+        "log": [
+          1,
+          3,
+          5,
+          4
+        ],
+        "d": -1,
+        "e": -6,
+        "c": -1,
+        "baselineMargin": -10,
+        "margin": 8
+      }
+    },
+    {
+      "B": 21,
+      "family": "S4_H3",
+      "b": 50,
+      "n": 265,
+      "changes": 14,
+      "reversals": 6,
+      "oldTieNewWin": 8,
+      "oldWinNewTie": 0,
+      "ties": 31,
+      "example": {
+        "log": [
+          1,
+          3,
+          5,
+          4
+        ],
+        "d": -1,
+        "e": -6,
+        "c": -1,
+        "baselineMargin": -10,
+        "margin": 20
+      }
+    },
+    {
+      "B": 21,
+      "family": "S4_H3",
+      "b": 100,
+      "n": 265,
+      "changes": 160,
+      "reversals": 6,
+      "oldTieNewWin": 8,
+      "oldWinNewTie": 146,
+      "ties": 177,
+      "example": {
+        "log": [
+          1,
+          3,
+          5,
+          4
+        ],
+        "d": -1,
+        "e": -6,
+        "c": -1,
+        "baselineMargin": -10,
+        "margin": 50
+      }
+    },
+    {
+      "B": 21,
+      "family": "S1_H3",
+      "b": 0,
+      "n": 265,
+      "changes": 0,
+      "reversals": 0,
+      "oldTieNewWin": 0,
+      "oldWinNewTie": 0,
+      "ties": 39,
+      "example": null
+    },
+    {
+      "B": 21,
+      "family": "S1_H3",
+      "b": 5,
+      "n": 265,
+      "changes": 8,
+      "reversals": 0,
+      "oldTieNewWin": 8,
+      "oldWinNewTie": 0,
+      "ties": 31,
+      "example": null
+    },
+    {
+      "B": 21,
+      "family": "S1_H3",
+      "b": 10,
+      "n": 265,
+      "changes": 8,
+      "reversals": 0,
+      "oldTieNewWin": 8,
+      "oldWinNewTie": 0,
+      "ties": 31,
+      "example": null
+    },
+    {
+      "B": 21,
+      "family": "S1_H3",
+      "b": 15,
+      "n": 265,
+      "changes": 8,
+      "reversals": 0,
+      "oldTieNewWin": 8,
+      "oldWinNewTie": 0,
+      "ties": 31,
+      "example": null
+    },
+    {
+      "B": 21,
+      "family": "S1_H3",
+      "b": 20,
+      "n": 265,
+      "changes": 8,
+      "reversals": 0,
+      "oldTieNewWin": 8,
+      "oldWinNewTie": 0,
+      "ties": 31,
+      "example": null
+    },
+    {
+      "B": 21,
+      "family": "S1_H3",
+      "b": 25,
+      "n": 265,
+      "changes": 8,
+      "reversals": 0,
+      "oldTieNewWin": 8,
+      "oldWinNewTie": 0,
+      "ties": 31,
+      "example": null
+    },
+    {
+      "B": 21,
+      "family": "S1_H3",
+      "b": 30,
+      "n": 265,
+      "changes": 8,
+      "reversals": 0,
+      "oldTieNewWin": 8,
+      "oldWinNewTie": 0,
+      "ties": 31,
+      "example": null
+    },
+    {
+      "B": 21,
+      "family": "S1_H3",
+      "b": 50,
+      "n": 265,
+      "changes": 12,
+      "reversals": 4,
+      "oldTieNewWin": 8,
+      "oldWinNewTie": 0,
+      "ties": 31,
+      "example": {
+        "log": [
+          1,
+          3,
+          5,
+          4
+        ],
+        "d": -1,
+        "e": -6,
+        "c": -1,
+        "baselineMargin": -10,
+        "margin": 5
+      }
+    },
+    {
+      "B": 21,
+      "family": "S1_H3",
+      "b": 100,
+      "n": 265,
+      "changes": 14,
+      "reversals": 6,
+      "oldTieNewWin": 8,
+      "oldWinNewTie": 0,
+      "ties": 31,
+      "example": {
+        "log": [
+          1,
+          3,
+          5,
+          4
+        ],
+        "d": -1,
+        "e": -6,
+        "c": -1,
+        "baselineMargin": -10,
+        "margin": 20
+      }
+    },
+    {
+      "B": 22,
+      "family": "S4_H3",
+      "b": 0,
+      "n": 409,
+      "changes": 0,
+      "reversals": 0,
+      "oldTieNewWin": 0,
+      "oldWinNewTie": 0,
+      "ties": 55,
+      "example": null
+    },
+    {
+      "B": 22,
+      "family": "S4_H3",
+      "b": 5,
+      "n": 409,
+      "changes": 10,
+      "reversals": 0,
+      "oldTieNewWin": 10,
+      "oldWinNewTie": 0,
+      "ties": 45,
+      "example": null
+    },
+    {
+      "B": 22,
+      "family": "S4_H3",
+      "b": 10,
+      "n": 409,
+      "changes": 10,
+      "reversals": 0,
+      "oldTieNewWin": 10,
+      "oldWinNewTie": 0,
+      "ties": 45,
+      "example": null
+    },
+    {
+      "B": 22,
+      "family": "S4_H3",
+      "b": 15,
+      "n": 409,
+      "changes": 10,
+      "reversals": 0,
+      "oldTieNewWin": 10,
+      "oldWinNewTie": 0,
+      "ties": 45,
+      "example": null
+    },
+    {
+      "B": 22,
+      "family": "S4_H3",
+      "b": 20,
+      "n": 409,
+      "changes": 16,
+      "reversals": 6,
+      "oldTieNewWin": 10,
+      "oldWinNewTie": 0,
+      "ties": 45,
+      "example": {
+        "log": [
+          1,
+          3,
+          5,
+          4
+        ],
+        "d": -1,
+        "e": -6,
+        "c": -1,
+        "baselineMargin": -10,
+        "margin": 2
+      }
+    },
+    {
+      "B": 22,
+      "family": "S4_H3",
+      "b": 25,
+      "n": 409,
+      "changes": 16,
+      "reversals": 6,
+      "oldTieNewWin": 10,
+      "oldWinNewTie": 0,
+      "ties": 45,
+      "example": {
+        "log": [
+          1,
+          3,
+          5,
+          4
+        ],
+        "d": -1,
+        "e": -6,
+        "c": -1,
+        "baselineMargin": -10,
+        "margin": 5
+      }
+    },
+    {
+      "B": 22,
+      "family": "S4_H3",
+      "b": 30,
+      "n": 409,
+      "changes": 18,
+      "reversals": 8,
+      "oldTieNewWin": 10,
+      "oldWinNewTie": 0,
+      "ties": 45,
+      "example": {
+        "log": [
+          1,
+          3,
+          5,
+          4
+        ],
+        "d": -1,
+        "e": -6,
+        "c": -1,
+        "baselineMargin": -10,
+        "margin": 8
+      }
+    },
+    {
+      "B": 22,
+      "family": "S4_H3",
+      "b": 50,
+      "n": 409,
+      "changes": 18,
+      "reversals": 8,
+      "oldTieNewWin": 10,
+      "oldWinNewTie": 0,
+      "ties": 45,
+      "example": {
+        "log": [
+          1,
+          3,
+          5,
+          4
+        ],
+        "d": -1,
+        "e": -6,
+        "c": -1,
+        "baselineMargin": -10,
+        "margin": 20
+      }
+    },
+    {
+      "B": 22,
+      "family": "S4_H3",
+      "b": 100,
+      "n": 409,
+      "changes": 222,
+      "reversals": 8,
+      "oldTieNewWin": 10,
+      "oldWinNewTie": 204,
+      "ties": 249,
+      "example": {
+        "log": [
+          1,
+          3,
+          5,
+          4
+        ],
+        "d": -1,
+        "e": -6,
+        "c": -1,
+        "baselineMargin": -10,
+        "margin": 50
+      }
+    },
+    {
+      "B": 22,
+      "family": "S1_H3",
+      "b": 0,
+      "n": 409,
+      "changes": 0,
+      "reversals": 0,
+      "oldTieNewWin": 0,
+      "oldWinNewTie": 0,
+      "ties": 55,
+      "example": null
+    },
+    {
+      "B": 22,
+      "family": "S1_H3",
+      "b": 5,
+      "n": 409,
+      "changes": 10,
+      "reversals": 0,
+      "oldTieNewWin": 10,
+      "oldWinNewTie": 0,
+      "ties": 45,
+      "example": null
+    },
+    {
+      "B": 22,
+      "family": "S1_H3",
+      "b": 10,
+      "n": 409,
+      "changes": 10,
+      "reversals": 0,
+      "oldTieNewWin": 10,
+      "oldWinNewTie": 0,
+      "ties": 45,
+      "example": null
+    },
+    {
+      "B": 22,
+      "family": "S1_H3",
+      "b": 15,
+      "n": 409,
+      "changes": 10,
+      "reversals": 0,
+      "oldTieNewWin": 10,
+      "oldWinNewTie": 0,
+      "ties": 45,
+      "example": null
+    },
+    {
+      "B": 22,
+      "family": "S1_H3",
+      "b": 20,
+      "n": 409,
+      "changes": 10,
+      "reversals": 0,
+      "oldTieNewWin": 10,
+      "oldWinNewTie": 0,
+      "ties": 45,
+      "example": null
+    },
+    {
+      "B": 22,
+      "family": "S1_H3",
+      "b": 25,
+      "n": 409,
+      "changes": 10,
+      "reversals": 0,
+      "oldTieNewWin": 10,
+      "oldWinNewTie": 0,
+      "ties": 45,
+      "example": null
+    },
+    {
+      "B": 22,
+      "family": "S1_H3",
+      "b": 30,
+      "n": 409,
+      "changes": 10,
+      "reversals": 0,
+      "oldTieNewWin": 10,
+      "oldWinNewTie": 0,
+      "ties": 45,
+      "example": null
+    },
+    {
+      "B": 22,
+      "family": "S1_H3",
+      "b": 50,
+      "n": 409,
+      "changes": 16,
+      "reversals": 6,
+      "oldTieNewWin": 10,
+      "oldWinNewTie": 0,
+      "ties": 45,
+      "example": {
+        "log": [
+          1,
+          3,
+          5,
+          4
+        ],
+        "d": -1,
+        "e": -6,
+        "c": -1,
+        "baselineMargin": -10,
+        "margin": 5
+      }
+    },
+    {
+      "B": 22,
+      "family": "S1_H3",
+      "b": 100,
+      "n": 409,
+      "changes": 18,
+      "reversals": 8,
+      "oldTieNewWin": 10,
+      "oldWinNewTie": 0,
+      "ties": 45,
+      "example": {
+        "log": [
+          1,
+          3,
+          5,
+          4
+        ],
+        "d": -1,
+        "e": -6,
+        "c": -1,
+        "baselineMargin": -10,
+        "margin": 20
+      }
+    },
+    {
+      "B": 24,
+      "family": "S4_H3",
+      "b": 0,
+      "n": 913,
+      "changes": 0,
+      "reversals": 0,
+      "oldTieNewWin": 0,
+      "oldWinNewTie": 0,
+      "ties": 127,
+      "example": null
+    },
+    {
+      "B": 24,
+      "family": "S4_H3",
+      "b": 5,
+      "n": 913,
+      "changes": 28,
+      "reversals": 0,
+      "oldTieNewWin": 28,
+      "oldWinNewTie": 0,
+      "ties": 99,
+      "example": null
+    },
+    {
+      "B": 24,
+      "family": "S4_H3",
+      "b": 10,
+      "n": 913,
+      "changes": 28,
+      "reversals": 0,
+      "oldTieNewWin": 28,
+      "oldWinNewTie": 0,
+      "ties": 99,
+      "example": null
+    },
+    {
+      "B": 24,
+      "family": "S4_H3",
+      "b": 15,
+      "n": 913,
+      "changes": 28,
+      "reversals": 0,
+      "oldTieNewWin": 28,
+      "oldWinNewTie": 0,
+      "ties": 99,
+      "example": null
+    },
+    {
+      "B": 24,
+      "family": "S4_H3",
+      "b": 20,
+      "n": 913,
+      "changes": 42,
+      "reversals": 14,
+      "oldTieNewWin": 28,
+      "oldWinNewTie": 0,
+      "ties": 99,
+      "example": {
+        "log": [
+          1,
+          1,
+          1,
+          3,
+          5,
+          4
+        ],
+        "d": -1,
+        "e": -6,
+        "c": -1,
+        "baselineMargin": -6.666666666666667,
+        "margin": 1.3333333333333333
+      }
+    },
+    {
+      "B": 24,
+      "family": "S4_H3",
+      "b": 25,
+      "n": 913,
+      "changes": 42,
+      "reversals": 14,
+      "oldTieNewWin": 28,
+      "oldWinNewTie": 0,
+      "ties": 99,
+      "example": {
+        "log": [
+          1,
+          1,
+          1,
+          3,
+          5,
+          4
+        ],
+        "d": -1,
+        "e": -6,
+        "c": -1,
+        "baselineMargin": -6.666666666666667,
+        "margin": 3.3333333333333335
+      }
+    },
+    {
+      "B": 24,
+      "family": "S4_H3",
+      "b": 30,
+      "n": 913,
+      "changes": 44,
+      "reversals": 16,
+      "oldTieNewWin": 28,
+      "oldWinNewTie": 0,
+      "ties": 99,
+      "example": {
+        "log": [
+          1,
+          1,
+          1,
+          3,
+          5,
+          4
+        ],
+        "d": -1,
+        "e": -6,
+        "c": -1,
+        "baselineMargin": -6.666666666666667,
+        "margin": 5.333333333333333
+      }
+    },
+    {
+      "B": 24,
+      "family": "S4_H3",
+      "b": 50,
+      "n": 913,
+      "changes": 44,
+      "reversals": 16,
+      "oldTieNewWin": 28,
+      "oldWinNewTie": 0,
+      "ties": 99,
+      "example": {
+        "log": [
+          1,
+          1,
+          1,
+          3,
+          5,
+          4
+        ],
+        "d": -1,
+        "e": -6,
+        "c": -1,
+        "baselineMargin": -6.666666666666667,
+        "margin": 13.333333333333334
+      }
+    },
+    {
+      "B": 24,
+      "family": "S4_H3",
+      "b": 100,
+      "n": 913,
+      "changes": 482,
+      "reversals": 16,
+      "oldTieNewWin": 28,
+      "oldWinNewTie": 438,
+      "ties": 537,
+      "example": {
+        "log": [
+          1,
+          1,
+          1,
+          3,
+          5,
+          4
+        ],
+        "d": -1,
+        "e": -6,
+        "c": -1,
+        "baselineMargin": -6.666666666666667,
+        "margin": 33.333333333333336
+      }
+    },
+    {
+      "B": 24,
+      "family": "S1_H3",
+      "b": 0,
+      "n": 913,
+      "changes": 0,
+      "reversals": 0,
+      "oldTieNewWin": 0,
+      "oldWinNewTie": 0,
+      "ties": 127,
+      "example": null
+    },
+    {
+      "B": 24,
+      "family": "S1_H3",
+      "b": 5,
+      "n": 913,
+      "changes": 28,
+      "reversals": 0,
+      "oldTieNewWin": 28,
+      "oldWinNewTie": 0,
+      "ties": 99,
+      "example": null
+    },
+    {
+      "B": 24,
+      "family": "S1_H3",
+      "b": 10,
+      "n": 913,
+      "changes": 28,
+      "reversals": 0,
+      "oldTieNewWin": 28,
+      "oldWinNewTie": 0,
+      "ties": 99,
+      "example": null
+    },
+    {
+      "B": 24,
+      "family": "S1_H3",
+      "b": 15,
+      "n": 913,
+      "changes": 28,
+      "reversals": 0,
+      "oldTieNewWin": 28,
+      "oldWinNewTie": 0,
+      "ties": 99,
+      "example": null
+    },
+    {
+      "B": 24,
+      "family": "S1_H3",
+      "b": 20,
+      "n": 913,
+      "changes": 28,
+      "reversals": 0,
+      "oldTieNewWin": 28,
+      "oldWinNewTie": 0,
+      "ties": 99,
+      "example": null
+    },
+    {
+      "B": 24,
+      "family": "S1_H3",
+      "b": 25,
+      "n": 913,
+      "changes": 28,
+      "reversals": 0,
+      "oldTieNewWin": 28,
+      "oldWinNewTie": 0,
+      "ties": 99,
+      "example": null
+    },
+    {
+      "B": 24,
+      "family": "S1_H3",
+      "b": 30,
+      "n": 913,
+      "changes": 28,
+      "reversals": 0,
+      "oldTieNewWin": 28,
+      "oldWinNewTie": 0,
+      "ties": 99,
+      "example": null
+    },
+    {
+      "B": 24,
+      "family": "S1_H3",
+      "b": 50,
+      "n": 913,
+      "changes": 42,
+      "reversals": 14,
+      "oldTieNewWin": 28,
+      "oldWinNewTie": 0,
+      "ties": 99,
+      "example": {
+        "log": [
+          1,
+          1,
+          1,
+          3,
+          5,
+          4
+        ],
+        "d": -1,
+        "e": -6,
+        "c": -1,
+        "baselineMargin": -6.666666666666667,
+        "margin": 3.3333333333333335
+      }
+    },
+    {
+      "B": 24,
+      "family": "S1_H3",
+      "b": 100,
+      "n": 913,
+      "changes": 44,
+      "reversals": 16,
+      "oldTieNewWin": 28,
+      "oldWinNewTie": 0,
+      "ties": 99,
+      "example": {
+        "log": [
+          1,
+          1,
+          1,
+          3,
+          5,
+          4
+        ],
+        "d": -1,
+        "e": -6,
+        "c": -1,
+        "baselineMargin": -6.666666666666667,
+        "margin": 13.333333333333334
+      }
+    },
+    {
+      "B": 26,
+      "family": "S4_H3",
+      "b": 0,
+      "n": 2329,
+      "changes": 0,
+      "reversals": 0,
+      "oldTieNewWin": 0,
+      "oldWinNewTie": 0,
+      "ties": 301,
+      "example": null
+    },
+    {
+      "B": 26,
+      "family": "S4_H3",
+      "b": 5,
+      "n": 2329,
+      "changes": 76,
+      "reversals": 0,
+      "oldTieNewWin": 76,
+      "oldWinNewTie": 0,
+      "ties": 225,
+      "example": null
+    },
+    {
+      "B": 26,
+      "family": "S4_H3",
+      "b": 10,
+      "n": 2329,
+      "changes": 76,
+      "reversals": 0,
+      "oldTieNewWin": 76,
+      "oldWinNewTie": 0,
+      "ties": 225,
+      "example": null
+    },
+    {
+      "B": 26,
+      "family": "S4_H3",
+      "b": 15,
+      "n": 2329,
+      "changes": 76,
+      "reversals": 0,
+      "oldTieNewWin": 76,
+      "oldWinNewTie": 0,
+      "ties": 225,
+      "example": null
+    },
+    {
+      "B": 26,
+      "family": "S4_H3",
+      "b": 20,
+      "n": 2329,
+      "changes": 124,
+      "reversals": 48,
+      "oldTieNewWin": 76,
+      "oldWinNewTie": 0,
+      "ties": 225,
+      "example": {
+        "log": [
+          1,
+          1,
+          1,
+          3,
+          5,
+          4
+        ],
+        "d": -1,
+        "e": -6,
+        "c": -1,
+        "baselineMargin": -6.666666666666667,
+        "margin": 1.3333333333333333
+      }
+    },
+    {
+      "B": 26,
+      "family": "S4_H3",
+      "b": 25,
+      "n": 2329,
+      "changes": 124,
+      "reversals": 48,
+      "oldTieNewWin": 76,
+      "oldWinNewTie": 0,
+      "ties": 225,
+      "example": {
+        "log": [
+          1,
+          1,
+          1,
+          3,
+          5,
+          4
+        ],
+        "d": -1,
+        "e": -6,
+        "c": -1,
+        "baselineMargin": -6.666666666666667,
+        "margin": 3.3333333333333335
+      }
+    },
+    {
+      "B": 26,
+      "family": "S4_H3",
+      "b": 30,
+      "n": 2329,
+      "changes": 142,
+      "reversals": 66,
+      "oldTieNewWin": 76,
+      "oldWinNewTie": 0,
+      "ties": 225,
+      "example": {
+        "log": [
+          1,
+          1,
+          1,
+          3,
+          5,
+          4
+        ],
+        "d": -1,
+        "e": -6,
+        "c": -1,
+        "baselineMargin": -6.666666666666667,
+        "margin": 5.333333333333333
+      }
+    },
+    {
+      "B": 26,
+      "family": "S4_H3",
+      "b": 50,
+      "n": 2329,
+      "changes": 148,
+      "reversals": 72,
+      "oldTieNewWin": 76,
+      "oldWinNewTie": 0,
+      "ties": 225,
+      "example": {
+        "log": [
+          1,
+          1,
+          1,
+          3,
+          5,
+          4
+        ],
+        "d": -1,
+        "e": -6,
+        "c": -1,
+        "baselineMargin": -6.666666666666667,
+        "margin": 13.333333333333334
+      }
+    },
+    {
+      "B": 26,
+      "family": "S4_H3",
+      "b": 100,
+      "n": 2329,
+      "changes": 1332,
+      "reversals": 72,
+      "oldTieNewWin": 76,
+      "oldWinNewTie": 1184,
+      "ties": 1409,
+      "example": {
+        "log": [
+          1,
+          1,
+          1,
+          3,
+          5,
+          4
+        ],
+        "d": -1,
+        "e": -6,
+        "c": -1,
+        "baselineMargin": -6.666666666666667,
+        "margin": 33.333333333333336
+      }
+    },
+    {
+      "B": 26,
+      "family": "S1_H3",
+      "b": 0,
+      "n": 2329,
+      "changes": 0,
+      "reversals": 0,
+      "oldTieNewWin": 0,
+      "oldWinNewTie": 0,
+      "ties": 301,
+      "example": null
+    },
+    {
+      "B": 26,
+      "family": "S1_H3",
+      "b": 5,
+      "n": 2329,
+      "changes": 76,
+      "reversals": 0,
+      "oldTieNewWin": 76,
+      "oldWinNewTie": 0,
+      "ties": 225,
+      "example": null
+    },
+    {
+      "B": 26,
+      "family": "S1_H3",
+      "b": 10,
+      "n": 2329,
+      "changes": 76,
+      "reversals": 0,
+      "oldTieNewWin": 76,
+      "oldWinNewTie": 0,
+      "ties": 225,
+      "example": null
+    },
+    {
+      "B": 26,
+      "family": "S1_H3",
+      "b": 15,
+      "n": 2329,
+      "changes": 76,
+      "reversals": 0,
+      "oldTieNewWin": 76,
+      "oldWinNewTie": 0,
+      "ties": 225,
+      "example": null
+    },
+    {
+      "B": 26,
+      "family": "S1_H3",
+      "b": 20,
+      "n": 2329,
+      "changes": 76,
+      "reversals": 0,
+      "oldTieNewWin": 76,
+      "oldWinNewTie": 0,
+      "ties": 225,
+      "example": null
+    },
+    {
+      "B": 26,
+      "family": "S1_H3",
+      "b": 25,
+      "n": 2329,
+      "changes": 76,
+      "reversals": 0,
+      "oldTieNewWin": 76,
+      "oldWinNewTie": 0,
+      "ties": 225,
+      "example": null
+    },
+    {
+      "B": 26,
+      "family": "S1_H3",
+      "b": 30,
+      "n": 2329,
+      "changes": 76,
+      "reversals": 0,
+      "oldTieNewWin": 76,
+      "oldWinNewTie": 0,
+      "ties": 225,
+      "example": null
+    },
+    {
+      "B": 26,
+      "family": "S1_H3",
+      "b": 50,
+      "n": 2329,
+      "changes": 124,
+      "reversals": 48,
+      "oldTieNewWin": 76,
+      "oldWinNewTie": 0,
+      "ties": 225,
+      "example": {
+        "log": [
+          1,
+          1,
+          1,
+          3,
+          5,
+          4
+        ],
+        "d": -1,
+        "e": -6,
+        "c": -1,
+        "baselineMargin": -6.666666666666667,
+        "margin": 3.3333333333333335
+      }
+    },
+    {
+      "B": 26,
+      "family": "S1_H3",
+      "b": 100,
+      "n": 2329,
+      "changes": 148,
+      "reversals": 72,
+      "oldTieNewWin": 76,
+      "oldWinNewTie": 0,
+      "ties": 225,
+      "example": {
+        "log": [
+          1,
+          1,
+          1,
+          3,
+          5,
+          4
+        ],
+        "d": -1,
+        "e": -6,
+        "c": -1,
+        "baselineMargin": -6.666666666666667,
+        "margin": 13.333333333333334
+      }
+    }
+  ],
+  "thresholds": [
+    {
+      "B": 18,
+      "family": "S4_H3",
+      "thresholds": [
+        {
+          "fraction": "1/1",
+          "count": 24
+        }
+      ]
+    },
+    {
+      "B": 18,
+      "family": "S1_H3",
+      "thresholds": []
+    },
+    {
+      "B": 21,
+      "family": "S4_H3",
+      "thresholds": [
+        {
+          "fraction": "1/6",
+          "count": 4
+        },
+        {
+          "fraction": "2/7",
+          "count": 2
+        },
+        {
+          "fraction": "1/1",
+          "count": 146
+        }
+      ]
+    },
+    {
+      "B": 21,
+      "family": "S1_H3",
+      "thresholds": [
+        {
+          "fraction": "1/3",
+          "count": 4
+        },
+        {
+          "fraction": "4/7",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "B": 22,
+      "family": "S4_H3",
+      "thresholds": [
+        {
+          "fraction": "1/6",
+          "count": 6
+        },
+        {
+          "fraction": "2/7",
+          "count": 2
+        },
+        {
+          "fraction": "1/1",
+          "count": 204
+        }
+      ]
+    },
+    {
+      "B": 22,
+      "family": "S1_H3",
+      "thresholds": [
+        {
+          "fraction": "1/3",
+          "count": 6
+        },
+        {
+          "fraction": "4/7",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "B": 24,
+      "family": "S4_H3",
+      "thresholds": [
+        {
+          "fraction": "1/6",
+          "count": 14
+        },
+        {
+          "fraction": "2/7",
+          "count": 2
+        },
+        {
+          "fraction": "1/1",
+          "count": 438
+        }
+      ]
+    },
+    {
+      "B": 24,
+      "family": "S1_H3",
+      "thresholds": [
+        {
+          "fraction": "1/3",
+          "count": 14
+        },
+        {
+          "fraction": "4/7",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "B": 26,
+      "family": "S4_H3",
+      "thresholds": [
+        {
+          "fraction": "1/6",
+          "count": 48
+        },
+        {
+          "fraction": "2/7",
+          "count": 18
+        },
+        {
+          "fraction": "3/8",
+          "count": 6
+        },
+        {
+          "fraction": "1/1",
+          "count": 1184
+        }
+      ]
+    },
+    {
+      "B": 26,
+      "family": "S1_H3",
+      "thresholds": [
+        {
+          "fraction": "1/3",
+          "count": 48
+        },
+        {
+          "fraction": "4/7",
+          "count": 18
+        },
+        {
+          "fraction": "3/4",
+          "count": 6
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "B": 21,
+      "family": "S4_H3",
+      "b": 20,
+      "log": [
+        1,
+        3,
+        5,
+        4
+      ],
+      "d": -1,
+      "e": -6,
+      "c": -1,
+      "v": 40
+    },
+    {
+      "B": 21,
+      "family": "S4_H3",
+      "b": 20,
+      "log": [
+        1,
+        4,
+        5,
+        3
+      ],
+      "d": -1,
+      "e": -6,
+      "c": -1,
+      "v": 40
+    },
+    {
+      "B": 21,
+      "family": "S4_H3",
+      "b": 20,
+      "log": [
+        3,
+        1,
+        4,
+        5
+      ],
+      "d": 1,
+      "e": 6,
+      "c": 1,
+      "v": -40
+    },
+    {
+      "B": 21,
+      "family": "S4_H3",
+      "b": 20,
+      "log": [
+        4,
+        1,
+        3,
+        5
+      ],
+      "d": 1,
+      "e": 6,
+      "c": 1,
+      "v": -40
+    },
+    {
+      "B": 21,
+      "family": "S4_H3",
+      "b": 30,
+      "log": [
+        1,
+        3,
+        5,
+        4
+      ],
+      "d": -1,
+      "e": -6,
+      "c": -1,
+      "v": 160
+    },
+    {
+      "B": 21,
+      "family": "S4_H3",
+      "b": 30,
+      "log": [
+        1,
+        4,
+        5,
+        3
+      ],
+      "d": -1,
+      "e": -6,
+      "c": -1,
+      "v": 160
+    },
+    {
+      "B": 21,
+      "family": "S4_H3",
+      "b": 30,
+      "log": [
+        1,
+        4,
+        5,
+        4
+      ],
+      "d": -2,
+      "e": -7,
+      "c": -1,
+      "v": 20
+    },
+    {
+      "B": 21,
+      "family": "S4_H3",
+      "b": 30,
+      "log": [
+        3,
+        1,
+        4,
+        5
+      ],
+      "d": 1,
+      "e": 6,
+      "c": 1,
+      "v": -160
+    },
+    {
+      "B": 21,
+      "family": "S4_H3",
+      "b": 30,
+      "log": [
+        4,
+        1,
+        3,
+        5
+      ],
+      "d": 1,
+      "e": 6,
+      "c": 1,
+      "v": -160
+    },
+    {
+      "B": 21,
+      "family": "S4_H3",
+      "b": 30,
+      "log": [
+        4,
+        1,
+        4,
+        5
+      ],
+      "d": 2,
+      "e": 7,
+      "c": 1,
+      "v": -20
+    }
+  ]
+}

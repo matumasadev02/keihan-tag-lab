@@ -31,4 +31,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Syntax
+        run: |
+          node --check experiments/scoring-d018-score-sensitivity/compare.mjs
+          node --check experiments/scoring-d018-score-sensitivity/run.mjs
+          node --check experiments/scoring-d018-score-sensitivity/verify.mjs
       - run: node experiments/scoring-d018-score-sensitivity/verify.mjs ${{ matrix.batch }}
