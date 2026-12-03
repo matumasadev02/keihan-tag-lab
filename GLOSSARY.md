@@ -96,7 +96,7 @@ Phase 2 のデータ整備（#19）および経路探索試作（#38、`engine/r
 | Pareto 支配 | 同一キー（`Off`: `(station, context.kind, platform)`、`On`: `(tripId, stopIndex)`）内で、時刻と有効な徒歩上限カウンタのすべてで劣るラベルを枝刈りする探索手法。 | 試作（E1、#38、未採用） |
 | suffix 指標 | E1bで探索開始時刻 `startTime` 以降の残り移動のみを集計する指標（`elapsedSeconds`・`waitSeconds`・`rideSeconds`・`walkSeconds`・`boardings`・`transfers`）。`finalWalkStreak`・`finalWalkTotal` は既往履歴を含む。 | 試作（E1b、#38、未採用） |
 
-## 戦略的得点モデル・数値実験（Issue #16・未採用）
+## 戦略的得点モデル・数値実験（Issue #16・原則未採用、一部D018）
 
 2チーム制の得点関数・集計方式・追加イニングの逆インセンティブを比較する有限確率ゲーム実験（`experiments/strategic-scoring-game/`・`scoring-incentive-isolation/`・`scoring-incentive-metrics/`・`scoring-action-restrictions/`）で用いる用語です。main に研究コードとして収録済みです。D018の2チーム通常対戦のrole50・paired採用範囲以外は研究用であり、モデルの数値や他の方式を採用するものではありません。
 
