@@ -18,4 +18,5 @@ jobs:
         with:
           node-version: '22'
       - run: node --check experiments/event-adjudication-e2/reducer.mjs
-      - run: node --test tests/event-adjudication-e2.test.mjs
+      - run: node --check experiments/event-adjudication-e3/lifecycle.mjs
+      - run: node --test tests/event-adjudication-e2.test.mjs tests/event-adjudication-e3.test.mjs
