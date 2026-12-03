@@ -29,5 +29,5 @@ B16 bonus1 symmetric roleRankの比較（各行は独立に再最適化）:
 |cycle-captor|wait|3.340942|6.459853|.113647|0|
 
 ## 検証・再現・次
-- `node experiments/three-team-continuation/run.mjs`、`node --test tests/three-team-continuation.test.mjs`。保存 [results.json](results.json) は216行。V8で初期72行と拡張結果の一致、108 kernel×512等確率参照、3B-2終局1536効用ベクトル厳密一致、3B-1固定48行の共通指標一致を確認。後退帰納と前向き効用・時間会計・質量を全行検査。Node CIと独立レビューは別途確認。
+- `node experiments/three-team-continuation/run.mjs`、`node --test tests/three-team-continuation.test.mjs`。保存 [results.json](results.json) は216行。V8で初期72行と拡張結果の一致、108 kernel×512等確率参照、3B-2終局1536効用ベクトル厳密一致、3B-1固定48行の共通指標一致を確認。後退帰納と前向き効用・時間会計・質量を全行検査。[独立レビュー](https://github.com/matumasadev02/keihan-tag-lab/pull/89#pullrequestreview-6168131975)（対象HEAD 711ddf2、マージ済み）は、216行・166,032状態条件のローカル再計算・保存JSONバイト一致。 これは当時の検証範囲であり、今回の保守PRのCI成功を先取りしない。
 - 3B-3b-2は純粋NE不存在の局所ゲームの混合均衡探索・残差検証、均衡選択感度、停止境界と帰属の原因分離、長時間・確保確率・ミッション報酬の感度、方策内外の逆誘因と発生率。3C協定は別段階。#17 Open維持。正式採用なし。
