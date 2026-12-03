@@ -1,0 +1,28 @@
+name: Residual scoring reproduction
+on:
+  pull_request:
+    paths:
+      - 'experiments/scoring-interaction-confirmation/solve.mjs'
+      - 'experiments/scoring-residual-counterexamples/**'
+      - '.github/workflows/residual-scoring-reproduction.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [original, commonMiss, commonWait]
+        tie: [wait, withdraw]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify saved residual experiment
+        run: node experiments/scoring-residual-counterexamples/verify.mjs ${{ matrix.mode }} ${{ matrix.tie }}
