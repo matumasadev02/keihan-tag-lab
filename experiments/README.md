@@ -64,3 +64,16 @@ Actionsの手動実行（workflow_dispatch、main反映後に利用可能）で�
 - [3C-1b 固定方策下の得点分配比較](three-team-agreement-fixed-policy/README.md)（#105、マージ・独立レビュー済み、未採用）
 
 - [3C-1c 固定分配の戦略内生化](three-team-agreement-strategy/README.md)（#107初期格子マージ・独立レビュー済み、B19延長24条件を追加、未採用）
+
+## イベント裁定・同時刻・遅着・終端（#20、未採用）
+
+- [E1 裁定方式比較](../research/2026-12-03-event-adjudication-proposal.md)（#95、独立レビュー済み）
+- [E2 有限裁定reducer](event-adjudication-e2/README.md)（#97、独立再レビュー済み）
+- [E3 状態遷移・訂正・公開射影](event-adjudication-e3/README.md)（#99、独立再レビュー済み）
+- [E4a 統合adapter](event-adjudication-e4a/README.md)（#102、独立レビュー済み）
+- [E4b 通信・検証期限感度](event-adjudication-e4b/README.md)（#104、独立レビュー済み）
+- [E4c 例外誘発・証拠影響比較](event-adjudication-e4c/README.md)（#106、独立レビュー済み）
+- [E4d 実時計・追加ペア予約](event-adjudication-e4d/README.md)（#108、独立レビュー済み、CI再実行成功）
+- [E4e 公開観測・間接漏洩](event-adjudication-e4e/README.md)（独立レビュー待ち）
+
+専用 `Event adjudication E2` CIはNode22でE2/E3/E4a–eの構文検査・回帰・保存結果再計算を行う。独立レビュー記録は各PRを参照。研究マージは正式ルール採用を意味しない。E5の採用協議、実地検証、具体パラメータは未完了。
