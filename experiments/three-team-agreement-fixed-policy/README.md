@@ -19,7 +19,7 @@ B13/16/19 × M0/M1/M2 × 対称/非対称ハザード × 4固定方策 = 72群�
 
 資源ガードは#103の100k状態+終局キー、5M辺、RSS1024MiB、10分。群内3初回のキー数・辺数を延べ計数し、四分配を共通伝播するので#103の1分配全合法状態数と直接比較しない。Node子プロセス監視は#103方式を再利用（768MiB旧世代、250ms外部時間/RSS、内部状態境界チェック）。上限中断時unresolved、計算済み部分を完了値として返さない。V8ではRSS未計測、Node実測と監視はCIに委ねる。
 
-## 結果（V8、Node CI・独立レビュー未確認）
+## 結果（V8、Node CI・独立レビュー済み）
 
 全72群・288評価条件complete。延べ359,436意思決定状態、2,818,652辺。1群の最大合計キー50,727、辺193,182。構造上限内。全216非ゼロ分配評価で同群0%に比べ試合内role50得点分散が増える例0（この格子のみ）。順位や単独優勝の公平性、戦略的安定性を保証しない。最大首位集合変更率はB13 M0 非対称 mission-both 50%で .731680708626906。分配により勝敗が大きく変わる。
 
@@ -35,4 +35,4 @@ B16 M2 非対称 lower-waits: チーム0は鬼のとき常に待機し、実確�
 
 ## 検証・再現
 
-`node experiments/three-team-agreement-fixed-policy/run.mjs 16 M2 asymmetric lower-waits`（計測付きJSON）、`node experiments/three-team-agreement-fixed-policy/verify.mjs <出力ファイル>`、`node --test tests/three-team-agreement-fixed-policy.test.mjs`。保存B13/B16/B19各24群。V8で全72群計算、B13全96評価の分配率別直接得点伝播（共通遷移・終局関数、別集約方式）との6ベクトル・物理指標照合、B16 M0 evade-bothの対称/非対称×4目的の#89固定方策8条件照合、保存不変条件と4合成ガードを確認。CIは予算×モデル9群で8子プロセスずつ実行、参照テスト1ジョブ。Node CI/監視実測・独立レビューは未確認。3C-1cはB13/16の均衡計算から、計算負荷を確認してB19へ。正式仕様変更なし、#17 Open維持。
+`node experiments/three-team-agreement-fixed-policy/run.mjs 16 M2 asymmetric lower-waits`（計測付きJSON）、`node experiments/three-team-agreement-fixed-policy/verify.mjs <出力ファイル>`、`node --test tests/three-team-agreement-fixed-policy.test.mjs`。保存B13/B16/B19各24群。V8で全72群計算、B13全96評価の分配率別直接得点伝播（共通遷移・終局関数、別集約方式）との6ベクトル・物理指標照合、B16 M0 evade-bothの対称/非対称×4目的の#89固定方策8条件照合、保存不変条件と4合成ガードを確認。CIは予算×モデル9群で8子プロセスずつ実行、参照テスト1ジョブ。[#105 独立レビュー](https://github.com/matumasadev02/keihan-tag-lab/pull/105#pullrequestreview-6181014700)（411bb26、マージ済み）で全72群CI成功、B13全96評価の直接伝播、4ガード、B16 M2 asymmetric lower-waitsのNode v18.20.4/Linux監視実測465ms/70.64MiBを確認。ローカルB16/B19全群再計算・保存JSON直接照合・#89保存値照合は未実施（CIに依拠）。3C-1cはB13/16の均衡計算から、計算負荷を確認してB19へ。正式仕様変更なし、#17 Open維持。
