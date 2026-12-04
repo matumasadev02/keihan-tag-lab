@@ -22,4 +22,5 @@ jobs:
       - run: node --check experiments/event-adjudication-e4a/adapter.mjs
       - run: node --check experiments/event-adjudication-e4b/sensitivity.mjs
       - run: node --check experiments/event-adjudication-e4c/incentives.mjs
-      - run: node --test tests/event-adjudication-e2.test.mjs tests/event-adjudication-e3.test.mjs tests/event-adjudication-e4a.test.mjs tests/event-adjudication-e4b.test.mjs tests/event-adjudication-e4c.test.mjs
+      - run: node --check experiments/event-adjudication-e4d/budget.mjs
+      - run: node --test tests/event-adjudication-e2.test.mjs tests/event-adjudication-e3.test.mjs tests/event-adjudication-e4a.test.mjs tests/event-adjudication-e4b.test.mjs tests/event-adjudication-e4c.test.mjs tests/event-adjudication-e4d.test.mjs
