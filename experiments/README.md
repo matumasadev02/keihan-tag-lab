@@ -59,3 +59,6 @@ Actionsの手動実行（workflow_dispatch、main反映後に利用可能）で�
 - [3B-3b-2c-2 短縮巡](three-team-short-cycle/README.md)（#98）
 
 3A/3B-1/3B-2はScoring experimentsで構文検査と3本の対応回帰テストを明示実行する。3B-3a以降は専用CI。保守同期前のレビュー記録は各実験READMEおよび台帳を参照。独立レビューの具体的検証範囲と保留事項は台帳を参照。研究のマージは正式採用ではない。
+
+- [3C-1a 固定分配の到達状態列挙](three-team-agreement-reachability/README.md)（#103、マージ・独立レビュー済み）
+- [3C-1b 固定方策下の得点分配比較](three-team-agreement-fixed-policy/README.md)（未採用、独立レビュー待ち）
