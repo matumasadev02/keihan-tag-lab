@@ -1,0 +1,1244 @@
+{
+  "policies": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "contexts": [
+    "cap",
+    "capture",
+    "safety"
+  ],
+  "channels": [
+    "frame",
+    "notification",
+    "response",
+    "balance",
+    "transition"
+  ],
+  "slots": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100,
+    110,
+    120,
+    130
+  ],
+  "rows": [
+    {
+      "context": "cap",
+      "policy": "A",
+      "barrier": 115,
+      "preBarrier": {
+        "worlds": 8,
+        "classes": 8,
+        "classSizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "distinguishablePairs": 28,
+        "totalPairs": 28,
+        "uniformInfoBits": 3,
+        "uniformGuessSuccess": 1
+      },
+      "full": {
+        "worlds": 8,
+        "classes": 8,
+        "classSizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "distinguishablePairs": 28,
+        "totalPairs": 28,
+        "uniformInfoBits": 3,
+        "uniformGuessSuccess": 1
+      },
+      "isolated": {
+        "frame": {
+          "worlds": 8,
+          "classes": 2,
+          "classSizes": [
+            2,
+            6
+          ],
+          "distinguishablePairs": 12,
+          "totalPairs": 28,
+          "uniformInfoBits": 0.811278124,
+          "uniformGuessSuccess": 0.25
+        },
+        "notification": {
+          "worlds": 8,
+          "classes": 8,
+          "classSizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "distinguishablePairs": 28,
+          "totalPairs": 28,
+          "uniformInfoBits": 3,
+          "uniformGuessSuccess": 1
+        },
+        "response": {
+          "worlds": 8,
+          "classes": 7,
+          "classSizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "distinguishablePairs": 27,
+          "totalPairs": 28,
+          "uniformInfoBits": 2.75,
+          "uniformGuessSuccess": 0.875
+        },
+        "balance": {
+          "worlds": 8,
+          "classes": 3,
+          "classSizes": [
+            1,
+            1,
+            6
+          ],
+          "distinguishablePairs": 13,
+          "totalPairs": 28,
+          "uniformInfoBits": 1.061278124,
+          "uniformGuessSuccess": 0.375
+        },
+        "transition": {
+          "worlds": 8,
+          "classes": 2,
+          "classSizes": [
+            2,
+            6
+          ],
+          "distinguishablePairs": 12,
+          "totalPairs": 28,
+          "uniformInfoBits": 0.811278124,
+          "uniformGuessSuccess": 0.25
+        }
+      },
+      "settled": 6,
+      "withheld": 0,
+      "hold": 2
+    },
+    {
+      "context": "cap",
+      "policy": "B",
+      "barrier": 115,
+      "preBarrier": {
+        "worlds": 8,
+        "classes": 8,
+        "classSizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "distinguishablePairs": 28,
+        "totalPairs": 28,
+        "uniformInfoBits": 3,
+        "uniformGuessSuccess": 1
+      },
+      "full": {
+        "worlds": 8,
+        "classes": 8,
+        "classSizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "distinguishablePairs": 28,
+        "totalPairs": 28,
+        "uniformInfoBits": 3,
+        "uniformGuessSuccess": 1
+      },
+      "isolated": {
+        "frame": {
+          "worlds": 8,
+          "classes": 2,
+          "classSizes": [
+            2,
+            6
+          ],
+          "distinguishablePairs": 12,
+          "totalPairs": 28,
+          "uniformInfoBits": 0.811278124,
+          "uniformGuessSuccess": 0.25
+        },
+        "notification": {
+          "worlds": 8,
+          "classes": 2,
+          "classSizes": [
+            2,
+            6
+          ],
+          "distinguishablePairs": 12,
+          "totalPairs": 28,
+          "uniformInfoBits": 0.811278124,
+          "uniformGuessSuccess": 0.25
+        },
+        "response": {
+          "worlds": 8,
+          "classes": 7,
+          "classSizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "distinguishablePairs": 27,
+          "totalPairs": 28,
+          "uniformInfoBits": 2.75,
+          "uniformGuessSuccess": 0.875
+        },
+        "balance": {
+          "worlds": 8,
+          "classes": 3,
+          "classSizes": [
+            1,
+            1,
+            6
+          ],
+          "distinguishablePairs": 13,
+          "totalPairs": 28,
+          "uniformInfoBits": 1.061278124,
+          "uniformGuessSuccess": 0.375
+        },
+        "transition": {
+          "worlds": 8,
+          "classes": 2,
+          "classSizes": [
+            2,
+            6
+          ],
+          "distinguishablePairs": 12,
+          "totalPairs": 28,
+          "uniformInfoBits": 0.811278124,
+          "uniformGuessSuccess": 0.25
+        }
+      },
+      "settled": 6,
+      "withheld": 0,
+      "hold": 2
+    },
+    {
+      "context": "cap",
+      "policy": "C",
+      "barrier": 115,
+      "preBarrier": {
+        "worlds": 8,
+        "classes": 1,
+        "classSizes": [
+          8
+        ],
+        "distinguishablePairs": 0,
+        "totalPairs": 28,
+        "uniformInfoBits": 0,
+        "uniformGuessSuccess": 0.125
+      },
+      "full": {
+        "worlds": 8,
+        "classes": 2,
+        "classSizes": [
+          2,
+          6
+        ],
+        "distinguishablePairs": 12,
+        "totalPairs": 28,
+        "uniformInfoBits": 0.811278124,
+        "uniformGuessSuccess": 0.25
+      },
+      "isolated": {
+        "frame": {
+          "worlds": 8,
+          "classes": 2,
+          "classSizes": [
+            2,
+            6
+          ],
+          "distinguishablePairs": 12,
+          "totalPairs": 28,
+          "uniformInfoBits": 0.811278124,
+          "uniformGuessSuccess": 0.25
+        },
+        "notification": {
+          "worlds": 8,
+          "classes": 2,
+          "classSizes": [
+            2,
+            6
+          ],
+          "distinguishablePairs": 12,
+          "totalPairs": 28,
+          "uniformInfoBits": 0.811278124,
+          "uniformGuessSuccess": 0.25
+        },
+        "response": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        },
+        "balance": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        },
+        "transition": {
+          "worlds": 8,
+          "classes": 2,
+          "classSizes": [
+            2,
+            6
+          ],
+          "distinguishablePairs": 12,
+          "totalPairs": 28,
+          "uniformInfoBits": 0.811278124,
+          "uniformGuessSuccess": 0.25
+        }
+      },
+      "settled": 6,
+      "withheld": 0,
+      "hold": 2
+    },
+    {
+      "context": "cap",
+      "policy": "D",
+      "barrier": 115,
+      "preBarrier": {
+        "worlds": 8,
+        "classes": 1,
+        "classSizes": [
+          8
+        ],
+        "distinguishablePairs": 0,
+        "totalPairs": 28,
+        "uniformInfoBits": 0,
+        "uniformGuessSuccess": 0.125
+      },
+      "full": {
+        "worlds": 8,
+        "classes": 1,
+        "classSizes": [
+          8
+        ],
+        "distinguishablePairs": 0,
+        "totalPairs": 28,
+        "uniformInfoBits": 0,
+        "uniformGuessSuccess": 0.125
+      },
+      "isolated": {
+        "frame": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        },
+        "notification": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        },
+        "response": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        },
+        "balance": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        },
+        "transition": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        }
+      },
+      "settled": 6,
+      "withheld": 6,
+      "hold": 2
+    },
+    {
+      "context": "capture",
+      "policy": "A",
+      "barrier": 75,
+      "preBarrier": {
+        "worlds": 8,
+        "classes": 8,
+        "classSizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "distinguishablePairs": 28,
+        "totalPairs": 28,
+        "uniformInfoBits": 3,
+        "uniformGuessSuccess": 1
+      },
+      "full": {
+        "worlds": 8,
+        "classes": 8,
+        "classSizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "distinguishablePairs": 28,
+        "totalPairs": 28,
+        "uniformInfoBits": 3,
+        "uniformGuessSuccess": 1
+      },
+      "isolated": {
+        "frame": {
+          "worlds": 8,
+          "classes": 2,
+          "classSizes": [
+            2,
+            6
+          ],
+          "distinguishablePairs": 12,
+          "totalPairs": 28,
+          "uniformInfoBits": 0.811278124,
+          "uniformGuessSuccess": 0.25
+        },
+        "notification": {
+          "worlds": 8,
+          "classes": 8,
+          "classSizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "distinguishablePairs": 28,
+          "totalPairs": 28,
+          "uniformInfoBits": 3,
+          "uniformGuessSuccess": 1
+        },
+        "response": {
+          "worlds": 8,
+          "classes": 7,
+          "classSizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "distinguishablePairs": 27,
+          "totalPairs": 28,
+          "uniformInfoBits": 2.75,
+          "uniformGuessSuccess": 0.875
+        },
+        "balance": {
+          "worlds": 8,
+          "classes": 3,
+          "classSizes": [
+            1,
+            1,
+            6
+          ],
+          "distinguishablePairs": 13,
+          "totalPairs": 28,
+          "uniformInfoBits": 1.061278124,
+          "uniformGuessSuccess": 0.375
+        },
+        "transition": {
+          "worlds": 8,
+          "classes": 2,
+          "classSizes": [
+            2,
+            6
+          ],
+          "distinguishablePairs": 12,
+          "totalPairs": 28,
+          "uniformInfoBits": 0.811278124,
+          "uniformGuessSuccess": 0.25
+        }
+      },
+      "settled": 6,
+      "withheld": 0,
+      "hold": 2
+    },
+    {
+      "context": "capture",
+      "policy": "B",
+      "barrier": 75,
+      "preBarrier": {
+        "worlds": 8,
+        "classes": 8,
+        "classSizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "distinguishablePairs": 28,
+        "totalPairs": 28,
+        "uniformInfoBits": 3,
+        "uniformGuessSuccess": 1
+      },
+      "full": {
+        "worlds": 8,
+        "classes": 8,
+        "classSizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "distinguishablePairs": 28,
+        "totalPairs": 28,
+        "uniformInfoBits": 3,
+        "uniformGuessSuccess": 1
+      },
+      "isolated": {
+        "frame": {
+          "worlds": 8,
+          "classes": 2,
+          "classSizes": [
+            2,
+            6
+          ],
+          "distinguishablePairs": 12,
+          "totalPairs": 28,
+          "uniformInfoBits": 0.811278124,
+          "uniformGuessSuccess": 0.25
+        },
+        "notification": {
+          "worlds": 8,
+          "classes": 2,
+          "classSizes": [
+            2,
+            6
+          ],
+          "distinguishablePairs": 12,
+          "totalPairs": 28,
+          "uniformInfoBits": 0.811278124,
+          "uniformGuessSuccess": 0.25
+        },
+        "response": {
+          "worlds": 8,
+          "classes": 7,
+          "classSizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "distinguishablePairs": 27,
+          "totalPairs": 28,
+          "uniformInfoBits": 2.75,
+          "uniformGuessSuccess": 0.875
+        },
+        "balance": {
+          "worlds": 8,
+          "classes": 3,
+          "classSizes": [
+            1,
+            1,
+            6
+          ],
+          "distinguishablePairs": 13,
+          "totalPairs": 28,
+          "uniformInfoBits": 1.061278124,
+          "uniformGuessSuccess": 0.375
+        },
+        "transition": {
+          "worlds": 8,
+          "classes": 2,
+          "classSizes": [
+            2,
+            6
+          ],
+          "distinguishablePairs": 12,
+          "totalPairs": 28,
+          "uniformInfoBits": 0.811278124,
+          "uniformGuessSuccess": 0.25
+        }
+      },
+      "settled": 6,
+      "withheld": 0,
+      "hold": 2
+    },
+    {
+      "context": "capture",
+      "policy": "C",
+      "barrier": 75,
+      "preBarrier": {
+        "worlds": 8,
+        "classes": 1,
+        "classSizes": [
+          8
+        ],
+        "distinguishablePairs": 0,
+        "totalPairs": 28,
+        "uniformInfoBits": 0,
+        "uniformGuessSuccess": 0.125
+      },
+      "full": {
+        "worlds": 8,
+        "classes": 2,
+        "classSizes": [
+          2,
+          6
+        ],
+        "distinguishablePairs": 12,
+        "totalPairs": 28,
+        "uniformInfoBits": 0.811278124,
+        "uniformGuessSuccess": 0.25
+      },
+      "isolated": {
+        "frame": {
+          "worlds": 8,
+          "classes": 2,
+          "classSizes": [
+            2,
+            6
+          ],
+          "distinguishablePairs": 12,
+          "totalPairs": 28,
+          "uniformInfoBits": 0.811278124,
+          "uniformGuessSuccess": 0.25
+        },
+        "notification": {
+          "worlds": 8,
+          "classes": 2,
+          "classSizes": [
+            2,
+            6
+          ],
+          "distinguishablePairs": 12,
+          "totalPairs": 28,
+          "uniformInfoBits": 0.811278124,
+          "uniformGuessSuccess": 0.25
+        },
+        "response": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        },
+        "balance": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        },
+        "transition": {
+          "worlds": 8,
+          "classes": 2,
+          "classSizes": [
+            2,
+            6
+          ],
+          "distinguishablePairs": 12,
+          "totalPairs": 28,
+          "uniformInfoBits": 0.811278124,
+          "uniformGuessSuccess": 0.25
+        }
+      },
+      "settled": 6,
+      "withheld": 0,
+      "hold": 2
+    },
+    {
+      "context": "capture",
+      "policy": "D",
+      "barrier": 75,
+      "preBarrier": {
+        "worlds": 8,
+        "classes": 1,
+        "classSizes": [
+          8
+        ],
+        "distinguishablePairs": 0,
+        "totalPairs": 28,
+        "uniformInfoBits": 0,
+        "uniformGuessSuccess": 0.125
+      },
+      "full": {
+        "worlds": 8,
+        "classes": 1,
+        "classSizes": [
+          8
+        ],
+        "distinguishablePairs": 0,
+        "totalPairs": 28,
+        "uniformInfoBits": 0,
+        "uniformGuessSuccess": 0.125
+      },
+      "isolated": {
+        "frame": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        },
+        "notification": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        },
+        "response": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        },
+        "balance": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        },
+        "transition": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        }
+      },
+      "settled": 6,
+      "withheld": 6,
+      "hold": 2
+    },
+    {
+      "context": "safety",
+      "policy": "A",
+      "barrier": 75,
+      "preBarrier": {
+        "worlds": 8,
+        "classes": 7,
+        "classSizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "distinguishablePairs": 27,
+        "totalPairs": 28,
+        "uniformInfoBits": 2.75,
+        "uniformGuessSuccess": 0.875
+      },
+      "full": {
+        "worlds": 8,
+        "classes": 7,
+        "classSizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "distinguishablePairs": 27,
+        "totalPairs": 28,
+        "uniformInfoBits": 2.75,
+        "uniformGuessSuccess": 0.875
+      },
+      "isolated": {
+        "frame": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        },
+        "notification": {
+          "worlds": 8,
+          "classes": 7,
+          "classSizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "distinguishablePairs": 27,
+          "totalPairs": 28,
+          "uniformInfoBits": 2.75,
+          "uniformGuessSuccess": 0.875
+        },
+        "response": {
+          "worlds": 8,
+          "classes": 7,
+          "classSizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "distinguishablePairs": 27,
+          "totalPairs": 28,
+          "uniformInfoBits": 2.75,
+          "uniformGuessSuccess": 0.875
+        },
+        "balance": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        },
+        "transition": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        }
+      },
+      "settled": 0,
+      "withheld": 0,
+      "hold": 8
+    },
+    {
+      "context": "safety",
+      "policy": "B",
+      "barrier": 75,
+      "preBarrier": {
+        "worlds": 8,
+        "classes": 7,
+        "classSizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "distinguishablePairs": 27,
+        "totalPairs": 28,
+        "uniformInfoBits": 2.75,
+        "uniformGuessSuccess": 0.875
+      },
+      "full": {
+        "worlds": 8,
+        "classes": 7,
+        "classSizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "distinguishablePairs": 27,
+        "totalPairs": 28,
+        "uniformInfoBits": 2.75,
+        "uniformGuessSuccess": 0.875
+      },
+      "isolated": {
+        "frame": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        },
+        "notification": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        },
+        "response": {
+          "worlds": 8,
+          "classes": 7,
+          "classSizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "distinguishablePairs": 27,
+          "totalPairs": 28,
+          "uniformInfoBits": 2.75,
+          "uniformGuessSuccess": 0.875
+        },
+        "balance": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        },
+        "transition": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        }
+      },
+      "settled": 0,
+      "withheld": 0,
+      "hold": 8
+    },
+    {
+      "context": "safety",
+      "policy": "C",
+      "barrier": 75,
+      "preBarrier": {
+        "worlds": 8,
+        "classes": 1,
+        "classSizes": [
+          8
+        ],
+        "distinguishablePairs": 0,
+        "totalPairs": 28,
+        "uniformInfoBits": 0,
+        "uniformGuessSuccess": 0.125
+      },
+      "full": {
+        "worlds": 8,
+        "classes": 1,
+        "classSizes": [
+          8
+        ],
+        "distinguishablePairs": 0,
+        "totalPairs": 28,
+        "uniformInfoBits": 0,
+        "uniformGuessSuccess": 0.125
+      },
+      "isolated": {
+        "frame": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        },
+        "notification": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        },
+        "response": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        },
+        "balance": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        },
+        "transition": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        }
+      },
+      "settled": 0,
+      "withheld": 0,
+      "hold": 8
+    },
+    {
+      "context": "safety",
+      "policy": "D",
+      "barrier": 75,
+      "preBarrier": {
+        "worlds": 8,
+        "classes": 1,
+        "classSizes": [
+          8
+        ],
+        "distinguishablePairs": 0,
+        "totalPairs": 28,
+        "uniformInfoBits": 0,
+        "uniformGuessSuccess": 0.125
+      },
+      "full": {
+        "worlds": 8,
+        "classes": 1,
+        "classSizes": [
+          8
+        ],
+        "distinguishablePairs": 0,
+        "totalPairs": 28,
+        "uniformInfoBits": 0,
+        "uniformGuessSuccess": 0.125
+      },
+      "isolated": {
+        "frame": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        },
+        "notification": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        },
+        "response": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        },
+        "balance": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        },
+        "transition": {
+          "worlds": 8,
+          "classes": 1,
+          "classSizes": [
+            8
+          ],
+          "distinguishablePairs": 0,
+          "totalPairs": 28,
+          "uniformInfoBits": 0,
+          "uniformGuessSuccess": 0.125
+        }
+      },
+      "settled": 0,
+      "withheld": 0,
+      "hold": 8
+    }
+  ]
+}
