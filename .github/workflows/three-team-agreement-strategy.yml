@@ -21,11 +21,11 @@ jobs:
       - run: node --test tests/three-team-agreement-strategy.test.mjs
   reproduce:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        B: [13, 16]
+        B: [13, 16, 19]
         model: [M0, M1, M2]
         share: [0, 2, 3, 5]
     steps:
