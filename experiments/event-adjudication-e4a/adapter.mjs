@@ -27,6 +27,10 @@ export function normalizeLog({inning,s,T,W,V,now,hard,stop=null,runner,hunters,s
   if(new Set(actors).size!==actors.length)throw new RangeError('role overlap');
   if(!Array.isArray(mainPlan))throw new TypeError('main plan');
   const mainIds=new Set(mainPlan.map(m=>id(m.id)));
+  if(stop!==null){
+    tick(stop.tick);
+    if(stop.tick<s||stop.tick>now||!['capture','safety','external'].includes(stop.kind))throw new RangeError('stop');
+  }
   const bound=Math.min(add(s,T),hard,stop?.tick??add(s,T));
   const bySeq=new Map(),audit=[],rows=[];
   const note=(e,why)=>audit.push({actor:typeof e.actor==='string'?e.actor:null,id:typeof e.id==='string'?e.id:null,
