@@ -1,4 +1,4 @@
-import {teams,limits,roots,edges,split,sum} from "../three-team-agreement-reachability/solve.mjs";
+import {teams,limits,roots,edges,sum} from "../three-team-agreement-reachability/solve.mjs";
 import {terminal} from "../three-team-continuation/solve.mjs";
 export const shares=[0,2,3,5];
 export const policies=["evade-both","mission-both","lower-waits","upper-waits"];
