@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'experiments/three-team-agreement-strategy/**'
+      - 'experiments/three-team-agreement-hazard/**'
+      - 'tests/three-team-agreement-hazard.test.mjs'
       - 'experiments/three-team-agreement-reachability/**'
       - 'experiments/three-team-continuation/solve.mjs'
       - 'experiments/three-team-mixed-equilibria/mixed.mjs'
@@ -25,7 +27,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --check experiments/three-team-agreement-strategy/solve.mjs && node --check experiments/three-team-agreement-strategy/run.mjs && node --check experiments/three-team-agreement-strategy/verify.mjs
-      - run: node --test tests/three-team-agreement-strategy.test.mjs
+      - run: node --test tests/three-team-agreement-strategy.test.mjs tests/three-team-agreement-hazard.test.mjs
   reproduce:
     runs-on: ubuntu-latest
     timeout-minutes: 25

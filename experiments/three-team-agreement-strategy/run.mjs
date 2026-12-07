@@ -10,9 +10,10 @@ if(process.argv[2]==="--worker"){
  const result=evaluate(c,{rss:rssMiB,onProgress:p=>write({progress:p})});
  write({result});
 }else{
- const [B,model,share,selection]=process.argv.slice(2);
+ const args=process.argv.slice(2),[B,model,share,selection,mode]=args;
  const c=configs([Number(B)]).find(x=>x.model===model&&x.share===Number(share)&&x.selection===selection);
- if(!c||![13,16,19].includes(c.B))throw Error("usage: node run.mjs <13|16|19> <M0|M1|M2> <0|2|3|5> <pursue|wait>");
+ if(!c||![13,16,19].includes(c.B)||args.length!==4&&args.length!==5||mode!==undefined&&(c.B!==13||!["low","symmetric","high"].includes(mode)))throw Error("usage: node run.mjs <13|16|19> <M0|M1|M2> <0|2|3|5> <pursue|wait> [low|symmetric|high (B13 only)]");
+ if(mode!==undefined)c.mode=mode;
  const start=Date.now(),child=spawn(process.execPath,["--max-old-space-size=768",fileURLToPath(import.meta.url),"--worker",JSON.stringify(c)],{stdio:["ignore","pipe","pipe"]});
  let buf="",err="",last={stage:"startup",states:0,expanded:0,edges:0,terminalStates:0,workEdges:0,maxRssMiB:null},peak=null,result,reason=null,protocolError=null;
  const stop=r=>{if(!reason){reason=r;child.kill("SIGKILL");}};
