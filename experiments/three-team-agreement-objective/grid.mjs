@@ -4,12 +4,12 @@ import {compare,key} from "../three-team-agreement-hazard/grid.mjs";
 import {limits,sum} from "../three-team-agreement-reachability/solve.mjs";
 export const objectives=Object.freeze(["roleWin","sumRank","sumWin"]);
 export function cases(objective,B=13){
- if(!objectives.includes(objective)||B!==13)throw Error("unsupported objective or budget");
+ if(!objectives.includes(objective)||![13,16].includes(B))throw Error("unsupported objective or budget");
  return configs([B]).map(c=>({...c,objective}));
 }
-export function validateSaved(rows,objective,baseline){
- const expected=cases(objective),map=new Map(rows.map(x=>[key(x),x])),old=new Map(baseline.map(x=>[key(x),x]));
- if(rows.length!==24||map.size!==24||expected.some(c=>!map.has(key(c)))||baseline.length!==24||old.size!==24||configs([13]).some(c=>!old.has(key(c))))throw Error("grid mismatch");
+export function validateSaved(rows,objective,baseline,B=13){
+ const expected=cases(objective,B),map=new Map(rows.map(x=>[key(x),x])),old=new Map(baseline.map(x=>[key(x),x]));
+ if(rows.length!==24||map.size!==24||expected.some(c=>!map.has(key(c)))||baseline.length!==24||old.size!==24||configs([B]).some(c=>!old.has(key(c))))throw Error("grid mismatch");
  const constant=objective.endsWith("Rank")?1.5:1;
  for(const r of rows){
   const prior=old.get(key({...r,objective:"roleRank"})),f=r.forward;
