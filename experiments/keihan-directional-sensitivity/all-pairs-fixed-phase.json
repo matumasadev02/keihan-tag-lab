@@ -1,0 +1,2726 @@
+{
+  "status": "V8 full-board fixed-phase sensitivity, not adopted",
+  "base": "b67b4dcc84ec5ce60170b0589e706151fc3c479c",
+  "sourceBlobs": {
+    "scripts/validate-graph.mjs": "0fdf18622626eca45aba03db137b27d134ffd2e3",
+    "engine/routing/periodic-schedule.mjs": "7e9a5e75281874e413c11130ec9abc8549f20950",
+    "engine/routing/earliest-arrival.mjs": "b0ad7e161bf52232004e17490f462deb1e7835b7",
+    "experiments/routing-e3b/restrict.mjs": "e9f9e62417b0cb97ec39e6f2e45c75749d890126",
+    "experiments/keihan-directional-sensitivity/scenario.mjs": "f81e8269bb3d4ea56b9b0a8404a47d2f1314ac77",
+    "data/keihan-3way/stations.json": "3ea50316c987e6c33746fc77c18bd094747fb7d9",
+    "data/keihan-3way/rail-edges.json": "efb6d6465d26d7877e9524a57683ff75072cc0c2",
+    "data/keihan-3way/walk-edges.json": "8eb32b9a39f2e6f812efb4a2afefd2d4987bb393",
+    "data/keihan-3way/hankyu-service-patterns.json": "7fe17fbc05a1968a7877ef71472e71c02483640f",
+    "experiments/base-mobility-candidates.json": "a09727ffc2e552ca61414c80e6157c25d4dd7e6c"
+  },
+  "options": {
+    "horizon": 23400,
+    "firstDeparture": 0,
+    "lastDeparture": 23400,
+    "dwellSeconds": 20,
+    "seed": 20261202,
+    "buffers": {
+      "initial": 0,
+      "walk": 120,
+      "samePlatform": 60,
+      "differentPlatform": 180
+    }
+  },
+  "startTime": 3600,
+  "variants": [
+    "baseline",
+    "rapid3",
+    "directional"
+  ],
+  "totalPairs": 3422,
+  "RHK": {
+    "canonicalRestrictedInputIdentical": [
+      true,
+      true
+    ],
+    "note": "Identical inputs imply identical deterministic results; no pair-by-pair RHK search claimed."
+  },
+  "ALL": {
+    "totals": [
+      {
+        "variant": "rapid3",
+        "improved": 51,
+        "worsened": 0,
+        "unchanged": 3371,
+        "gained": 0,
+        "lost": 0,
+        "maxGainSeconds": 60,
+        "maxLossSeconds": 0
+      },
+      {
+        "variant": "directional",
+        "improved": 129,
+        "worsened": 2,
+        "unchanged": 3291,
+        "gained": 0,
+        "lost": 0,
+        "maxGainSeconds": 153,
+        "maxLossSeconds": 660
+      }
+    ],
+    "origins": [
+      {
+        "origin": "hk_arashiyama",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 2,
+            "worsened": 0,
+            "unchanged": 56,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "hk_awaji",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 3,
+            "worsened": 0,
+            "unchanged": 55,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 3,
+            "worsened": 0,
+            "unchanged": 55,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "hk_ibarakishi",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 1,
+            "worsened": 0,
+            "unchanged": 57,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "hk_juso",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 3,
+            "worsened": 0,
+            "unchanged": 55,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 3,
+            "worsened": 0,
+            "unchanged": 55,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "hk_karasuma",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 1,
+            "worsened": 0,
+            "unchanged": 57,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 4,
+            "worsened": 0,
+            "unchanged": 54,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "hk_katsura",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "hk_kita_senri",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 3,
+            "worsened": 0,
+            "unchanged": 55,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 3,
+            "worsened": 0,
+            "unchanged": 55,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "hk_kyoto_kawaramachi",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 1,
+            "worsened": 0,
+            "unchanged": 57,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 4,
+            "worsened": 0,
+            "unchanged": 54,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "hk_minami_ibaraki",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 1,
+            "worsened": 0,
+            "unchanged": 57,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "hk_minami_senri",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 3,
+            "worsened": 0,
+            "unchanged": 55,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 3,
+            "worsened": 0,
+            "unchanged": 55,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "hk_minase",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "hk_nagaoka_tenjin",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "hk_omiya",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 2,
+            "worsened": 0,
+            "unchanged": 56,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "hk_osaka_umeda",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "hk_oyamazaki",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "hk_suita",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "hk_takatsukishi",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "hk_tenjinbashisuji6",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "jr_awaji",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "jr_ibaraki",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 3,
+            "worsened": 0,
+            "unchanged": 55,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 3,
+            "worsened": 0,
+            "unchanged": 55,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "jr_inari",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 3,
+            "worsened": 0,
+            "unchanged": 55,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "jr_kyobashi",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 3,
+            "worsened": 0,
+            "unchanged": 55,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 37,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 3,
+            "worsened": 0,
+            "unchanged": 55,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "jr_kyoto",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "jr_nagaokakyo",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "jr_nijo",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "jr_noe",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 2,
+            "worsened": 0,
+            "unchanged": 56,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "jr_osaka",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 1,
+            "worsened": 0,
+            "unchanged": 57,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 22,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "jr_rokujizo",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 1,
+            "worsened": 0,
+            "unchanged": 57,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 4,
+            "worsened": 0,
+            "unchanged": 54,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "jr_saga_arashiyama",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 2,
+            "worsened": 0,
+            "unchanged": 56,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 37,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 2,
+            "worsened": 0,
+            "unchanged": 56,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "jr_sakuranomiya",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 6,
+            "worsened": 0,
+            "unchanged": 52,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 6,
+            "worsened": 0,
+            "unchanged": 52,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "jr_shimamoto",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "jr_shinosaka",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 1,
+            "worsened": 0,
+            "unchanged": 57,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 37,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 1,
+            "worsened": 0,
+            "unchanged": 57,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "jr_suita",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 1,
+            "worsened": 0,
+            "unchanged": 57,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 37,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 1,
+            "worsened": 0,
+            "unchanged": 57,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "jr_takatsuki",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 2,
+            "worsened": 0,
+            "unchanged": 56,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "jr_tenma",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 1,
+            "worsened": 0,
+            "unchanged": 57,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "jr_tofukuji",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 3,
+            "worsened": 0,
+            "unchanged": 55,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "jr_uji",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 1,
+            "worsened": 0,
+            "unchanged": 57,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 4,
+            "worsened": 0,
+            "unchanged": 54,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "jr_uzumasa",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 2,
+            "worsened": 0,
+            "unchanged": 56,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 37,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 2,
+            "worsened": 0,
+            "unchanged": 56,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "jr_yamazaki",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "kh_chushojima",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 1,
+            "worsened": 0,
+            "unchanged": 57,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 4,
+            "worsened": 0,
+            "unchanged": 54,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "kh_demachiyanagi",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 1,
+            "worsened": 0,
+            "unchanged": 57,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 4,
+            "worsened": 0,
+            "unchanged": 54,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "kh_fushimi_inari",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 3,
+            "worsened": 0,
+            "unchanged": 55,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "kh_gion_shijo",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 3,
+            "worsened": 0,
+            "unchanged": 55,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "kh_hirakatashi",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 3,
+            "worsened": 0,
+            "unchanged": 55,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "kh_kitahama",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 7,
+            "worsened": 0,
+            "unchanged": 51,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 153,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "kh_kuzuha",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 3,
+            "worsened": 0,
+            "unchanged": 55,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "kh_kyobashi",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 3,
+            "worsened": 0,
+            "unchanged": 55,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 37,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 3,
+            "worsened": 0,
+            "unchanged": 55,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "kh_moriguchishi",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 3,
+            "worsened": 0,
+            "unchanged": 55,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 3,
+            "worsened": 0,
+            "unchanged": 55,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "kh_neyagawashi",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "kh_noe",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 2,
+            "worsened": 0,
+            "unchanged": 56,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 4,
+            "worsened": 0,
+            "unchanged": 54,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "kh_rokujizo",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 3,
+            "worsened": 0,
+            "unchanged": 55,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "kh_sanjo",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 3,
+            "worsened": 0,
+            "unchanged": 55,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "kh_shichijo",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 3,
+            "worsened": 0,
+            "unchanged": 55,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "kh_tambabashi",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 1,
+            "worsened": 0,
+            "unchanged": 57,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 4,
+            "worsened": 0,
+            "unchanged": 54,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "kh_temmabashi",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 0,
+            "worsened": 2,
+            "unchanged": 56,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 660
+          }
+        ]
+      },
+      {
+        "origin": "kh_tofukuji",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 3,
+            "worsened": 0,
+            "unchanged": 55,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "kh_uji",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 1,
+            "worsened": 0,
+            "unchanged": 57,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 4,
+            "worsened": 0,
+            "unchanged": 54,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "kh_yodo",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 0,
+            "worsened": 0,
+            "unchanged": 58,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 0,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 3,
+            "worsened": 0,
+            "unchanged": 55,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      },
+      {
+        "origin": "kh_yodoyabashi",
+        "counts": [
+          {
+            "variant": "rapid3",
+            "improved": 5,
+            "worsened": 0,
+            "unchanged": 53,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          },
+          {
+            "variant": "directional",
+            "improved": 5,
+            "worsened": 0,
+            "unchanged": 53,
+            "gained": 0,
+            "lost": 0,
+            "maxGainSeconds": 60,
+            "maxLossSeconds": 0
+          }
+        ]
+      }
+    ],
+    "changed": [
+      {
+        "origin": "hk_arashiyama",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          5162,
+          5162,
+          5102
+        ]
+      },
+      {
+        "origin": "hk_arashiyama",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          5042,
+          5042,
+          4982
+        ]
+      },
+      {
+        "origin": "hk_awaji",
+        "destination": "kh_hirakatashi",
+        "elapsedSeconds": [
+          3261,
+          3230,
+          3230
+        ]
+      },
+      {
+        "origin": "hk_awaji",
+        "destination": "kh_moriguchishi",
+        "elapsedSeconds": [
+          2490,
+          2430,
+          2430
+        ]
+      },
+      {
+        "origin": "hk_awaji",
+        "destination": "kh_neyagawashi",
+        "elapsedSeconds": [
+          2850,
+          2790,
+          2790
+        ]
+      },
+      {
+        "origin": "hk_ibarakishi",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          2882,
+          2882,
+          2822
+        ]
+      },
+      {
+        "origin": "hk_juso",
+        "destination": "kh_hirakatashi",
+        "elapsedSeconds": [
+          3261,
+          3230,
+          3230
+        ]
+      },
+      {
+        "origin": "hk_juso",
+        "destination": "kh_moriguchishi",
+        "elapsedSeconds": [
+          2490,
+          2430,
+          2430
+        ]
+      },
+      {
+        "origin": "hk_juso",
+        "destination": "kh_neyagawashi",
+        "elapsedSeconds": [
+          2850,
+          2790,
+          2790
+        ]
+      },
+      {
+        "origin": "hk_karasuma",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          3722,
+          3722,
+          3662
+        ]
+      },
+      {
+        "origin": "hk_karasuma",
+        "destination": "kh_moriguchishi",
+        "elapsedSeconds": [
+          3930,
+          3870,
+          3870
+        ]
+      },
+      {
+        "origin": "hk_karasuma",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          3602,
+          3602,
+          3542
+        ]
+      },
+      {
+        "origin": "hk_karasuma",
+        "destination": "kh_yodoyabashi",
+        "elapsedSeconds": [
+          3862,
+          3862,
+          3802
+        ]
+      },
+      {
+        "origin": "hk_kita_senri",
+        "destination": "kh_hirakatashi",
+        "elapsedSeconds": [
+          4701,
+          4670,
+          4670
+        ]
+      },
+      {
+        "origin": "hk_kita_senri",
+        "destination": "kh_moriguchishi",
+        "elapsedSeconds": [
+          3930,
+          3870,
+          3870
+        ]
+      },
+      {
+        "origin": "hk_kita_senri",
+        "destination": "kh_neyagawashi",
+        "elapsedSeconds": [
+          4290,
+          4230,
+          4230
+        ]
+      },
+      {
+        "origin": "hk_kyoto_kawaramachi",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          3722,
+          3722,
+          3662
+        ]
+      },
+      {
+        "origin": "hk_kyoto_kawaramachi",
+        "destination": "kh_moriguchishi",
+        "elapsedSeconds": [
+          3930,
+          3870,
+          3870
+        ]
+      },
+      {
+        "origin": "hk_kyoto_kawaramachi",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          3602,
+          3602,
+          3542
+        ]
+      },
+      {
+        "origin": "hk_kyoto_kawaramachi",
+        "destination": "kh_yodoyabashi",
+        "elapsedSeconds": [
+          3862,
+          3862,
+          3802
+        ]
+      },
+      {
+        "origin": "hk_minami_ibaraki",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          2882,
+          2882,
+          2822
+        ]
+      },
+      {
+        "origin": "hk_minami_senri",
+        "destination": "kh_hirakatashi",
+        "elapsedSeconds": [
+          4701,
+          4670,
+          4670
+        ]
+      },
+      {
+        "origin": "hk_minami_senri",
+        "destination": "kh_moriguchishi",
+        "elapsedSeconds": [
+          3930,
+          3870,
+          3870
+        ]
+      },
+      {
+        "origin": "hk_minami_senri",
+        "destination": "kh_neyagawashi",
+        "elapsedSeconds": [
+          4290,
+          4230,
+          4230
+        ]
+      },
+      {
+        "origin": "hk_omiya",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          4442,
+          4442,
+          4382
+        ]
+      },
+      {
+        "origin": "hk_omiya",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          4322,
+          4322,
+          4262
+        ]
+      },
+      {
+        "origin": "jr_ibaraki",
+        "destination": "kh_hirakatashi",
+        "elapsedSeconds": [
+          3261,
+          3230,
+          3230
+        ]
+      },
+      {
+        "origin": "jr_ibaraki",
+        "destination": "kh_moriguchishi",
+        "elapsedSeconds": [
+          2490,
+          2430,
+          2430
+        ]
+      },
+      {
+        "origin": "jr_ibaraki",
+        "destination": "kh_neyagawashi",
+        "elapsedSeconds": [
+          2850,
+          2790,
+          2790
+        ]
+      },
+      {
+        "origin": "jr_inari",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          3722,
+          3722,
+          3662
+        ]
+      },
+      {
+        "origin": "jr_inari",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          3602,
+          3602,
+          3542
+        ]
+      },
+      {
+        "origin": "jr_inari",
+        "destination": "kh_yodoyabashi",
+        "elapsedSeconds": [
+          3862,
+          3862,
+          3802
+        ]
+      },
+      {
+        "origin": "jr_kyobashi",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          842,
+          805,
+          782
+        ]
+      },
+      {
+        "origin": "jr_kyobashi",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          722,
+          685,
+          662
+        ]
+      },
+      {
+        "origin": "jr_kyobashi",
+        "destination": "kh_yodoyabashi",
+        "elapsedSeconds": [
+          982,
+          945,
+          922
+        ]
+      },
+      {
+        "origin": "jr_noe",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          1562,
+          1562,
+          1502
+        ]
+      },
+      {
+        "origin": "jr_noe",
+        "destination": "kh_yodoyabashi",
+        "elapsedSeconds": [
+          1702,
+          1702,
+          1642
+        ]
+      },
+      {
+        "origin": "jr_osaka",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          1524,
+          1524,
+          1502
+        ]
+      },
+      {
+        "origin": "jr_rokujizo",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          3722,
+          3722,
+          3662
+        ]
+      },
+      {
+        "origin": "jr_rokujizo",
+        "destination": "kh_moriguchishi",
+        "elapsedSeconds": [
+          3930,
+          3870,
+          3870
+        ]
+      },
+      {
+        "origin": "jr_rokujizo",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          3602,
+          3602,
+          3542
+        ]
+      },
+      {
+        "origin": "jr_rokujizo",
+        "destination": "kh_yodoyabashi",
+        "elapsedSeconds": [
+          3862,
+          3862,
+          3802
+        ]
+      },
+      {
+        "origin": "jr_saga_arashiyama",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          5162,
+          5125,
+          5102
+        ]
+      },
+      {
+        "origin": "jr_saga_arashiyama",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          5042,
+          5005,
+          4982
+        ]
+      },
+      {
+        "origin": "jr_sakuranomiya",
+        "destination": "kh_hirakatashi",
+        "elapsedSeconds": [
+          1821,
+          1790,
+          1790
+        ]
+      },
+      {
+        "origin": "jr_sakuranomiya",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          842,
+          805,
+          782
+        ]
+      },
+      {
+        "origin": "jr_sakuranomiya",
+        "destination": "kh_moriguchishi",
+        "elapsedSeconds": [
+          1050,
+          990,
+          990
+        ]
+      },
+      {
+        "origin": "jr_sakuranomiya",
+        "destination": "kh_neyagawashi",
+        "elapsedSeconds": [
+          1410,
+          1350,
+          1350
+        ]
+      },
+      {
+        "origin": "jr_sakuranomiya",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          722,
+          685,
+          662
+        ]
+      },
+      {
+        "origin": "jr_sakuranomiya",
+        "destination": "kh_yodoyabashi",
+        "elapsedSeconds": [
+          982,
+          945,
+          922
+        ]
+      },
+      {
+        "origin": "jr_shinosaka",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          2162,
+          2125,
+          2102
+        ]
+      },
+      {
+        "origin": "jr_suita",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          2162,
+          2125,
+          2102
+        ]
+      },
+      {
+        "origin": "jr_takatsuki",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          3002,
+          3002,
+          2942
+        ]
+      },
+      {
+        "origin": "jr_takatsuki",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          2882,
+          2882,
+          2822
+        ]
+      },
+      {
+        "origin": "jr_tenma",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          1562,
+          1562,
+          1502
+        ]
+      },
+      {
+        "origin": "jr_tofukuji",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          3722,
+          3722,
+          3662
+        ]
+      },
+      {
+        "origin": "jr_tofukuji",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          3602,
+          3602,
+          3542
+        ]
+      },
+      {
+        "origin": "jr_tofukuji",
+        "destination": "kh_yodoyabashi",
+        "elapsedSeconds": [
+          3862,
+          3862,
+          3802
+        ]
+      },
+      {
+        "origin": "jr_uji",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          3722,
+          3722,
+          3662
+        ]
+      },
+      {
+        "origin": "jr_uji",
+        "destination": "kh_moriguchishi",
+        "elapsedSeconds": [
+          3930,
+          3870,
+          3870
+        ]
+      },
+      {
+        "origin": "jr_uji",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          3602,
+          3602,
+          3542
+        ]
+      },
+      {
+        "origin": "jr_uji",
+        "destination": "kh_yodoyabashi",
+        "elapsedSeconds": [
+          3862,
+          3862,
+          3802
+        ]
+      },
+      {
+        "origin": "jr_uzumasa",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          5162,
+          5125,
+          5102
+        ]
+      },
+      {
+        "origin": "jr_uzumasa",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          5042,
+          5005,
+          4982
+        ]
+      },
+      {
+        "origin": "kh_chushojima",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          2282,
+          2282,
+          2222
+        ]
+      },
+      {
+        "origin": "kh_chushojima",
+        "destination": "kh_moriguchishi",
+        "elapsedSeconds": [
+          2490,
+          2430,
+          2430
+        ]
+      },
+      {
+        "origin": "kh_chushojima",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          2162,
+          2162,
+          2102
+        ]
+      },
+      {
+        "origin": "kh_chushojima",
+        "destination": "kh_yodoyabashi",
+        "elapsedSeconds": [
+          2422,
+          2422,
+          2362
+        ]
+      },
+      {
+        "origin": "kh_demachiyanagi",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          3722,
+          3722,
+          3662
+        ]
+      },
+      {
+        "origin": "kh_demachiyanagi",
+        "destination": "kh_moriguchishi",
+        "elapsedSeconds": [
+          3930,
+          3870,
+          3870
+        ]
+      },
+      {
+        "origin": "kh_demachiyanagi",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          3602,
+          3602,
+          3542
+        ]
+      },
+      {
+        "origin": "kh_demachiyanagi",
+        "destination": "kh_yodoyabashi",
+        "elapsedSeconds": [
+          3862,
+          3862,
+          3802
+        ]
+      },
+      {
+        "origin": "kh_fushimi_inari",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          3722,
+          3722,
+          3662
+        ]
+      },
+      {
+        "origin": "kh_fushimi_inari",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          3602,
+          3602,
+          3542
+        ]
+      },
+      {
+        "origin": "kh_fushimi_inari",
+        "destination": "kh_yodoyabashi",
+        "elapsedSeconds": [
+          3862,
+          3862,
+          3802
+        ]
+      },
+      {
+        "origin": "kh_gion_shijo",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          3002,
+          3002,
+          2942
+        ]
+      },
+      {
+        "origin": "kh_gion_shijo",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          2882,
+          2882,
+          2822
+        ]
+      },
+      {
+        "origin": "kh_gion_shijo",
+        "destination": "kh_yodoyabashi",
+        "elapsedSeconds": [
+          3142,
+          3142,
+          3082
+        ]
+      },
+      {
+        "origin": "kh_hirakatashi",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          1562,
+          1562,
+          1502
+        ]
+      },
+      {
+        "origin": "kh_hirakatashi",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          1442,
+          1442,
+          1382
+        ]
+      },
+      {
+        "origin": "kh_hirakatashi",
+        "destination": "kh_yodoyabashi",
+        "elapsedSeconds": [
+          1702,
+          1702,
+          1642
+        ]
+      },
+      {
+        "origin": "kh_kitahama",
+        "destination": "hk_awaji",
+        "elapsedSeconds": [
+          2205,
+          2205,
+          2172
+        ]
+      },
+      {
+        "origin": "kh_kitahama",
+        "destination": "hk_juso",
+        "elapsedSeconds": [
+          1965,
+          1965,
+          1812
+        ]
+      },
+      {
+        "origin": "kh_kitahama",
+        "destination": "hk_kita_senri",
+        "elapsedSeconds": [
+          3305,
+          3305,
+          3272
+        ]
+      },
+      {
+        "origin": "kh_kitahama",
+        "destination": "hk_minami_senri",
+        "elapsedSeconds": [
+          2985,
+          2985,
+          2952
+        ]
+      },
+      {
+        "origin": "kh_kitahama",
+        "destination": "hk_osaka_umeda",
+        "elapsedSeconds": [
+          1582,
+          1582,
+          1522
+        ]
+      },
+      {
+        "origin": "kh_kitahama",
+        "destination": "hk_suita",
+        "elapsedSeconds": [
+          2505,
+          2505,
+          2472
+        ]
+      },
+      {
+        "origin": "kh_kitahama",
+        "destination": "kh_yodoyabashi",
+        "elapsedSeconds": [
+          262,
+          262,
+          202
+        ]
+      },
+      {
+        "origin": "kh_kuzuha",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          1562,
+          1562,
+          1502
+        ]
+      },
+      {
+        "origin": "kh_kuzuha",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          1442,
+          1442,
+          1382
+        ]
+      },
+      {
+        "origin": "kh_kuzuha",
+        "destination": "kh_yodoyabashi",
+        "elapsedSeconds": [
+          1702,
+          1702,
+          1642
+        ]
+      },
+      {
+        "origin": "kh_kyobashi",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          842,
+          805,
+          782
+        ]
+      },
+      {
+        "origin": "kh_kyobashi",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          722,
+          685,
+          662
+        ]
+      },
+      {
+        "origin": "kh_kyobashi",
+        "destination": "kh_yodoyabashi",
+        "elapsedSeconds": [
+          982,
+          945,
+          922
+        ]
+      },
+      {
+        "origin": "kh_moriguchishi",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          865,
+          805,
+          805
+        ]
+      },
+      {
+        "origin": "kh_moriguchishi",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          745,
+          685,
+          685
+        ]
+      },
+      {
+        "origin": "kh_moriguchishi",
+        "destination": "kh_yodoyabashi",
+        "elapsedSeconds": [
+          1005,
+          945,
+          945
+        ]
+      },
+      {
+        "origin": "kh_noe",
+        "destination": "kh_hirakatashi",
+        "elapsedSeconds": [
+          1821,
+          1790,
+          1790
+        ]
+      },
+      {
+        "origin": "kh_noe",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          1562,
+          1562,
+          1502
+        ]
+      },
+      {
+        "origin": "kh_noe",
+        "destination": "kh_neyagawashi",
+        "elapsedSeconds": [
+          1410,
+          1350,
+          1350
+        ]
+      },
+      {
+        "origin": "kh_noe",
+        "destination": "kh_yodoyabashi",
+        "elapsedSeconds": [
+          1702,
+          1702,
+          1642
+        ]
+      },
+      {
+        "origin": "kh_rokujizo",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          3002,
+          3002,
+          2942
+        ]
+      },
+      {
+        "origin": "kh_rokujizo",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          2882,
+          2882,
+          2822
+        ]
+      },
+      {
+        "origin": "kh_rokujizo",
+        "destination": "kh_yodoyabashi",
+        "elapsedSeconds": [
+          3142,
+          3142,
+          3082
+        ]
+      },
+      {
+        "origin": "kh_sanjo",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          3002,
+          3002,
+          2942
+        ]
+      },
+      {
+        "origin": "kh_sanjo",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          2882,
+          2882,
+          2822
+        ]
+      },
+      {
+        "origin": "kh_sanjo",
+        "destination": "kh_yodoyabashi",
+        "elapsedSeconds": [
+          3142,
+          3142,
+          3082
+        ]
+      },
+      {
+        "origin": "kh_shichijo",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          3002,
+          3002,
+          2942
+        ]
+      },
+      {
+        "origin": "kh_shichijo",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          2882,
+          2882,
+          2822
+        ]
+      },
+      {
+        "origin": "kh_shichijo",
+        "destination": "kh_yodoyabashi",
+        "elapsedSeconds": [
+          3142,
+          3142,
+          3082
+        ]
+      },
+      {
+        "origin": "kh_tambabashi",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          2282,
+          2282,
+          2222
+        ]
+      },
+      {
+        "origin": "kh_tambabashi",
+        "destination": "kh_moriguchishi",
+        "elapsedSeconds": [
+          2490,
+          2430,
+          2430
+        ]
+      },
+      {
+        "origin": "kh_tambabashi",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          2162,
+          2162,
+          2102
+        ]
+      },
+      {
+        "origin": "kh_tambabashi",
+        "destination": "kh_yodoyabashi",
+        "elapsedSeconds": [
+          2422,
+          2422,
+          2362
+        ]
+      },
+      {
+        "origin": "kh_temmabashi",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          122,
+          122,
+          782
+        ]
+      },
+      {
+        "origin": "kh_temmabashi",
+        "destination": "kh_yodoyabashi",
+        "elapsedSeconds": [
+          262,
+          262,
+          922
+        ]
+      },
+      {
+        "origin": "kh_tofukuji",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          3722,
+          3722,
+          3662
+        ]
+      },
+      {
+        "origin": "kh_tofukuji",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          3602,
+          3602,
+          3542
+        ]
+      },
+      {
+        "origin": "kh_tofukuji",
+        "destination": "kh_yodoyabashi",
+        "elapsedSeconds": [
+          3862,
+          3862,
+          3802
+        ]
+      },
+      {
+        "origin": "kh_uji",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          3722,
+          3722,
+          3662
+        ]
+      },
+      {
+        "origin": "kh_uji",
+        "destination": "kh_moriguchishi",
+        "elapsedSeconds": [
+          3930,
+          3870,
+          3870
+        ]
+      },
+      {
+        "origin": "kh_uji",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          3602,
+          3602,
+          3542
+        ]
+      },
+      {
+        "origin": "kh_uji",
+        "destination": "kh_yodoyabashi",
+        "elapsedSeconds": [
+          3862,
+          3862,
+          3802
+        ]
+      },
+      {
+        "origin": "kh_yodo",
+        "destination": "kh_kitahama",
+        "elapsedSeconds": [
+          3002,
+          3002,
+          2942
+        ]
+      },
+      {
+        "origin": "kh_yodo",
+        "destination": "kh_temmabashi",
+        "elapsedSeconds": [
+          2882,
+          2882,
+          2822
+        ]
+      },
+      {
+        "origin": "kh_yodo",
+        "destination": "kh_yodoyabashi",
+        "elapsedSeconds": [
+          3142,
+          3142,
+          3082
+        ]
+      },
+      {
+        "origin": "kh_yodoyabashi",
+        "destination": "jr_kyobashi",
+        "elapsedSeconds": [
+          990,
+          930,
+          930
+        ]
+      },
+      {
+        "origin": "kh_yodoyabashi",
+        "destination": "kh_hirakatashi",
+        "elapsedSeconds": [
+          1821,
+          1790,
+          1790
+        ]
+      },
+      {
+        "origin": "kh_yodoyabashi",
+        "destination": "kh_kyobashi",
+        "elapsedSeconds": [
+          750,
+          690,
+          690
+        ]
+      },
+      {
+        "origin": "kh_yodoyabashi",
+        "destination": "kh_moriguchishi",
+        "elapsedSeconds": [
+          1050,
+          990,
+          990
+        ]
+      },
+      {
+        "origin": "kh_yodoyabashi",
+        "destination": "kh_neyagawashi",
+        "elapsedSeconds": [
+          1410,
+          1350,
+          1350
+        ]
+      }
+    ]
+  },
+  "limitations": "One seed/startTime; V8 same-function calculation, Node independent verification pending; no official timetable claim."
+}
