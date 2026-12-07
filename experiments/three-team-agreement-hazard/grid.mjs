@@ -1,8 +1,8 @@
-// Research-only B13/B16 matched hazard contrasts; do not change legacy saved grids.
+// Research-only B13/B16/B19 matched hazard contrasts; do not change legacy saved grids.
 export const modes=Object.freeze(["low","symmetric","high"]);
 export const key=c=>JSON.stringify([c.B,c.model,c.share,c.bonus,c.mode,c.simultaneous,c.objective,c.selection]);
 export function cases(mode,B=13){
- if(![13,16].includes(B))throw Error("unknown time budget");
+ if(![13,16,19].includes(B))throw Error("unknown time budget");
  if(!modes.includes(mode)&&mode!=="asymmetric")throw Error("unknown hazard mode");
  return ["M0","M1","M2"].flatMap(model=>[0,2,3,5].flatMap(share=>["pursue","wait"].map(selection=>({B,model,share,bonus:1,mode,simultaneous:"attributed",objective:"roleRank",selection}))));
 }
