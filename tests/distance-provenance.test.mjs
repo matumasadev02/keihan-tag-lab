@@ -32,3 +32,28 @@ test("repository source must be a regular file under repository root",()=>{
   assert.throws(()=>deriveDistanceProvenance(graph,m),/missing or invalid repository source legacy/,path);
  }
 });
+
+test("Keihan published representative intervals retain weekday and holiday evidence separately",()=>{
+ const result=deriveDistanceProvenance(graph,manifest);
+ const source=manifest.sources.keihan_timetable_202608;
+ assert.equal(source.kind,"operator");
+ const seen=new Set();
+ for(const [i,e] of graph.railEdges.entries()){
+  if(e.company!=="keihan")continue;
+  const p=result.rail[i].provenance,h=p.headwayMinutes;
+  assert.equal(h.status,"operator_published_representative_interval");
+  assert.ok(h.sourceIds.includes("keihan_timetable_202608"));
+  assert.equal(h.revisionDate,"2026-08-22");
+  assert.deepEqual(h.weekday,{validFrom:"2026-08-24",referenceHours:[10,15]});
+  assert.deepEqual(h.weekendHoliday,{validFrom:"2026-08-22",referenceHours:[11,15]});
+  assert.equal(p.validFrom,h.weekday.validFrom);
+  assert.equal(p.direction,"symmetric_model");
+  assert.ok(!p.travelMinutes.sourceIds.includes("keihan_timetable_202608"));
+  const key=e.serviceId??(e.line==="kh_uji"?"uji":e.grade);
+  const expected=new Map([["express",12],["semi_express",24],["kh_rapid_express_hirakatashi",24],["kh_local_nakanoshima_demachiyanagi",24],["kh_local_nakanoshima_kayashima",24],["uji",12]]);
+  assert.ok(expected.has(key),key);
+  assert.equal(e.headwayMinutes,expected.get(key),key);
+  seen.add(key);
+ }
+ assert.equal(seen.size,6);
+});
