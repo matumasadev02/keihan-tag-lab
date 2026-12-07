@@ -66,7 +66,7 @@ Actionsの手動実行（workflow_dispatch、main反映後に利用可能）で�
 - [3C-1c 固定分配の戦略内生化](three-team-agreement-strategy/README.md)（#107初期格子マージ・独立レビュー済み、B19延長24条件マージ・独立再レビュー済み、未採用）
 - [3C-1c B13/B16/B19確保ハザード感度](three-team-agreement-hazard/README.md)（B13/B16/B19 各72条件マージ・独立レビュー済み、未採用）
 - [3C-1c B13/B16/B19ミッション報酬感度](three-team-agreement-bonus/README.md)（B13/B16/B19 各48条件マージ・独立レビュー済み、未採用）
-- [3C-1c B13/B16/B19目的関数感度](three-team-agreement-objective/README.md)（B13/B16 各72条件マージ・独立レビュー済み、B19 72条件追加、未採用）
+- [3C-1c B13/B16/B19目的関数感度](three-team-agreement-objective/README.md)（B13/B16 各72条件マージ・独立レビュー済み、B19 72条件マージ・独立レビュー済み（roleWin24条件独立再現、残48条件は保存値検証）、未採用）
 
 ## イベント裁定・同時刻・遅着・終端（#20、未採用）
 
