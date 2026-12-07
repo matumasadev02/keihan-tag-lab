@@ -12,7 +12,7 @@ if(process.argv[2]==="--worker"){
 }else{
  const args=process.argv.slice(2),[B,model,share,selection,mode]=args;
  const c=configs([Number(B)]).find(x=>x.model===model&&x.share===Number(share)&&x.selection===selection);
- if(!c||![13,16,19].includes(c.B)||args.length!==4&&args.length!==5||mode!==undefined&&!(["low","symmetric","high"].includes(mode)||[13,16,19].includes(c.B)&&["--bonus=0","--bonus=2"].includes(mode)||[13,16].includes(c.B)&&["--objective=roleWin","--objective=sumRank","--objective=sumWin"].includes(mode)))throw Error("usage: node run.mjs <13|16|19> <M0|M1|M2> <0|2|3|5> <pursue|wait> [low|symmetric|high|--bonus=0|--bonus=2 (bonus B13/16/19)|--objective=roleWin|--objective=sumRank|--objective=sumWin (objective B13/16 only)]");
+ if(!c||![13,16,19].includes(c.B)||args.length!==4&&args.length!==5||mode!==undefined&&!(["low","symmetric","high"].includes(mode)||[13,16,19].includes(c.B)&&["--bonus=0","--bonus=2"].includes(mode)||[13,16,19].includes(c.B)&&["--objective=roleWin","--objective=sumRank","--objective=sumWin"].includes(mode)))throw Error("usage: node run.mjs <13|16|19> <M0|M1|M2> <0|2|3|5> <pursue|wait> [low|symmetric|high|--bonus=0|--bonus=2 (bonus B13/16/19)|--objective=roleWin|--objective=sumRank|--objective=sumWin (objective B13/16/19)]");
  if(mode?.startsWith("--bonus="))c.bonus=Number(mode.slice(8));
  else if(mode?.startsWith("--objective="))c.objective=mode.slice(12);
  else if(mode!==undefined)c.mode=mode;

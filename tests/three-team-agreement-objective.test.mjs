@@ -18,7 +18,7 @@ test("B13 objectives: 72 matched cases, support graph and utility normalization"
 });
 test("objective grid rejects bad cases and normalization",()=>{
  const r=rows("roleWin");
- assert.throws(()=>cases("roleRank"));assert.throws(()=>cases("sumWin",19));
+ assert.throws(()=>cases("roleRank"));assert.throws(()=>cases("sumWin",20));
  assert.throws(()=>validateSaved(r.slice(1),"roleWin",baseline));
  assert.throws(()=>validateSaved([r[1],...r.slice(1)],"roleWin",baseline));
  assert.throws(()=>validateSaved([{...r[0],status:"unresolved"},...r.slice(1)],"roleWin",baseline));
@@ -43,4 +43,22 @@ test("B16 objectives: 72 matched cases, support graph and utility normalization"
  assert.throws(()=>validateSaved(rows16("roleWin"),"roleWin",baseline));
  assert.throws(()=>validateSaved(rows("roleWin"),"roleWin",base16,16));
  assert.throws(()=>validateSaved(rows16("roleWin"),"roleWin",baseline,16));
+});
+
+test("B19 objectives: 72 matched cases, support graph and utility normalization",()=>{
+ const base19=["B19-M0-zero","B19-M0-twenty","B19-M0-thirty","B19-M0-fifty","B19-M1","B19-M2-low","B19-M2-high"].flatMap(n=>read("../experiments/three-team-agreement-strategy/"+n+".json"));
+ const rows19=o=>read("../experiments/three-team-agreement-objective/B19-"+o+".json");
+ const all=objectives.flatMap(rows19);assert.equal(all.length,72);assert.equal(new Set(all.map(key)).size,72);
+ for(const o of objectives)validateSaved(rows19(o),o,base19,19);
+ assert.equal(all.reduce((s,x)=>s+x.states,0),910854);
+ assert.equal(all.reduce((s,x)=>s+x.mixedStates,0),356);
+ assert.deepEqual(objectives.map(o=>rows19(o).filter(x=>x.forward.strictWaitProbability>0).length),[10,6,5]);
+ assert.deepEqual(objectives.map(o=>rows19(o).filter(x=>x.forward.strictDelayProbability>0).length),[10,10,6]);
+ const pick=(o,m,s,sel)=>rows19(o).find(x=>x.model===m&&x.share===s&&x.selection===sel).forward;
+ compare(pick("roleWin","M0",5,"pursue").strictWaitProbability,.6442516895830036);
+ compare(pick("sumRank","M1",5,"wait").strictWaitProbability,.179839025844227);
+ compare(pick("sumWin","M0",5,"wait").strictDelayProbability,.37695445865392707);
+ assert.throws(()=>validateSaved(rows19("roleWin"),"roleWin",baseline));
+ assert.throws(()=>validateSaved(rows("roleWin"),"roleWin",base19,19));
+ assert.throws(()=>validateSaved(rows19("roleWin"),"roleWin",baseline,19));
 });

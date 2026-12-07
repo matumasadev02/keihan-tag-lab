@@ -4,7 +4,7 @@ import {compare,key} from "../three-team-agreement-hazard/grid.mjs";
 import {limits} from "../three-team-agreement-reachability/solve.mjs";
 import {objectives} from "./grid.mjs";
 export function verify(row){
- if(![13,16].includes(row.B)||!objectives.includes(row.objective)||row.status!=="verified")throw Error("invalid objective result");
+ if(![13,16,19].includes(row.B)||!objectives.includes(row.objective)||row.status!=="verified")throw Error("invalid objective result");
  const saved=JSON.parse(readFileSync(new URL("B"+row.B+"-"+row.objective+".json",import.meta.url),"utf8")).rows;
  const expected=saved.find(x=>key(x)===key(row));if(!expected)throw Error("missing reference");
  compare(deterministic(row),expected);
