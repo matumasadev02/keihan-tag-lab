@@ -1,0 +1,258 @@
+{
+  "status": "V8 recomputation matched saved aggregates",
+  "base": "9b9d9ca510782e4e519ff70998cb7036f57081fc",
+  "sourceBlobs": {
+    "scripts/validate-graph.mjs": "0fdf18622626eca45aba03db137b27d134ffd2e3",
+    "engine/routing/periodic-schedule.mjs": "7e9a5e75281874e413c11130ec9abc8549f20950",
+    "engine/routing/earliest-arrival.mjs": "b0ad7e161bf52232004e17490f462deb1e7835b7",
+    "experiments/routing-e3b/restrict.mjs": "e9f9e62417b0cb97ec39e6f2e45c75749d890126",
+    "experiments/routing-e3b/compare.mjs": "9c3929c65e073b0fa6726ae0e7eca9a850906b07",
+    "data/keihan-3way/stations.json": "3ea50316c987e6c33746fc77c18bd094747fb7d9",
+    "data/keihan-3way/rail-edges.json": "efb6d6465d26d7877e9524a57683ff75072cc0c2",
+    "data/keihan-3way/walk-edges.json": "8eb32b9a39f2e6f812efb4a2afefd2d4987bb393",
+    "data/keihan-3way/hankyu-service-patterns.json": "7fe17fbc05a1968a7877ef71472e71c02483640f",
+    "experiments/base-mobility-candidates.json": "a09727ffc2e552ca61414c80e6157c25d4dd7e6c",
+    "experiments/routing-e3b/summary-batch2.json": "0fb04ad1681a924e850c29dd6e0d572fc3363f4e",
+    "experiments/routing-e3b/summary-batch3.json": "148d6dda97c5a094e541edae6a3cac13b7f4453d"
+  },
+  "results": [
+    {
+      "caseId": "batch2/H/1",
+      "checks": {
+        "summary": true,
+        "phases": true,
+        "trips": true,
+        "walkLinks": true,
+        "pairs": true,
+        "lowerBound": true
+      },
+      "summary": {
+        "startTime": 3600,
+        "horizon": 23400,
+        "totalPairs": 3422,
+        "deadlines": [
+          1800,
+          3600
+        ],
+        "m0": {
+          "reachable": 3306,
+          "unreachable": 116,
+          "within": {
+            "1800": 1267,
+            "3600": 2599
+          },
+          "p50": 2340,
+          "p90": 4040,
+          "p95": 4380,
+          "max": 5960
+        },
+        "m2": {
+          "reachable": 3306,
+          "unreachable": 116,
+          "within": {
+            "1800": 632,
+            "3600": 1684
+          },
+          "p50": 3550,
+          "p90": 5890,
+          "p95": 6409,
+          "max": 8501
+        }
+      },
+      "expected": {
+        "startTime": 3600,
+        "horizon": 23400,
+        "totalPairs": 3422,
+        "deadlines": [
+          1800,
+          3600
+        ],
+        "m0": {
+          "reachable": 3306,
+          "unreachable": 116,
+          "within": {
+            "1800": 1267,
+            "3600": 2599
+          },
+          "p50": 2340,
+          "p90": 4040,
+          "p95": 4380,
+          "max": 5960
+        },
+        "m2": {
+          "reachable": 3306,
+          "unreachable": 116,
+          "within": {
+            "1800": 632,
+            "3600": 1684
+          },
+          "p50": 3550,
+          "p90": 5890,
+          "p95": 6409,
+          "max": 8501
+        }
+      },
+      "restrictedTrips": 827,
+      "walkLinks": 42
+    },
+    {
+      "caseId": "batch2/RHY/2",
+      "checks": {
+        "summary": true,
+        "phases": true,
+        "trips": true,
+        "walkLinks": true,
+        "pairs": true,
+        "lowerBound": true
+      },
+      "summary": {
+        "startTime": 3600,
+        "horizon": 23400,
+        "totalPairs": 3422,
+        "deadlines": [
+          1800,
+          3600
+        ],
+        "m0": {
+          "reachable": 3422,
+          "unreachable": 0,
+          "within": {
+            "1800": 1464,
+            "3600": 3032
+          },
+          "p50": 2060,
+          "p90": 3700,
+          "p95": 4000,
+          "max": 5800
+        },
+        "m2": {
+          "reachable": 3422,
+          "unreachable": 0,
+          "within": {
+            "1800": 670,
+            "3600": 1906
+          },
+          "p50": 3368,
+          "p90": 5395,
+          "p95": 6012,
+          "max": 8190
+        }
+      },
+      "expected": {
+        "startTime": 3600,
+        "horizon": 23400,
+        "totalPairs": 3422,
+        "deadlines": [
+          1800,
+          3600
+        ],
+        "m0": {
+          "reachable": 3422,
+          "unreachable": 0,
+          "within": {
+            "1800": 1464,
+            "3600": 3032
+          },
+          "p50": 2060,
+          "p90": 3700,
+          "p95": 4000,
+          "max": 5800
+        },
+        "m2": {
+          "reachable": 3422,
+          "unreachable": 0,
+          "within": {
+            "1800": 670,
+            "3600": 1906
+          },
+          "p50": 3368,
+          "p90": 5395,
+          "p95": 6012,
+          "max": 8190
+        }
+      },
+      "restrictedTrips": 877,
+      "walkLinks": 44
+    },
+    {
+      "caseId": "batch3/RHT/0",
+      "checks": {
+        "summary": true,
+        "phases": true,
+        "trips": true,
+        "walkLinks": true,
+        "pairs": true,
+        "lowerBound": true
+      },
+      "summary": {
+        "startTime": 3600,
+        "horizon": 23400,
+        "totalPairs": 3422,
+        "deadlines": [
+          1800,
+          3600
+        ],
+        "m0": {
+          "reachable": 3422,
+          "unreachable": 0,
+          "within": {
+            "1800": 1480,
+            "3600": 3043
+          },
+          "p50": 2040,
+          "p90": 3680,
+          "p95": 3960,
+          "max": 5200
+        },
+        "m2": {
+          "reachable": 3422,
+          "unreachable": 0,
+          "within": {
+            "1800": 677,
+            "3600": 1906
+          },
+          "p50": 3368,
+          "p90": 5368,
+          "p95": 5993,
+          "max": 8190
+        }
+      },
+      "expected": {
+        "startTime": 3600,
+        "horizon": 23400,
+        "totalPairs": 3422,
+        "deadlines": [
+          1800,
+          3600
+        ],
+        "m0": {
+          "reachable": 3422,
+          "unreachable": 0,
+          "within": {
+            "1800": 1480,
+            "3600": 3043
+          },
+          "p50": 2040,
+          "p90": 3680,
+          "p95": 3960,
+          "max": 5200
+        },
+        "m2": {
+          "reachable": 3422,
+          "unreachable": 0,
+          "within": {
+            "1800": 677,
+            "3600": 1906
+          },
+          "p50": 3368,
+          "p90": 5368,
+          "p95": 5993,
+          "max": 8190
+        }
+      },
+      "restrictedTrips": 877,
+      "walkLinks": 44
+    }
+  ],
+  "limitations": "Same JS functions executed in V8 with import adapters, not independent Node CLI, no timing/RSS claim."
+}
