@@ -16,8 +16,9 @@ export function choose(payoffs,a,i,selection){
  const z=mixed(payoffs,a,{tol,selection,runner:i});
  return {p:z.chosen.p,checked:z.chosen,pureCount:0,candidateCount:z.candidateCount};
 }
-export function evaluate(c,{budget=limits,clock=()=>Date.now(),rss=()=>null,onProgress=()=>{}}={}){
+export function evaluate(c,{budget=limits,clock=()=>Date.now(),rss=()=>null,onProgress=()=>{},onState=null}={}){
  if(!["roleRank","roleWin","sumRank","sumWin"].includes(c.objective)||!["pursue","wait"].includes(c.selection))throw Error("invalid strategy config");
+ if(onState!==null&&typeof onState!=="function")throw Error("invalid onState");
  const initial=roots(c),constant=c.objective.endsWith("Rank")?1.5:1;
  for(const k of Object.keys(limits))if(!Number.isFinite(budget[k])||budget[k]<=0)throw Error("invalid budget "+k);
  const start=clock(),memo=new Map(),seen=new Set(),terminals=new Map(),totals={states:0,terminalStates:0,edges:0,expanded:0,workEdges:0,maxRssMiB:null,zeroPure:0,multiplePure:0,mixedStates:0,maxRegret:0,strictDelayStates:0,strictWaitStates:0,delayExample:null,waitExample:null,mixedExample:null};
@@ -43,7 +44,10 @@ export function evaluate(c,{budget=limits,clock=()=>Date.now(),rss=()=>null,onPr
   const k=key(s),old=memo.get(k);if(old)return old;
   guard();reserve();seen.add(k);totals.states=seen.size;
   const a=cached[s.cap][s.i].map(x=>x.a),h=teams.filter(j=>j!==s.i);
-  const payoffs=a.map((_,m)=>{const u=zeros();for(const o of utilityEdges(s,m)){const child=o.state?solve(o.state).u:terminalUtility(o.terminal);for(const j of teams)u[j]+=o.w/den*child[j];}close(sum(u),constant);return u;});
+  const win=[],rank=[],prefix=c.objective.startsWith("sum")?"sum":"role";
+  const payoffs=a.map((_,m)=>{const u=zeros(),w=zeros(),r=zeros();for(const o of utilityEdges(s,m)){const child=o.state?solve(o.state):null,cu=child?child.u:terminalUtility(o.terminal);for(const j of teams)u[j]+=o.w/den*cu[j];
+   if(onState){const cw=child?child.win:terminal(o.terminal.n,o.terminal.R,o.terminal.H,prefix+"Win").map(x=>Number(x)/12),cr=child?child.rank:terminal(o.terminal.n,o.terminal.R,o.terminal.H,prefix+"Rank").map(x=>Number(x)/12);for(const j of teams){w[j]+=o.w/den*cw[j];r[j]+=o.w/den*cr[j];}}
+  }close(sum(u),constant);if(onState){close(sum(w),1);close(sum(r),1.5);win.push(w.map(x=>Math.min(1,Math.max(0,x))));rank.push(r.map(x=>Math.min(1,Math.max(0,x))));}return u;});
   let z;try{z=choose(payoffs,a,s.i,c.selection);}catch(e){if(String(e).includes("no verified mixed candidate"))stop("mixed-search",{state:s,payoffs});throw e;}
   guard();const {p,checked,pureCount,candidateCount}=z;
   if(checked.maxRegret>tol)stop("local-regret",{state:s,payoffs,p,regret:checked.regret});
@@ -55,6 +59,7 @@ export function evaluate(c,{budget=limits,clock=()=>Date.now(),rss=()=>null,onPr
    if(j!==undefined){totals[count]++;if(!totals[example])totals[example]={state:s,team:j,p,actionValues:checked.actionValues,gain:checked.actionValues[j][act]-checked.actionValues[j][s.cap]};}
   }
   if(!pureCount&&!totals.mixedExample)totals.mixedExample={state:s,p,payoffs,candidateCount,regret:checked.regret};
+  if(onState){v.win=teams.map(j=>sum(weights.map((w,m)=>w*win[m][j])));v.rank=teams.map(j=>sum(weights.map((w,m)=>w*rank[m][j])));onState(JSON.parse(JSON.stringify({state:s,actions:a,policy:p,payoffs,win,rank,runner:s.i})));}
   memo.set(k,v);totals.expanded++;totals.zeroPure+=Number(!pureCount);totals.multiplePure+=Number(pureCount>1);totals.mixedStates+=Number(!pureCount);totals.maxRegret=Math.max(totals.maxRegret,checked.maxRegret);
   if(totals.expanded%256===0)onProgress(progress());return v;
  }
