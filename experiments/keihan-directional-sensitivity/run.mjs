@@ -1,0 +1,25 @@
+import {readFileSync} from "node:fs";
+import {performance} from "node:perf_hooks";
+import {loadGraph} from "../../scripts/validate-graph.mjs";
+import {createRoutingEngine} from "../../engine/routing/earliest-arrival.mjs";
+import {restrictScenario} from "../routing-e3b/restrict.mjs";
+import {makeSensitivityScenario} from "./scenario.mjs";
+const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),"utf8"));
+const [variant="directional",name="ALL",offsetRaw="0",countRaw="58",...extra]=process.argv.slice(2);
+const offset=Number(offsetRaw),count=Number(countRaw);
+if(extra.length||!Number.isSafeInteger(offset)||!Number.isSafeInteger(count)||offset<0||count<1)throw Error("invalid slice");
+const options={horizon:23400,firstDeparture:0,lastDeparture:23400,dwellSeconds:20,seed:20261202,buffers:{initial:0,walk:120,samePlatform:60,differentPlatform:180}};
+const graph=loadGraph(),hankyu=read("../../data/keihan-3way/hankyu-service-patterns.json"),config=read("../base-mobility-candidates.json");
+const start=performance.now();
+const make=v=>createRoutingEngine(restrictScenario(makeSensitivityScenario(graph,hankyu,options,v),config,name).input);
+const baseline=make("baseline"),candidate=make(variant);
+const ids=graph.stations.map(s=>s.id).sort(),pairs=ids.flatMap(origin=>ids.filter(destination=>destination!==origin).map(destination=>({origin,destination})));
+if(offset+count>pairs.length)throw Error("slice exceeds pairs");
+const rows=pairs.slice(offset,offset+count).map(pair=>{
+ const q={...pair,startTime:3600};
+ const a=baseline.earliestArrival(q)?.elapsedSeconds??null,b=candidate.earliestArrival(q)?.elapsedSeconds??null;
+ return {...pair,baseline:a,candidate:b,deltaSeconds:a===null||b===null?null:b-a};
+});
+const summary={improved:rows.filter(r=>r.deltaSeconds<0&&r.deltaSeconds!==null).length,worsened:rows.filter(r=>r.deltaSeconds>0).length,unchanged:rows.filter(r=>r.baseline===r.candidate).length,gained:rows.filter(r=>r.baseline===null&&r.candidate!==null).length,lost:rows.filter(r=>r.baseline!==null&&r.candidate===null).length};
+console.log(JSON.stringify({variant,name,options,offset,count,totalPairs:pairs.length,summary,rows},null,2));
+console.error(JSON.stringify({elapsedMs:performance.now()-start,rssBytes:process.memoryUsage().rss}));
