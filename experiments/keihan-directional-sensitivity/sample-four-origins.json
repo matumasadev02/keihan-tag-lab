@@ -1,0 +1,4273 @@
+{
+  "status": "V8 sample only; unadopted synthetic scenarios",
+  "base": "9b9d9ca510782e4e519ff70998cb7036f57081fc",
+  "sourceBlobs": {
+    "scripts/validate-graph.mjs": "0fdf18622626eca45aba03db137b27d134ffd2e3",
+    "engine/routing/periodic-schedule.mjs": "7e9a5e75281874e413c11130ec9abc8549f20950",
+    "engine/routing/earliest-arrival.mjs": "b0ad7e161bf52232004e17490f462deb1e7835b7",
+    "experiments/routing-e3b/restrict.mjs": "e9f9e62417b0cb97ec39e6f2e45c75749d890126",
+    "experiments/keihan-directional-sensitivity/scenario.mjs": "f81e8269bb3d4ea56b9b0a8404a47d2f1314ac77",
+    "data/keihan-3way/stations.json": "3ea50316c987e6c33746fc77c18bd094747fb7d9",
+    "data/keihan-3way/rail-edges.json": "efb6d6465d26d7877e9524a57683ff75072cc0c2",
+    "data/keihan-3way/walk-edges.json": "8eb32b9a39f2e6f812efb4a2afefd2d4987bb393",
+    "data/keihan-3way/hankyu-service-patterns.json": "7fe17fbc05a1968a7877ef71472e71c02483640f",
+    "experiments/base-mobility-candidates.json": "a09727ffc2e552ca61414c80e6157c25d4dd7e6c"
+  },
+  "options": {
+    "horizon": 23400,
+    "firstDeparture": 0,
+    "lastDeparture": 23400,
+    "dwellSeconds": 20,
+    "seed": 20261202,
+    "buffers": {
+      "initial": 0,
+      "walk": 120,
+      "samePlatform": 60,
+      "differentPlatform": 180
+    }
+  },
+  "startTime": 3600,
+  "origins": [
+    "kh_temmabashi",
+    "kh_kyobashi",
+    "kh_yodoyabashi",
+    "kh_demachiyanagi"
+  ],
+  "variants": [
+    "baseline",
+    "rapid3",
+    "directional"
+  ],
+  "results": [
+    {
+      "name": "RHK",
+      "summary": [
+        {
+          "variant": "rapid3",
+          "improved": 0,
+          "worsened": 0,
+          "unchanged": 232,
+          "gained": 0,
+          "lost": 0,
+          "maxGainSeconds": 0,
+          "maxLossSeconds": 0
+        },
+        {
+          "variant": "directional",
+          "improved": 0,
+          "worsened": 0,
+          "unchanged": 232,
+          "gained": 0,
+          "lost": 0,
+          "maxGainSeconds": 0,
+          "maxLossSeconds": 0
+        }
+      ],
+      "rows": [
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_arashiyama",
+          "elapsedSeconds": [
+            7092,
+            7092,
+            7092
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_awaji",
+          "elapsedSeconds": [
+            2497,
+            2497,
+            2497
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_ibarakishi",
+          "elapsedSeconds": [
+            3522,
+            3522,
+            3522
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_juso",
+          "elapsedSeconds": [
+            2995,
+            2995,
+            2995
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_karasuma",
+          "elapsedSeconds": [
+            5324,
+            5324,
+            5324
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_katsura",
+          "elapsedSeconds": [
+            5864,
+            5864,
+            5864
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_kita_senri",
+          "elapsedSeconds": [
+            4472,
+            4472,
+            4472
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_kyoto_kawaramachi",
+          "elapsedSeconds": [
+            5050,
+            5050,
+            5050
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_minami_ibaraki",
+          "elapsedSeconds": [
+            3342,
+            3342,
+            3342
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_minami_senri",
+          "elapsedSeconds": [
+            4152,
+            4152,
+            4152
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_minase",
+          "elapsedSeconds": [
+            4808,
+            4808,
+            4808
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_nagaoka_tenjin",
+          "elapsedSeconds": [
+            5325,
+            5325,
+            5325
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_omiya",
+          "elapsedSeconds": [
+            5444,
+            5444,
+            5444
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_osaka_umeda",
+          "elapsedSeconds": [
+            2358,
+            2358,
+            2358
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_oyamazaki",
+          "elapsedSeconds": [
+            4748,
+            4748,
+            4748
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_suita",
+          "elapsedSeconds": [
+            3515,
+            3515,
+            3515
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_takatsukishi",
+          "elapsedSeconds": [
+            3902,
+            3902,
+            3902
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_tenjinbashisuji6",
+          "elapsedSeconds": [
+            2338,
+            2338,
+            2338
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_awaji",
+          "elapsedSeconds": [
+            2137,
+            2137,
+            2137
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_ibaraki",
+          "elapsedSeconds": [
+            3335,
+            3335,
+            3335
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_inari",
+          "elapsedSeconds": [
+            4510,
+            4510,
+            4510
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_kyobashi",
+          "elapsedSeconds": [
+            1330,
+            1330,
+            1330
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_kyoto",
+          "elapsedSeconds": [
+            5363,
+            5363,
+            5363
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_nagaokakyo",
+          "elapsedSeconds": [
+            4688,
+            4688,
+            4688
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_nijo",
+          "elapsedSeconds": [
+            6284,
+            6284,
+            6284
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_noe",
+          "elapsedSeconds": [
+            1390,
+            1390,
+            1390
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_osaka",
+          "elapsedSeconds": [
+            1998,
+            1998,
+            1998
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_rokujizo",
+          "elapsedSeconds": [
+            4641,
+            4641,
+            4641
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_saga_arashiyama",
+          "elapsedSeconds": [
+            7129,
+            7129,
+            7129
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_sakuranomiya",
+          "elapsedSeconds": [
+            1678,
+            1678,
+            1678
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_shimamoto",
+          "elapsedSeconds": [
+            4268,
+            4268,
+            4268
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_shinosaka",
+          "elapsedSeconds": [
+            2397,
+            2397,
+            2397
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_suita",
+          "elapsedSeconds": [
+            2915,
+            2915,
+            2915
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_takatsuki",
+          "elapsedSeconds": [
+            3715,
+            3715,
+            3715
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_tenma",
+          "elapsedSeconds": [
+            1798,
+            1798,
+            1798
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_tofukuji",
+          "elapsedSeconds": [
+            4570,
+            4570,
+            4570
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_uji",
+          "elapsedSeconds": [
+            5232,
+            5232,
+            5232
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_uzumasa",
+          "elapsedSeconds": [
+            6929,
+            6929,
+            6929
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_yamazaki",
+          "elapsedSeconds": [
+            4448,
+            4448,
+            4448
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_chushojima",
+          "elapsedSeconds": [
+            3790,
+            3790,
+            3790
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_demachiyanagi",
+          "elapsedSeconds": [
+            5310,
+            5310,
+            5310
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_fushimi_inari",
+          "elapsedSeconds": [
+            4270,
+            4270,
+            4270
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_gion_shijo",
+          "elapsedSeconds": [
+            4810,
+            4810,
+            4810
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_hirakatashi",
+          "elapsedSeconds": [
+            2590,
+            2590,
+            2590
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            1747,
+            1747,
+            1747
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_kuzuha",
+          "elapsedSeconds": [
+            3130,
+            3130,
+            3130
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_kyobashi",
+          "elapsedSeconds": [
+            1090,
+            1090,
+            1090
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_moriguchishi",
+          "elapsedSeconds": [
+            1570,
+            1570,
+            1570
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_neyagawashi",
+          "elapsedSeconds": [
+            2110,
+            2110,
+            2110
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_noe",
+          "elapsedSeconds": [
+            1210,
+            1210,
+            1210
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_rokujizo",
+          "elapsedSeconds": [
+            4341,
+            4341,
+            4341
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_sanjo",
+          "elapsedSeconds": [
+            4990,
+            4990,
+            4990
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_shichijo",
+          "elapsedSeconds": [
+            4570,
+            4570,
+            4570
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_tambabashi",
+          "elapsedSeconds": [
+            3970,
+            3970,
+            3970
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_tofukuji",
+          "elapsedSeconds": [
+            4450,
+            4450,
+            4450
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_uji",
+          "elapsedSeconds": [
+            4841,
+            4841,
+            4841
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_yodo",
+          "elapsedSeconds": [
+            3550,
+            3550,
+            3550
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            1887,
+            1887,
+            1887
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_arashiyama",
+          "elapsedSeconds": [
+            6192,
+            6192,
+            6192
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_awaji",
+          "elapsedSeconds": [
+            1597,
+            1597,
+            1597
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_ibarakishi",
+          "elapsedSeconds": [
+            2322,
+            2322,
+            2322
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_juso",
+          "elapsedSeconds": [
+            1795,
+            1795,
+            1795
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_karasuma",
+          "elapsedSeconds": [
+            5324,
+            5324,
+            5324
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_katsura",
+          "elapsedSeconds": [
+            4845,
+            4845,
+            4845
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_kita_senri",
+          "elapsedSeconds": [
+            3272,
+            3272,
+            3272
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_kyoto_kawaramachi",
+          "elapsedSeconds": [
+            5050,
+            5050,
+            5050
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_minami_ibaraki",
+          "elapsedSeconds": [
+            2142,
+            2142,
+            2142
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_minami_senri",
+          "elapsedSeconds": [
+            2952,
+            2952,
+            2952
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_minase",
+          "elapsedSeconds": [
+            3705,
+            3705,
+            3705
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_nagaoka_tenjin",
+          "elapsedSeconds": [
+            4125,
+            4125,
+            4125
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_omiya",
+          "elapsedSeconds": [
+            5265,
+            5265,
+            5265
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_osaka_umeda",
+          "elapsedSeconds": [
+            1158,
+            1158,
+            1158
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_oyamazaki",
+          "elapsedSeconds": [
+            3848,
+            3848,
+            3848
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_suita",
+          "elapsedSeconds": [
+            2472,
+            2472,
+            2472
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_takatsukishi",
+          "elapsedSeconds": [
+            2702,
+            2702,
+            2702
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_tenjinbashisuji6",
+          "elapsedSeconds": [
+            1138,
+            1138,
+            1138
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_awaji",
+          "elapsedSeconds": [
+            1237,
+            1237,
+            1237
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_ibaraki",
+          "elapsedSeconds": [
+            2375,
+            2375,
+            2375
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_inari",
+          "elapsedSeconds": [
+            4510,
+            4510,
+            4510
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_kyobashi",
+          "elapsedSeconds": [
+            240,
+            240,
+            240
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_kyoto",
+          "elapsedSeconds": [
+            4468,
+            4468,
+            4468
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_nagaokakyo",
+          "elapsedSeconds": [
+            3788,
+            3788,
+            3788
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_nijo",
+          "elapsedSeconds": [
+            5129,
+            5129,
+            5129
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_noe",
+          "elapsedSeconds": [
+            398,
+            398,
+            398
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_osaka",
+          "elapsedSeconds": [
+            798,
+            798,
+            798
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_rokujizo",
+          "elapsedSeconds": [
+            4641,
+            4641,
+            4641
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_saga_arashiyama",
+          "elapsedSeconds": [
+            5689,
+            5689,
+            5689
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_sakuranomiya",
+          "elapsedSeconds": [
+            478,
+            478,
+            478
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_shimamoto",
+          "elapsedSeconds": [
+            3368,
+            3368,
+            3368
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_shinosaka",
+          "elapsedSeconds": [
+            1497,
+            1497,
+            1497
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_suita",
+          "elapsedSeconds": [
+            1955,
+            1955,
+            1955
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_takatsuki",
+          "elapsedSeconds": [
+            2755,
+            2755,
+            2755
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_tenma",
+          "elapsedSeconds": [
+            598,
+            598,
+            598
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_tofukuji",
+          "elapsedSeconds": [
+            4570,
+            4570,
+            4570
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_uji",
+          "elapsedSeconds": [
+            5232,
+            5232,
+            5232
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_uzumasa",
+          "elapsedSeconds": [
+            5489,
+            5489,
+            5489
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_yamazaki",
+          "elapsedSeconds": [
+            3548,
+            3548,
+            3548
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_chushojima",
+          "elapsedSeconds": [
+            3790,
+            3790,
+            3790
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_demachiyanagi",
+          "elapsedSeconds": [
+            5310,
+            5310,
+            5310
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_fushimi_inari",
+          "elapsedSeconds": [
+            4270,
+            4270,
+            4270
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_gion_shijo",
+          "elapsedSeconds": [
+            4810,
+            4810,
+            4810
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_hirakatashi",
+          "elapsedSeconds": [
+            2590,
+            2590,
+            2590
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            1747,
+            1747,
+            1747
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_kuzuha",
+          "elapsedSeconds": [
+            3130,
+            3130,
+            3130
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_moriguchishi",
+          "elapsedSeconds": [
+            598,
+            598,
+            598
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_neyagawashi",
+          "elapsedSeconds": [
+            2110,
+            2110,
+            2110
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_noe",
+          "elapsedSeconds": [
+            218,
+            218,
+            218
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_rokujizo",
+          "elapsedSeconds": [
+            4341,
+            4341,
+            4341
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_sanjo",
+          "elapsedSeconds": [
+            4990,
+            4990,
+            4990
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_shichijo",
+          "elapsedSeconds": [
+            4570,
+            4570,
+            4570
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_tambabashi",
+          "elapsedSeconds": [
+            3970,
+            3970,
+            3970
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_temmabashi",
+          "elapsedSeconds": [
+            873,
+            873,
+            873
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_tofukuji",
+          "elapsedSeconds": [
+            4450,
+            4450,
+            4450
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_uji",
+          "elapsedSeconds": [
+            4841,
+            4841,
+            4841
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_yodo",
+          "elapsedSeconds": [
+            3550,
+            3550,
+            3550
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            1887,
+            1887,
+            1887
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_arashiyama",
+          "elapsedSeconds": [
+            6192,
+            6192,
+            6192
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_awaji",
+          "elapsedSeconds": [
+            2155,
+            2155,
+            2155
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_ibarakishi",
+          "elapsedSeconds": [
+            2875,
+            2875,
+            2875
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_juso",
+          "elapsedSeconds": [
+            1795,
+            1795,
+            1795
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_karasuma",
+          "elapsedSeconds": [
+            5385,
+            5385,
+            5385
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_katsura",
+          "elapsedSeconds": [
+            4845,
+            4845,
+            4845
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_kita_senri",
+          "elapsedSeconds": [
+            3272,
+            3272,
+            3272
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_kyoto_kawaramachi",
+          "elapsedSeconds": [
+            5525,
+            5525,
+            5525
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_minami_ibaraki",
+          "elapsedSeconds": [
+            2695,
+            2695,
+            2695
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_minami_senri",
+          "elapsedSeconds": [
+            2952,
+            2952,
+            2952
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_minase",
+          "elapsedSeconds": [
+            3705,
+            3705,
+            3705
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_nagaoka_tenjin",
+          "elapsedSeconds": [
+            4125,
+            4125,
+            4125
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_omiya",
+          "elapsedSeconds": [
+            5265,
+            5265,
+            5265
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_osaka_umeda",
+          "elapsedSeconds": [
+            1320,
+            1320,
+            1320
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_oyamazaki",
+          "elapsedSeconds": [
+            3848,
+            3848,
+            3848
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_suita",
+          "elapsedSeconds": [
+            2472,
+            2472,
+            2472
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_takatsukishi",
+          "elapsedSeconds": [
+            3255,
+            3255,
+            3255
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_tenjinbashisuji6",
+          "elapsedSeconds": [
+            2213,
+            2213,
+            2213
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_awaji",
+          "elapsedSeconds": [
+            2515,
+            2515,
+            2515
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_ibaraki",
+          "elapsedSeconds": [
+            2375,
+            2375,
+            2375
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_inari",
+          "elapsedSeconds": [
+            5212,
+            5212,
+            5212
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_kyobashi",
+          "elapsedSeconds": [
+            1933,
+            1933,
+            1933
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_kyoto",
+          "elapsedSeconds": [
+            4468,
+            4468,
+            4468
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_nagaokakyo",
+          "elapsedSeconds": [
+            3788,
+            3788,
+            3788
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_nijo",
+          "elapsedSeconds": [
+            5129,
+            5129,
+            5129
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_noe",
+          "elapsedSeconds": [
+            2830,
+            2830,
+            2830
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_osaka",
+          "elapsedSeconds": [
+            1200,
+            1200,
+            1200
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_rokujizo",
+          "elapsedSeconds": [
+            5692,
+            5692,
+            5692
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_saga_arashiyama",
+          "elapsedSeconds": [
+            5689,
+            5689,
+            5689
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_sakuranomiya",
+          "elapsedSeconds": [
+            1793,
+            1793,
+            1793
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_shimamoto",
+          "elapsedSeconds": [
+            3368,
+            3368,
+            3368
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_shinosaka",
+          "elapsedSeconds": [
+            1655,
+            1655,
+            1655
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_suita",
+          "elapsedSeconds": [
+            1955,
+            1955,
+            1955
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_takatsuki",
+          "elapsedSeconds": [
+            2755,
+            2755,
+            2755
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_tenma",
+          "elapsedSeconds": [
+            1673,
+            1673,
+            1673
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_tofukuji",
+          "elapsedSeconds": [
+            5032,
+            5032,
+            5032
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_uji",
+          "elapsedSeconds": [
+            6132,
+            6132,
+            6132
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_uzumasa",
+          "elapsedSeconds": [
+            5489,
+            5489,
+            5489
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_yamazaki",
+          "elapsedSeconds": [
+            3548,
+            3548,
+            3548
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_chushojima",
+          "elapsedSeconds": [
+            5230,
+            5230,
+            5230
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_demachiyanagi",
+          "elapsedSeconds": [
+            6750,
+            6750,
+            6750
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_fushimi_inari",
+          "elapsedSeconds": [
+            5452,
+            5452,
+            5452
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_gion_shijo",
+          "elapsedSeconds": [
+            5765,
+            5765,
+            5765
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_hirakatashi",
+          "elapsedSeconds": [
+            4030,
+            4030,
+            4030
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            1524,
+            1524,
+            1524
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_kuzuha",
+          "elapsedSeconds": [
+            4570,
+            4570,
+            4570
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_kyobashi",
+          "elapsedSeconds": [
+            2173,
+            2173,
+            2173
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_moriguchishi",
+          "elapsedSeconds": [
+            3010,
+            3010,
+            3010
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_neyagawashi",
+          "elapsedSeconds": [
+            3550,
+            3550,
+            3550
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_noe",
+          "elapsedSeconds": [
+            2650,
+            2650,
+            2650
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_rokujizo",
+          "elapsedSeconds": [
+            5781,
+            5781,
+            5781
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_sanjo",
+          "elapsedSeconds": [
+            6430,
+            6430,
+            6430
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_shichijo",
+          "elapsedSeconds": [
+            5368,
+            5368,
+            5368
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_tambabashi",
+          "elapsedSeconds": [
+            5410,
+            5410,
+            5410
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_temmabashi",
+          "elapsedSeconds": [
+            1644,
+            1644,
+            1644
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_tofukuji",
+          "elapsedSeconds": [
+            5152,
+            5152,
+            5152
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_uji",
+          "elapsedSeconds": [
+            6281,
+            6281,
+            6281
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_yodo",
+          "elapsedSeconds": [
+            4990,
+            4990,
+            4990
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_arashiyama",
+          "elapsedSeconds": [
+            3492,
+            3492,
+            3492
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_awaji",
+          "elapsedSeconds": [
+            6321,
+            6321,
+            6321
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_ibarakishi",
+          "elapsedSeconds": [
+            5601,
+            5601,
+            5601
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_juso",
+          "elapsedSeconds": [
+            6595,
+            6595,
+            6595
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_karasuma",
+          "elapsedSeconds": [
+            2324,
+            2324,
+            2324
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_katsura",
+          "elapsedSeconds": [
+            2864,
+            2864,
+            2864
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_kita_senri",
+          "elapsedSeconds": [
+            6872,
+            6872,
+            6872
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_kyoto_kawaramachi",
+          "elapsedSeconds": [
+            1777,
+            1777,
+            1777
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_minami_ibaraki",
+          "elapsedSeconds": [
+            5781,
+            5781,
+            5781
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_minami_senri",
+          "elapsedSeconds": [
+            6552,
+            6552,
+            6552
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_minase",
+          "elapsedSeconds": [
+            4004,
+            4004,
+            4004
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_nagaoka_tenjin",
+          "elapsedSeconds": [
+            3584,
+            3584,
+            3584
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_omiya",
+          "elapsedSeconds": [
+            2444,
+            2444,
+            2444
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_osaka_umeda",
+          "elapsedSeconds": [
+            6260,
+            6260,
+            6260
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_oyamazaki",
+          "elapsedSeconds": [
+            3824,
+            3824,
+            3824
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_suita",
+          "elapsedSeconds": [
+            5940,
+            5940,
+            5940
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_takatsukishi",
+          "elapsedSeconds": [
+            4304,
+            4304,
+            4304
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_tenjinbashisuji6",
+          "elapsedSeconds": [
+            6538,
+            6538,
+            6538
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_awaji",
+          "elapsedSeconds": [
+            6414,
+            6414,
+            6414
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_ibaraki",
+          "elapsedSeconds": [
+            4920,
+            4920,
+            4920
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_inari",
+          "elapsedSeconds": [
+            2317,
+            2317,
+            2317
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_kyobashi",
+          "elapsedSeconds": [
+            5497,
+            5497,
+            5497
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_kyoto",
+          "elapsedSeconds": [
+            2663,
+            2663,
+            2663
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_nagaokakyo",
+          "elapsedSeconds": [
+            3623,
+            3623,
+            3623
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_nijo",
+          "elapsedSeconds": [
+            3284,
+            3284,
+            3284
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_noe",
+          "elapsedSeconds": [
+            5317,
+            5317,
+            5317
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_osaka",
+          "elapsedSeconds": [
+            5900,
+            5900,
+            5900
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_rokujizo",
+          "elapsedSeconds": [
+            2992,
+            2992,
+            2992
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_saga_arashiyama",
+          "elapsedSeconds": [
+            4249,
+            4249,
+            4249
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_sakuranomiya",
+          "elapsedSeconds": [
+            5878,
+            5878,
+            5878
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_shimamoto",
+          "elapsedSeconds": [
+            4043,
+            4043,
+            4043
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_shinosaka",
+          "elapsedSeconds": [
+            5640,
+            5640,
+            5640
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_suita",
+          "elapsedSeconds": [
+            5340,
+            5340,
+            5340
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_takatsuki",
+          "elapsedSeconds": [
+            4343,
+            4343,
+            4343
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_tenma",
+          "elapsedSeconds": [
+            5998,
+            5998,
+            5998
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_tofukuji",
+          "elapsedSeconds": [
+            2017,
+            2017,
+            2017
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_uji",
+          "elapsedSeconds": [
+            3432,
+            3432,
+            3432
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_uzumasa",
+          "elapsedSeconds": [
+            4049,
+            4049,
+            4049
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_yamazaki",
+          "elapsedSeconds": [
+            3863,
+            3863,
+            3863
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_chushojima",
+          "elapsedSeconds": [
+            2557,
+            2557,
+            2557
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_fushimi_inari",
+          "elapsedSeconds": [
+            2077,
+            2077,
+            2077
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_gion_shijo",
+          "elapsedSeconds": [
+            1537,
+            1537,
+            1537
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_hirakatashi",
+          "elapsedSeconds": [
+            3757,
+            3757,
+            3757
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            6067,
+            6067,
+            6067
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_kuzuha",
+          "elapsedSeconds": [
+            3217,
+            3217,
+            3217
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_kyobashi",
+          "elapsedSeconds": [
+            5257,
+            5257,
+            5257
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_moriguchishi",
+          "elapsedSeconds": [
+            4777,
+            4777,
+            4777
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_neyagawashi",
+          "elapsedSeconds": [
+            4237,
+            4237,
+            4237
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_noe",
+          "elapsedSeconds": [
+            5137,
+            5137,
+            5137
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_rokujizo",
+          "elapsedSeconds": [
+            3292,
+            3292,
+            3292
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_sanjo",
+          "elapsedSeconds": [
+            1357,
+            1357,
+            1357
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_shichijo",
+          "elapsedSeconds": [
+            1777,
+            1777,
+            1777
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_tambabashi",
+          "elapsedSeconds": [
+            2377,
+            2377,
+            2377
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_temmabashi",
+          "elapsedSeconds": [
+            5457,
+            5457,
+            5457
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_tofukuji",
+          "elapsedSeconds": [
+            1897,
+            1897,
+            1897
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_uji",
+          "elapsedSeconds": [
+            4121,
+            4121,
+            4121
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_yodo",
+          "elapsedSeconds": [
+            2797,
+            2797,
+            2797
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            6207,
+            6207,
+            6207
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ALL",
+      "summary": [
+        {
+          "variant": "rapid3",
+          "improved": 9,
+          "worsened": 0,
+          "unchanged": 223,
+          "gained": 0,
+          "lost": 0,
+          "maxGainSeconds": 60,
+          "maxLossSeconds": 0
+        },
+        {
+          "variant": "directional",
+          "improved": 12,
+          "worsened": 2,
+          "unchanged": 218,
+          "gained": 0,
+          "lost": 0,
+          "maxGainSeconds": 60,
+          "maxLossSeconds": 660
+        }
+      ],
+      "rows": [
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_arashiyama",
+          "elapsedSeconds": [
+            5292,
+            5292,
+            5292
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_awaji",
+          "elapsedSeconds": [
+            2062,
+            2062,
+            2062
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_ibarakishi",
+          "elapsedSeconds": [
+            2662,
+            2662,
+            2662
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_juso",
+          "elapsedSeconds": [
+            1762,
+            1762,
+            1762
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_karasuma",
+          "elapsedSeconds": [
+            3437,
+            3437,
+            3437
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_katsura",
+          "elapsedSeconds": [
+            3797,
+            3797,
+            3797
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_kita_senri",
+          "elapsedSeconds": [
+            3272,
+            3272,
+            3272
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_kyoto_kawaramachi",
+          "elapsedSeconds": [
+            2961,
+            2961,
+            2961
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_minami_ibaraki",
+          "elapsedSeconds": [
+            2695,
+            2695,
+            2695
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_minami_senri",
+          "elapsedSeconds": [
+            2952,
+            2952,
+            2952
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_minase",
+          "elapsedSeconds": [
+            3705,
+            3705,
+            3705
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_nagaoka_tenjin",
+          "elapsedSeconds": [
+            3442,
+            3442,
+            3442
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_omiya",
+          "elapsedSeconds": [
+            3644,
+            3644,
+            3644
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_osaka_umeda",
+          "elapsedSeconds": [
+            1458,
+            1458,
+            1458
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_oyamazaki",
+          "elapsedSeconds": [
+            3848,
+            3848,
+            3848
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_suita",
+          "elapsedSeconds": [
+            2472,
+            2472,
+            2472
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_takatsukishi",
+          "elapsedSeconds": [
+            2962,
+            2962,
+            2962
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_tenjinbashisuji6",
+          "elapsedSeconds": [
+            1438,
+            1438,
+            1438
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_awaji",
+          "elapsedSeconds": [
+            2137,
+            2137,
+            2137
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_ibaraki",
+          "elapsedSeconds": [
+            2375,
+            2375,
+            2375
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_inari",
+          "elapsedSeconds": [
+            3070,
+            3070,
+            3070
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_kyobashi",
+          "elapsedSeconds": [
+            501,
+            501,
+            501
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_kyoto",
+          "elapsedSeconds": [
+            3441,
+            3441,
+            3441
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_nagaokakyo",
+          "elapsedSeconds": [
+            3788,
+            3788,
+            3788
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_nijo",
+          "elapsedSeconds": [
+            4409,
+            4409,
+            4409
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_noe",
+          "elapsedSeconds": [
+            1390,
+            1390,
+            1390
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_osaka",
+          "elapsedSeconds": [
+            1098,
+            1098,
+            1098
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_rokujizo",
+          "elapsedSeconds": [
+            3201,
+            3201,
+            3201
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_saga_arashiyama",
+          "elapsedSeconds": [
+            4969,
+            4969,
+            4969
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_sakuranomiya",
+          "elapsedSeconds": [
+            778,
+            778,
+            778
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_shimamoto",
+          "elapsedSeconds": [
+            3368,
+            3368,
+            3368
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_shinosaka",
+          "elapsedSeconds": [
+            1655,
+            1655,
+            1655
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_suita",
+          "elapsedSeconds": [
+            1955,
+            1955,
+            1955
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_takatsuki",
+          "elapsedSeconds": [
+            2720,
+            2720,
+            2720
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_tenma",
+          "elapsedSeconds": [
+            898,
+            898,
+            898
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_tofukuji",
+          "elapsedSeconds": [
+            3130,
+            3130,
+            3130
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_uji",
+          "elapsedSeconds": [
+            4181,
+            4181,
+            4181
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_uzumasa",
+          "elapsedSeconds": [
+            4769,
+            4769,
+            4769
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_yamazaki",
+          "elapsedSeconds": [
+            3548,
+            3548,
+            3548
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_chushojima",
+          "elapsedSeconds": [
+            2001,
+            2001,
+            2001
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_demachiyanagi",
+          "elapsedSeconds": [
+            3101,
+            3101,
+            3101
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_fushimi_inari",
+          "elapsedSeconds": [
+            2830,
+            2830,
+            2830
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_gion_shijo",
+          "elapsedSeconds": [
+            2721,
+            2721,
+            2721
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_hirakatashi",
+          "elapsedSeconds": [
+            1101,
+            1101,
+            1101
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            122,
+            122,
+            782
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_kuzuha",
+          "elapsedSeconds": [
+            1461,
+            1461,
+            1461
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_kyobashi",
+          "elapsedSeconds": [
+            261,
+            261,
+            261
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_moriguchishi",
+          "elapsedSeconds": [
+            684,
+            684,
+            684
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_neyagawashi",
+          "elapsedSeconds": [
+            1224,
+            1224,
+            1224
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_noe",
+          "elapsedSeconds": [
+            1210,
+            1210,
+            1210
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_rokujizo",
+          "elapsedSeconds": [
+            2901,
+            2901,
+            2901
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_sanjo",
+          "elapsedSeconds": [
+            2841,
+            2841,
+            2841
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_shichijo",
+          "elapsedSeconds": [
+            2541,
+            2541,
+            2541
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_tambabashi",
+          "elapsedSeconds": [
+            2121,
+            2121,
+            2121
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_tofukuji",
+          "elapsedSeconds": [
+            3010,
+            3010,
+            3010
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_uji",
+          "elapsedSeconds": [
+            3401,
+            3401,
+            3401
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_yodo",
+          "elapsedSeconds": [
+            2110,
+            2110,
+            2110
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            262,
+            262,
+            922
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_arashiyama",
+          "elapsedSeconds": [
+            5292,
+            5292,
+            5292
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_awaji",
+          "elapsedSeconds": [
+            1597,
+            1597,
+            1597
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_ibarakishi",
+          "elapsedSeconds": [
+            2322,
+            2322,
+            2322
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_juso",
+          "elapsedSeconds": [
+            1762,
+            1762,
+            1762
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_karasuma",
+          "elapsedSeconds": [
+            3437,
+            3437,
+            3437
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_katsura",
+          "elapsedSeconds": [
+            3797,
+            3797,
+            3797
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_kita_senri",
+          "elapsedSeconds": [
+            3272,
+            3272,
+            3272
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_kyoto_kawaramachi",
+          "elapsedSeconds": [
+            2961,
+            2961,
+            2961
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_minami_ibaraki",
+          "elapsedSeconds": [
+            2142,
+            2142,
+            2142
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_minami_senri",
+          "elapsedSeconds": [
+            2952,
+            2952,
+            2952
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_minase",
+          "elapsedSeconds": [
+            3008,
+            3008,
+            3008
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_nagaoka_tenjin",
+          "elapsedSeconds": [
+            3442,
+            3442,
+            3442
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_omiya",
+          "elapsedSeconds": [
+            3644,
+            3644,
+            3644
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_osaka_umeda",
+          "elapsedSeconds": [
+            1158,
+            1158,
+            1158
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_oyamazaki",
+          "elapsedSeconds": [
+            2948,
+            2948,
+            2948
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_suita",
+          "elapsedSeconds": [
+            2472,
+            2472,
+            2472
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_takatsukishi",
+          "elapsedSeconds": [
+            2702,
+            2702,
+            2702
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "hk_tenjinbashisuji6",
+          "elapsedSeconds": [
+            1138,
+            1138,
+            1138
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_awaji",
+          "elapsedSeconds": [
+            1237,
+            1237,
+            1237
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_ibaraki",
+          "elapsedSeconds": [
+            1868,
+            1868,
+            1868
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_inari",
+          "elapsedSeconds": [
+            3070,
+            3070,
+            3070
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_kyobashi",
+          "elapsedSeconds": [
+            240,
+            240,
+            240
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_kyoto",
+          "elapsedSeconds": [
+            3441,
+            3441,
+            3441
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_nagaokakyo",
+          "elapsedSeconds": [
+            2888,
+            2888,
+            2888
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_nijo",
+          "elapsedSeconds": [
+            4409,
+            4409,
+            4409
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_noe",
+          "elapsedSeconds": [
+            398,
+            398,
+            398
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_osaka",
+          "elapsedSeconds": [
+            798,
+            798,
+            798
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_rokujizo",
+          "elapsedSeconds": [
+            3201,
+            3201,
+            3201
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_saga_arashiyama",
+          "elapsedSeconds": [
+            4969,
+            4969,
+            4969
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_sakuranomiya",
+          "elapsedSeconds": [
+            478,
+            478,
+            478
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_shimamoto",
+          "elapsedSeconds": [
+            2468,
+            2468,
+            2468
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_shinosaka",
+          "elapsedSeconds": [
+            1388,
+            1388,
+            1388
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_suita",
+          "elapsedSeconds": [
+            1955,
+            1955,
+            1955
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_takatsuki",
+          "elapsedSeconds": [
+            2168,
+            2168,
+            2168
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_tenma",
+          "elapsedSeconds": [
+            598,
+            598,
+            598
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_tofukuji",
+          "elapsedSeconds": [
+            3130,
+            3130,
+            3130
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_uji",
+          "elapsedSeconds": [
+            4181,
+            4181,
+            4181
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_uzumasa",
+          "elapsedSeconds": [
+            4769,
+            4769,
+            4769
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "jr_yamazaki",
+          "elapsedSeconds": [
+            2648,
+            2648,
+            2648
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_chushojima",
+          "elapsedSeconds": [
+            2001,
+            2001,
+            2001
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_demachiyanagi",
+          "elapsedSeconds": [
+            3101,
+            3101,
+            3101
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_fushimi_inari",
+          "elapsedSeconds": [
+            2830,
+            2830,
+            2830
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_gion_shijo",
+          "elapsedSeconds": [
+            2721,
+            2721,
+            2721
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_hirakatashi",
+          "elapsedSeconds": [
+            1101,
+            1101,
+            1101
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            842,
+            805,
+            782
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_kuzuha",
+          "elapsedSeconds": [
+            1461,
+            1461,
+            1461
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_moriguchishi",
+          "elapsedSeconds": [
+            598,
+            598,
+            598
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_neyagawashi",
+          "elapsedSeconds": [
+            1224,
+            1224,
+            1224
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_noe",
+          "elapsedSeconds": [
+            218,
+            218,
+            218
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_rokujizo",
+          "elapsedSeconds": [
+            2901,
+            2901,
+            2901
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_sanjo",
+          "elapsedSeconds": [
+            2841,
+            2841,
+            2841
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_shichijo",
+          "elapsedSeconds": [
+            2541,
+            2541,
+            2541
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_tambabashi",
+          "elapsedSeconds": [
+            2121,
+            2121,
+            2121
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_temmabashi",
+          "elapsedSeconds": [
+            722,
+            685,
+            662
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_tofukuji",
+          "elapsedSeconds": [
+            3010,
+            3010,
+            3010
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_uji",
+          "elapsedSeconds": [
+            3401,
+            3401,
+            3401
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_yodo",
+          "elapsedSeconds": [
+            2110,
+            2110,
+            2110
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            982,
+            945,
+            922
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_arashiyama",
+          "elapsedSeconds": [
+            5292,
+            5292,
+            5292
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_awaji",
+          "elapsedSeconds": [
+            2062,
+            2062,
+            2062
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_ibarakishi",
+          "elapsedSeconds": [
+            2662,
+            2662,
+            2662
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_juso",
+          "elapsedSeconds": [
+            1762,
+            1762,
+            1762
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_karasuma",
+          "elapsedSeconds": [
+            4037,
+            4037,
+            4037
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_katsura",
+          "elapsedSeconds": [
+            3802,
+            3802,
+            3802
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_kita_senri",
+          "elapsedSeconds": [
+            3272,
+            3272,
+            3272
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_kyoto_kawaramachi",
+          "elapsedSeconds": [
+            3681,
+            3681,
+            3681
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_minami_ibaraki",
+          "elapsedSeconds": [
+            2695,
+            2695,
+            2695
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_minami_senri",
+          "elapsedSeconds": [
+            2952,
+            2952,
+            2952
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_minase",
+          "elapsedSeconds": [
+            3705,
+            3705,
+            3705
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_nagaoka_tenjin",
+          "elapsedSeconds": [
+            3442,
+            3442,
+            3442
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_omiya",
+          "elapsedSeconds": [
+            4244,
+            4244,
+            4244
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_osaka_umeda",
+          "elapsedSeconds": [
+            1320,
+            1320,
+            1320
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_oyamazaki",
+          "elapsedSeconds": [
+            3848,
+            3848,
+            3848
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_suita",
+          "elapsedSeconds": [
+            2472,
+            2472,
+            2472
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_takatsukishi",
+          "elapsedSeconds": [
+            2962,
+            2962,
+            2962
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_tenjinbashisuji6",
+          "elapsedSeconds": [
+            2038,
+            2038,
+            2038
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_awaji",
+          "elapsedSeconds": [
+            2137,
+            2137,
+            2137
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_ibaraki",
+          "elapsedSeconds": [
+            2375,
+            2375,
+            2375
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_inari",
+          "elapsedSeconds": [
+            3624,
+            3624,
+            3624
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_kyobashi",
+          "elapsedSeconds": [
+            990,
+            930,
+            930
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_kyoto",
+          "elapsedSeconds": [
+            3520,
+            3520,
+            3520
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_nagaokakyo",
+          "elapsedSeconds": [
+            3788,
+            3788,
+            3788
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_nijo",
+          "elapsedSeconds": [
+            4409,
+            4409,
+            4409
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_noe",
+          "elapsedSeconds": [
+            1390,
+            1390,
+            1390
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_osaka",
+          "elapsedSeconds": [
+            1200,
+            1200,
+            1200
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_rokujizo",
+          "elapsedSeconds": [
+            3921,
+            3921,
+            3921
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_saga_arashiyama",
+          "elapsedSeconds": [
+            4969,
+            4969,
+            4969
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_sakuranomiya",
+          "elapsedSeconds": [
+            1378,
+            1378,
+            1378
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_shimamoto",
+          "elapsedSeconds": [
+            3368,
+            3368,
+            3368
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_shinosaka",
+          "elapsedSeconds": [
+            1655,
+            1655,
+            1655
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_suita",
+          "elapsedSeconds": [
+            1955,
+            1955,
+            1955
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_takatsuki",
+          "elapsedSeconds": [
+            2720,
+            2720,
+            2720
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_tenma",
+          "elapsedSeconds": [
+            1498,
+            1498,
+            1498
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_tofukuji",
+          "elapsedSeconds": [
+            3684,
+            3684,
+            3684
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_uji",
+          "elapsedSeconds": [
+            4667,
+            4667,
+            4667
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_uzumasa",
+          "elapsedSeconds": [
+            4769,
+            4769,
+            4769
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_yamazaki",
+          "elapsedSeconds": [
+            3548,
+            3548,
+            3548
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_chushojima",
+          "elapsedSeconds": [
+            2721,
+            2721,
+            2721
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_demachiyanagi",
+          "elapsedSeconds": [
+            3821,
+            3821,
+            3821
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_fushimi_inari",
+          "elapsedSeconds": [
+            3384,
+            3384,
+            3384
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_gion_shijo",
+          "elapsedSeconds": [
+            3441,
+            3441,
+            3441
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_hirakatashi",
+          "elapsedSeconds": [
+            1821,
+            1790,
+            1790
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            390,
+            390,
+            390
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_kuzuha",
+          "elapsedSeconds": [
+            2181,
+            2181,
+            2181
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_kyobashi",
+          "elapsedSeconds": [
+            750,
+            690,
+            690
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_moriguchishi",
+          "elapsedSeconds": [
+            1050,
+            990,
+            990
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_neyagawashi",
+          "elapsedSeconds": [
+            1410,
+            1350,
+            1350
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_noe",
+          "elapsedSeconds": [
+            1210,
+            1210,
+            1210
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_rokujizo",
+          "elapsedSeconds": [
+            3621,
+            3621,
+            3621
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_sanjo",
+          "elapsedSeconds": [
+            3561,
+            3561,
+            3561
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_shichijo",
+          "elapsedSeconds": [
+            3261,
+            3261,
+            3261
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_tambabashi",
+          "elapsedSeconds": [
+            2841,
+            2841,
+            2841
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_temmabashi",
+          "elapsedSeconds": [
+            510,
+            510,
+            510
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_tofukuji",
+          "elapsedSeconds": [
+            3564,
+            3564,
+            3564
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_uji",
+          "elapsedSeconds": [
+            4121,
+            4121,
+            4121
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_yodo",
+          "elapsedSeconds": [
+            3487,
+            3487,
+            3487
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_arashiyama",
+          "elapsedSeconds": [
+            3492,
+            3492,
+            3492
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_awaji",
+          "elapsedSeconds": [
+            3737,
+            3737,
+            3737
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_ibarakishi",
+          "elapsedSeconds": [
+            3137,
+            3137,
+            3137
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_juso",
+          "elapsedSeconds": [
+            4037,
+            4037,
+            4037
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_karasuma",
+          "elapsedSeconds": [
+            1637,
+            1637,
+            1637
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_katsura",
+          "elapsedSeconds": [
+            1997,
+            1997,
+            1997
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_kita_senri",
+          "elapsedSeconds": [
+            5672,
+            5672,
+            5672
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_kyoto_kawaramachi",
+          "elapsedSeconds": [
+            1027,
+            1027,
+            1027
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_minami_ibaraki",
+          "elapsedSeconds": [
+            3642,
+            3642,
+            3642
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_minami_senri",
+          "elapsedSeconds": [
+            5352,
+            5352,
+            5352
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_minase",
+          "elapsedSeconds": [
+            3404,
+            3404,
+            3404
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_nagaoka_tenjin",
+          "elapsedSeconds": [
+            2357,
+            2357,
+            2357
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_omiya",
+          "elapsedSeconds": [
+            1844,
+            1844,
+            1844
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_osaka_umeda",
+          "elapsedSeconds": [
+            4237,
+            4237,
+            4237
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_oyamazaki",
+          "elapsedSeconds": [
+            3224,
+            3224,
+            3224
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_suita",
+          "elapsedSeconds": [
+            4872,
+            4872,
+            4872
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_takatsukishi",
+          "elapsedSeconds": [
+            2837,
+            2837,
+            2837
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "hk_tenjinbashisuji6",
+          "elapsedSeconds": [
+            4301,
+            4301,
+            4301
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_awaji",
+          "elapsedSeconds": [
+            4097,
+            4097,
+            4097
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_ibaraki",
+          "elapsedSeconds": [
+            3743,
+            3743,
+            3743
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_inari",
+          "elapsedSeconds": [
+            1567,
+            1567,
+            1567
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_kyobashi",
+          "elapsedSeconds": [
+            3602,
+            3602,
+            3602
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_kyoto",
+          "elapsedSeconds": [
+            1763,
+            1763,
+            1763
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_nagaokakyo",
+          "elapsedSeconds": [
+            2723,
+            2723,
+            2723
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_nijo",
+          "elapsedSeconds": [
+            2684,
+            2684,
+            2684
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_noe",
+          "elapsedSeconds": [
+            4270,
+            4270,
+            4270
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_osaka",
+          "elapsedSeconds": [
+            4398,
+            4398,
+            4398
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_rokujizo",
+          "elapsedSeconds": [
+            2092,
+            2092,
+            2092
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_saga_arashiyama",
+          "elapsedSeconds": [
+            3529,
+            3529,
+            3529
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_sakuranomiya",
+          "elapsedSeconds": [
+            4078,
+            4078,
+            4078
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_shimamoto",
+          "elapsedSeconds": [
+            3143,
+            3143,
+            3143
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_shinosaka",
+          "elapsedSeconds": [
+            4171,
+            4171,
+            4171
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_suita",
+          "elapsedSeconds": [
+            4380,
+            4380,
+            4380
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_takatsuki",
+          "elapsedSeconds": [
+            3377,
+            3377,
+            3377
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_tenma",
+          "elapsedSeconds": [
+            4198,
+            4198,
+            4198
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_tofukuji",
+          "elapsedSeconds": [
+            1267,
+            1267,
+            1267
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_uji",
+          "elapsedSeconds": [
+            2532,
+            2532,
+            2532
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_uzumasa",
+          "elapsedSeconds": [
+            3329,
+            3329,
+            3329
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "jr_yamazaki",
+          "elapsedSeconds": [
+            2963,
+            2963,
+            2963
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_chushojima",
+          "elapsedSeconds": [
+            1622,
+            1622,
+            1622
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_fushimi_inari",
+          "elapsedSeconds": [
+            1327,
+            1327,
+            1327
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_gion_shijo",
+          "elapsedSeconds": [
+            787,
+            787,
+            787
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_hirakatashi",
+          "elapsedSeconds": [
+            2522,
+            2522,
+            2522
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            3722,
+            3722,
+            3662
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_kuzuha",
+          "elapsedSeconds": [
+            2162,
+            2162,
+            2162
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_kyobashi",
+          "elapsedSeconds": [
+            3362,
+            3362,
+            3362
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_moriguchishi",
+          "elapsedSeconds": [
+            3930,
+            3870,
+            3870
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_neyagawashi",
+          "elapsedSeconds": [
+            3487,
+            3487,
+            3487
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_noe",
+          "elapsedSeconds": [
+            4090,
+            4090,
+            4090
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_rokujizo",
+          "elapsedSeconds": [
+            2181,
+            2181,
+            2181
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_sanjo",
+          "elapsedSeconds": [
+            607,
+            607,
+            607
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_shichijo",
+          "elapsedSeconds": [
+            1027,
+            1027,
+            1027
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_tambabashi",
+          "elapsedSeconds": [
+            1502,
+            1502,
+            1502
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_temmabashi",
+          "elapsedSeconds": [
+            3602,
+            3602,
+            3542
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_tofukuji",
+          "elapsedSeconds": [
+            1147,
+            1147,
+            1147
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_uji",
+          "elapsedSeconds": [
+            2681,
+            2681,
+            2681
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_yodo",
+          "elapsedSeconds": [
+            2047,
+            2047,
+            2047
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            3862,
+            3862,
+            3802
+          ]
+        }
+      ]
+    }
+  ]
+}
