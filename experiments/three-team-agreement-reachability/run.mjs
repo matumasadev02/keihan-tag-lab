@@ -9,9 +9,10 @@ if(process.argv[2]==="--worker"){
  const result=enumerate(c,{rss:rssMiB,onProgress:p=>write({progress:p})});
  write({result});
 }else{
- const [B,model,share]=process.argv.slice(2);
+ const args=process.argv.slice(2),[B,model,share,mode]=args;
  const c=configs([Number(B)]).find(x=>x.model===model&&x.share===Number(share));
- if(!c||![13,16,19].includes(c.B))throw Error("usage: node run.mjs <13|16|19> <M0|M1|M2> <0|2|3|5>");
+ if(!c||![13,16,19].includes(c.B)||args.length!==3&&args.length!==4||mode!==undefined&&mode!=="--simultaneous=equal")throw Error("usage: node run.mjs <13|16|19> <M0|M1|M2> <0|2|3|5> [--simultaneous=equal]");
+ if(mode)c.simultaneous="equal";
  const start=Date.now(),child=spawn(process.execPath,["--max-old-space-size=768",fileURLToPath(import.meta.url),"--worker",JSON.stringify(c)],{stdio:["ignore","pipe","pipe"]});
  let buf="",err="",last={states:0,expanded:0,edges:0,terminalEdges:0,terminalStates:0,profiles:0,maxDepth:0,maxRssMiB:null},peak=null,result,reason=null,protocolError=null;
  const stop=r=>{if(!reason){reason=r;child.kill("SIGKILL");}};

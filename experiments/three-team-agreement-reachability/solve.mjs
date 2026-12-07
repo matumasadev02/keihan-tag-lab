@@ -4,7 +4,7 @@ export const limits=Object.freeze({states:100000,edges:5000000,rssMiB:1024,ms:60
 export const sum=a=>a.reduce((x,y)=>x+y,0);
 export const key=s=>JSON.stringify([s.t,s.i,s.n,s.R,s.H,s.cap,s.P]);
 export function validate(c){
- if(![13,16,19].includes(c.B)||!["M0","M1","M2"].includes(c.model)||![0,2,3,5].includes(c.share)||![0,1,2].includes(c.bonus)||!["low","symmetric","asymmetric","high"].includes(c.mode)||!["attributed","equal"].includes(c.simultaneous)||c.share===0&&c.simultaneous==="equal")throw Error("invalid configuration");
+ if(![13,16,19].includes(c.B)||!["M0","M1","M2"].includes(c.model)||![0,2,3,5].includes(c.share)||![0,1,2].includes(c.bonus)||!["low","symmetric","asymmetric","high"].includes(c.mode)||!["attributed","equal"].includes(c.simultaneous))throw Error("invalid configuration");
 }
 export function actions(i,cap){
  const h=teams.filter(j=>j!==i),out=[];
@@ -27,7 +27,7 @@ export function kernel(i,a,mode,cap){
 }
 export function split(Q,share,runner,c,hit,simultaneous){
  const H=[0,0,0],h=teams.filter(j=>j!==runner);
- if(!teams.includes(runner)||!Number.isSafeInteger(Q)||Q<0||![0,2,3,5].includes(share)||!["attributed","equal"].includes(simultaneous)||share===0&&simultaneous==="equal")throw Error("invalid split");
+ if(!teams.includes(runner)||!Number.isSafeInteger(Q)||Q<0||![0,2,3,5].includes(share)||!["attributed","equal"].includes(simultaneous))throw Error("invalid split");
  if(c===null){if(hit.length)throw Error("missing attribution");return H;}
  if(!h.includes(c)||!hit.includes(c)||hit.length<1||hit.length>2||new Set(hit).size!==hit.length||hit.some(j=>!h.includes(j)))throw Error("invalid capture attribution");
  if(hit.length===2&&simultaneous==="equal"){for(const j of hit)H[j]=Q/2;}
