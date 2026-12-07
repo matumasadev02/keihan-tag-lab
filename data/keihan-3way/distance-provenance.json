@@ -372,8 +372,9 @@
           },
           "validFrom": "2026-08-24",
           "period": "representative weekday daytime (10–15時台); not individual departure or travel times",
-          "direction": "symmetric_model; directional travel times and phases unverified",
-          "travelTimeApplicability": "legacy approximation; dates and reference hours above describe headway basis only"
+          "direction": "symmetric_model",
+          "travelTimeApplicability": "legacy approximation; dates and reference hours above describe headway basis only",
+          "directionNote": "directional travel times and phases unverified"
         }
       ],
       "overridePolicy": "ordered shallow field merge; later matches override earlier; source refs distinguish published representative intervals from previous records and do not imply independent verification of individual timetable"
