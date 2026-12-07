@@ -26,14 +26,14 @@ test("kernel exact capture sets and zero-share marginal",()=>{
 });
 test("integer sharing, equal simultaneous and attribution are separate",()=>{
  for(const Q of [30,60])for(const share of [0,2,3,5])for(const i of [0,1,2]){const [j,k]=[0,1,2].filter(x=>x!==i);for(const c of [j,k]){
-  for(const hit of [[c],[j,k]])for(const rule of (share===0?["attributed"]:["attributed","equal"])){
+  for(const hit of [[c],[j,k]])for(const rule of ["attributed","equal"]){
    const H=split(Q,share,i,c,hit,rule);assert.equal(sum(H),Q);assert.equal(H[i],0);assert.equal(H[c],hit.length===2&&rule==="equal"?Q/2:Q*(10-share)/10);assert.ok(H.every(Number.isInteger));
   }
   assert.deepEqual(split(Q,share,i,null,[],"attributed"),[0,0,0]);
  }}
  const c={...cfg(13,"M0",2),simultaneous:"equal"},s=roots(c)[0],a=[0,2,2];
  const e=edges(c,s,a);for(const x of e.filter(x=>x.hit.length===2)){assert.equal(x.state.i,x.c);assert.deepEqual(x.gain,[0,30,30]);}
- assert.throws(()=>split(60,0,0,1,[1,2],"equal"));assert.throws(()=>split(60,2,0,0,[0],"attributed"));
+ assert.deepEqual(split(60,0,0,1,[1,2],"equal"),[0,30,30]);assert.deepEqual(split(60,0,0,1,[1],"equal"),[0,60,0]);assert.throws(()=>split(60,2,0,0,[0],"attributed"));
  const zero=cfg(16,"M2",0);const short={t:2,i:2,n:[2,2,1],R:[60,60,40],H:[60,60,60],P:[3,3,2],cap:1};
  const out=edges(zero,short,[1,1,1]);assert.ok(out.every(x=>x.terminal&&x.terminal.t===0&&x.terminal.P.every(p=>p===3)));assert.ok(out.every(x=>x.c===null?sum(x.gain)===0:sum(x.gain)===30));for(const x of out)assert.equal(sum(terminal(x.terminal.n,x.terminal.R,x.terminal.H,"roleRank").map(Number)),18);
 });
