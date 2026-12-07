@@ -1,0 +1,95 @@
+{
+  "status": "V8 recomputation matched saved aggregate",
+  "caseId": "initial/RH/1",
+  "base": "498dbceab2cc7a3c80374df5194aaa6fb257c901",
+  "sourceBlobs": {
+    "scripts/validate-graph.mjs": "0fdf18622626eca45aba03db137b27d134ffd2e3",
+    "engine/routing/periodic-schedule.mjs": "7e9a5e75281874e413c11130ec9abc8549f20950",
+    "engine/routing/earliest-arrival.mjs": "b0ad7e161bf52232004e17490f462deb1e7835b7",
+    "experiments/routing-e3b/restrict.mjs": "e9f9e62417b0cb97ec39e6f2e45c75749d890126",
+    "experiments/routing-e3b/compare.mjs": "9c3929c65e073b0fa6726ae0e7eca9a850906b07",
+    "data/keihan-3way/stations.json": "3ea50316c987e6c33746fc77c18bd094747fb7d9",
+    "data/keihan-3way/rail-edges.json": "efb6d6465d26d7877e9524a57683ff75072cc0c2",
+    "data/keihan-3way/walk-edges.json": "8eb32b9a39f2e6f812efb4a2afefd2d4987bb393",
+    "data/keihan-3way/hankyu-service-patterns.json": "7fe17fbc05a1968a7877ef71472e71c02483640f",
+    "experiments/base-mobility-candidates.json": "a09727ffc2e552ca61414c80e6157c25d4dd7e6c",
+    "experiments/routing-e3b/summary-initial.json": "9cd31bbdd01508b1f919685b75c6d40179988753"
+  },
+  "checks": {
+    "summary": true,
+    "phases": true,
+    "trips": true,
+    "walkLinks": true,
+    "pairs": true,
+    "lowerBound": true
+  },
+  "summary": {
+    "startTime": 3600,
+    "horizon": 23400,
+    "totalPairs": 3422,
+    "deadlines": [
+      1800,
+      3600
+    ],
+    "m0": {
+      "reachable": 3306,
+      "unreachable": 116,
+      "within": {
+        "1800": 1460,
+        "3600": 2976
+      },
+      "p50": 2000,
+      "p90": 3600,
+      "p95": 3860,
+      "max": 5200
+    },
+    "m2": {
+      "reachable": 3306,
+      "unreachable": 116,
+      "within": {
+        "1800": 666,
+        "3600": 1869
+      },
+      "p50": 3329,
+      "p90": 5324,
+      "p95": 5865,
+      "max": 8190
+    }
+  },
+  "expected": {
+    "startTime": 3600,
+    "horizon": 23400,
+    "totalPairs": 3422,
+    "deadlines": [
+      1800,
+      3600
+    ],
+    "m0": {
+      "reachable": 3306,
+      "unreachable": 116,
+      "within": {
+        "1800": 1460,
+        "3600": 2976
+      },
+      "p50": 2000,
+      "p90": 3600,
+      "p95": 3860,
+      "max": 5200
+    },
+    "m2": {
+      "reachable": 3306,
+      "unreachable": 116,
+      "within": {
+        "1800": 666,
+        "3600": 1869
+      },
+      "p50": 3329,
+      "p90": 5324,
+      "p95": 5865,
+      "max": 8190
+    }
+  },
+  "restrictedTrips": 877,
+  "walkLinks": 42,
+  "limitations": "Same JS algorithm executed in V8 with import adapters, not independent Node CLI, no timing/RSS claim."
+}
