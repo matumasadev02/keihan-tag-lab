@@ -1,8 +1,42 @@
 // Supplemental distance/provenance metadata; does not set game costs.
-import {readFileSync,realpathSync} from "node:fs";
+import {readFileSync,realpathSync,statSync} from "node:fs";
+import {isAbsolute,relative,resolve,sep} from "node:path";
 import {fileURLToPath} from "node:url";
 import {loadGraph} from "./validate-graph.mjs";
 export const loadDistanceProvenance=(directory=new URL("../data/keihan-3way/",import.meta.url))=>JSON.parse(readFileSync(new URL("distance-provenance.json",directory),"utf8"));
+// Repository sources must be existing regular files within this checkout.
+function repositorySourceExists(path){
+ if(typeof path!=="string"||path.includes("\\")||path.includes("\0")||path.includes(":")||isAbsolute(path)||path.split("/").some(p=>!p||p==="."||p===".."))return false;
+ const root=realpathSync(fileURLToPath(new URL("../",import.meta.url)));
+ try{
+  const target=realpathSync(resolve(root,path)),rel=relative(root,target);
+  return rel!==""&&!isAbsolute(rel)&&rel!==".."&&!rel.startsWith(".."+sep)&&statSync(target).isFile();
+ }catch(error){if(["ENOENT","ENOTDIR","ELOOP"].includes(error.code))return false;throw error;}
+}
+
+// A same-line contiguous section of one service must not reverse chainage.
+// Use undirected neighbours to avoid assuming edge order or direction.
+function validateServiceChainage(graph,manifest,req){
+ const groups=new Map();
+ for(const e of graph.railEdges){
+  const key=JSON.stringify([e.company,e.line,e.grade,e.serviceId??null]);
+  if(!groups.has(key))groups.set(key,{line:e.line,adj:new Map()});
+  const {adj}=groups.get(key);
+  for(const [a,b] of [[e.fromStationId,e.toStationId],[e.toStationId,e.fromStationId]]){
+   if(!adj.has(a))adj.set(a,new Set());
+   adj.get(a).add(b);
+  }
+ }
+ for(const [key,{line,adj}] of groups){
+  const chainage=manifest.lines[line]?.chainageMeters;
+  for(const [station,neighbours] of adj){
+   req(chainage&&Object.hasOwn(chainage,station),"missing rail chainage");
+   if(neighbours.size<2)continue;
+   const signs=[...neighbours].map(n=>Math.sign(chainage[n]-chainage[station]));
+   req(signs.length===2&&signs.includes(-1)&&signs.includes(1),`non-monotonic service chainage ${key} at ${station}`);
+  }
+ }
+}
 export function deriveDistanceProvenance(graph,manifest){
  const req=(ok,msg)=>{if(!ok)throw Error(msg);};
  const ids=new Map(graph.stations.map(s=>[s.id,s])),lineIds=new Set(graph.stations.flatMap(s=>s.lines));
@@ -14,6 +48,7 @@ export function deriveDistanceProvenance(graph,manifest){
  for(const [id,s] of Object.entries(manifest.sources)){
   req(["operator","secondary","repository"].includes(s.kind),`invalid source type ${id}`);
   req(s.kind==="repository"?typeof s.path==="string"&&s.path.length>0:typeof s.url==="string"&&s.url.startsWith("https://")&&/^\d{4}-\d{2}-\d{2}$/.test(s.checkedOn),`invalid source metadata ${id}`);
+  if(s.kind==="repository")req(repositorySourceExists(s.path),`missing or invalid repository source ${id}: ${s.path}`);
  }
  req(Object.keys(manifest.lines).length===lineIds.size,"line coverage mismatch");
  for(const [line,t] of Object.entries(manifest.lines)){
@@ -26,6 +61,7 @@ export function deriveDistanceProvenance(graph,manifest){
   req(entries.every(([id,v])=>ids.has(id)&&ids.get(id).lines.includes(line)&&Number.isSafeInteger(v)&&v>=0&&v%t.resolutionMeters===0),`invalid chainage ${line}`);
   req(new Set(entries.map(([,v])=>v)).size===entries.length,`duplicate chainage ${line}`);
  }
+ validateServiceChainage(graph,manifest,req);
  const p=manifest.fieldProvenance;
  field(p.coordinates.default);
  field(p.railTimes.default.travelMinutes);field(p.railTimes.default.headwayMinutes);
