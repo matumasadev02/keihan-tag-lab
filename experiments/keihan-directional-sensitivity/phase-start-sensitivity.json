@@ -1,0 +1,1268 @@
+{
+  "status": "V8 selected-origin phase sensitivity; not adopted",
+  "base": "0037831a66c2bedcef9aaf7e50d73ce017e77f9c",
+  "sourceBlobs": {
+    "scripts/validate-graph.mjs": "0fdf18622626eca45aba03db137b27d134ffd2e3",
+    "engine/routing/periodic-schedule.mjs": "7e9a5e75281874e413c11130ec9abc8549f20950",
+    "engine/routing/earliest-arrival.mjs": "b0ad7e161bf52232004e17490f462deb1e7835b7",
+    "experiments/routing-e3b/restrict.mjs": "e9f9e62417b0cb97ec39e6f2e45c75749d890126",
+    "experiments/keihan-directional-sensitivity/scenario.mjs": "f81e8269bb3d4ea56b9b0a8404a47d2f1314ac77",
+    "data/keihan-3way/stations.json": "3ea50316c987e6c33746fc77c18bd094747fb7d9",
+    "data/keihan-3way/rail-edges.json": "efb6d6465d26d7877e9524a57683ff75072cc0c2",
+    "data/keihan-3way/walk-edges.json": "8eb32b9a39f2e6f812efb4a2afefd2d4987bb393",
+    "data/keihan-3way/hankyu-service-patterns.json": "7fe17fbc05a1968a7877ef71472e71c02483640f",
+    "experiments/base-mobility-candidates.json": "a09727ffc2e552ca61414c80e6157c25d4dd7e6c"
+  },
+  "commonOptions": {
+    "horizon": 23400,
+    "firstDeparture": 0,
+    "lastDeparture": 23400,
+    "dwellSeconds": 20,
+    "buffers": {
+      "initial": 0,
+      "walk": 120,
+      "samePlatform": 60,
+      "differentPlatform": 180
+    }
+  },
+  "case": "ALL",
+  "origins": [
+    "kh_temmabashi",
+    "kh_kyobashi",
+    "kh_yodoyabashi",
+    "kh_demachiyanagi"
+  ],
+  "variants": [
+    "baseline",
+    "rapid3",
+    "directional"
+  ],
+  "pairsPerCondition": 232,
+  "results": [
+    {
+      "seed": 20261202,
+      "startTime": 3300,
+      "summary": [
+        {
+          "variant": "rapid3",
+          "improved": 0,
+          "worsened": 0,
+          "unchanged": 232,
+          "gained": 0,
+          "lost": 0,
+          "maxGainSeconds": 0,
+          "maxLossSeconds": 0
+        },
+        {
+          "variant": "directional",
+          "improved": 8,
+          "worsened": 0,
+          "unchanged": 224,
+          "gained": 0,
+          "lost": 0,
+          "maxGainSeconds": 60,
+          "maxLossSeconds": 0
+        }
+      ],
+      "changed": [
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            422,
+            422,
+            362
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            562,
+            562,
+            502
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            422,
+            422,
+            362
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_temmabashi",
+          "elapsedSeconds": [
+            302,
+            302,
+            242
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            562,
+            562,
+            502
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            3302,
+            3302,
+            3242
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_temmabashi",
+          "elapsedSeconds": [
+            3182,
+            3182,
+            3122
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            3442,
+            3442,
+            3382
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 20261202,
+      "startTime": 3600,
+      "summary": [
+        {
+          "variant": "rapid3",
+          "improved": 9,
+          "worsened": 0,
+          "unchanged": 223,
+          "gained": 0,
+          "lost": 0,
+          "maxGainSeconds": 60,
+          "maxLossSeconds": 0
+        },
+        {
+          "variant": "directional",
+          "improved": 12,
+          "worsened": 2,
+          "unchanged": 218,
+          "gained": 0,
+          "lost": 0,
+          "maxGainSeconds": 60,
+          "maxLossSeconds": 660
+        }
+      ],
+      "changed": [
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            122,
+            122,
+            782
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            262,
+            262,
+            922
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            842,
+            805,
+            782
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_temmabashi",
+          "elapsedSeconds": [
+            722,
+            685,
+            662
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            982,
+            945,
+            922
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_kyobashi",
+          "elapsedSeconds": [
+            990,
+            930,
+            930
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_hirakatashi",
+          "elapsedSeconds": [
+            1821,
+            1790,
+            1790
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_kyobashi",
+          "elapsedSeconds": [
+            750,
+            690,
+            690
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_moriguchishi",
+          "elapsedSeconds": [
+            1050,
+            990,
+            990
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_neyagawashi",
+          "elapsedSeconds": [
+            1410,
+            1350,
+            1350
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            3722,
+            3722,
+            3662
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_moriguchishi",
+          "elapsedSeconds": [
+            3930,
+            3870,
+            3870
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_temmabashi",
+          "elapsedSeconds": [
+            3602,
+            3602,
+            3542
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            3862,
+            3862,
+            3802
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 20261202,
+      "startTime": 3900,
+      "summary": [
+        {
+          "variant": "rapid3",
+          "improved": 11,
+          "worsened": 0,
+          "unchanged": 221,
+          "gained": 0,
+          "lost": 0,
+          "maxGainSeconds": 60,
+          "maxLossSeconds": 0
+        },
+        {
+          "variant": "directional",
+          "improved": 14,
+          "worsened": 0,
+          "unchanged": 218,
+          "gained": 0,
+          "lost": 0,
+          "maxGainSeconds": 60,
+          "maxLossSeconds": 0
+        }
+      ],
+      "changed": [
+        {
+          "origin": "kh_temmabashi",
+          "destination": "jr_kyobashi",
+          "elapsedSeconds": [
+            690,
+            630,
+            630
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_hirakatashi",
+          "elapsedSeconds": [
+            1521,
+            1490,
+            1490
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            542,
+            505,
+            482
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_kyobashi",
+          "elapsedSeconds": [
+            450,
+            390,
+            390
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_moriguchishi",
+          "elapsedSeconds": [
+            750,
+            690,
+            690
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_neyagawashi",
+          "elapsedSeconds": [
+            1110,
+            1050,
+            1050
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            682,
+            645,
+            622
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            542,
+            505,
+            482
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_temmabashi",
+          "elapsedSeconds": [
+            422,
+            385,
+            362
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            682,
+            645,
+            622
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            3422,
+            3422,
+            3362
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_moriguchishi",
+          "elapsedSeconds": [
+            3630,
+            3570,
+            3570
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_temmabashi",
+          "elapsedSeconds": [
+            3302,
+            3302,
+            3242
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            3562,
+            3562,
+            3502
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 20261203,
+      "startTime": 3300,
+      "summary": [
+        {
+          "variant": "rapid3",
+          "improved": 0,
+          "worsened": 2,
+          "unchanged": 230,
+          "gained": 0,
+          "lost": 0,
+          "maxGainSeconds": 0,
+          "maxLossSeconds": 167
+        },
+        {
+          "variant": "directional",
+          "improved": 6,
+          "worsened": 2,
+          "unchanged": 224,
+          "gained": 0,
+          "lost": 0,
+          "maxGainSeconds": 60,
+          "maxLossSeconds": 107
+        }
+      ],
+      "changed": [
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            126,
+            293,
+            233
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            266,
+            433,
+            373
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            1013,
+            1013,
+            953
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_temmabashi",
+          "elapsedSeconds": [
+            893,
+            893,
+            833
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            1153,
+            1153,
+            1093
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            3173,
+            3173,
+            3113
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_temmabashi",
+          "elapsedSeconds": [
+            3053,
+            3053,
+            2993
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            3313,
+            3313,
+            3253
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 20261203,
+      "startTime": 3600,
+      "summary": [
+        {
+          "variant": "rapid3",
+          "improved": 2,
+          "worsened": 0,
+          "unchanged": 230,
+          "gained": 0,
+          "lost": 0,
+          "maxGainSeconds": 60,
+          "maxLossSeconds": 0
+        },
+        {
+          "variant": "directional",
+          "improved": 10,
+          "worsened": 0,
+          "unchanged": 222,
+          "gained": 0,
+          "lost": 0,
+          "maxGainSeconds": 60,
+          "maxLossSeconds": 0
+        }
+      ],
+      "changed": [
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            713,
+            713,
+            653
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            853,
+            853,
+            793
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            713,
+            713,
+            653
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_moriguchishi",
+          "elapsedSeconds": [
+            453,
+            393,
+            393
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_neyagawashi",
+          "elapsedSeconds": [
+            813,
+            753,
+            753
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_temmabashi",
+          "elapsedSeconds": [
+            593,
+            593,
+            533
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            853,
+            853,
+            793
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            3593,
+            3593,
+            3533
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_temmabashi",
+          "elapsedSeconds": [
+            3473,
+            3473,
+            3413
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            3733,
+            3733,
+            3673
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 20261203,
+      "startTime": 3900,
+      "summary": [
+        {
+          "variant": "rapid3",
+          "improved": 0,
+          "worsened": 0,
+          "unchanged": 232,
+          "gained": 0,
+          "lost": 0,
+          "maxGainSeconds": 0,
+          "maxLossSeconds": 0
+        },
+        {
+          "variant": "directional",
+          "improved": 13,
+          "worsened": 0,
+          "unchanged": 219,
+          "gained": 0,
+          "lost": 0,
+          "maxGainSeconds": 1005,
+          "maxLossSeconds": 0
+        }
+      ],
+      "changed": [
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_juso",
+          "elapsedSeconds": [
+            2242,
+            2242,
+            2101
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_kita_senri",
+          "elapsedSeconds": [
+            4566,
+            4566,
+            3561
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_minami_senri",
+          "elapsedSeconds": [
+            4246,
+            4246,
+            3241
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_osaka_umeda",
+          "elapsedSeconds": [
+            1873,
+            1873,
+            1813
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_suita",
+          "elapsedSeconds": [
+            3240,
+            3240,
+            2761
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            413,
+            413,
+            353
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            553,
+            553,
+            493
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            413,
+            413,
+            353
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_temmabashi",
+          "elapsedSeconds": [
+            293,
+            293,
+            233
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            553,
+            553,
+            493
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            3293,
+            3293,
+            3233
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_temmabashi",
+          "elapsedSeconds": [
+            3173,
+            3173,
+            3113
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            3433,
+            3433,
+            3373
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 20261204,
+      "startTime": 3300,
+      "summary": [
+        {
+          "variant": "rapid3",
+          "improved": 4,
+          "worsened": 2,
+          "unchanged": 226,
+          "gained": 0,
+          "lost": 0,
+          "maxGainSeconds": 60,
+          "maxLossSeconds": 662
+        },
+        {
+          "variant": "directional",
+          "improved": 7,
+          "worsened": 2,
+          "unchanged": 223,
+          "gained": 0,
+          "lost": 0,
+          "maxGainSeconds": 60,
+          "maxLossSeconds": 662
+        }
+      ],
+      "changed": [
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            503,
+            443,
+            443
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            643,
+            583,
+            583
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            503,
+            443,
+            443
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_moriguchishi",
+          "elapsedSeconds": [
+            284,
+            766,
+            766
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_neyagawashi",
+          "elapsedSeconds": [
+            644,
+            1306,
+            1306
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            643,
+            583,
+            583
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            3676,
+            3676,
+            3616
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_temmabashi",
+          "elapsedSeconds": [
+            3556,
+            3556,
+            3496
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            3816,
+            3816,
+            3756
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 20261204,
+      "startTime": 3600,
+      "summary": [
+        {
+          "variant": "rapid3",
+          "improved": 9,
+          "worsened": 0,
+          "unchanged": 223,
+          "gained": 0,
+          "lost": 0,
+          "maxGainSeconds": 300,
+          "maxLossSeconds": 0
+        },
+        {
+          "variant": "directional",
+          "improved": 15,
+          "worsened": 0,
+          "unchanged": 217,
+          "gained": 0,
+          "lost": 0,
+          "maxGainSeconds": 300,
+          "maxLossSeconds": 0
+        }
+      ],
+      "changed": [
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            203,
+            143,
+            143
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            343,
+            283,
+            283
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            496,
+            496,
+            436
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_temmabashi",
+          "elapsedSeconds": [
+            376,
+            376,
+            316
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            636,
+            636,
+            576
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_tenjinbashisuji6",
+          "elapsedSeconds": [
+            2287,
+            2200,
+            2200
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_kyobashi",
+          "elapsedSeconds": [
+            1364,
+            1304,
+            1304
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_sakuranomiya",
+          "elapsedSeconds": [
+            1840,
+            1540,
+            1540
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_tenma",
+          "elapsedSeconds": [
+            1747,
+            1660,
+            1660
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_kyobashi",
+          "elapsedSeconds": [
+            1124,
+            1064,
+            1064
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_moriguchishi",
+          "elapsedSeconds": [
+            1424,
+            1364,
+            1364
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_neyagawashi",
+          "elapsedSeconds": [
+            1784,
+            1724,
+            1724
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            3376,
+            3376,
+            3316
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_temmabashi",
+          "elapsedSeconds": [
+            3256,
+            3256,
+            3196
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            3516,
+            3516,
+            3456
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 20261204,
+      "startTime": 3900,
+      "summary": [
+        {
+          "variant": "rapid3",
+          "improved": 9,
+          "worsened": 0,
+          "unchanged": 223,
+          "gained": 0,
+          "lost": 0,
+          "maxGainSeconds": 300,
+          "maxLossSeconds": 0
+        },
+        {
+          "variant": "directional",
+          "improved": 17,
+          "worsened": 0,
+          "unchanged": 215,
+          "gained": 0,
+          "lost": 0,
+          "maxGainSeconds": 300,
+          "maxLossSeconds": 0
+        }
+      ],
+      "changed": [
+        {
+          "origin": "kh_temmabashi",
+          "destination": "hk_osaka_umeda",
+          "elapsedSeconds": [
+            1620,
+            1620,
+            1596
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            196,
+            196,
+            136
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_neyagawashi",
+          "elapsedSeconds": [
+            1484,
+            1424,
+            1424
+          ]
+        },
+        {
+          "origin": "kh_temmabashi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            336,
+            336,
+            276
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            916,
+            916,
+            856
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_neyagawashi",
+          "elapsedSeconds": [
+            1484,
+            1424,
+            1424
+          ]
+        },
+        {
+          "origin": "kh_kyobashi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            1056,
+            1056,
+            996
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "hk_tenjinbashisuji6",
+          "elapsedSeconds": [
+            2200,
+            1900,
+            1900
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_kyobashi",
+          "elapsedSeconds": [
+            1064,
+            1004,
+            1004
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_sakuranomiya",
+          "elapsedSeconds": [
+            1540,
+            1240,
+            1240
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "jr_tenma",
+          "elapsedSeconds": [
+            1660,
+            1360,
+            1360
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_kyobashi",
+          "elapsedSeconds": [
+            824,
+            764,
+            764
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_moriguchishi",
+          "elapsedSeconds": [
+            1124,
+            1064,
+            1064
+          ]
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "destination": "kh_neyagawashi",
+          "elapsedSeconds": [
+            1484,
+            1424,
+            1424
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_kitahama",
+          "elapsedSeconds": [
+            3796,
+            3796,
+            3736
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_temmabashi",
+          "elapsedSeconds": [
+            3676,
+            3676,
+            3616
+          ]
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "destination": "kh_yodoyabashi",
+          "elapsedSeconds": [
+            3936,
+            3936,
+            3876
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": "Three synthetic seeds and three starts, four selected origins, no population inference; same functions in V8, independent Node pending; not actual timetable."
+}
