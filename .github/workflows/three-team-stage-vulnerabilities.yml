@@ -1,8 +1,11 @@
 name: Three-team stage vulnerabilities
 on:
   pull_request:
-  push:
-    branches: [main]
+    paths:
+      - 'experiments/three-team-stage-vulnerabilities/**'
+      - 'experiments/three-team-stage-equilibria/solve.mjs'
+      - 'tests/three-team-stage-vulnerabilities.test.mjs'
+      - '.github/workflows/three-team-stage-vulnerabilities.yml'
   workflow_dispatch:
 permissions:
   contents: read

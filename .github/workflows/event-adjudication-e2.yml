@@ -1,8 +1,10 @@
 name: Event adjudication E2
 on:
   pull_request:
-  push:
-    branches: [main]
+    paths:
+      - 'experiments/event-adjudication-*/**'
+      - 'tests/event-adjudication-*.test.mjs'
+      - '.github/workflows/event-adjudication-e2.yml'
   workflow_dispatch:
 permissions:
   contents: read

@@ -1,8 +1,10 @@
 name: Three-team continuation
 on:
   pull_request:
-  push:
-    branches: [main]
+    paths:
+      - 'experiments/three-team-continuation/**'
+      - 'tests/three-team-continuation.test.mjs'
+      - '.github/workflows/three-team-continuation.yml'
   workflow_dispatch:
 permissions:
   contents: read

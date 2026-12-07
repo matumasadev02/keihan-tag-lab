@@ -1,8 +1,12 @@
 name: Three-team incentive isolation
 on:
   pull_request:
-  push:
-    branches: [main]
+    paths:
+      - 'experiments/three-team-incentive-isolation/**'
+      - 'experiments/three-team-continuation/solve.mjs'
+      - 'experiments/three-team-mixed-equilibria/mixed.mjs'
+      - 'tests/three-team-incentive-isolation.test.mjs'
+      - '.github/workflows/three-team-incentive-isolation.yml'
   workflow_dispatch:
 permissions:
   contents: read

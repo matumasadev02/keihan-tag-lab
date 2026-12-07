@@ -1,19 +1,20 @@
 name: Three-team short cycle
 on:
   pull_request:
-  push:
-    branches: [main]
+    paths:
+      - 'experiments/three-team-short-cycle/**'
+      - 'experiments/three-team-continuation/solve.mjs'
+      - 'experiments/three-team-mixed-equilibria/mixed.mjs'
+      - 'experiments/three-team-incentive-sensitivity/solve.mjs'
+      - 'tests/three-team-short-cycle.test.mjs'
+      - '.github/workflows/three-team-short-cycle.yml'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        group: [B13, B16, B19, references]
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,7 +24,4 @@ jobs:
           node-version: '22'
       - run: node --check experiments/three-team-short-cycle/solve.mjs
       - run: node --check experiments/three-team-short-cycle/run.mjs
-      - if: matrix.group != 'references'
-        run: node --test --test-name-pattern="reproduce ${{ matrix.group }}" tests/three-team-short-cycle.test.mjs
-      - if: matrix.group == 'references'
-        run: node --test --test-name-pattern="reservation boundaries|matched references" tests/three-team-short-cycle.test.mjs
+      - run: node --test tests/three-team-short-cycle.test.mjs
