@@ -4,7 +4,7 @@ import {compare,key} from "../three-team-agreement-hazard/grid.mjs";
 import {limits,sum,enumerate} from "../three-team-agreement-reachability/solve.mjs";
 export const bonuses=Object.freeze([0,2]);
 export function cases(bonus,B=13){
- if(!bonuses.includes(bonus)||![13,16].includes(B))throw Error("unsupported bonus or budget");
+ if(!bonuses.includes(bonus)||![13,16,19].includes(B))throw Error("unsupported bonus or budget");
  return configs([B]).map(c=>({...c,bonus}));
 }
 export function validateSaved(rows,bonus,{checkGraph=true,B=13}={}){
