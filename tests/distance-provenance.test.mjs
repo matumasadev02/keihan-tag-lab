@@ -57,3 +57,16 @@ test("Keihan published representative intervals retain weekday and holiday evide
  }
  assert.equal(seen.size,6);
 });
+
+test("Hankyu line mileage uses dated operator evidence without altering chainage",()=>{
+ const source=manifest.sources.hankyu_operator_km_2023;
+ assert.equal(source.kind,"operator");
+ const expected={hk_kyoto:[0,2400,6600,15300,17200,23000,28100,30100,34100,40400,45700,46800,47700],hk_senri:[0,3500,6000,10200,13600],hk_arashiyama:[0,4100]};
+ for(const [line,values] of Object.entries(expected)){
+  assert.equal(manifest.lines[line].sourceId,"hankyu_operator_km_2023");
+  assert.deepEqual(Object.values(manifest.lines[line].chainageMeters).sort((a,b)=>a-b),values);
+ }
+ const d=deriveDistanceProvenance(graph,manifest);
+ for(const e of d.rail)if(e.company==="hankyu")assert.equal(e.sourceKind,"operator");
+ for(const e of d.rail)if(e.company==="jr")assert.equal(e.sourceKind,"secondary");
+});
