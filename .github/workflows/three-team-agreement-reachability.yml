@@ -5,8 +5,8 @@ on:
       - 'experiments/three-team-agreement-reachability/**'
       - 'experiments/three-team-continuation/solve.mjs'
       - 'experiments/three-team-mixed-equilibria/mixed.mjs'
-      - 'experiments/three-team-incentive-sensitivity/solve.mjs'
-      - 'experiments/three-team-short-cycle/solve.mjs'
+      - 'experiments/three-team-incentive-sensitivity/**'
+      - 'experiments/three-team-short-cycle/**'
       - 'tests/three-team-agreement-reachability.test.mjs'
       - '.github/workflows/three-team-agreement-reachability.yml'
   workflow_dispatch:
