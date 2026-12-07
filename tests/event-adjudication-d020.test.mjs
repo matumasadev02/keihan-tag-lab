@@ -416,3 +416,340 @@ test('9. D020/A02 & A08 contract guards: seq collision rejected and publicFrame 
   });
   assert.equal(frame.main.secretHint, undefined);
 });
+
+test('10. P1-1 regression: effect IDs are scoped by match across shared ledger', () => {
+  const cfg = baseConfig();
+  const raw = [ev(1, 20, 'main-achieve', 'm1')];
+
+  const m1 = settleWithBC({ match: 'm1', revision: 'v1', config: cfg, raw, ledger: emptyLedger() });
+  assert.equal(m1.kind, 'settled');
+  assert.ok(m1.emitted.length > 0);
+
+  const m2 = settleWithBC({ match: 'm2', revision: 'v1', config: cfg, raw, ledger: m1.ledger });
+  assert.equal(m2.kind, 'settled');
+  assert.equal(m2.duplicate, false);
+  assert.equal(m2.emitted.length, m1.emitted.length);
+  const m1Ids = new Set(m1.emitted.map((e) => e.id));
+  for (const e of m2.emitted) {
+    assert.equal(m1Ids.has(e.id), false);
+  }
+
+  const m1Retry = settleWithBC({ match: 'm1', revision: 'v1', config: cfg, raw, ledger: m2.ledger });
+  assert.equal(m1Retry.kind, 'settled');
+  assert.equal(m1Retry.duplicate, true);
+  assert.equal(m1Retry.emitted.length, 0);
+
+  const m2Retry = settleWithBC({ match: 'm2', revision: 'v1', config: cfg, raw, ledger: m2.ledger });
+  assert.equal(m2Retry.kind, 'settled');
+  assert.equal(m2Retry.duplicate, true);
+  assert.equal(m2Retry.emitted.length, 0);
+});
+
+test('11. P1-2 regression: hard deadline vs wait-window and closure timestamp boundaries', () => {
+  // Review counterexample: s=0, T=100, W=10, V=5, hard=110, now=115, closedThrough=110 -> settleAt=115 > hard=110 -> exception.
+  const missedSettle = adjudicateInning(
+    baseConfig({ hard: 110, now: 115, closedThrough: 110 }),
+    [],
+  );
+  assert.equal(missedSettle.kind, 'exception');
+  assert.equal(missedSettle.cause, 'hard-deadline');
+
+  // Before hard deadline: hard=120, now=115, closedThrough=110 -> normal cap.
+  const beforeHard = adjudicateInning(
+    baseConfig({ hard: 120, now: 115, closedThrough: 110 }),
+    [],
+  );
+  assert.equal(beforeHard.kind, 'normal');
+  assert.equal(beforeHard.reason, 'cap');
+
+  // Exact hard deadline: hard=115, now=115, closedThrough=110 -> normal cap.
+  const atHard = adjudicateInning(
+    baseConfig({ hard: 115, now: 115, closedThrough: 110 }),
+    [],
+  );
+  assert.equal(atHard.kind, 'normal');
+  assert.equal(atHard.reason, 'cap');
+
+  // Later inspection (now=120) when closure completed at closedAt=115 === hard=115 -> normal cap.
+  const closedAtExactHard = adjudicateInning(
+    baseConfig({ hard: 115, now: 120, closedThrough: 110, closedAt: 115 }),
+    [],
+  );
+  assert.equal(closedAtExactHard.kind, 'normal');
+  assert.equal(closedAtExactHard.reason, 'cap');
+
+  // Late closure after hard deadline (closedAt=116 > hard=115) -> exception.
+  const closedAfterHard = adjudicateInning(
+    baseConfig({ hard: 115, now: 120, closedThrough: 110, closedAt: 116 }),
+    [],
+  );
+  assert.equal(closedAfterHard.kind, 'exception');
+  assert.equal(closedAfterHard.cause, 'hard-deadline');
+
+  // Omitting closedAt defaults to now=120 > hard=115 -> exception.
+  const defaultClosedAtAfterHard = adjudicateInning(
+    baseConfig({ hard: 115, now: 120, closedThrough: 110 }),
+    [],
+  );
+  assert.equal(defaultClosedAtAfterHard.kind, 'exception');
+  assert.equal(defaultClosedAtAfterHard.cause, 'hard-deadline');
+
+  // Early capture freeze at t=50 has settleAt=65 <= hard=110 -> normal capture.
+  const earlyCapture = adjudicateInning(
+    baseConfig({ hard: 110, now: 65, closedThrough: 60, stop: { kind: 'capture', tick: 50 } }),
+    [ev(1, 50, 'capture', null, 'H1')],
+  );
+  assert.equal(earlyCapture.kind, 'normal');
+  assert.equal(earlyCapture.reason, 'capture');
+});
+
+test('12. P1-3 regression: comparePairs rejects incomplete, asymmetric, or duplicate pair sets', () => {
+  // Review counterexample: single half-pair must return null.
+  assert.equal(
+    comparePairs([{ kind: 'normal', runner: 'A', hunter: 'B', L: 80, T: 100 }], ['A', 'B']),
+    null,
+  );
+
+  // Role asymmetry (A is runner twice) -> null.
+  assert.equal(
+    comparePairs(
+      [
+        { kind: 'normal', runner: 'A', hunter: 'B', L: 80, T: 100 },
+        { kind: 'normal', runner: 'A', hunter: 'B', L: 70, T: 100 },
+      ],
+      ['A', 'B'],
+    ),
+    null,
+  );
+
+  // Duplicate inning -> null.
+  assert.equal(
+    comparePairs(
+      [
+        { inning: 'i1', kind: 'normal', runner: 'A', hunter: 'B', L: 80, T: 100 },
+        { inning: 'i1', kind: 'normal', runner: 'B', hunter: 'A', L: 60, T: 100 },
+      ],
+      ['A', 'B'],
+    ),
+    null,
+  );
+
+  // Incomplete pairId (p1 and p2 each have 1 leg) -> null.
+  assert.equal(
+    comparePairs(
+      [
+        { pairId: 'p1', inning: 'i1', kind: 'normal', runner: 'A', hunter: 'B', L: 80, T: 100 },
+        { pairId: 'p2', inning: 'i2', kind: 'normal', runner: 'B', hunter: 'A', L: 60, T: 100 },
+      ],
+      ['A', 'B'],
+    ),
+    null,
+  );
+
+  // Complete paired set with distinct innings and matching pairId -> returns winner.
+  assert.equal(
+    comparePairs(
+      [
+        { pairId: 'p1', inning: 'i1', kind: 'normal', runner: 'A', hunter: 'B', L: 80, T: 100 },
+        { pairId: 'p1', inning: 'i2', kind: 'normal', runner: 'B', hunter: 'A', L: 60, T: 100 },
+      ],
+      ['A', 'B'],
+    ),
+    'A',
+  );
+});
+
+test('13. P2-4 regression: exception terminal records interrupted missions without normal score/effects', () => {
+  const cfg = baseConfig({ stop: { kind: 'safety', tick: 50 } });
+  const safetyStop = adjudicateInning(cfg, [
+    ev(1, 20, 'main-achieve', 'm1'),
+    ev(2, 25, 'request', 's1', 'R', { deadline: 35 }),
+    ev(3, 26, 'offer', 's1', 'S', { deadline: 34, challengeLength: 40 }),
+    ev(4, 27, 'accept', 's1'),
+  ]);
+  assert.equal(safetyStop.kind, 'exception');
+  assert.equal(safetyStop.cause, 'safety');
+  assert.equal(safetyStop.score, null);
+  assert.deepEqual(safetyStop.effects, []);
+  assert.equal(safetyStop.provisional, false);
+  assert.equal(safetyStop.main[0].result.status, 'achieved');
+  assert.equal(safetyStop.main[1].result.status, 'interrupted');
+  assert.equal(safetyStop.sub[0].result.status, 'interrupted');
+
+  // Unresolved evidence in exception keeps provisional=true and does not confirm pending sub-achieve.
+  const provisionalExc = adjudicateInning(cfg, [
+    ev(1, 20, 'main-achieve', 'm1'),
+    ev(2, 25, 'request', 's1', 'R', { deadline: 35 }),
+    ev(3, 26, 'offer', 's1', 'S', { deadline: 34, challengeLength: 40 }),
+    ev(4, 27, 'accept', 's1'),
+    ev(5, 30, 'sub-achieve', 's1', 'R', { verdict: 'pending' }),
+    ev(6, 40, 'capture', null, 'H1', { verdict: 'pending' }),
+  ]);
+  assert.equal(provisionalExc.kind, 'exception');
+  assert.equal(provisionalExc.provisional, true);
+  assert.ok(provisionalExc.unresolved.length >= 2);
+  assert.equal(provisionalExc.sub[0].result.status, 'interrupted');
+  assert.deepEqual(provisionalExc.effects, []);
+
+  const blocked = settleWithBC({
+    match: 'm1',
+    revision: 'v1',
+    config: cfg,
+    raw: [
+      ev(1, 20, 'main-achieve', 'm1'),
+      ev(2, 30, 'capture', null, 'H1', { verdict: 'pending' }),
+    ],
+    ledger: emptyLedger(),
+  });
+  assert.equal(blocked.kind, 'review-required');
+  assert.equal(blocked.why, 'e2-exception');
+  assert.equal(blocked.ledger.settlements.length, 0);
+});
+
+test('14. P2-5 regression: overlapping mainPlan rejected while unsorted non-overlapping handoff works', () => {
+  assert.throws(
+    () =>
+      normalizeLog(
+        baseConfig({
+          mainPlan: [
+            { id: 'm1', start: 0, deadline: 40 },
+            { id: 'm2', start: 20, deadline: 60 },
+          ],
+        }),
+        [],
+      ),
+    /main plan overlap/,
+  );
+
+  assert.throws(
+    () =>
+      normalizeLog(
+        baseConfig({
+          mainPlan: [
+            { id: 'm1', start: 0, deadline: 40 },
+            { id: 'm2', start: 0, deadline: 50 },
+          ],
+        }),
+        [],
+      ),
+    /main plan overlap/,
+  );
+
+  // Unsorted but non-overlapping [40, 80) and [0, 40) is accepted.
+  const handoff = adjudicateInning(
+    baseConfig({
+      mainPlan: [
+        { id: 'm2', start: 40, deadline: 80 },
+        { id: 'm1', start: 0, deadline: 40 },
+      ],
+    }),
+    [ev(1, 41, 'main-achieve', 'm2')],
+  );
+  assert.equal(handoff.kind, 'normal');
+  assert.equal(handoff.main[0].result.status, 'failed');
+  assert.equal(handoff.main[1].result.status, 'achieved');
+});
+
+test('15. P3-6 regression: composite B+C with multiple unresolved, parent-end dependency, and retries', () => {
+  const cfg = baseConfig();
+
+  // 15a. Multiple unresolved: static-ineligible issue-tick claim (B) + redundant late claim (C) -> settled.
+  const combinedBC = settleWithBC({
+    match: 'm1',
+    revision: 'v1',
+    config: cfg,
+    raw: [
+      ev(1, 0, 'main-achieve', 'm1', 'R', { verdict: 'pending' }),
+      ev(2, 20, 'main-achieve', 'm1'),
+      ev(3, 25, 'main-achieve', 'm1', 'R', { verdict: 'pending', latest: 26, receipt: 26 }),
+    ],
+    ledger: emptyLedger(),
+  });
+  assert.equal(combinedBC.kind, 'settled');
+  assert.equal(combinedBC.proof, 'all-worlds-equal');
+  assert.equal(combinedBC.removed.length, 1);
+  assert.equal(combinedBC.result.main[0].result.t, 20);
+
+  // 15b. Product of multiple unresolved intervals exceeding maxWorlds fails closed.
+  const multiBudget = settleWithBC({
+    match: 'm1',
+    revision: 'v1',
+    config: cfg,
+    raw: [
+      ev(1, 20, 'main-achieve', 'm1'),
+      ev(2, 25, 'main-achieve', 'm1', 'R', { verdict: 'pending', latest: 27, receipt: 27 }),
+      ev(3, 41, 'main-achieve', 'm2'),
+      ev(4, 45, 'main-achieve', 'm2', 'R', { verdict: 'pending', latest: 47, receipt: 47 }),
+    ],
+    ledger: emptyLedger(),
+    maxWorlds: 8,
+  });
+  assert.equal(multiBudget.kind, 'review-required');
+  assert.equal(multiBudget.why, 'budget-exceeded');
+  assert.equal(multiBudget.ledger.settlements.length, 0);
+
+  // 15c. Parent-end dependency: sub-achieve interval [20, 22] at/after parent end (20) -> all worlds equal (expired).
+  const parentEndAfter = settleWithBC({
+    match: 'm1',
+    revision: 'v1',
+    config: cfg,
+    raw: [
+      ev(1, 1, 'request', 's1', 'R', { deadline: 10, parent: 'm1', onParentEnd: ['achieved'] }),
+      ev(2, 2, 'offer', 's1', 'S', { deadline: 8, challengeLength: 50 }),
+      ev(3, 3, 'accept', 's1'),
+      ev(4, 20, 'main-achieve', 'm1'),
+      ev(5, 20, 'sub-achieve', 's1', 'R', { verdict: 'pending', latest: 22, receipt: 22 }),
+    ],
+    ledger: emptyLedger(),
+  });
+  assert.equal(parentEndAfter.kind, 'settled');
+  assert.equal(parentEndAfter.proof, 'all-worlds-equal');
+  assert.equal(parentEndAfter.result.sub[0].result.status, 'expired');
+  assert.equal(parentEndAfter.result.sub[0].result.cause, 'parent-end');
+
+  // Crossing parent end [19, 21] can achieve at 19 or expire at 20 -> possible-result-change.
+  const parentEndCrossing = settleWithBC({
+    match: 'm1',
+    revision: 'v1',
+    config: cfg,
+    raw: [
+      ev(1, 1, 'request', 's1', 'R', { deadline: 10, parent: 'm1', onParentEnd: ['achieved'] }),
+      ev(2, 2, 'offer', 's1', 'S', { deadline: 8, challengeLength: 50 }),
+      ev(3, 3, 'accept', 's1'),
+      ev(4, 20, 'main-achieve', 'm1'),
+      ev(5, 19, 'sub-achieve', 's1', 'R', { verdict: 'pending', latest: 21, receipt: 21 }),
+    ],
+    ledger: emptyLedger(),
+  });
+  assert.equal(parentEndCrossing.kind, 'review-required');
+  assert.equal(parentEndCrossing.why, 'possible-result-change');
+
+  // 15d. Permutations with duplicate retry + pending claim produce identical settled result.
+  const retryEvents = [
+    ev(1, 20, 'main-achieve', 'm1'),
+    { ...ev(2, 20, 'main-achieve', 'm1'), id: 'e1', receipt: 21, resolvedAt: 21 },
+    ev(3, 25, 'main-achieve', 'm1', 'R', { verdict: 'pending', latest: 26, receipt: 26 }),
+    ev(4, 41, 'main-achieve', 'm2'),
+  ];
+  const baseRetry = settleWithBC({
+    match: 'm1',
+    revision: 'v1',
+    config: cfg,
+    raw: retryEvents,
+    ledger: emptyLedger(),
+  });
+  assert.equal(baseRetry.kind, 'settled');
+  assert.equal(baseRetry.proof, 'all-worlds-equal');
+  for (const perm of permutations(retryEvents)) {
+    const res = settleWithBC({
+      match: 'm1',
+      revision: 'v1',
+      config: cfg,
+      raw: perm,
+      ledger: emptyLedger(),
+    });
+    assert.equal(res.kind, 'settled');
+    assert.deepEqual(res.result, baseRetry.result);
+    assert.deepEqual(res.emitted, baseRetry.emitted);
+  }
+});

@@ -66,19 +66,49 @@ export function comparePairs(pairs, teams) {
   if (!Array.isArray(teams) || teams.length !== 2) throw new RangeError('teams');
   const [a, b] = teams.map(id);
   if (a === b) throw new RangeError('teams');
-  if (!Array.isArray(pairs) || !pairs.length) return null;
+  if (!Array.isArray(pairs) || pairs.length < 2 || pairs.length % 2 !== 0) return null;
+  const hasInning = pairs.some((p) => p?.inning !== undefined);
+  const hasPairId = pairs.some((p) => p?.pairId !== undefined);
+  const seenInnings = new Set();
+  const pairRoles = new Map();
+  let countARunner = 0;
+  let countBRunner = 0;
   let diff = 0n;
   let scale = 1n;
   for (const p of pairs) {
     if (p?.kind !== 'normal' || p.runner === p.hunter) return null;
     if (![a, b].includes(p.runner) || ![a, b].includes(p.hunter)) return null;
-    const L = BigInt(tick(p.L));
-    const T = BigInt(tick(p.T));
-    if (T === 0n || L > T) return null;
+    if (!Number.isSafeInteger(p.L) || p.L < 0 || !Number.isSafeInteger(p.T) || p.T <= 0 || p.L > p.T) {
+      return null;
+    }
+    if (hasInning) {
+      if (typeof p.inning !== 'string' || !p.inning || seenInnings.has(p.inning)) return null;
+      seenInnings.add(p.inning);
+    }
+    if (hasPairId) {
+      if (typeof p.pairId !== 'string' || !p.pairId) return null;
+      let roles = pairRoles.get(p.pairId);
+      if (!roles) {
+        roles = { a: 0, b: 0 };
+        pairRoles.set(p.pairId, roles);
+      }
+      if (p.runner === a) roles.a++;
+      else roles.b++;
+    }
+    if (p.runner === a) countARunner++;
+    else countBRunner++;
+    const L = BigInt(p.L);
+    const T = BigInt(p.T);
     const term = 2n * L - T;
     const g = gcd(scale, T);
     diff = diff * (T / g) + (p.runner === a ? term : -term) * (scale / g);
     scale *= T / g;
+  }
+  if (countARunner === 0 || countARunner !== countBRunner) return null;
+  if (hasPairId) {
+    for (const roles of pairRoles.values()) {
+      if (roles.a !== 1 || roles.b !== 1) return null;
+    }
   }
   return diff === 0n ? 'tie' : diff > 0n ? a : b;
 }
@@ -104,6 +134,7 @@ function settleLedger(ledger, { match, inning, revision, result, effects }) {
   const applied = new Set(ledger.appliedEffects);
   const emitted = [];
   for (const e of normalizedEffects) {
+    id(e.id);
     if (!applied.has(e.id)) {
       applied.add(e.id);
       emitted.push(e);
@@ -172,6 +203,10 @@ export function normalizeLog({ inning, s, T, W, V, now, hard, stop = null, runne
     if (start < s || deadline <= start) throw new RangeError('main plan timing');
     if (mainMap.has(mid)) throw new RangeError('duplicate main id');
     mainMap.set(mid, { id: mid, start, deadline });
+  }
+  const sortedMain = [...mainMap.values()].sort((x, y) => cmp(x.start, y.start) || cmp(x.deadline, y.deadline));
+  for (let i = 1; i < sortedMain.length; i++) {
+    if (sortedMain[i - 1].deadline > sortedMain[i].start) throw new RangeError('main plan overlap');
   }
   if (stop !== null) {
     tick(stop.tick);
@@ -435,8 +470,12 @@ function replayLifecycle({ inning, start, terminal, reason, mainPlan }, events) 
     }
 
     // Priority 6: next main issuance (non-overlapping).
-    for (const m of main.values()) {
-      if (m.phase === 'scheduled' && m.start === t) m.phase = 'active';
+    const toIssue = [...main.values()].filter((m) => m.phase === 'scheduled' && m.start === t);
+    if (toIssue.length > 1 || (toIssue.length === 1 && currentMain())) {
+      throw new Error('main overlap invariant');
+    }
+    for (const m of toIssue) {
+      m.phase = 'active';
     }
 
     // Priority 7: authenticated external/system sub-interrupt.
@@ -555,6 +594,8 @@ function replayLifecycle({ inning, start, terminal, reason, mainPlan }, events) 
 export function adjudicateInning(config, raw) {
   const { inning, s, T, W, V, now, closedThrough, hard, stop = null, hunters, mainPlan } = config;
   tick(closedThrough);
+  const closedAt = config.closedAt === undefined ? now : tick(config.closedAt);
+  if (closedAt > now || closedAt < closedThrough) throw new RangeError('closedAt');
   const log = normalizeLog(config, raw);
   const cap = add(s, T);
   const bound = log.bound;
@@ -567,7 +608,8 @@ export function adjudicateInning(config, raw) {
 
   const captures = log.e2Candidates.filter((e) => e.kind === 'capture' && e.valid);
   const earliest = captures.length ? Math.min(...captures.map((e) => e.tick)) : Infinity;
-  const explicitException = (stop && stop.tick === bound && stop.kind !== 'capture') || hard === bound;
+  const hardDeadlineMissed = hard <= bound || settleAt > hard || closedAt > hard;
+  const explicitException = (stop && stop.tick === bound && stop.kind !== 'capture') || hardDeadlineMissed;
   let terminal = Math.min(bound, earliest);
   let reason =
     earliest < bound
@@ -599,18 +641,38 @@ export function adjudicateInning(config, raw) {
   const cause = uncertainE2.length
     ? 'unresolved-evidence'
     : reason === 'exception'
-      ? hard === terminal
+      ? hardDeadlineMissed
         ? 'hard-deadline'
         : stop?.kind === 'capture'
           ? 'invalid-freeze'
           : stop?.kind ?? 'boundary'
       : reason;
 
+  const unresolvedLifecycle = log.uncertain.filter((e) => e.kind !== 'capture' && e.lo < terminal);
   if (reason === 'exception') {
-    return { kind: 'exception', cause, terminal, audit: log.audit, log };
+    const life = replayLifecycle({ inning, start: s, terminal, reason: 'exception', mainPlan }, log.exact);
+    const unresolvedMap = new Map();
+    for (const e of [...uncertainE2, ...unresolvedLifecycle]) {
+      if (!unresolvedMap.has(e.key)) unresolvedMap.set(e.key, e);
+    }
+    const unresolved = [...unresolvedMap.values()];
+    const provisional = unresolved.length > 0 || life.sub.some((x) => x.result?.status === 'unresolved');
+    return {
+      kind: 'exception',
+      cause,
+      terminal,
+      score: null,
+      captureTeams: [],
+      main: life.main,
+      sub: life.sub,
+      effects: [],
+      provisional,
+      unresolved,
+      audit: [...log.audit, ...life.audit],
+      log,
+    };
   }
 
-  const unresolvedLifecycle = log.uncertain.filter((e) => e.kind !== 'capture' && e.lo < terminal);
   if (unresolvedLifecycle.length) {
     return {
       kind: 'review-required',
@@ -676,7 +738,7 @@ function staticIneligible(config, raw, claim) {
   return !raw.some((e) => e.gate === true && e.inning === config.inning && e.kind === 'request' && e.target === row.target);
 }
 
-function semanticOf(res) {
+function semanticOf(res, match, inning) {
   if (res.kind !== 'normal') return null;
   const result = {
     kind: 'normal',
@@ -689,7 +751,10 @@ function semanticOf(res) {
     main: res.main,
     sub: res.sub,
   };
-  const effects = res.effects.map(({ id: eid, ...payload }) => ({ id: eid, payload: { kind: 'd020-end-record', ...payload } }));
+  const effects = res.effects.map(({ id: _ignored, ...payload }) => ({
+    id: canonical([match, inning, payload.type, payload.entity, 'end']),
+    payload: { kind: 'd020-end-record', ...payload },
+  }));
   effects.sort((a, b) => cmp(a.id, b.id));
   return { result, effects, signature: canonical({ result, effects }) };
 }
@@ -746,7 +811,7 @@ export function settleWithBC({ match, revision, config, raw, ledger, maxWorlds =
       if (depth === dimensions.length) {
         const r = adjudicateInning(config, rows);
         worlds++;
-        const sem = semanticOf(r);
+        const sem = semanticOf(r, match, config.inning);
         if (!sem || (first !== null && sem.signature !== first.signature)) {
           allEqual = false;
           return;
@@ -773,7 +838,7 @@ export function settleWithBC({ match, revision, config, raw, ledger, maxWorlds =
     return { kind: 'review-required', why: base.why ?? 'blocked', proof: 'direct', ledger, emitted: [], worlds: 0, removed, adjudication: base };
   }
 
-  const sem = semanticOf(candidate);
+  const sem = semanticOf(candidate, match, config.inning);
   const key = canonical([match, config.inning]);
   const existing = ledger.settlements.find((x) => x.key === key);
   if (existing && canonical(existing.payload) !== canonical({ revision, result: sem.result, effects: sem.effects })) {
