@@ -22,3 +22,11 @@ test("equal dual success changes only gain and accumulated H, never capture attr
  }
  }
 });
+
+import {validate as validateStrategy} from "../experiments/three-team-agreement-simultaneous/grid.mjs";
+test("R1 strategy grid: verified and preflight stops remain distinct",()=>{
+ const all=[13,16,19].flatMap(B=>{const a=JSON.parse(readFileSync(new URL("../experiments/three-team-agreement-simultaneous/B"+B+".json",import.meta.url),"utf8")).rows;validateStrategy(a,rows,B);return a;});
+ assert.equal(all.length,72);assert.equal(all.filter(x=>x.status==="verified").length,66);assert.equal(all.filter(x=>x.status==="unresolved").length,6);
+ assert.equal(all.filter(x=>x.status==="verified").reduce((s,x)=>s+x.states,0),743856);
+ const a=all.filter(x=>x.B===19);assert.throws(()=>validateStrategy(a.slice(1),rows,19));const i=a.findIndex(x=>x.status==="unresolved");assert.throws(()=>validateStrategy(a.map((x,j)=>j===i?{...x,status:"verified"}:x),rows,19));
+});
