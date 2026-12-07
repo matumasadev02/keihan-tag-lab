@@ -4,6 +4,8 @@ on:
     paths:
       - 'experiments/three-team-agreement-strategy/**'
       - 'experiments/three-team-agreement-hazard/**'
+      - 'experiments/three-team-agreement-bonus/**'
+      - 'tests/three-team-agreement-bonus.test.mjs'
       - 'tests/three-team-agreement-hazard.test.mjs'
       - 'experiments/three-team-agreement-reachability/**'
       - 'experiments/three-team-continuation/solve.mjs'
@@ -26,8 +28,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check experiments/three-team-agreement-strategy/solve.mjs && node --check experiments/three-team-agreement-strategy/run.mjs && node --check experiments/three-team-agreement-strategy/verify.mjs && node --check experiments/three-team-agreement-hazard/grid.mjs && node --check experiments/three-team-agreement-hazard/verify.mjs && node --check experiments/three-team-agreement-hazard/reproduce.mjs
-      - run: node --test tests/three-team-agreement-strategy.test.mjs tests/three-team-agreement-hazard.test.mjs
+      - run: node --check experiments/three-team-agreement-strategy/solve.mjs && node --check experiments/three-team-agreement-strategy/run.mjs && node --check experiments/three-team-agreement-strategy/verify.mjs && node --check experiments/three-team-agreement-hazard/grid.mjs && node --check experiments/three-team-agreement-hazard/verify.mjs && node --check experiments/three-team-agreement-hazard/reproduce.mjs && node --check experiments/three-team-agreement-bonus/grid.mjs && node --check experiments/three-team-agreement-bonus/verify.mjs && node --check experiments/three-team-agreement-bonus/reproduce.mjs
+      - run: node --test tests/three-team-agreement-strategy.test.mjs tests/three-team-agreement-hazard.test.mjs tests/three-team-agreement-bonus.test.mjs
   reproduce:
     runs-on: ubuntu-latest
     timeout-minutes: 25
