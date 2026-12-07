@@ -1,0 +1,10 @@
+import {readFileSync} from "node:fs";
+import {createHash} from "node:crypto";
+import {compareMappedStations} from "./geometry.mjs";
+const [geoPath,mapPath,...extra]=process.argv.slice(2);
+if(!geoPath||!mapPath||extra.length)throw Error("usage: node run.mjs STATION.geojson mapping.json");
+const geo=readFileSync(geoPath),mapping=readFileSync(mapPath);
+const stations=JSON.parse(readFileSync(new URL("../../data/keihan-3way/stations.json",import.meta.url),"utf8"));
+const collection=JSON.parse(geo.toString("utf8").replace(/^\uFEFF/,""));
+const rows=compareMappedStations(collection,stations,JSON.parse(mapping));
+console.log(JSON.stringify({status:"coordinate candidates only",source:"N02 station GeoJSON, user-supplied",sourceSha256:createHash("sha256").update(geo).digest("hex"),mappingSha256:createHash("sha256").update(mapping).digest("hex"),distanceModel:"sphere radius 6371000 m",rows},null,2));
