@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'experiments/three-team-continuation/**'
+      - 'experiments/three-team-cycle-aggregation/results.json'
+      - 'experiments/three-team-stage-equilibria/solve.mjs'
       - 'tests/three-team-continuation.test.mjs'
       - '.github/workflows/three-team-continuation.yml'
   workflow_dispatch:

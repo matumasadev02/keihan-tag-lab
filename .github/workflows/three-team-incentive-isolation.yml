@@ -5,6 +5,7 @@ on:
       - 'experiments/three-team-incentive-isolation/**'
       - 'experiments/three-team-continuation/solve.mjs'
       - 'experiments/three-team-mixed-equilibria/mixed.mjs'
+      - 'experiments/three-team-mixed-equilibria/results.json'
       - 'tests/three-team-incentive-isolation.test.mjs'
       - '.github/workflows/three-team-incentive-isolation.yml'
   workflow_dispatch:

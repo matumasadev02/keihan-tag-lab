@@ -3,10 +3,11 @@ on:
   pull_request:
     paths:
       - 'experiments/three-team-agreement-strategy/**'
-      - 'experiments/three-team-agreement-reachability/solve.mjs'
+      - 'experiments/three-team-agreement-reachability/**'
       - 'experiments/three-team-continuation/solve.mjs'
       - 'experiments/three-team-mixed-equilibria/mixed.mjs'
-      - 'experiments/three-team-short-cycle/solve.mjs'
+      - 'experiments/three-team-incentive-sensitivity/**'
+      - 'experiments/three-team-short-cycle/**'
       - 'tests/three-team-agreement-strategy.test.mjs'
       - '.github/workflows/three-team-agreement-strategy.yml'
   workflow_dispatch:

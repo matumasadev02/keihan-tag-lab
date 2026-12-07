@@ -5,6 +5,7 @@ on:
       - 'experiments/three-team-agreement-fixed-policy/**'
       - 'experiments/three-team-agreement-reachability/solve.mjs'
       - 'experiments/three-team-continuation/solve.mjs'
+      - 'experiments/three-team-continuation/results.json'
       - 'tests/three-team-agreement-fixed-policy.test.mjs'
       - '.github/workflows/three-team-agreement-fixed-policy.yml'
   workflow_dispatch:

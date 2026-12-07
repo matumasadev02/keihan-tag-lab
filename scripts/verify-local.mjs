@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TESTS_DIR = path.join(ROOT_DIR, 'tests');
+const WORKFLOWS_DIR = path.join(ROOT_DIR, '.github', 'workflows');
 
 function listTests(prefix, suffix = '.test.mjs') {
   if (!fs.existsSync(TESTS_DIR)) return [];
@@ -28,9 +29,42 @@ function runNode(args, label) {
   return res.status ?? 1;
 }
 
+export function validateWorkflows(workflowsDir = WORKFLOWS_DIR) {
+  const errors = [];
+  if (!fs.existsSync(workflowsDir)) {
+    errors.push(`workflows directory not found: ${workflowsDir}`);
+    return errors;
+  }
+  const files = fs
+    .readdirSync(workflowsDir)
+    .filter((name) => name.endsWith('.yml') || name.endsWith('.yaml'))
+    .sort();
+  if (files.length === 0) {
+    errors.push('no workflow YAML files found');
+    return errors;
+  }
+  for (const name of files) {
+    const filePath = path.join(workflowsDir, name);
+    const content = fs.readFileSync(filePath, 'utf8');
+    if (content.includes('\t')) {
+      errors.push(`${name}: contains tab character`);
+    }
+    if (!/^on:/m.test(content)) {
+      errors.push(`${name}: missing 'on:' key`);
+    }
+    if (!/^jobs:/m.test(content)) {
+      errors.push(`${name}: missing 'jobs:' key`);
+    }
+    if (!/^\s+paths:/m.test(content)) {
+      errors.push(`${name}: missing 'paths:' filter`);
+    }
+  }
+  return errors;
+}
+
 const SUITES = {
   graph: {
-    description: '鉄道グラフ構造・距離来歴・阪急運行系統の検証',
+    description: '鉄道グラフ構造・距離来歴・阪急運行系統の通常回帰テスト',
     run() {
       const s1 = runNode(['scripts/validate-graph.mjs'], 'validate-graph');
       if (s1 !== 0) return s1;
@@ -43,7 +77,7 @@ const SUITES = {
     },
   },
   routing: {
-    description: '経路探索・時刻依存・周期ダイヤの回帰テスト',
+    description: '経路探索・時刻依存・周期ダイヤ・routing実験の通常回帰テスト',
     run() {
       const tests = listTests('routing-');
       if (tests.length === 0) return 0;
@@ -51,7 +85,7 @@ const SUITES = {
     },
   },
   'event-adjudication': {
-    description: 'イベント裁定 E2〜E4e の構文チェックと回帰テスト',
+    description: 'イベント裁定 E2〜E4e の構文チェックと通常回帰テスト',
     run() {
       const files = [
         'experiments/event-adjudication-e2/reducer.mjs',
@@ -72,7 +106,7 @@ const SUITES = {
     },
   },
   scoring: {
-    description: '2チーム得点体系（scoring-*）の回帰テスト',
+    description: '2チーム得点体系（scoring-*）の通常回帰テスト',
     run() {
       const tests = listTests('scoring-');
       if (tests.length === 0) return 0;
@@ -80,36 +114,77 @@ const SUITES = {
     },
   },
   'three-team': {
-    description: '3チーム制（three-team-*）の回帰テスト',
+    description: '3チーム制（three-team-*）の通常回帰テスト',
     run() {
       const tests = listTests('three-team-');
       if (tests.length === 0) return 0;
       return runNode(['--test', ...tests], 'three-team tests');
     },
   },
+  'verify-local': {
+    description: 'ローカル検証スクリプト自身の構文チェックと回帰テスト',
+    run() {
+      const s1 = runNode(['--check', 'scripts/verify-local.mjs'], 'verify-local syntax');
+      if (s1 !== 0) return s1;
+      const testFile = 'tests/verify-local.test.mjs';
+      if (!fs.existsSync(path.join(ROOT_DIR, testFile))) return 0;
+      return runNode(['--test', testFile], 'verify-local tests');
+    },
+  },
+  workflows: {
+    description: '.github/workflows/*.yml 全件の構造チェック（タブ禁止・on/jobs/paths確認）',
+    run() {
+      const errors = validateWorkflows(WORKFLOWS_DIR);
+      if (errors.length > 0) {
+        for (const err of errors) {
+          console.error(`workflow error: ${err}`);
+        }
+        return 1;
+      }
+      console.log('workflows: all YAML files passed structural check');
+      return 0;
+    },
+  },
 };
 
-const SUITE_ORDER = ['graph', 'routing', 'event-adjudication', 'scoring', 'three-team'];
+export const SUITE_ORDER = [
+  'graph',
+  'routing',
+  'event-adjudication',
+  'scoring',
+  'three-team',
+  'verify-local',
+  'workflows',
+];
 
-function gitOutput(args) {
+function runGit(args) {
   const res = spawnSync('git', args, {
     cwd: ROOT_DIR,
     encoding: 'utf8',
   });
-  if (res.status !== 0) return '';
-  return res.stdout.trim();
+  if (res.error) {
+    throw new Error(`git ${args.join(' ')} failed to start: ${res.error.message}`);
+  }
+  if (res.status !== 0) {
+    const detail = (res.stderr || res.stdout || '').trim();
+    throw new Error(`git ${args.join(' ')} exited with ${res.status}${detail ? `: ${detail}` : ''}`);
+  }
+  return (res.stdout ?? '').trim();
 }
 
 function getChangedFiles(baseRef) {
+  runGit(['rev-parse', '--verify', `${baseRef}^{commit}`]);
+  runGit(['merge-base', baseRef, 'HEAD']);
+
   const files = new Set();
-  const diffOut = gitOutput(['diff', '--name-only', `${baseRef}...HEAD`]);
+  const diffOut = runGit(['diff', '--name-only', `${baseRef}...HEAD`]);
   if (diffOut) {
     for (const line of diffOut.split(/\r?\n/)) {
       const trimmed = line.trim();
       if (trimmed) files.add(trimmed.replace(/\\/g, '/'));
     }
   }
-  const statusOut = gitOutput(['status', '--porcelain']);
+  const statusOut = runGit(['status', '--porcelain']);
   if (statusOut) {
     for (const line of statusOut.split(/\r?\n/)) {
       if (!line.trim()) continue;
@@ -124,26 +199,51 @@ function getChangedFiles(baseRef) {
   return [...files].sort();
 }
 
-function detectTargets(changedFiles) {
-  const selected = new Set();
-  let checkSelf = false;
+function isNonCodeFile(file) {
+  const lower = file.toLowerCase();
+  if (lower.endsWith('.md') || lower.endsWith('.txt')) return true;
+  if (file === '.gitignore' || file === 'LICENSE' || file === 'skills-lock.json') return true;
+  if (file.startsWith('.agents/') || file.startsWith('.vscode/') || file.startsWith('tmp/')) return true;
+  return false;
+}
 
-  for (const file of changedFiles) {
+export function detectTargets(changedFiles) {
+  const selected = new Set();
+  const unclassified = [];
+
+  for (const rawFile of changedFiles) {
+    const file = rawFile.replace(/\\/g, '/');
+    let matched = false;
+
     if (
       file.startsWith('data/') ||
       file === 'scripts/validate-graph.mjs' ||
-      file === 'scripts/distance-provenance.mjs' ||
+      file === 'scripts/distance-provenance.mjs'
+    ) {
+      selected.add('graph');
+      selected.add('routing');
+      matched = true;
+    }
+    if (
       file === 'tests/graph-validation.test.mjs' ||
       file === 'tests/distance-provenance.test.mjs' ||
       file === 'tests/hankyu-service-patterns.test.mjs'
     ) {
       selected.add('graph');
+      matched = true;
     }
-    if (file.startsWith('engine/routing/') || file.startsWith('tests/routing-')) {
+    if (
+      file.startsWith('engine/routing/') ||
+      file.startsWith('experiments/routing-') ||
+      file === 'experiments/base-mobility-candidates.json' ||
+      file.startsWith('tests/routing-')
+    ) {
       selected.add('routing');
+      matched = true;
     }
     if (file.startsWith('experiments/event-adjudication-') || file.startsWith('tests/event-adjudication-')) {
       selected.add('event-adjudication');
+      matched = true;
     }
     if (
       file.startsWith('experiments/scoring-') ||
@@ -151,25 +251,42 @@ function detectTargets(changedFiles) {
       file.startsWith('tests/scoring-')
     ) {
       selected.add('scoring');
+      matched = true;
     }
     if (file.startsWith('experiments/three-team-') || file.startsWith('tests/three-team-')) {
       selected.add('three-team');
+      matched = true;
     }
-    if (file === 'scripts/verify-local.mjs') {
-      checkSelf = true;
+    if (file === 'scripts/verify-local.mjs' || file === 'tests/verify-local.test.mjs') {
+      selected.add('verify-local');
+      matched = true;
+    }
+    if (file.startsWith('.github/workflows/')) {
+      selected.add('workflows');
+      matched = true;
+    }
+
+    if (!matched && !isNonCodeFile(file)) {
+      unclassified.push(file);
+    }
+  }
+
+  if (unclassified.length > 0) {
+    for (const name of SUITE_ORDER) {
+      selected.add(name);
     }
   }
 
   return {
     suites: SUITE_ORDER.filter((name) => selected.has(name)),
-    checkSelf,
+    unclassified,
   };
 }
 
 function printUsage() {
   console.log(`使い方:
-  node scripts/verify-local.mjs [--diff [ref]]
-  node scripts/verify-local.mjs --suite <name[,name2]|all>
+  node scripts/verify-local.mjs [--diff [ref]] [--dry-run]
+  node scripts/verify-local.mjs --suite <name[,name2]|all> [--dry-run]
   node scripts/verify-local.mjs --list`);
 }
 
@@ -179,31 +296,46 @@ function printList() {
     console.log(`  - ${name}: ${SUITES[name].description}`);
   }
   console.log('  - all: 上記全スイートを順番に実行');
+  console.log('\n注意: 本スクリプトは通常回帰テスト（node --test）を実行するものであり、CI の workflow_dispatch や各実験の run.mjs/verify.mjs による完全再現検証の完全代替ではありません。');
 }
 
-function parseArgs(argv) {
-  if (argv.length === 0) return { mode: 'diff', ref: 'main' };
-  const arg0 = argv[0];
-  if (arg0 === '--help' || arg0 === '-h') return { mode: 'help' };
-  if (arg0 === '--list') return { mode: 'list' };
+export function parseArgs(argv) {
+  let dryRun = false;
+  const positional = [];
+
+  for (const arg of argv) {
+    if (arg === '--dry-run') {
+      dryRun = true;
+    } else {
+      positional.push(arg);
+    }
+  }
+
+  if (positional.length === 0) return { mode: 'diff', ref: 'main', dryRun };
+  const arg0 = positional[0];
+  if (arg0 === '--help' || arg0 === '-h') return { mode: 'help', dryRun };
+  if (arg0 === '--list') return { mode: 'list', dryRun };
   if (arg0 === '--suite') {
-    const raw = argv[1];
+    const raw = positional[1];
     if (!raw) {
       throw new Error('--suite にはスイート名を指定してください');
     }
     const items = raw.split(',').map((s) => s.trim()).filter(Boolean);
+    if (items.length === 0) {
+      throw new Error('--suite にはスイート名を指定してください');
+    }
     if (items.includes('all')) {
-      return { mode: 'suite', suites: [...SUITE_ORDER] };
+      return { mode: 'suite', suites: [...SUITE_ORDER], dryRun };
     }
     for (const item of items) {
       if (!Object.hasOwn(SUITES, item)) {
         throw new Error(`未知のスイートです: ${item}`);
       }
     }
-    return { mode: 'suite', suites: items };
+    return { mode: 'suite', suites: items, dryRun };
   }
   if (arg0 === '--diff') {
-    return { mode: 'diff', ref: argv[1] || 'main' };
+    return { mode: 'diff', ref: positional[1] || 'main', dryRun };
   }
   throw new Error(`未知のオプションです: ${arg0}`);
 }
@@ -229,31 +361,42 @@ function main() {
 
   const results = [];
   let suitesToRun = [];
-  let checkSelf = false;
+  let unclassified = [];
 
   if (opts.mode === 'diff') {
-    const changed = getChangedFiles(opts.ref);
+    let changed;
+    try {
+      changed = getChangedFiles(opts.ref);
+    } catch (err) {
+      console.error(`エラー: ${err.message}`);
+      process.exit(1);
+    }
     const detected = detectTargets(changed);
     suitesToRun = detected.suites;
-    checkSelf = detected.checkSelf;
+    unclassified = detected.unclassified;
     console.log(`変更ファイル数 (${opts.ref}...HEAD + working tree): ${changed.length}`);
-    if (suitesToRun.length === 0 && !checkSelf) {
+    if (unclassified.length > 0) {
+      console.log(`未分類ファイル検出のため安全側で全スイートを選択: ${unclassified.join(', ')}`);
+    }
+    if (suitesToRun.length === 0) {
       console.log('対象コード変更なし（ドキュメントのみ等）のためスイート実行をスキップしました。');
-      const head = gitOutput(['rev-parse', '--short', 'HEAD']) || 'unknown';
-      console.log(`\n=== ローカル検証サマリー ===`);
+      const head = runGit(['rev-parse', '--short', 'HEAD']);
+      console.log('\n=== ローカル検証サマリー ===');
       console.log(`- Node: ${process.version} / HEAD: ${head}`);
-      console.log(`- 実行スイート: なし（対象コード変更なし）`);
+      console.log('- 実行スイート: なし（対象コード変更なし）');
+      console.log('- 位置づけ: 通常回帰テストのみ（CI の workflow_dispatch や run.mjs/verify.mjs による完全再現検証の完全代替ではない）');
       return;
     }
   } else {
     suitesToRun = opts.suites;
   }
 
-  if (checkSelf) {
-    const t0 = Date.now();
-    const status = runNode(['--check', 'scripts/verify-local.mjs'], 'self-check');
-    const sec = ((Date.now() - t0) / 1000).toFixed(2);
-    results.push({ name: 'verify-local(syntax)', status, sec });
+  if (opts.dryRun) {
+    console.log(`選択スイート (dry-run): ${suitesToRun.join(', ')}`);
+    if (unclassified.length > 0) {
+      console.log(`未分類ファイル: ${unclassified.join(', ')}`);
+    }
+    return;
   }
 
   for (const name of suitesToRun) {
@@ -263,7 +406,12 @@ function main() {
     results.push({ name, status, sec });
   }
 
-  const head = gitOutput(['rev-parse', '--short', 'HEAD']) || 'unknown';
+  let head = 'unknown';
+  try {
+    head = runGit(['rev-parse', '--short', 'HEAD']);
+  } catch {
+    // ignore if HEAD cannot be resolved after suite run
+  }
   const failed = results.some((r) => r.status !== 0);
 
   console.log('\n=== ローカル検証サマリー ===');
@@ -271,10 +419,15 @@ function main() {
   for (const r of results) {
     console.log(`- ${r.name}: ${r.status === 0 ? 'PASS' : `FAIL (exit ${r.status})`} (${r.sec}s)`);
   }
+  console.log('- 位置づけ: 通常回帰テストのみ（CI の workflow_dispatch や run.mjs/verify.mjs による完全再現検証の完全代替ではない）');
 
   if (failed) {
     process.exit(1);
   }
 }
 
-main();
+const isEntrypoint =
+  process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isEntrypoint) {
+  main();
+}

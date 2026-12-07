@@ -5,7 +5,7 @@ on:
       - 'experiments/three-team-short-cycle/**'
       - 'experiments/three-team-continuation/solve.mjs'
       - 'experiments/three-team-mixed-equilibria/mixed.mjs'
-      - 'experiments/three-team-incentive-sensitivity/solve.mjs'
+      - 'experiments/three-team-incentive-sensitivity/**'
       - 'tests/three-team-short-cycle.test.mjs'
       - '.github/workflows/three-team-short-cycle.yml'
   workflow_dispatch:

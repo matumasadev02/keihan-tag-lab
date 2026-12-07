@@ -6,6 +6,10 @@ on:
       - 'scripts/validate-graph.mjs'
       - 'scripts/distance-provenance.mjs'
       - 'engine/**'
+      - 'experiments/routing-*/**'
+      - 'experiments/base-mobility-candidates.json'
+      - 'scripts/verify-local.mjs'
+      - 'tests/verify-local.test.mjs'
       - 'tests/graph-validation.test.mjs'
       - 'tests/distance-provenance.test.mjs'
       - 'tests/hankyu-service-patterns.test.mjs'
@@ -26,4 +30,4 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/validate-graph.mjs
-      - run: node --test tests/graph-validation.test.mjs tests/distance-provenance.test.mjs tests/hankyu-service-patterns.test.mjs tests/routing-*.test.mjs
+      - run: node --test tests/graph-validation.test.mjs tests/distance-provenance.test.mjs tests/hankyu-service-patterns.test.mjs tests/routing-*.test.mjs tests/verify-local.test.mjs

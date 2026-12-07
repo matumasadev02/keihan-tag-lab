@@ -4,6 +4,7 @@ on:
     paths:
       - 'experiments/three-team-mixed-equilibria/**'
       - 'experiments/three-team-continuation/solve.mjs'
+      - 'experiments/three-team-continuation/results.json'
       - 'tests/three-team-mixed-equilibria.test.mjs'
       - '.github/workflows/three-team-mixed-equilibria.yml'
   workflow_dispatch:

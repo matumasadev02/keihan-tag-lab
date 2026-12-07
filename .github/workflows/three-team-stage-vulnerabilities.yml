@@ -4,6 +4,7 @@ on:
     paths:
       - 'experiments/three-team-stage-vulnerabilities/**'
       - 'experiments/three-team-stage-equilibria/solve.mjs'
+      - 'experiments/three-team-stage-equilibria/results.json'
       - 'tests/three-team-stage-vulnerabilities.test.mjs'
       - '.github/workflows/three-team-stage-vulnerabilities.yml'
   workflow_dispatch:
