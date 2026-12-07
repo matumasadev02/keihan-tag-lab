@@ -1,0 +1,28 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {compare,key} from "../experiments/three-team-agreement-hazard/grid.mjs";
+import {objectives,cases,validateSaved} from "../experiments/three-team-agreement-objective/grid.mjs";
+const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),"utf8")).rows;
+const baseline=read("../experiments/three-team-agreement-strategy/B13.json");
+const rows=o=>read("../experiments/three-team-agreement-objective/B13-"+o+".json");
+test("B13 objectives: 72 matched cases, support graph and utility normalization",()=>{
+ const all=objectives.flatMap(rows);assert.equal(all.length,72);assert.equal(new Set(all.map(key)).size,72);
+ for(const o of objectives)validateSaved(rows(o),o,baseline);
+ assert.equal(all.reduce((s,x)=>s+x.states,0),31266);
+ assert.equal(all.reduce((s,x)=>s+x.mixedStates,0),21);
+ assert.deepEqual(objectives.map(o=>rows(o).filter(x=>x.forward.strictWaitProbability>0).length),[3,1,1]);
+ assert.deepEqual(objectives.map(o=>rows(o).filter(x=>x.forward.strictDelayProbability>0).length),[5,1,3]);
+ const f=rows("sumWin").find(x=>x.model==="M0"&&x.share===5&&x.selection==="wait").forward;
+ compare(f.strictWaitProbability,0);compare(f.strictDelayProbability,.3580729166666667);
+});
+test("objective grid rejects bad cases and normalization",()=>{
+ const r=rows("roleWin");
+ assert.throws(()=>cases("roleRank"));assert.throws(()=>cases("sumWin",16));
+ assert.throws(()=>validateSaved(r.slice(1),"roleWin",baseline));
+ assert.throws(()=>validateSaved([r[1],...r.slice(1)],"roleWin",baseline));
+ assert.throws(()=>validateSaved([{...r[0],status:"unresolved"},...r.slice(1)],"roleWin",baseline));
+ assert.throws(()=>validateSaved([{...r[0],states:r[0].states+1,expanded:r[0].expanded+1},...r.slice(1)],"roleWin",baseline));
+ assert.throws(()=>validateSaved([{...r[0],forward:{...r[0].forward,utility:[.5,.5,.5]},utility:[.5,.5,.5]},...r.slice(1)],"roleWin",baseline));
+ assert.throws(()=>validateSaved(r,"sumWin",baseline));
+});
