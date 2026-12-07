@@ -78,6 +78,12 @@
       "url": "https://www.keihan.co.jp/corporate/info/release/assets/260626_keihan-railway2.pdf",
       "checkedOn": "2026-12-07",
       "scope": "2026-06-26発表、p.1,2,4：曜日区分別の適用日と昼間の片道代表運転間隔。個別列車時分・位相ではない"
+    },
+    "hankyu_operator_km_2023": {
+      "kind": "operator",
+      "url": "https://www.hankyu.co.jp/files/upload/topics/230117Bar/230117_kt.pdf",
+      "checkedOn": "2026-12-07",
+      "scope": "2023-04-01改定の営業キロ程表 p.1。#125の20路線別駅エントリ（原点3含む）の照合、2026年12月7日に原典再取得。京都線は大阪梅田通算、千里線は天六、嵐山線は桂基準。2023年以降の全駅間改定なしを保証しない。旧二次資料は履歴として残す"
     }
   },
   "lines": {
@@ -142,7 +148,7 @@
       }
     },
     "hk_kyoto": {
-      "sourceId": "hk_kyoto_km",
+      "sourceId": "hankyu_operator_km_2023",
       "origin": "大阪梅田（運行上の通算、十三以西を含む）",
       "resolutionMeters": 100,
       "chainageMeters": {
@@ -162,7 +168,7 @@
       }
     },
     "hk_senri": {
-      "sourceId": "hk_senri_km",
+      "sourceId": "hankyu_operator_km_2023",
       "origin": "天神橋筋六丁目",
       "resolutionMeters": 100,
       "chainageMeters": {
@@ -174,7 +180,7 @@
       }
     },
     "hk_arashiyama": {
-      "sourceId": "hk_arashiyama_km",
+      "sourceId": "hankyu_operator_km_2023",
       "origin": "桂",
       "resolutionMeters": 100,
       "chainageMeters": {
