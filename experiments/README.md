@@ -63,7 +63,8 @@ Actionsの手動実行（workflow_dispatch、main反映後に利用可能）で�
 - [3C-1a 固定分配の到達状態列挙](three-team-agreement-reachability/README.md)（#103、マージ・独立レビュー済み）
 - [3C-1b 固定方策下の得点分配比較](three-team-agreement-fixed-policy/README.md)（#105、マージ・独立レビュー済み、未採用）
 
-- [3C-1c 固定分配の戦略内生化](three-team-agreement-strategy/README.md)（#107初期格子マージ・独立レビュー済み、B19延長24条件を追加、未採用）
+- [3C-1c 固定分配の戦略内生化](three-team-agreement-strategy/README.md)（#107初期格子マージ・独立レビュー済み、B19延長24条件マージ・独立再レビュー済み、未採用）
+- [3C-1c B13確保ハザード感度](three-team-agreement-hazard/README.md)（追加72条件、未採用、独立レビュー待ち）
 
 ## イベント裁定・同時刻・遅着・終端（#20、未採用）
 
