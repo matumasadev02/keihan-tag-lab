@@ -11,3 +11,24 @@ test("unknown distance source rejected",()=>{const m=structuredClone(manifest);m
 test("negative chainage rejected",()=>{const m=structuredClone(manifest);m.lines.kh_main.chainageMeters.kh_kitahama=-100;assert.throws(()=>deriveDistanceProvenance(graph,m),/invalid chainage/);});
 test("stale rail override rejected",()=>{const m=structuredClone(manifest);m.fieldProvenance.railTimes.overrides.push({match:{line:"missing"}});assert.throws(()=>deriveDistanceProvenance(graph,m),/stale rail provenance/);});
 test("stale walk override rejected",()=>{const m=structuredClone(manifest);m.fieldProvenance.walk.overrides.push({fromStationId:"kh_kitahama",toStationId:"kh_temmabashi"});assert.throws(()=>deriveDistanceProvenance(graph,m),/stale walk provenance/);});
+
+test("same-line chainage reversal rejected despite valid distinct values",()=>{
+ const m=structuredClone(manifest), c=m.lines.jr_loop_north.chainageMeters;
+ [c.jr_osaka,c.jr_tenma]=[c.jr_tenma,c.jr_osaka];
+ assert.throws(()=>deriveDistanceProvenance(graph,m),/non-monotonic service chainage/);
+});
+test("chainage check invariant to edge order and direction",()=>{
+ const g={...graph,railEdges:[...graph.railEdges].reverse().map(e=>({...e,fromStationId:e.toStationId,toStationId:e.fromStationId}))};
+ assert.equal(deriveDistanceProvenance(g,manifest).rail.length,graph.railEdges.length);
+});
+test("missing repository source rejected",()=>{
+ const m=structuredClone(manifest);
+ m.sources.legacy.path="research/__nonexistent_distance_source__.md";
+ assert.throws(()=>deriveDistanceProvenance(graph,m),/missing or invalid repository source legacy/);
+});
+test("repository source must be a regular file under repository root",()=>{
+ for(const path of ["research","../outside.md","/etc/passwd","research/../README.md","research\\file.md","./README.md","C:/Windows/file.txt"]){
+  const m=structuredClone(manifest);m.sources.legacy.path=path;
+  assert.throws(()=>deriveDistanceProvenance(graph,m),/missing or invalid repository source legacy/,path);
+ }
+});
