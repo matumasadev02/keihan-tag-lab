@@ -67,8 +67,6 @@ export function comparePairs(pairs, teams) {
   const [a, b] = teams.map(id);
   if (a === b) throw new RangeError('teams');
   if (!Array.isArray(pairs) || pairs.length < 2 || pairs.length % 2 !== 0) return null;
-  const hasInning = pairs.some((p) => p?.inning !== undefined);
-  const hasPairId = pairs.some((p) => p?.pairId !== undefined);
   const seenInnings = new Set();
   const pairRoles = new Map();
   let countARunner = 0;
@@ -81,20 +79,16 @@ export function comparePairs(pairs, teams) {
     if (!Number.isSafeInteger(p.L) || p.L < 0 || !Number.isSafeInteger(p.T) || p.T <= 0 || p.L > p.T) {
       return null;
     }
-    if (hasInning) {
-      if (typeof p.inning !== 'string' || !p.inning || seenInnings.has(p.inning)) return null;
-      seenInnings.add(p.inning);
+    if (typeof p.inning !== 'string' || !p.inning || seenInnings.has(p.inning)) return null;
+    seenInnings.add(p.inning);
+    if (typeof p.pairId !== 'string' || !p.pairId) return null;
+    let roles = pairRoles.get(p.pairId);
+    if (!roles) {
+      roles = { a: 0, b: 0 };
+      pairRoles.set(p.pairId, roles);
     }
-    if (hasPairId) {
-      if (typeof p.pairId !== 'string' || !p.pairId) return null;
-      let roles = pairRoles.get(p.pairId);
-      if (!roles) {
-        roles = { a: 0, b: 0 };
-        pairRoles.set(p.pairId, roles);
-      }
-      if (p.runner === a) roles.a++;
-      else roles.b++;
-    }
+    if (p.runner === a) roles.a++;
+    else roles.b++;
     if (p.runner === a) countARunner++;
     else countBRunner++;
     const L = BigInt(p.L);
@@ -105,10 +99,8 @@ export function comparePairs(pairs, teams) {
     scale *= T / g;
   }
   if (countARunner === 0 || countARunner !== countBRunner) return null;
-  if (hasPairId) {
-    for (const roles of pairRoles.values()) {
-      if (roles.a !== 1 || roles.b !== 1) return null;
-    }
+  for (const roles of pairRoles.values()) {
+    if (roles.a !== 1 || roles.b !== 1) return null;
   }
   return diff === 0n ? 'tie' : diff > 0n ? a : b;
 }
@@ -608,11 +600,19 @@ export function adjudicateInning(config, raw) {
 
   const captures = log.e2Candidates.filter((e) => e.kind === 'capture' && e.valid);
   const earliest = captures.length ? Math.min(...captures.map((e) => e.tick)) : Infinity;
+  const observedCapture =
+    earliest < Infinity
+      ? {
+          tick: earliest,
+          teams: [...new Set(captures.filter((e) => e.tick === earliest).map((e) => e.actor))].sort(),
+        }
+      : null;
   const hardDeadlineMissed = hard <= bound || settleAt > hard || closedAt > hard;
   const explicitException = (stop && stop.tick === bound && stop.kind !== 'capture') || hardDeadlineMissed;
   let terminal = Math.min(bound, earliest);
-  let reason =
-    earliest < bound
+  let reason = hardDeadlineMissed
+    ? 'exception'
+    : earliest < bound
       ? 'capture'
       : explicitException
         ? 'exception'
@@ -661,6 +661,7 @@ export function adjudicateInning(config, raw) {
       kind: 'exception',
       cause,
       terminal,
+      observedCapture,
       score: null,
       captureTeams: [],
       main: life.main,

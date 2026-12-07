@@ -327,8 +327,8 @@ test('6. D020/A07 protected hard deadline vs wait-window completion boundary', (
   assert.equal(
     comparePairs(
       [
-        { kind: 'normal', runner: 'A', hunter: 'B', L: 60, T: 100 },
-        { kind: 'normal', runner: 'B', hunter: 'A', L: 60, T: 100 },
+        { pairId: 'p1', inning: 'i1', kind: 'normal', runner: 'A', hunter: 'B', L: 60, T: 100 },
+        { pairId: 'p1', inning: 'i2', kind: 'normal', runner: 'B', hunter: 'A', L: 60, T: 100 },
       ],
       ['A', 'B'],
     ),
@@ -501,12 +501,113 @@ test('11. P1-2 regression: hard deadline vs wait-window and closure timestamp bo
   );
   assert.equal(earlyCapture.kind, 'normal');
   assert.equal(earlyCapture.reason, 'capture');
+
+  // Re-review counterexample: earlier capture (t=50) before capture stop (t=60) when hard deadline missed (closedAt=76 > hard=75) -> exception with observedCapture.
+  const earlierCaptureMissedHardCfg = baseConfig({
+    stop: { kind: 'capture', tick: 60 },
+    hard: 75,
+    now: 80,
+    closedThrough: 70,
+    closedAt: 76,
+  });
+  const earlierCaptureMissedHardRaw = [ev(1, 50, 'capture', null, 'H1')];
+  const earlierCaptureMissedHard = adjudicateInning(earlierCaptureMissedHardCfg, earlierCaptureMissedHardRaw);
+  assert.equal(earlierCaptureMissedHard.kind, 'exception');
+  assert.equal(earlierCaptureMissedHard.cause, 'hard-deadline');
+  assert.deepEqual(earlierCaptureMissedHard.observedCapture, { tick: 50, teams: ['H1'] });
+  assert.deepEqual(earlierCaptureMissedHard.captureTeams, []);
+  assert.deepEqual(earlierCaptureMissedHard.effects, []);
+
+  const earlierCaptureBlocked = settleWithBC({
+    match: 'm1',
+    revision: 'v1',
+    config: earlierCaptureMissedHardCfg,
+    raw: earlierCaptureMissedHardRaw,
+    ledger: emptyLedger(),
+  });
+  assert.equal(earlierCaptureBlocked.kind, 'review-required');
+  assert.equal(earlierCaptureBlocked.why, 'e2-exception');
+  assert.equal(earlierCaptureBlocked.ledger.settlements.length, 0);
+
+  // Early capture without stop when hard deadline is missed (bound=100, settleAt=115 > hard=110) -> exception with observedCapture.
+  const noStopEarlyCaptureMissedHard = adjudicateInning(
+    baseConfig({ hard: 110, now: 115, closedThrough: 110 }),
+    [ev(1, 50, 'capture', null, 'H1')],
+  );
+  assert.equal(noStopEarlyCaptureMissedHard.kind, 'exception');
+  assert.equal(noStopEarlyCaptureMissedHard.cause, 'hard-deadline');
+  assert.deepEqual(noStopEarlyCaptureMissedHard.observedCapture, { tick: 50, teams: ['H1'] });
+
+  // Timely capture (t=50) preceding safety stop (t=60) with closedAt <= hard -> normal capture.
+  const timelyCaptureBeforeSafety = adjudicateInning(
+    baseConfig({ stop: { kind: 'safety', tick: 60 }, hard: 75, now: 75, closedThrough: 70, closedAt: 75 }),
+    [ev(1, 50, 'capture', null, 'H1')],
+  );
+  assert.equal(timelyCaptureBeforeSafety.kind, 'normal');
+  assert.equal(timelyCaptureBeforeSafety.reason, 'capture');
+  assert.equal(timelyCaptureBeforeSafety.terminal, 50);
+  assert.deepEqual(timelyCaptureBeforeSafety.captureTeams, ['H1']);
+
+  // Timely capture (t=50) preceding capture stop (t=60) with closedAt === hard (75) inspected later at now=80 -> normal capture.
+  const timelyCaptureBeforeCaptureStop = adjudicateInning(
+    baseConfig({ stop: { kind: 'capture', tick: 60 }, hard: 75, now: 80, closedThrough: 70, closedAt: 75 }),
+    [ev(1, 50, 'capture', null, 'H1')],
+  );
+  assert.equal(timelyCaptureBeforeCaptureStop.kind, 'normal');
+  assert.equal(timelyCaptureBeforeCaptureStop.reason, 'capture');
+  assert.equal(timelyCaptureBeforeCaptureStop.terminal, 50);
 });
 
 test('12. P1-3 regression: comparePairs rejects incomplete, asymmetric, or duplicate pair sets', () => {
   // Review counterexample: single half-pair must return null.
   assert.equal(
-    comparePairs([{ kind: 'normal', runner: 'A', hunter: 'B', L: 80, T: 100 }], ['A', 'B']),
+    comparePairs([{ pairId: 'p1', inning: 'i1', kind: 'normal', runner: 'A', hunter: 'B', L: 80, T: 100 }], ['A', 'B']),
+    null,
+  );
+
+  // Missing inning/pairId identifiers (2 rows or duplicated 4 rows) -> null.
+  assert.equal(
+    comparePairs(
+      [
+        { kind: 'normal', runner: 'A', hunter: 'B', L: 80, T: 100 },
+        { kind: 'normal', runner: 'B', hunter: 'A', L: 60, T: 100 },
+      ],
+      ['A', 'B'],
+    ),
+    null,
+  );
+  assert.equal(
+    comparePairs(
+      [
+        { kind: 'normal', runner: 'A', hunter: 'B', L: 80, T: 100 },
+        { kind: 'normal', runner: 'B', hunter: 'A', L: 60, T: 100 },
+        { kind: 'normal', runner: 'A', hunter: 'B', L: 80, T: 100 },
+        { kind: 'normal', runner: 'B', hunter: 'A', L: 60, T: 100 },
+      ],
+      ['A', 'B'],
+    ),
+    null,
+  );
+
+  // Missing only inning or only pairId -> null.
+  assert.equal(
+    comparePairs(
+      [
+        { pairId: 'p1', kind: 'normal', runner: 'A', hunter: 'B', L: 80, T: 100 },
+        { pairId: 'p1', kind: 'normal', runner: 'B', hunter: 'A', L: 60, T: 100 },
+      ],
+      ['A', 'B'],
+    ),
+    null,
+  );
+  assert.equal(
+    comparePairs(
+      [
+        { inning: 'i1', kind: 'normal', runner: 'A', hunter: 'B', L: 80, T: 100 },
+        { inning: 'i2', kind: 'normal', runner: 'B', hunter: 'A', L: 60, T: 100 },
+      ],
+      ['A', 'B'],
+    ),
     null,
   );
 
@@ -514,8 +615,8 @@ test('12. P1-3 regression: comparePairs rejects incomplete, asymmetric, or dupli
   assert.equal(
     comparePairs(
       [
-        { kind: 'normal', runner: 'A', hunter: 'B', L: 80, T: 100 },
-        { kind: 'normal', runner: 'A', hunter: 'B', L: 70, T: 100 },
+        { pairId: 'p1', inning: 'i1', kind: 'normal', runner: 'A', hunter: 'B', L: 80, T: 100 },
+        { pairId: 'p1', inning: 'i2', kind: 'normal', runner: 'A', hunter: 'B', L: 70, T: 100 },
       ],
       ['A', 'B'],
     ),
@@ -526,8 +627,8 @@ test('12. P1-3 regression: comparePairs rejects incomplete, asymmetric, or dupli
   assert.equal(
     comparePairs(
       [
-        { inning: 'i1', kind: 'normal', runner: 'A', hunter: 'B', L: 80, T: 100 },
-        { inning: 'i1', kind: 'normal', runner: 'B', hunter: 'A', L: 60, T: 100 },
+        { pairId: 'p1', inning: 'i1', kind: 'normal', runner: 'A', hunter: 'B', L: 80, T: 100 },
+        { pairId: 'p1', inning: 'i1', kind: 'normal', runner: 'B', hunter: 'A', L: 60, T: 100 },
       ],
       ['A', 'B'],
     ),
@@ -546,12 +647,14 @@ test('12. P1-3 regression: comparePairs rejects incomplete, asymmetric, or dupli
     null,
   );
 
-  // Complete paired set with distinct innings and matching pairId -> returns winner.
+  // Complete 2-pair set with distinct innings and matching pairIds -> returns winner.
   assert.equal(
     comparePairs(
       [
         { pairId: 'p1', inning: 'i1', kind: 'normal', runner: 'A', hunter: 'B', L: 80, T: 100 },
         { pairId: 'p1', inning: 'i2', kind: 'normal', runner: 'B', hunter: 'A', L: 60, T: 100 },
+        { pairId: 'p2', inning: 'i3', kind: 'normal', runner: 'A', hunter: 'B', L: 50, T: 100 },
+        { pairId: 'p2', inning: 'i4', kind: 'normal', runner: 'B', hunter: 'A', L: 50, T: 100 },
       ],
       ['A', 'B'],
     ),
