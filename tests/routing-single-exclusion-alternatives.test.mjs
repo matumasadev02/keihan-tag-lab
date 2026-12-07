@@ -40,3 +40,29 @@ test("deterministic under reordered arrays; baseline input unchanged",()=>{
  assert.deepEqual(alternatives(input,q),alternatives({...input,trips:[...input.trips].reverse(),walks:[...input.walks].reverse(),stations:[...input.stations].reverse()},q));
  assert.deepEqual(input,copy);
 });
+
+test("walk caps remain binding when a direct walk is excluded",()=>{
+ const g={...input,trips:[],walks:[
+  {linkId:"direct",fromStationId:"A",toStationId:"C",duration:10},
+  {linkId:"ab",fromStationId:"A",toStationId:"B",duration:7},
+  {linkId:"bc",fromStationId:"B",toStationId:"C",duration:7}]};
+ assert.equal(alternatives(g,q).alternatives[0].route.arrivalTime,14);
+ for(const cap of [{maxWalkStreak:1},{maxWalkTotal:12}]){
+  const r=alternatives(g,{...q,...cap});
+  assert.equal(r.baseline.arrivalTime,10);assert.equal(r.attempted[0].arrivalTime,null);
+  assert.deepEqual(r.alternatives,[]);
+ }
+});
+test("equal-arrival alternatives use deterministic action signature order",()=>{
+ const g={...input,trips:[],walks:[
+  {linkId:"ab",fromStationId:"A",toStationId:"B",duration:5},
+  {linkId:"bc",fromStationId:"B",toStationId:"C",duration:5},
+  {linkId:"ab2",fromStationId:"A",toStationId:"B",duration:6},
+  {linkId:"bc2",fromStationId:"B",toStationId:"C",duration:6}]};
+ const r=alternatives(g,q);
+ assert.equal(r.alternatives.length,2);
+ assert.deepEqual(r.alternatives.map(x=>x.route.arrivalTime),[11,11]);
+ const sig=r.alternatives.map(x=>JSON.stringify(x.route.actions));
+ assert.deepEqual(sig,[...sig].sort());
+ assert.deepEqual(r,alternatives({...g,walks:[...g.walks].reverse()},q));
+});
