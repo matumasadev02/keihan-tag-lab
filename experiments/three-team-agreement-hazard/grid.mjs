@@ -1,9 +1,10 @@
-// Research-only B13 matched hazard contrasts; do not change legacy saved grids.
+// Research-only B13/B16 matched hazard contrasts; do not change legacy saved grids.
 export const modes=Object.freeze(["low","symmetric","high"]);
 export const key=c=>JSON.stringify([c.B,c.model,c.share,c.bonus,c.mode,c.simultaneous,c.objective,c.selection]);
-export function cases(mode){
+export function cases(mode,B=13){
+ if(![13,16].includes(B))throw Error("unknown time budget");
  if(!modes.includes(mode)&&mode!=="asymmetric")throw Error("unknown hazard mode");
- return ["M0","M1","M2"].flatMap(model=>[0,2,3,5].flatMap(share=>["pursue","wait"].map(selection=>({B:13,model,share,bonus:1,mode,simultaneous:"attributed",objective:"roleRank",selection}))));
+ return ["M0","M1","M2"].flatMap(model=>[0,2,3,5].flatMap(share=>["pursue","wait"].map(selection=>({B,model,share,bonus:1,mode,simultaneous:"attributed",objective:"roleRank",selection}))));
 }
 const check=(v,msg)=>{if(!v)throw Error(msg);};
 const near=(a,b)=>check(typeof a==="number"&&typeof b==="number"&&Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=1e-9,`mismatch: ${a} != ${b}`);
@@ -18,15 +19,15 @@ export function compare(a,b){
  }
  check(a===b,"value mismatch");
 }
-function index(rows,mode){
+function index(rows,mode,B){
  check(Array.isArray(rows)&&rows.length===24,"grid size");
  const map=new Map(rows.map(x=>[key(x),x]));
- check(map.size===24&&cases(mode).every(c=>map.has(key(c))),"grid keys");
+ check(map.size===24&&cases(mode,B).every(c=>map.has(key(c))),"grid keys");
  return map;
 }
-export function validateSaved(rows,mode,baseline,limits){
+export function validateSaved(rows,mode,baseline,limits,B=13){
  check(modes.includes(mode),"not a new hazard mode");
- const prior=index(baseline,"asymmetric");index(rows,mode);
+ const prior=index(baseline,"asymmetric",B);index(rows,mode,B);
  for(const row of rows){
   check(row.status==="verified","unresolved saved condition");
   const old=prior.get(key({...row,mode:"asymmetric"}));

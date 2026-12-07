@@ -25,3 +25,18 @@ test("reject missing, duplicate, unresolved and changed hazard results",()=>{
  assert.throws(()=>compare({...rows[0],states:rows[0].states+1},rows[0]));
  assert.throws(()=>compare({a:null},{a:0}));
 });
+
+test("B16 matched 72 hazard cases and support graph",()=>{
+ const baseline16=["B16-M0","B16-M1","B16-M2-low","B16-M2-high"].flatMap(n=>read("../experiments/three-team-agreement-strategy/"+n+".json"));
+ const rows=modes.flatMap(mode=>read("../experiments/three-team-agreement-hazard/B16-"+mode+".json"));
+ assert.equal(rows.length,72);assert.equal(new Set(rows.map(key)).size,72);
+ for(const mode of modes)validateSaved(rows.filter(x=>x.mode===mode),mode,baseline16,limits,16);
+ assert.equal(rows.reduce((s,x)=>s+x.states,0),403020);
+ const pick=(mode,model,share,selection)=>rows.find(x=>x.mode===mode&&x.model===model&&x.share===share&&x.selection===selection).forward;
+ compare(pick("high","M0",5,"wait").strictWaitProbability,.2353990947558845);
+ compare(pick("low","M2",5,"wait").strictWaitProbability,.05597421011395909);
+ compare(pick("symmetric","M2",2,"wait").strictWaitProbability,.003725990653038025);
+ for(const x of rows.filter(x=>x.model==="M1"))assert.equal(x.forward.strictWaitProbability,0);
+ assert.throws(()=>cases("low",19));
+ assert.throws(()=>validateSaved(rows.filter(x=>x.mode==="low"),"low",baseline16,limits,13));
+});
