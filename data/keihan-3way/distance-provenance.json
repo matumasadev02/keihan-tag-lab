@@ -72,6 +72,12 @@
       "path": "research/2026-11-30-keihan-3way-graph-proposal.md",
       "originalUrl": "https://www.hankyu.co.jp/railinfo/near/74.pdf",
       "scope": "2024年3月現在の阪急公式案内とする既存記録。今回PDF再照合なし"
+    },
+    "keihan_timetable_202608": {
+      "kind": "operator",
+      "url": "https://www.keihan.co.jp/corporate/info/release/assets/260626_keihan-railway2.pdf",
+      "checkedOn": "2026-12-07",
+      "scope": "2026-06-26発表、p.1,2,4：曜日区分別の適用日と昼間の片道代表運転間隔。個別列車時分・位相ではない"
     }
   },
   "lines": {
@@ -341,16 +347,37 @@
             "company": "keihan"
           },
           "headwayMinutes": {
-            "status": "representative_approximation",
+            "status": "operator_published_representative_interval",
             "sourceIds": [
+              "keihan_timetable_202608",
               "legacy"
-            ]
+            ],
+            "revisionDate": "2026-08-22",
+            "weekday": {
+              "validFrom": "2026-08-24",
+              "referenceHours": [
+                10,
+                15
+              ]
+            },
+            "weekendHoliday": {
+              "validFrom": "2026-08-22",
+              "referenceHours": [
+                11,
+                15
+              ]
+            },
+            "directionBasis": "published representative interval per direction; individual directional timetable not verified",
+            "note": "referenceHours are inclusive hour labels in the notice, not exact service-window boundaries; no guarantee of later revisions or exception-free service"
           },
-          "validFrom": "2026-08-22",
-          "period": "representative daytime after timetable change"
+          "validFrom": "2026-08-24",
+          "period": "representative weekday daytime (10–15時台); not individual departure or travel times",
+          "direction": "symmetric_model",
+          "travelTimeApplicability": "legacy approximation; dates and reference hours above describe headway basis only",
+          "directionNote": "directional travel times and phases unverified"
         }
       ],
-      "overridePolicy": "ordered shallow field merge; later matches override earlier; source refs are previous records, not independent timetable verification"
+      "overridePolicy": "ordered shallow field merge; later matches override earlier; source refs distinguish published representative intervals from previous records and do not imply independent verification of individual timetable"
     },
     "walk": {
       "default": {
