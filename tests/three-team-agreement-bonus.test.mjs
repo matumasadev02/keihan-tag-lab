@@ -18,9 +18,25 @@ test("B13 bonus sensitivity: 48 matched cases and reachability counts",()=>{
 });
 test("bonus grid rejects missing, duplicate, unresolved, invalid configuration",()=>{
  const r=rows(0);
- assert.throws(()=>cases(1));assert.throws(()=>cases(2,16));
+ assert.throws(()=>cases(1));assert.throws(()=>cases(2,19));
  assert.throws(()=>validateSaved(r.slice(1),0));
  assert.throws(()=>validateSaved([r[1],...r.slice(1)],0));
  assert.throws(()=>validateSaved([{...r[0],status:"unresolved"},...r.slice(1)],0));
  assert.throws(()=>validateSaved([{...r[0],forward:{...r[0].forward,missionSuccess:r[0].forward.missionAttempts+1}},...r.slice(1)],0));
+});
+
+test("B16 bonus sensitivity: 48 matched cases and independently enumerated reachability counts",()=>{
+ const rows16=b=>read("../experiments/three-team-agreement-bonus/B16-bonus"+b+".json");
+ const all=bonuses.flatMap(rows16);assert.equal(all.length,48);assert.equal(new Set(all.map(key)).size,48);
+ for(const b of bonuses)validateSaved(rows16(b),b,{B:16});
+ assert.equal(all.reduce((s,x)=>s+x.states,0),185178);
+ assert.equal(all.reduce((s,x)=>s+x.mixedStates,0),64);
+ const old=["B16-M0","B16-M1","B16-M2-low","B16-M2-high"].flatMap(n=>read("../experiments/three-team-agreement-strategy/"+n+".json"));
+ for(const b of bonuses)for(const r of rows16(b))assert.ok(old.some(z=>key(z)===key({...r,bonus:1})));
+ const f=rows16(2).find(x=>x.model==="M2"&&x.share===5&&x.selection==="wait").forward;
+ compare(f.strictWaitProbability,.12243934653022076);compare(f.missionAttempts,.6625392050905662);
+ assert.equal(rows16(0).filter(x=>x.forward.strictWaitProbability>0).length,6);
+ assert.equal(rows16(2).filter(x=>x.forward.strictWaitProbability>0).length,12);
+ assert.throws(()=>validateSaved(rows16(0),0));
+ assert.throws(()=>validateSaved(rows(0),0,{B:16}));
 });

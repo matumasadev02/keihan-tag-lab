@@ -4,11 +4,11 @@ import {compare,key} from "../three-team-agreement-hazard/grid.mjs";
 import {limits,sum,enumerate} from "../three-team-agreement-reachability/solve.mjs";
 export const bonuses=Object.freeze([0,2]);
 export function cases(bonus,B=13){
- if(!bonuses.includes(bonus)||B!==13)throw Error("unsupported bonus or budget");
+ if(!bonuses.includes(bonus)||![13,16].includes(B))throw Error("unsupported bonus or budget");
  return configs([B]).map(c=>({...c,bonus}));
 }
-export function validateSaved(rows,bonus,{checkGraph=true}={}){
- const expected=cases(bonus),map=new Map(rows.map(x=>[key(x),x]));
+export function validateSaved(rows,bonus,{checkGraph=true,B=13}={}){
+ const expected=cases(bonus,B),map=new Map(rows.map(x=>[key(x),x]));
  if(rows.length!==expected.length||map.size!==expected.length||expected.some(c=>!map.has(key(c))))throw Error("grid mismatch");
  for(const row of rows){
   const f=row.forward;
