@@ -12,7 +12,7 @@ if(process.argv[2]==="--worker"){
 }else{
  const [B,model,share,selection]=process.argv.slice(2);
  const c=configs([Number(B)]).find(x=>x.model===model&&x.share===Number(share)&&x.selection===selection);
- if(!c||![13,16].includes(c.B))throw Error("usage: node run.mjs <13|16> <M0|M1|M2> <0|2|3|5> <pursue|wait>");
+ if(!c||![13,16,19].includes(c.B))throw Error("usage: node run.mjs <13|16|19> <M0|M1|M2> <0|2|3|5> <pursue|wait>");
  const start=Date.now(),child=spawn(process.execPath,["--max-old-space-size=768",fileURLToPath(import.meta.url),"--worker",JSON.stringify(c)],{stdio:["ignore","pipe","pipe"]});
  let buf="",err="",last={stage:"startup",states:0,expanded:0,edges:0,terminalStates:0,workEdges:0,maxRssMiB:null},peak=null,result,reason=null,protocolError=null;
  const stop=r=>{if(!reason){reason=r;child.kill("SIGKILL");}};
