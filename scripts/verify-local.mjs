@@ -85,9 +85,10 @@ const SUITES = {
     },
   },
   'event-adjudication': {
-    description: 'イベント裁定 E2〜E4e の構文チェックと通常回帰テスト',
+    description: 'イベント裁定 E2〜E4e および D020 の構文チェックと通常回帰テスト',
     run() {
       const files = [
+        'engine/adjudication/adjudicate.mjs',
         'experiments/event-adjudication-e2/reducer.mjs',
         'experiments/event-adjudication-e3/lifecycle.mjs',
         'experiments/event-adjudication-e4a/adapter.mjs',
@@ -157,7 +158,7 @@ export const SUITE_ORDER = [
   'workflows',
 ];
 
-function runGit(args) {
+function runGit(args, { trim = true } = {}) {
   const res = spawnSync('git', args, {
     cwd: ROOT_DIR,
     encoding: 'utf8',
@@ -169,7 +170,8 @@ function runGit(args) {
     const detail = (res.stderr || res.stdout || '').trim();
     throw new Error(`git ${args.join(' ')} exited with ${res.status}${detail ? `: ${detail}` : ''}`);
   }
-  return (res.stdout ?? '').trim();
+  const out = res.stdout ?? '';
+  return trim ? out.trim() : out;
 }
 
 function getChangedFiles(baseRef) {
@@ -184,7 +186,7 @@ function getChangedFiles(baseRef) {
       if (trimmed) files.add(trimmed.replace(/\\/g, '/'));
     }
   }
-  const statusOut = runGit(['status', '--porcelain']);
+  const statusOut = runGit(['status', '--porcelain'], { trim: false }).trimEnd();
   if (statusOut) {
     for (const line of statusOut.split(/\r?\n/)) {
       if (!line.trim()) continue;
@@ -241,7 +243,11 @@ export function detectTargets(changedFiles) {
       selected.add('routing');
       matched = true;
     }
-    if (file.startsWith('experiments/event-adjudication-') || file.startsWith('tests/event-adjudication-')) {
+    if (
+      file.startsWith('engine/adjudication/') ||
+      file.startsWith('experiments/event-adjudication-') ||
+      file.startsWith('tests/event-adjudication-')
+    ) {
       selected.add('event-adjudication');
       matched = true;
     }

@@ -76,4 +76,4 @@ Actionsの手動実行（workflow_dispatch、main反映後に利用可能）で�
 - [E4d 実時計・追加ペア予約](event-adjudication-e4d/README.md)（#108、独立レビュー済み、CI再実行成功）
 - [E4e 公開観測・間接漏洩](event-adjudication-e4e/README.md)（#109、マージ・独立レビュー済み）
 
-専用 `Event adjudication E2` CIはNode22でE2/E3/E4a–eの構文検査・回帰・保存結果再計算を行う。独立レビュー記録は各PRを参照。研究マージは正式ルール採用を意味しない。[E5a 採用協議案・独立レビュー台帳](../research/2026-12-04-event-adjudication-adoption-consultation.md)（未合意）。E5の正式採用、実地検証、具体パラメータは未完了。
+専用 `Event adjudication E2` CIはNode22でE2/E3/E4a–eおよびD020回帰の構文検査・回帰・保存結果再計算を行う。独立レビュー記録は各PRを参照。研究マージは正式ルール採用を意味しない。[E5a 採用協議案・独立レビュー台帳](../research/2026-12-04-event-adjudication-adoption-consultation.md) に基づき、2026-12-07 に構造原則（A01〜A08）を [D020](../decisions/2026-11-30-initial-design.md#決定事項) として採用済み（リファレンス実装: [adjudicate.mjs](../engine/adjudication/adjudicate.mjs)）。実地検証、具体パラメータ、A04追加検証・A05/A08残課題は継続。

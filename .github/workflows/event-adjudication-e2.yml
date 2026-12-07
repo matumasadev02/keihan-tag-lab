@@ -2,6 +2,7 @@ name: Event adjudication E2
 on:
   pull_request:
     paths:
+      - 'engine/adjudication/**'
       - 'experiments/event-adjudication-*/**'
       - 'tests/event-adjudication-*.test.mjs'
       - '.github/workflows/event-adjudication-e2.yml'
@@ -19,6 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node --check engine/adjudication/adjudicate.mjs
       - run: node --check experiments/event-adjudication-e2/reducer.mjs
       - run: node --check experiments/event-adjudication-e3/lifecycle.mjs
       - run: node --check experiments/event-adjudication-e4a/adapter.mjs
@@ -26,4 +28,4 @@ jobs:
       - run: node --check experiments/event-adjudication-e4c/incentives.mjs
       - run: node --check experiments/event-adjudication-e4d/budget.mjs
       - run: node --check experiments/event-adjudication-e4e/observer.mjs
-      - run: node --test tests/event-adjudication-e2.test.mjs tests/event-adjudication-e3.test.mjs tests/event-adjudication-e4a.test.mjs tests/event-adjudication-e4b.test.mjs tests/event-adjudication-e4c.test.mjs tests/event-adjudication-e4d.test.mjs tests/event-adjudication-e4e.test.mjs
+      - run: node --test tests/event-adjudication-e2.test.mjs tests/event-adjudication-e3.test.mjs tests/event-adjudication-e4a.test.mjs tests/event-adjudication-e4b.test.mjs tests/event-adjudication-e4c.test.mjs tests/event-adjudication-e4d.test.mjs tests/event-adjudication-e4e.test.mjs tests/event-adjudication-d020.test.mjs
