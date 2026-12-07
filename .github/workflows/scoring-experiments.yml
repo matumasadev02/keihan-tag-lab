@@ -1,8 +1,17 @@
 name: Scoring experiments
 on:
   pull_request:
-  push:
-    branches: [main]
+    paths:
+      - 'experiments/scoring-*/**'
+      - 'experiments/strategic-scoring-game/**'
+      - 'experiments/three-team-fixed-policy/**'
+      - 'experiments/three-team-cycle-aggregation/**'
+      - 'experiments/three-team-stage-equilibria/**'
+      - 'tests/scoring-*.test.mjs'
+      - 'tests/three-team-fixed-policy.test.mjs'
+      - 'tests/three-team-cycle-aggregation.test.mjs'
+      - 'tests/three-team-stage-equilibria.test.mjs'
+      - '.github/workflows/scoring-experiments.yml'
   workflow_dispatch:
 permissions:
   contents: read
