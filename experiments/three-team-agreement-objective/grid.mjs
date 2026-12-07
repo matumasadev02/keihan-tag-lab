@@ -4,7 +4,7 @@ import {compare,key} from "../three-team-agreement-hazard/grid.mjs";
 import {limits,sum} from "../three-team-agreement-reachability/solve.mjs";
 export const objectives=Object.freeze(["roleWin","sumRank","sumWin"]);
 export function cases(objective,B=13){
- if(!objectives.includes(objective)||![13,16].includes(B))throw Error("unsupported objective or budget");
+ if(!objectives.includes(objective)||![13,16,19].includes(B))throw Error("unsupported objective or budget");
  return configs([B]).map(c=>({...c,objective}));
 }
 export function validateSaved(rows,objective,baseline,B=13){

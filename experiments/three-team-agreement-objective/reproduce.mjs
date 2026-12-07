@@ -3,8 +3,8 @@ import {fileURLToPath} from "node:url";
 import {objectives,cases} from "./grid.mjs";
 import {verify} from "./verify.mjs";
 const args=process.argv.slice(2);
-const B=args[0]==="--B16"?(args.shift(),16):13;
-if(args.length>1||args.length===1&&!objectives.includes(args[0]))throw Error("usage: node reproduce.mjs [--B16] [roleWin|sumRank|sumWin]");
+const B=args[0]==="--B16"||args[0]==="--B19"?Number(args.shift().slice(3)):13;
+if(args.length>1||args.length===1&&!objectives.includes(args[0]))throw Error("usage: node reproduce.mjs [--B16|--B19] [roleWin|sumRank|sumWin]");
 const runner=fileURLToPath(new URL("../three-team-agreement-strategy/run.mjs",import.meta.url));
 let count=0;
 for(const objective of args.length?args:objectives)for(const c of cases(objective,B)){
