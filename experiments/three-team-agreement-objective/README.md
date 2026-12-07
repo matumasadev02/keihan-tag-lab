@@ -46,7 +46,7 @@ sumWinは正値条件数では最少だがM0 50% waitで厳密遅延28.769445%�
 
 `node experiments/three-team-agreement-objective/reproduce.mjs --B16 [roleWin|sumRank|sumWin]`（目的省略で72条件）。旧B13コマンド互換。監視ランナーの目的第5引数をB16にも許可、B19は当時未対応（現在は下記参照）。保存値回帰にB16追加。CIジョブ数不変。[#132 独立レビュー](https://github.com/matumasadev02/keihan-tag-lab/pull/132#pullrequestreview-6224135117)（9d0539e、マージ済み）で監視付き72/72再現（sumElapsedMs 144933、最大RSS150.98828125MiB）、CI4/4、単体3/3、CLI正常2/2・異常3/3、README全44数値一致、P0〜P3/Qなし。全体一括回帰の実行はレビューに明記されていない。
 
-## B19拡張（V8、独立レビュー未実施）
+## B19拡張（V8、独立レビュー済み・部分独立再現）
 #132マージ `181efdd7064b73615e63200b1766ab60328dc1f8` を基準に新72条件追加。72/72 verified、延べ910,854意思決定状態、混合状態356、最大局所/全継続残差1.6653345369377348e-16/3.3306690738754696e-16、最大合計キー65,267、最大workEdges2,964,363。旧roleRank対応72行との状態・終局・辺数一致。B13/16/19新216条件合計1,345,140意思決定状態。V8純粋計算、RSS未計測。
 
 |指標（各24条件）|roleRank（旧）|roleWin|sumRank|sumWin|
@@ -65,4 +65,4 @@ sumWinは正値条件数では最少だがM0 50% waitで厳密遅延28.769445%�
 
 roleWinの最大厳密待機64.425169%はM0 50% pursue、最大厳密遅延はM0 50% wait。sumRankは最大遅延が最小で最大待機はM1 50% wait。sumWinは正値条件数・最大待機で最小だが最大遅延37.695446%。B16に続き発生条件数と最大値の評価が一致しない。roleWinは平均挑戦・成功が最多。目的別効用尺度の直接比較を避け、合計得点方式の役割担当回数公平性は別評価。交互作用・全均衡・実地への一般化なし。正式採用なし。
 
-`node experiments/three-team-agreement-objective/reproduce.mjs --B19 [roleWin|sumRank|sumWin]`（目的省略で72条件）。旧B13/16・4引数・ハザード・報酬指定互換。B19の目的指定を許可し不正B/目的・混合指定を拒否。保存値回帰追加、CIジョブ数不変。Node22 CI/全体回帰・OS監視付き再現・CLI実行・独立レビューは本拡張について未実施。次は同時均分、共同逸脱・順位操作。#17 Open維持。
+`node experiments/three-team-agreement-objective/reproduce.mjs --B19 [roleWin|sumRank|sumWin]`（目的省略で72条件）。旧B13/16・4引数・ハザード・報酬指定互換。B19の目的指定を許可し不正B/目的・混合指定を拒否。保存値回帰追加、CIジョブ数不変。[#140独立レビュー](https://github.com/matumasadev02/keihan-tag-lab/pull/140#pullrequestreview-6224757984)（マージ済み）でCI4/4・対象回帰12/12・CLI正常3/3/異常4/4、roleWin24/24監視付き独立再現（最大RSS192.0625MiB）、全44数値照合成功。sumRank/sumWinの48条件のOS監視付き独立再現・全体一括回帰は未実施。次は同時均分、共同逸脱・順位操作。#17 Open維持。
