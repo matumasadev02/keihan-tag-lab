@@ -6,7 +6,7 @@ import {generatePeriodicSchedule} from "../../engine/routing/periodic-schedule.m
 import {singleExclusionAlternatives} from "../../engine/routing/single-exclusion-alternatives.mjs";
 import {restrictScenario} from "../routing-e3b/restrict.mjs";
 const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),"utf8"));
-const [name="RHK",startArg="3600",seedArg="20261202",offsetArg="0",countArg="59",exclusionsArg="16",...extra]=process.argv.slice(2);
+const [name="RHK",startArg="3600",seedArg="20261202",offsetArg="0",countArg="58",exclusionsArg="16",...extra]=process.argv.slice(2);
 if(extra.length)throw new Error("usage: node run.mjs [case startTime seed offset count maxExclusions]");
 const [startTime,seed,offset,count,maxExclusions]=[startArg,seedArg,offsetArg,countArg,exclusionsArg].map(Number);
 if(![startTime,seed,offset,count,maxExclusions].every(Number.isSafeInteger)||startTime<0||startTime>23400||seed<0||seed>0xffffffff||offset<0||count<1||maxExclusions<0||maxExclusions>64)throw new Error("invalid arguments");
