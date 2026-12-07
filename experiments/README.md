@@ -74,6 +74,6 @@ Actionsの手動実行（workflow_dispatch、main反映後に利用可能）で�
 - [E4b 通信・検証期限感度](event-adjudication-e4b/README.md)（#104、独立レビュー済み）
 - [E4c 例外誘発・証拠影響比較](event-adjudication-e4c/README.md)（#106、独立レビュー済み）
 - [E4d 実時計・追加ペア予約](event-adjudication-e4d/README.md)（#108、独立レビュー済み、CI再実行成功）
-- [E4e 公開観測・間接漏洩](event-adjudication-e4e/README.md)（独立レビュー待ち）
+- [E4e 公開観測・間接漏洩](event-adjudication-e4e/README.md)（#109、マージ・独立レビュー済み）
 
-専用 `Event adjudication E2` CIはNode22でE2/E3/E4a–eの構文検査・回帰・保存結果再計算を行う。独立レビュー記録は各PRを参照。研究マージは正式ルール採用を意味しない。E5の採用協議、実地検証、具体パラメータは未完了。
+専用 `Event adjudication E2` CIはNode22でE2/E3/E4a–eの構文検査・回帰・保存結果再計算を行う。独立レビュー記録は各PRを参照。研究マージは正式ルール採用を意味しない。[E5a 採用協議案・独立レビュー台帳](../research/2026-12-04-event-adjudication-adoption-consultation.md)（未合意）。E5の正式採用、実地検証、具体パラメータは未完了。

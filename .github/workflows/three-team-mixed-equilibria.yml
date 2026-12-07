@@ -1,8 +1,12 @@
 name: Three-team mixed equilibria
 on:
   pull_request:
-  push:
-    branches: [main]
+    paths:
+      - 'experiments/three-team-mixed-equilibria/**'
+      - 'experiments/three-team-continuation/solve.mjs'
+      - 'experiments/three-team-continuation/results.json'
+      - 'tests/three-team-mixed-equilibria.test.mjs'
+      - '.github/workflows/three-team-mixed-equilibria.yml'
   workflow_dispatch:
 permissions:
   contents: read

@@ -1,8 +1,15 @@
 name: Three-team agreement strategy
 on:
   pull_request:
-  push:
-    branches: [main]
+    paths:
+      - 'experiments/three-team-agreement-strategy/**'
+      - 'experiments/three-team-agreement-reachability/**'
+      - 'experiments/three-team-continuation/solve.mjs'
+      - 'experiments/three-team-mixed-equilibria/mixed.mjs'
+      - 'experiments/three-team-incentive-sensitivity/**'
+      - 'experiments/three-team-short-cycle/**'
+      - 'tests/three-team-agreement-strategy.test.mjs'
+      - '.github/workflows/three-team-agreement-strategy.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,8 +33,6 @@ jobs:
       fail-fast: false
       matrix:
         B: [13, 16, 19]
-        model: [M0, M1, M2]
-        share: [0, 2, 3, 5]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,8 +42,12 @@ jobs:
           node-version: '22'
       - run: |
           set -e
-          for selection in pursue wait; do
-            node experiments/three-team-agreement-strategy/run.mjs ${{ matrix.B }} ${{ matrix.model }} ${{ matrix.share }} "$selection" > "$RUNNER_TEMP/strategy.json"
-            cat "$RUNNER_TEMP/strategy.json"
-            node experiments/three-team-agreement-strategy/verify.mjs "$RUNNER_TEMP/strategy.json"
+          for model in M0 M1 M2; do
+            for share in 0 2 3 5; do
+              for selection in pursue wait; do
+                node experiments/three-team-agreement-strategy/run.mjs ${{ matrix.B }} "$model" "$share" "$selection" > "$RUNNER_TEMP/strategy.json"
+                cat "$RUNNER_TEMP/strategy.json"
+                node experiments/three-team-agreement-strategy/verify.mjs "$RUNNER_TEMP/strategy.json"
+              done
+            done
           done

@@ -1,8 +1,13 @@
 name: Three-team agreement fixed policy
 on:
   pull_request:
-  push:
-    branches: [main]
+    paths:
+      - 'experiments/three-team-agreement-fixed-policy/**'
+      - 'experiments/three-team-agreement-reachability/solve.mjs'
+      - 'experiments/three-team-continuation/solve.mjs'
+      - 'experiments/three-team-continuation/results.json'
+      - 'tests/three-team-agreement-fixed-policy.test.mjs'
+      - '.github/workflows/three-team-agreement-fixed-policy.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,12 +26,11 @@ jobs:
       - run: node --test tests/three-team-agreement-fixed-policy.test.mjs
   reproduce:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         B: [13, 16, 19]
-        model: [M0, M1, M2]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,9 +40,11 @@ jobs:
           node-version: '22'
       - run: |
           set -e
-          for mode in symmetric asymmetric; do
-            for policy in evade-both mission-both lower-waits upper-waits; do
-              node experiments/three-team-agreement-fixed-policy/run.mjs ${{ matrix.B }} ${{ matrix.model }} "$mode" "$policy" > "$RUNNER_TEMP/fixed.json"
-              node experiments/three-team-agreement-fixed-policy/verify.mjs "$RUNNER_TEMP/fixed.json"
+          for model in M0 M1 M2; do
+            for mode in symmetric asymmetric; do
+              for policy in evade-both mission-both lower-waits upper-waits; do
+                node experiments/three-team-agreement-fixed-policy/run.mjs ${{ matrix.B }} "$model" "$mode" "$policy" > "$RUNNER_TEMP/fixed.json"
+                node experiments/three-team-agreement-fixed-policy/verify.mjs "$RUNNER_TEMP/fixed.json"
+              done
             done
           done

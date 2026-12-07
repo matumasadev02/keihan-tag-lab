@@ -1,8 +1,11 @@
 name: D018 score function reproduction
 on:
   pull_request:
-  push:
-    branches: [main]
+    paths:
+      - 'experiments/scoring-d018-score-functions/**'
+      - 'experiments/scoring-interaction-confirmation/solve.mjs'
+      - 'tests/scoring-d018-score-functions.test.mjs'
+      - '.github/workflows/d018-score-function-reproduction.yml'
   workflow_dispatch:
 permissions:
   contents: read
