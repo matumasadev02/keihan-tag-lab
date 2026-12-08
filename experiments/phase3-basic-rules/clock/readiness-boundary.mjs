@@ -58,14 +58,15 @@ function run(){
     ["d020-normal",{}, [S,S,S]],
     ["d020-pending",{now:42,closedThrough:42}, [H,H,H]],
     ["d020-safety-exception",{stop:{kind:"safety",tick:8}}, [E,E,E]],
+    ["d020-safety-before-window",{stop:{kind:"safety",tick:8},now:8,closedThrough:8}, [E,E,E], true],
     ["d020-invalid-freeze",{stop:{kind:"capture",tick:8}}, [E,E,E]]
   ];
-  const source = traces.map(([name,patch,expected])=>{
+  const source = traces.map(([name,patch,expected,safetyStop=false])=>{
     const input={match:name,revision:"r1",config:{...earlierConfig,...patch},raw:[],ledger:emptyLedger()};
     const decision=settleWithBC(input);
     const prior=decision.kind==="settled" ? "normal" : decision.adjudication.kind==="exception" ? "exception" : "pending";
-    cases.push([name,{prior},expected]);
-    return {name,input,prior};
+    cases.push([name,{prior,safetyStop},expected]);
+    return {name,input,prior,safetyStop};
   });
   const modes=["clock-only","readiness-only","combined"];
   const rows=cases.map(([name,patch,expected])=>{
