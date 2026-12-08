@@ -1,0 +1,928 @@
+{
+  "base": "2f7e2000ecef28629f8188a36e7c1e6241cdb383",
+  "sourceBlobs": {
+    "data/keihan-3way/distance-provenance.json": "4d40c72bcfa39aa9836c18594381f029c0a75f4a",
+    "data/keihan-3way/stations.json": "3ea50316c987e6c33746fc77c18bd094747fb7d9",
+    "data/keihan-3way/rail-edges.json": "efb6d6465d26d7877e9524a57683ff75072cc0c2"
+  },
+  "counts": {
+    "jr": 25,
+    "hankyu": 20,
+    "keihan": 22,
+    "warnings": 17,
+    "edges": 34
+  },
+  "mileage": [
+    {
+      "line": "jr_kyoto",
+      "stationId": "jr_kyoto",
+      "meters": 513600,
+      "sourceId": "jr_kyoto_km",
+      "sourceKind": "secondary",
+      "origin": "東京（東海道本線）",
+      "resolutionMeters": 100,
+      "status": "station_primary_unverified"
+    },
+    {
+      "line": "jr_kyoto",
+      "stationId": "jr_nagaokakyo",
+      "meters": 523700,
+      "sourceId": "jr_kyoto_km",
+      "sourceKind": "secondary",
+      "origin": "東京（東海道本線）",
+      "resolutionMeters": 100,
+      "status": "station_primary_unverified"
+    },
+    {
+      "line": "jr_kyoto",
+      "stationId": "jr_yamazaki",
+      "meters": 527700,
+      "sourceId": "jr_kyoto_km",
+      "sourceKind": "secondary",
+      "origin": "東京（東海道本線）",
+      "resolutionMeters": 100,
+      "status": "station_primary_unverified"
+    },
+    {
+      "line": "jr_kyoto",
+      "stationId": "jr_shimamoto",
+      "meters": 529900,
+      "sourceId": "jr_kyoto_km",
+      "sourceKind": "secondary",
+      "origin": "東京（東海道本線）",
+      "resolutionMeters": 100,
+      "status": "station_primary_unverified"
+    },
+    {
+      "line": "jr_kyoto",
+      "stationId": "jr_takatsuki",
+      "meters": 535200,
+      "sourceId": "jr_kyoto_km",
+      "sourceKind": "secondary",
+      "origin": "東京（東海道本線）",
+      "resolutionMeters": 100,
+      "status": "station_primary_unverified"
+    },
+    {
+      "line": "jr_kyoto",
+      "stationId": "jr_ibaraki",
+      "meters": 541800,
+      "sourceId": "jr_kyoto_km",
+      "sourceKind": "secondary",
+      "origin": "東京（東海道本線）",
+      "resolutionMeters": 100,
+      "status": "station_primary_unverified"
+    },
+    {
+      "line": "jr_kyoto",
+      "stationId": "jr_suita",
+      "meters": 548800,
+      "sourceId": "jr_kyoto_km",
+      "sourceKind": "secondary",
+      "origin": "東京（東海道本線）",
+      "resolutionMeters": 100,
+      "status": "station_primary_unverified"
+    },
+    {
+      "line": "jr_kyoto",
+      "stationId": "jr_shinosaka",
+      "meters": 552600,
+      "sourceId": "jr_kyoto_km",
+      "sourceKind": "secondary",
+      "origin": "東京（東海道本線）",
+      "resolutionMeters": 100,
+      "status": "station_primary_unverified"
+    },
+    {
+      "line": "jr_kyoto",
+      "stationId": "jr_osaka",
+      "meters": 556400,
+      "sourceId": "jr_kyoto_km",
+      "sourceKind": "secondary",
+      "origin": "東京（東海道本線）",
+      "resolutionMeters": 100,
+      "status": "station_primary_unverified"
+    },
+    {
+      "line": "jr_loop_north",
+      "stationId": "jr_kyobashi",
+      "meters": 6500,
+      "sourceId": "jr_loop_km",
+      "sourceKind": "secondary",
+      "origin": "天王寺（鶴橋・京橋経由）",
+      "resolutionMeters": 100,
+      "status": "station_primary_unverified"
+    },
+    {
+      "line": "jr_loop_north",
+      "stationId": "jr_sakuranomiya",
+      "meters": 8300,
+      "sourceId": "jr_loop_km",
+      "sourceKind": "secondary",
+      "origin": "天王寺（鶴橋・京橋経由）",
+      "resolutionMeters": 100,
+      "status": "station_primary_unverified"
+    },
+    {
+      "line": "jr_loop_north",
+      "stationId": "jr_tenma",
+      "meters": 9100,
+      "sourceId": "jr_loop_km",
+      "sourceKind": "secondary",
+      "origin": "天王寺（鶴橋・京橋経由）",
+      "resolutionMeters": 100,
+      "status": "station_primary_unverified"
+    },
+    {
+      "line": "jr_loop_north",
+      "stationId": "jr_osaka",
+      "meters": 10700,
+      "sourceId": "jr_loop_km",
+      "sourceKind": "secondary",
+      "origin": "天王寺（鶴橋・京橋経由）",
+      "resolutionMeters": 100,
+      "status": "station_primary_unverified"
+    },
+    {
+      "line": "jr_osaka_east",
+      "stationId": "jr_noe",
+      "meters": 12600,
+      "sourceId": "jr_east_km",
+      "sourceKind": "secondary",
+      "origin": "久宝寺",
+      "resolutionMeters": 100,
+      "status": "station_primary_unverified"
+    },
+    {
+      "line": "jr_osaka_east",
+      "stationId": "jr_awaji",
+      "meters": 16900,
+      "sourceId": "jr_east_km",
+      "sourceKind": "secondary",
+      "origin": "久宝寺",
+      "resolutionMeters": 100,
+      "status": "station_primary_unverified"
+    },
+    {
+      "line": "jr_osaka_east",
+      "stationId": "jr_shinosaka",
+      "meters": 20200,
+      "sourceId": "jr_east_km",
+      "sourceKind": "secondary",
+      "origin": "久宝寺",
+      "resolutionMeters": 100,
+      "status": "station_primary_unverified"
+    },
+    {
+      "line": "jr_sagano",
+      "stationId": "jr_kyoto",
+      "meters": 0,
+      "sourceId": "jr_sagano_km",
+      "sourceKind": "secondary",
+      "origin": "京都",
+      "resolutionMeters": 100,
+      "status": "station_primary_unverified"
+    },
+    {
+      "line": "jr_sagano",
+      "stationId": "jr_nijo",
+      "meters": 4200,
+      "sourceId": "jr_sagano_km",
+      "sourceKind": "secondary",
+      "origin": "京都",
+      "resolutionMeters": 100,
+      "status": "station_primary_unverified"
+    },
+    {
+      "line": "jr_sagano",
+      "stationId": "jr_uzumasa",
+      "meters": 8600,
+      "sourceId": "jr_sagano_km",
+      "sourceKind": "secondary",
+      "origin": "京都",
+      "resolutionMeters": 100,
+      "status": "station_primary_unverified"
+    },
+    {
+      "line": "jr_sagano",
+      "stationId": "jr_saga_arashiyama",
+      "meters": 10300,
+      "sourceId": "jr_sagano_km",
+      "sourceKind": "secondary",
+      "origin": "京都",
+      "resolutionMeters": 100,
+      "status": "station_primary_unverified"
+    },
+    {
+      "line": "jr_nara",
+      "stationId": "jr_kyoto",
+      "meters": 0,
+      "sourceId": "jr_nara_km",
+      "sourceKind": "secondary",
+      "origin": "京都",
+      "resolutionMeters": 100,
+      "status": "station_primary_unverified"
+    },
+    {
+      "line": "jr_nara",
+      "stationId": "jr_tofukuji",
+      "meters": 1100,
+      "sourceId": "jr_nara_km",
+      "sourceKind": "secondary",
+      "origin": "京都",
+      "resolutionMeters": 100,
+      "status": "station_primary_unverified"
+    },
+    {
+      "line": "jr_nara",
+      "stationId": "jr_inari",
+      "meters": 2700,
+      "sourceId": "jr_nara_km",
+      "sourceKind": "secondary",
+      "origin": "京都",
+      "resolutionMeters": 100,
+      "status": "station_primary_unverified"
+    },
+    {
+      "line": "jr_nara",
+      "stationId": "jr_rokujizo",
+      "meters": 9600,
+      "sourceId": "jr_nara_km",
+      "sourceKind": "secondary",
+      "origin": "京都",
+      "resolutionMeters": 100,
+      "status": "station_primary_unverified"
+    },
+    {
+      "line": "jr_nara",
+      "stationId": "jr_uji",
+      "meters": 14900,
+      "sourceId": "jr_nara_km",
+      "sourceKind": "secondary",
+      "origin": "京都",
+      "resolutionMeters": 100,
+      "status": "station_primary_unverified"
+    },
+    {
+      "line": "hk_kyoto",
+      "stationId": "hk_osaka_umeda",
+      "meters": 0,
+      "sourceId": "hankyu_operator_km_2023",
+      "sourceKind": "operator",
+      "origin": "大阪梅田（運行上の通算、十三以西を含む）",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "hk_kyoto",
+      "stationId": "hk_juso",
+      "meters": 2400,
+      "sourceId": "hankyu_operator_km_2023",
+      "sourceKind": "operator",
+      "origin": "大阪梅田（運行上の通算、十三以西を含む）",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "hk_kyoto",
+      "stationId": "hk_awaji",
+      "meters": 6600,
+      "sourceId": "hankyu_operator_km_2023",
+      "sourceKind": "operator",
+      "origin": "大阪梅田（運行上の通算、十三以西を含む）",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "hk_kyoto",
+      "stationId": "hk_minami_ibaraki",
+      "meters": 15300,
+      "sourceId": "hankyu_operator_km_2023",
+      "sourceKind": "operator",
+      "origin": "大阪梅田（運行上の通算、十三以西を含む）",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "hk_kyoto",
+      "stationId": "hk_ibarakishi",
+      "meters": 17200,
+      "sourceId": "hankyu_operator_km_2023",
+      "sourceKind": "operator",
+      "origin": "大阪梅田（運行上の通算、十三以西を含む）",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "hk_kyoto",
+      "stationId": "hk_takatsukishi",
+      "meters": 23000,
+      "sourceId": "hankyu_operator_km_2023",
+      "sourceKind": "operator",
+      "origin": "大阪梅田（運行上の通算、十三以西を含む）",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "hk_kyoto",
+      "stationId": "hk_minase",
+      "meters": 28100,
+      "sourceId": "hankyu_operator_km_2023",
+      "sourceKind": "operator",
+      "origin": "大阪梅田（運行上の通算、十三以西を含む）",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "hk_kyoto",
+      "stationId": "hk_oyamazaki",
+      "meters": 30100,
+      "sourceId": "hankyu_operator_km_2023",
+      "sourceKind": "operator",
+      "origin": "大阪梅田（運行上の通算、十三以西を含む）",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "hk_kyoto",
+      "stationId": "hk_nagaoka_tenjin",
+      "meters": 34100,
+      "sourceId": "hankyu_operator_km_2023",
+      "sourceKind": "operator",
+      "origin": "大阪梅田（運行上の通算、十三以西を含む）",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "hk_kyoto",
+      "stationId": "hk_katsura",
+      "meters": 40400,
+      "sourceId": "hankyu_operator_km_2023",
+      "sourceKind": "operator",
+      "origin": "大阪梅田（運行上の通算、十三以西を含む）",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "hk_kyoto",
+      "stationId": "hk_omiya",
+      "meters": 45700,
+      "sourceId": "hankyu_operator_km_2023",
+      "sourceKind": "operator",
+      "origin": "大阪梅田（運行上の通算、十三以西を含む）",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "hk_kyoto",
+      "stationId": "hk_karasuma",
+      "meters": 46800,
+      "sourceId": "hankyu_operator_km_2023",
+      "sourceKind": "operator",
+      "origin": "大阪梅田（運行上の通算、十三以西を含む）",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "hk_kyoto",
+      "stationId": "hk_kyoto_kawaramachi",
+      "meters": 47700,
+      "sourceId": "hankyu_operator_km_2023",
+      "sourceKind": "operator",
+      "origin": "大阪梅田（運行上の通算、十三以西を含む）",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "hk_senri",
+      "stationId": "hk_tenjinbashisuji6",
+      "meters": 0,
+      "sourceId": "hankyu_operator_km_2023",
+      "sourceKind": "operator",
+      "origin": "天神橋筋六丁目",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "hk_senri",
+      "stationId": "hk_awaji",
+      "meters": 3500,
+      "sourceId": "hankyu_operator_km_2023",
+      "sourceKind": "operator",
+      "origin": "天神橋筋六丁目",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "hk_senri",
+      "stationId": "hk_suita",
+      "meters": 6000,
+      "sourceId": "hankyu_operator_km_2023",
+      "sourceKind": "operator",
+      "origin": "天神橋筋六丁目",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "hk_senri",
+      "stationId": "hk_minami_senri",
+      "meters": 10200,
+      "sourceId": "hankyu_operator_km_2023",
+      "sourceKind": "operator",
+      "origin": "天神橋筋六丁目",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "hk_senri",
+      "stationId": "hk_kita_senri",
+      "meters": 13600,
+      "sourceId": "hankyu_operator_km_2023",
+      "sourceKind": "operator",
+      "origin": "天神橋筋六丁目",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "hk_arashiyama",
+      "stationId": "hk_katsura",
+      "meters": 0,
+      "sourceId": "hankyu_operator_km_2023",
+      "sourceKind": "operator",
+      "origin": "桂",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "hk_arashiyama",
+      "stationId": "hk_arashiyama",
+      "meters": 4100,
+      "sourceId": "hankyu_operator_km_2023",
+      "sourceKind": "operator",
+      "origin": "桂",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "kh_main",
+      "stationId": "kh_yodoyabashi",
+      "meters": 0,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "origin": "淀屋橋",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "kh_main",
+      "stationId": "kh_kitahama",
+      "meters": 500,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "origin": "淀屋橋",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "kh_main",
+      "stationId": "kh_temmabashi",
+      "meters": 1300,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "origin": "淀屋橋",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "kh_main",
+      "stationId": "kh_kyobashi",
+      "meters": 3000,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "origin": "淀屋橋",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "kh_main",
+      "stationId": "kh_noe",
+      "meters": 4600,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "origin": "淀屋橋",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "kh_main",
+      "stationId": "kh_moriguchishi",
+      "meters": 8300,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "origin": "淀屋橋",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "kh_main",
+      "stationId": "kh_neyagawashi",
+      "meters": 15000,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "origin": "淀屋橋",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "kh_main",
+      "stationId": "kh_hirakatashi",
+      "meters": 21800,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "origin": "淀屋橋",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "kh_main",
+      "stationId": "kh_kuzuha",
+      "meters": 27700,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "origin": "淀屋橋",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "kh_main",
+      "stationId": "kh_yodo",
+      "meters": 35300,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "origin": "淀屋橋",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "kh_main",
+      "stationId": "kh_chushojima",
+      "meters": 39700,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "origin": "淀屋橋",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "kh_main",
+      "stationId": "kh_tambabashi",
+      "meters": 41300,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "origin": "淀屋橋",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "kh_main",
+      "stationId": "kh_fushimi_inari",
+      "meters": 44600,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "origin": "淀屋橋",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "kh_main",
+      "stationId": "kh_tofukuji",
+      "meters": 46100,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "origin": "淀屋橋",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "kh_main",
+      "stationId": "kh_shichijo",
+      "meters": 47000,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "origin": "淀屋橋",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "kh_main",
+      "stationId": "kh_gion_shijo",
+      "meters": 48600,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "origin": "淀屋橋",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "kh_main",
+      "stationId": "kh_sanjo",
+      "meters": 49300,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "origin": "淀屋橋",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "kh_oto",
+      "stationId": "kh_sanjo",
+      "meters": 49300,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "origin": "淀屋橋（本線から通算）",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "kh_oto",
+      "stationId": "kh_demachiyanagi",
+      "meters": 51600,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "origin": "淀屋橋（本線から通算）",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "kh_uji",
+      "stationId": "kh_chushojima",
+      "meters": 0,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "origin": "中書島",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "kh_uji",
+      "stationId": "kh_rokujizo",
+      "meters": 3100,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "origin": "中書島",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    },
+    {
+      "line": "kh_uji",
+      "stationId": "kh_uji",
+      "meters": 7600,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "origin": "中書島",
+      "resolutionMeters": 100,
+      "status": "operator_reference"
+    }
+  ],
+  "warnings": [
+    {
+      "line": "jr_sagano",
+      "endpoints": [
+        "jr_saga_arashiyama",
+        "jr_uzumasa"
+      ],
+      "chainageDifferenceMeters": 1700,
+      "coordinateDistanceMeters": 1938.2809101856044,
+      "excessMeters": 238.2809101856044,
+      "sourceId": "jr_sagano_km",
+      "sourceKind": "secondary",
+      "edgeCount": 1,
+      "coordinateStatus": "N02 geometry and station identity unverified"
+    },
+    {
+      "line": "hk_senri",
+      "endpoints": [
+        "hk_awaji",
+        "hk_suita"
+      ],
+      "chainageDifferenceMeters": 2500,
+      "coordinateDistanceMeters": 2686.117953531794,
+      "excessMeters": 186.11795353179377,
+      "sourceId": "hankyu_operator_km_2023",
+      "sourceKind": "operator",
+      "edgeCount": 2,
+      "coordinateStatus": "N02 geometry and station identity unverified"
+    },
+    {
+      "line": "jr_kyoto",
+      "endpoints": [
+        "jr_shinosaka",
+        "jr_suita"
+      ],
+      "chainageDifferenceMeters": 3800,
+      "coordinateDistanceMeters": 3979.0452799808804,
+      "excessMeters": 179.04527998088042,
+      "sourceId": "jr_kyoto_km",
+      "sourceKind": "secondary",
+      "edgeCount": 1,
+      "coordinateStatus": "N02 geometry and station identity unverified"
+    },
+    {
+      "line": "kh_main",
+      "endpoints": [
+        "kh_kyobashi",
+        "kh_noe"
+      ],
+      "chainageDifferenceMeters": 1600,
+      "coordinateDistanceMeters": 1721.9968181865906,
+      "excessMeters": 121.99681818659064,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "edgeCount": 2,
+      "coordinateStatus": "N02 geometry and station identity unverified"
+    },
+    {
+      "line": "kh_main",
+      "endpoints": [
+        "kh_kitahama",
+        "kh_temmabashi"
+      ],
+      "chainageDifferenceMeters": 800,
+      "coordinateDistanceMeters": 919.1945019554881,
+      "excessMeters": 119.19450195548814,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "edgeCount": 3,
+      "coordinateStatus": "N02 geometry and station identity unverified"
+    },
+    {
+      "line": "hk_kyoto",
+      "endpoints": [
+        "hk_minase",
+        "hk_takatsukishi"
+      ],
+      "chainageDifferenceMeters": 5100,
+      "coordinateDistanceMeters": 5207.128807968703,
+      "excessMeters": 107.12880796870286,
+      "sourceId": "hankyu_operator_km_2023",
+      "sourceKind": "operator",
+      "edgeCount": 1,
+      "coordinateStatus": "N02 geometry and station identity unverified"
+    },
+    {
+      "line": "hk_kyoto",
+      "endpoints": [
+        "hk_minase",
+        "hk_oyamazaki"
+      ],
+      "chainageDifferenceMeters": 2000,
+      "coordinateDistanceMeters": 2086.6584093373226,
+      "excessMeters": 86.65840933732261,
+      "sourceId": "hankyu_operator_km_2023",
+      "sourceKind": "operator",
+      "edgeCount": 1,
+      "coordinateStatus": "N02 geometry and station identity unverified"
+    },
+    {
+      "line": "kh_main",
+      "endpoints": [
+        "kh_kyobashi",
+        "kh_temmabashi"
+      ],
+      "chainageDifferenceMeters": 1700,
+      "coordinateDistanceMeters": 1761.7820777952145,
+      "excessMeters": 61.78207779521449,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "edgeCount": 5,
+      "coordinateStatus": "N02 geometry and station identity unverified"
+    },
+    {
+      "line": "kh_oto",
+      "endpoints": [
+        "kh_demachiyanagi",
+        "kh_sanjo"
+      ],
+      "chainageDifferenceMeters": 2300,
+      "coordinateDistanceMeters": 2358.194144010971,
+      "excessMeters": 58.19414401097083,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "edgeCount": 3,
+      "coordinateStatus": "N02 geometry and station identity unverified"
+    },
+    {
+      "line": "kh_uji",
+      "endpoints": [
+        "kh_rokujizo",
+        "kh_uji"
+      ],
+      "chainageDifferenceMeters": 4500,
+      "coordinateDistanceMeters": 4544.828789388693,
+      "excessMeters": 44.82878938869271,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "edgeCount": 1,
+      "coordinateStatus": "N02 geometry and station identity unverified"
+    },
+    {
+      "line": "jr_kyoto",
+      "endpoints": [
+        "jr_nagaokakyo",
+        "jr_yamazaki"
+      ],
+      "chainageDifferenceMeters": 4000,
+      "coordinateDistanceMeters": 4041.0452983660257,
+      "excessMeters": 41.04529836602569,
+      "sourceId": "jr_kyoto_km",
+      "sourceKind": "secondary",
+      "edgeCount": 1,
+      "coordinateStatus": "N02 geometry and station identity unverified"
+    },
+    {
+      "line": "kh_main",
+      "endpoints": [
+        "kh_kitahama",
+        "kh_yodoyabashi"
+      ],
+      "chainageDifferenceMeters": 500,
+      "coordinateDistanceMeters": 539.7106366693329,
+      "excessMeters": 39.71063666933287,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "edgeCount": 3,
+      "coordinateStatus": "N02 geometry and station identity unverified"
+    },
+    {
+      "line": "kh_main",
+      "endpoints": [
+        "kh_shichijo",
+        "kh_tofukuji"
+      ],
+      "chainageDifferenceMeters": 900,
+      "coordinateDistanceMeters": 936.5867487554033,
+      "excessMeters": 36.58674875540328,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "edgeCount": 2,
+      "coordinateStatus": "N02 geometry and station identity unverified"
+    },
+    {
+      "line": "kh_main",
+      "endpoints": [
+        "kh_fushimi_inari",
+        "kh_tofukuji"
+      ],
+      "chainageDifferenceMeters": 1500,
+      "coordinateDistanceMeters": 1536.443148873313,
+      "excessMeters": 36.44314887331302,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "edgeCount": 2,
+      "coordinateStatus": "N02 geometry and station identity unverified"
+    },
+    {
+      "line": "jr_nara",
+      "endpoints": [
+        "jr_kyoto",
+        "jr_tofukuji"
+      ],
+      "chainageDifferenceMeters": 1100,
+      "coordinateDistanceMeters": 1123.0019047653893,
+      "excessMeters": 23.001904765389327,
+      "sourceId": "jr_nara_km",
+      "sourceKind": "secondary",
+      "edgeCount": 2,
+      "coordinateStatus": "N02 geometry and station identity unverified"
+    },
+    {
+      "line": "kh_main",
+      "endpoints": [
+        "kh_gion_shijo",
+        "kh_shichijo"
+      ],
+      "chainageDifferenceMeters": 1600,
+      "coordinateDistanceMeters": 1619.2879042577235,
+      "excessMeters": 19.28790425772354,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "edgeCount": 3,
+      "coordinateStatus": "N02 geometry and station identity unverified"
+    },
+    {
+      "line": "kh_main",
+      "endpoints": [
+        "kh_shichijo",
+        "kh_tambabashi"
+      ],
+      "chainageDifferenceMeters": 5700,
+      "coordinateDistanceMeters": 5709.603384617683,
+      "excessMeters": 9.603384617683332,
+      "sourceId": "keihan_km",
+      "sourceKind": "operator",
+      "edgeCount": 1,
+      "coordinateStatus": "N02 geometry and station identity unverified"
+    }
+  ],
+  "status": "current repository values; no new primary source or N02 geometry verification"
+}
