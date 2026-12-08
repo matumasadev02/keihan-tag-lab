@@ -58,3 +58,7 @@ Phase 0〜6に対応する全7件のMilestone（[1](https://github.com/matumasad
 6. #20・#21・#22 未採用論点の段階分割：依存が整った論点から比較研究PRへ分割する。
 
 進捗は [Issues](https://github.com/matumasadev02/keihan-tag-lab/issues)、[PR一覧](https://github.com/matumasadev02/keihan-tag-lab/pulls)、[Milestones](https://github.com/matumasadev02/keihan-tag-lab/milestones) を正とする。本書は固定スケジュールではない。
+
+## Phase 1 設計収束記録（2026-12-08）
+
+#15・#16・#17はClosed。D017〜D021の採用原則を正式仕様化（[D021 #196](https://github.com/matumasadev02/keihan-tag-lab/pull/196)、merge `742ae8c`）。[#17完了判定・引継ぎ](https://github.com/matumasadev02/keihan-tag-lab/issues/17#issuecomment-7505604990)、[Phase 1収束記録](../research/phase1-convergence-plan.md) を参照。#10は未採用の研究PRとしてOpen保持し、Milestone 2自体の状態はOpen。具体値・例外・ミッション・安全・本番有効化等は後続Issueに残す。Phase 2の#39と、独立に進められるPhase 3/4の#21/#53を継続する。
