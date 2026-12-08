@@ -148,7 +148,7 @@ const SUITES = {
   },
   'japanese-terms': {
     description: 'Markdown差分行の日本語禁止語チェック（.yomiyasu-words/flag.txt）と単体テスト',
-    run() {
+    run({ baseRef = 'main' } = {}) {
       const s1 = runNode(['--check', 'scripts/check-japanese-terms.mjs'], 'japanese-terms syntax');
       if (s1 !== 0) return s1;
       const testFile = 'tests/check-japanese-terms.test.mjs';
@@ -156,7 +156,7 @@ const SUITES = {
         const s2 = runNode(['--test', testFile], 'japanese-terms tests');
         if (s2 !== 0) return s2;
       }
-      return runNode(['scripts/check-japanese-terms.mjs', '--base', 'main'], 'japanese-terms diff check');
+      return runNode(['scripts/check-japanese-terms.mjs', '--base', baseRef], 'japanese-terms diff check');
     },
   },
 };
@@ -428,9 +428,11 @@ function main() {
     return;
   }
 
+  const suiteContext = { baseRef: opts.mode === 'diff' ? opts.ref : 'main' };
+
   for (const name of suitesToRun) {
     const t0 = Date.now();
-    const status = SUITES[name].run();
+    const status = SUITES[name].run(suiteContext);
     const sec = ((Date.now() - t0) / 1000).toFixed(2);
     results.push({ name, status, sec });
   }

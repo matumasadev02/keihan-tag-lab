@@ -50,26 +50,66 @@ export function stripIgnoredSpans(line) {
     .replace(/https?:\/\/\S+/g, ' ');
 }
 
+export function stripQuotePrefix(line) {
+  let rest = line;
+  let quoteDepth = 0;
+  while (true) {
+    const m = rest.match(/^\s{0,3}> ?/);
+    if (!m) break;
+    quoteDepth++;
+    rest = rest.slice(m[0].length);
+  }
+  return { quoteDepth, rest };
+}
+
+function stripNQuotes(line, n) {
+  let rest = line;
+  for (let i = 0; i < n; i++) {
+    const m = rest.match(/^\s{0,3}> ?/);
+    if (!m) break;
+    rest = rest.slice(m[0].length);
+  }
+  return rest;
+}
+
+function matchOpenFence(text) {
+  const m = text.match(/^\s{0,3}(`{3,}|~{3,})/);
+  if (!m) return null;
+  if (m[1][0] === '`' && text.slice(m[0].length).includes('`')) return null;
+  return { char: m[1][0], len: m[1].length };
+}
+
+function isClosingFence(text, fence) {
+  const m = text.match(/^\s{0,3}(`{3,}|~{3,})/);
+  return Boolean(
+    m &&
+      m[1][0] === fence.char &&
+      m[1].length >= fence.len &&
+      /^\s*$/.test(text.slice(m[0].length)),
+  );
+}
+
 export function findFenceLines(lines) {
   const fenced = new Set();
   let activeFence = null;
   for (let i = 0; i < lines.length; i++) {
-    const match = lines[i].match(/^\s{0,3}(`{3,}|~{3,})/);
-    if (!activeFence) {
-      if (match) {
-        activeFence = { char: match[1][0], len: match[1].length };
-        fenced.add(i + 1);
-      }
-    } else {
-      fenced.add(i + 1);
-      if (
-        match &&
-        match[1][0] === activeFence.char &&
-        match[1].length >= activeFence.len &&
-        /^\s*$/.test(lines[i].slice(match[0].length))
-      ) {
+    const { quoteDepth, rest } = stripQuotePrefix(lines[i]);
+    if (activeFence) {
+      if (quoteDepth < activeFence.quoteDepth) {
         activeFence = null;
+      } else {
+        fenced.add(i + 1);
+        const inner = stripNQuotes(lines[i], activeFence.quoteDepth);
+        if (isClosingFence(inner, activeFence)) {
+          activeFence = null;
+        }
+        continue;
       }
+    }
+    const opened = matchOpenFence(rest);
+    if (opened) {
+      activeFence = { ...opened, quoteDepth };
+      fenced.add(i + 1);
     }
   }
   return fenced;
@@ -82,25 +122,25 @@ export function extractVisibleProseLines(lines) {
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
+    const { quoteDepth, rest } = stripQuotePrefix(line);
 
     if (activeFence) {
-      const closeMatch = line.match(/^\s{0,3}(`{3,}|~{3,})/);
-      if (
-        closeMatch &&
-        closeMatch[1][0] === activeFence.char &&
-        closeMatch[1].length >= activeFence.len &&
-        /^\s*$/.test(line.slice(closeMatch[0].length))
-      ) {
+      if (quoteDepth < activeFence.quoteDepth) {
         activeFence = null;
+      } else {
+        const inner = stripNQuotes(line, activeFence.quoteDepth);
+        if (isClosingFence(inner, activeFence)) {
+          activeFence = null;
+        }
+        visibleLines.push('');
+        continue;
       }
-      visibleLines.push('');
-      continue;
     }
 
     if (!inHtmlComment) {
-      const openMatch = line.match(/^\s{0,3}(`{3,}|~{3,})/);
-      if (openMatch) {
-        activeFence = { char: openMatch[1][0], len: openMatch[1].length };
+      const opened = matchOpenFence(rest);
+      if (opened) {
+        activeFence = { ...opened, quoteDepth };
         visibleLines.push('');
         continue;
       }
@@ -356,7 +396,9 @@ function main() {
       allViolations.push(...checkMarkdownLines({ filePath, lines, rules }));
     }
   } else {
-    const rangeArg = opts.head ? `${opts.base}...${opts.head}` : opts.base;
+    const rangeArg = opts.head
+      ? `${opts.base}...${opts.head}`
+      : runGit(['merge-base', opts.base, 'HEAD'], opts.root).trim();
     const changedFiles = splitNulPaths(
       runGit(['diff', '-z', '--name-only', '--diff-filter=ACMR', rangeArg, '--', '*.md'], opts.root),
     );

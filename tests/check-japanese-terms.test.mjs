@@ -93,6 +93,30 @@ test('P2-1: multiline HTML comments and fences inside HTML comments are handled 
   );
 });
 
+test('P2: fenced code blocks inside blockquotes are ignored while quoted prose and post-quote prose are checked', () => {
+  const rules = parseFlagFile('硬期限\t最終期限\n');
+  const lines = [
+    '> 引用本文の硬期限は検出する',
+    '> ```md',
+    '> 引用内コードブロックの硬期限は無視する',
+    '> ```',
+    '> > ~~~',
+    '> > ネスト引用内コードブロックの硬期限も無視する',
+    '> > ~~~',
+    '> ```',
+    '> 閉じない引用内コードブロックの硬期限',
+    '引用終了後の外側本文の硬期限は検出する',
+  ];
+  const res = checkMarkdownLines({ filePath: 'docs/quote.md', lines, rules });
+  assert.deepEqual(
+    res.map((v) => ({ line: v.line, term: v.term })),
+    [
+      { line: 1, term: '硬期限' },
+      { line: 10, term: '硬期限' },
+    ],
+  );
+});
+
 test('isExcludedMarkdownPath excludes tmp/, .agents/, and non-markdown files', () => {
   assert.equal(isExcludedMarkdownPath('tmp/draft.md'), true);
   assert.equal(isExcludedMarkdownPath('.agents/skills/yomiyasu/SKILL.md'), true);
