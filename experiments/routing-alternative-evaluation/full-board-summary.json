@@ -1,0 +1,2205 @@
+{
+  "status": "full-board experimental aggregation; not adopted",
+  "options": {
+    "horizon": 23400,
+    "firstDeparture": 0,
+    "lastDeparture": 23400,
+    "dwellSeconds": 20,
+    "seed": 20261202,
+    "buffers": {
+      "initial": 0,
+      "walk": 120,
+      "samePlatform": 60,
+      "differentPlatform": 180
+    }
+  },
+  "startTime": 3600,
+  "maxExclusions": 16,
+  "results": [
+    {
+      "name": "RHK",
+      "complete": true,
+      "totalPairs": 3422,
+      "coveredPairs": 3422,
+      "missingOffsets": [],
+      "metrics": {
+        "pairs": 3422,
+        "baselineReachable": 3422,
+        "alternativeReachable": 3422,
+        "zeroDelay": 1239,
+        "distinctAlternatives": 8210,
+        "attempted": 10507,
+        "omitted": 0,
+        "unreachableExclusions": 0,
+        "bestDelaySeconds": {
+          "p50": 300,
+          "p90": 1440,
+          "max": 4570
+        }
+      },
+      "byOrigin": [
+        {
+          "origin": "hk_arashiyama",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 16,
+            "distinctAlternatives": 161,
+            "attempted": 210,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 300,
+              "p90": 900,
+              "max": 2209
+            }
+          }
+        },
+        {
+          "origin": "hk_awaji",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 11,
+            "distinctAlternatives": 124,
+            "attempted": 169,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 337,
+              "p90": 900,
+              "max": 2454
+            }
+          }
+        },
+        {
+          "origin": "hk_ibarakishi",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 32,
+            "distinctAlternatives": 166,
+            "attempted": 204,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 0,
+              "p90": 600,
+              "max": 1200
+            }
+          }
+        },
+        {
+          "origin": "hk_juso",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 21,
+            "distinctAlternatives": 128,
+            "attempted": 180,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 258,
+              "p90": 900,
+              "max": 1200
+            }
+          }
+        },
+        {
+          "origin": "hk_karasuma",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 25,
+            "distinctAlternatives": 137,
+            "attempted": 167,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 129,
+              "p90": 600,
+              "max": 1440
+            }
+          }
+        },
+        {
+          "origin": "hk_katsura",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 15,
+            "distinctAlternatives": 137,
+            "attempted": 179,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 480,
+              "p90": 1440,
+              "max": 1440
+            }
+          }
+        },
+        {
+          "origin": "hk_kita_senri",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 43,
+            "distinctAlternatives": 180,
+            "attempted": 213,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 0,
+              "p90": 300,
+              "max": 1200
+            }
+          }
+        },
+        {
+          "origin": "hk_kyoto_kawaramachi",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 9,
+            "distinctAlternatives": 114,
+            "attempted": 144,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 417,
+              "p90": 1440,
+              "max": 4570
+            }
+          }
+        },
+        {
+          "origin": "hk_minami_ibaraki",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 20,
+            "distinctAlternatives": 156,
+            "attempted": 194,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 263,
+              "p90": 939,
+              "max": 1440
+            }
+          }
+        },
+        {
+          "origin": "hk_minami_senri",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 43,
+            "distinctAlternatives": 180,
+            "attempted": 213,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 0,
+              "p90": 300,
+              "max": 1200
+            }
+          }
+        },
+        {
+          "origin": "hk_minase",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 35,
+            "distinctAlternatives": 160,
+            "attempted": 204,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 0,
+              "p90": 600,
+              "max": 803
+            }
+          }
+        },
+        {
+          "origin": "hk_nagaoka_tenjin",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 34,
+            "distinctAlternatives": 168,
+            "attempted": 187,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 0,
+              "p90": 600,
+              "max": 600
+            }
+          }
+        },
+        {
+          "origin": "hk_omiya",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 16,
+            "distinctAlternatives": 123,
+            "attempted": 176,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 480,
+              "p90": 1440,
+              "max": 2849
+            }
+          }
+        },
+        {
+          "origin": "hk_osaka_umeda",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 26,
+            "distinctAlternatives": 111,
+            "attempted": 175,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 17,
+              "p90": 876,
+              "max": 2160
+            }
+          }
+        },
+        {
+          "origin": "hk_oyamazaki",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 24,
+            "distinctAlternatives": 150,
+            "attempted": 187,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 300,
+              "p90": 900,
+              "max": 1448
+            }
+          }
+        },
+        {
+          "origin": "hk_suita",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 20,
+            "distinctAlternatives": 154,
+            "attempted": 207,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 177,
+              "p90": 900,
+              "max": 1835
+            }
+          }
+        },
+        {
+          "origin": "hk_takatsukishi",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 19,
+            "distinctAlternatives": 118,
+            "attempted": 156,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 261,
+              "p90": 1353,
+              "max": 1735
+            }
+          }
+        },
+        {
+          "origin": "hk_tenjinbashisuji6",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 10,
+            "distinctAlternatives": 118,
+            "attempted": 181,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 337,
+              "p90": 900,
+              "max": 1433
+            }
+          }
+        },
+        {
+          "origin": "jr_awaji",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 12,
+            "distinctAlternatives": 117,
+            "attempted": 170,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 539,
+              "p90": 1440,
+              "max": 1795
+            }
+          }
+        },
+        {
+          "origin": "jr_ibaraki",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 12,
+            "distinctAlternatives": 140,
+            "attempted": 171,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 480,
+              "p90": 900,
+              "max": 1041
+            }
+          }
+        },
+        {
+          "origin": "jr_inari",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 10,
+            "distinctAlternatives": 116,
+            "attempted": 165,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 689,
+              "p90": 1440,
+              "max": 1837
+            }
+          }
+        },
+        {
+          "origin": "jr_kyobashi",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 21,
+            "distinctAlternatives": 126,
+            "attempted": 160,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 300,
+              "p90": 1440,
+              "max": 3313
+            }
+          }
+        },
+        {
+          "origin": "jr_kyoto",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 16,
+            "distinctAlternatives": 130,
+            "attempted": 146,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 480,
+              "p90": 900,
+              "max": 900
+            }
+          }
+        },
+        {
+          "origin": "jr_nagaokakyo",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 23,
+            "distinctAlternatives": 148,
+            "attempted": 163,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 225,
+              "p90": 900,
+              "max": 900
+            }
+          }
+        },
+        {
+          "origin": "jr_nijo",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 16,
+            "distinctAlternatives": 157,
+            "attempted": 187,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 300,
+              "p90": 900,
+              "max": 2204
+            }
+          }
+        },
+        {
+          "origin": "jr_noe",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 16,
+            "distinctAlternatives": 137,
+            "attempted": 176,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 300,
+              "p90": 1440,
+              "max": 3910
+            }
+          }
+        },
+        {
+          "origin": "jr_osaka",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 29,
+            "distinctAlternatives": 127,
+            "attempted": 164,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 0,
+              "p90": 720,
+              "max": 1979
+            }
+          }
+        },
+        {
+          "origin": "jr_rokujizo",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 20,
+            "distinctAlternatives": 159,
+            "attempted": 179,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 271,
+              "p90": 900,
+              "max": 2222
+            }
+          }
+        },
+        {
+          "origin": "jr_saga_arashiyama",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 38,
+            "distinctAlternatives": 163,
+            "attempted": 197,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 0,
+              "p90": 720,
+              "max": 2172
+            }
+          }
+        },
+        {
+          "origin": "jr_sakuranomiya",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 44,
+            "distinctAlternatives": 152,
+            "attempted": 186,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 0,
+              "p90": 300,
+              "max": 480
+            }
+          }
+        },
+        {
+          "origin": "jr_shimamoto",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 17,
+            "distinctAlternatives": 132,
+            "attempted": 165,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 383,
+              "p90": 900,
+              "max": 1064
+            }
+          }
+        },
+        {
+          "origin": "jr_shinosaka",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 28,
+            "distinctAlternatives": 131,
+            "attempted": 161,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 33,
+              "p90": 600,
+              "max": 900
+            }
+          }
+        },
+        {
+          "origin": "jr_suita",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 12,
+            "distinctAlternatives": 146,
+            "attempted": 171,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 480,
+              "p90": 900,
+              "max": 1872
+            }
+          }
+        },
+        {
+          "origin": "jr_takatsuki",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 16,
+            "distinctAlternatives": 115,
+            "attempted": 145,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 468,
+              "p90": 900,
+              "max": 1440
+            }
+          }
+        },
+        {
+          "origin": "jr_tenma",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 26,
+            "distinctAlternatives": 138,
+            "attempted": 193,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 198,
+              "p90": 900,
+              "max": 2561
+            }
+          }
+        },
+        {
+          "origin": "jr_tofukuji",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 10,
+            "distinctAlternatives": 113,
+            "attempted": 159,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 480,
+              "p90": 1440,
+              "max": 1450
+            }
+          }
+        },
+        {
+          "origin": "jr_uji",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 23,
+            "distinctAlternatives": 155,
+            "attempted": 191,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 435,
+              "p90": 900,
+              "max": 1181
+            }
+          }
+        },
+        {
+          "origin": "jr_uzumasa",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 38,
+            "distinctAlternatives": 164,
+            "attempted": 198,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 0,
+              "p90": 720,
+              "max": 912
+            }
+          }
+        },
+        {
+          "origin": "jr_yamazaki",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 17,
+            "distinctAlternatives": 139,
+            "attempted": 165,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 462,
+              "p90": 900,
+              "max": 1185
+            }
+          }
+        },
+        {
+          "origin": "kh_chushojima",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 17,
+            "distinctAlternatives": 136,
+            "attempted": 154,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 600,
+              "p90": 1440,
+              "max": 1440
+            }
+          }
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 23,
+            "distinctAlternatives": 146,
+            "attempted": 183,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 339,
+              "p90": 1440,
+              "max": 1440
+            }
+          }
+        },
+        {
+          "origin": "kh_fushimi_inari",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 10,
+            "distinctAlternatives": 137,
+            "attempted": 188,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 689,
+              "p90": 1440,
+              "max": 2272
+            }
+          }
+        },
+        {
+          "origin": "kh_gion_shijo",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 7,
+            "distinctAlternatives": 109,
+            "attempted": 137,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 600,
+              "p90": 1440,
+              "max": 3485
+            }
+          }
+        },
+        {
+          "origin": "kh_hirakatashi",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 16,
+            "distinctAlternatives": 138,
+            "attempted": 170,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 600,
+              "p90": 1440,
+              "max": 1440
+            }
+          }
+        },
+        {
+          "origin": "kh_kitahama",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 20,
+            "distinctAlternatives": 191,
+            "attempted": 234,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 305,
+              "p90": 1440,
+              "max": 1440
+            }
+          }
+        },
+        {
+          "origin": "kh_kuzuha",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 15,
+            "distinctAlternatives": 137,
+            "attempted": 158,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 600,
+              "p90": 1440,
+              "max": 1440
+            }
+          }
+        },
+        {
+          "origin": "kh_kyobashi",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 42,
+            "distinctAlternatives": 134,
+            "attempted": 186,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 0,
+              "p90": 553,
+              "max": 2593
+            }
+          }
+        },
+        {
+          "origin": "kh_moriguchishi",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 16,
+            "distinctAlternatives": 128,
+            "attempted": 176,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 300,
+              "p90": 1440,
+              "max": 1440
+            }
+          }
+        },
+        {
+          "origin": "kh_neyagawashi",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 16,
+            "distinctAlternatives": 138,
+            "attempted": 170,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 600,
+              "p90": 1440,
+              "max": 1440
+            }
+          }
+        },
+        {
+          "origin": "kh_noe",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 38,
+            "distinctAlternatives": 141,
+            "attempted": 186,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 0,
+              "p90": 647,
+              "max": 3074
+            }
+          }
+        },
+        {
+          "origin": "kh_rokujizo",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 2,
+            "distinctAlternatives": 124,
+            "attempted": 186,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 720,
+              "p90": 1440,
+              "max": 2403
+            }
+          }
+        },
+        {
+          "origin": "kh_sanjo",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 23,
+            "distinctAlternatives": 146,
+            "attempted": 183,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 339,
+              "p90": 1440,
+              "max": 1440
+            }
+          }
+        },
+        {
+          "origin": "kh_shichijo",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 5,
+            "distinctAlternatives": 103,
+            "attempted": 141,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 720,
+              "p90": 1440,
+              "max": 1440
+            }
+          }
+        },
+        {
+          "origin": "kh_tambabashi",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 18,
+            "distinctAlternatives": 134,
+            "attempted": 158,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 558,
+              "p90": 1440,
+              "max": 1440
+            }
+          }
+        },
+        {
+          "origin": "kh_temmabashi",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 20,
+            "distinctAlternatives": 136,
+            "attempted": 178,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 305,
+              "p90": 1440,
+              "max": 1440
+            }
+          }
+        },
+        {
+          "origin": "kh_tofukuji",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 3,
+            "distinctAlternatives": 97,
+            "attempted": 164,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 689,
+              "p90": 1440,
+              "max": 1440
+            }
+          }
+        },
+        {
+          "origin": "kh_uji",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 54,
+            "distinctAlternatives": 179,
+            "attempted": 245,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 0,
+              "p90": 0,
+              "max": 1752
+            }
+          }
+        },
+        {
+          "origin": "kh_yodo",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 17,
+            "distinctAlternatives": 137,
+            "attempted": 158,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 600,
+              "p90": 1440,
+              "max": 1440
+            }
+          }
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 14,
+            "distinctAlternatives": 129,
+            "attempted": 194,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 389,
+              "p90": 900,
+              "max": 1440
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ALL",
+      "complete": true,
+      "totalPairs": 3422,
+      "coveredPairs": 3422,
+      "missingOffsets": [],
+      "metrics": {
+        "pairs": 3422,
+        "baselineReachable": 3422,
+        "alternativeReachable": 3422,
+        "zeroDelay": 1205,
+        "distinctAlternatives": 7880,
+        "attempted": 9969,
+        "omitted": 0,
+        "unreachableExclusions": 0,
+        "bestDelaySeconds": {
+          "p50": 164,
+          "p90": 720,
+          "max": 3910
+        }
+      },
+      "byOrigin": [
+        {
+          "origin": "hk_arashiyama",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 19,
+            "distinctAlternatives": 162,
+            "attempted": 190,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 33,
+              "p90": 720,
+              "max": 2209
+            }
+          }
+        },
+        {
+          "origin": "hk_awaji",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 17,
+            "distinctAlternatives": 111,
+            "attempted": 157,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 93,
+              "p90": 600,
+              "max": 1554
+            }
+          }
+        },
+        {
+          "origin": "hk_ibarakishi",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 25,
+            "distinctAlternatives": 129,
+            "attempted": 157,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 93,
+              "p90": 720,
+              "max": 983
+            }
+          }
+        },
+        {
+          "origin": "hk_juso",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 43,
+            "distinctAlternatives": 140,
+            "attempted": 181,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 0,
+              "p90": 337,
+              "max": 900
+            }
+          }
+        },
+        {
+          "origin": "hk_karasuma",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 15,
+            "distinctAlternatives": 137,
+            "attempted": 158,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 211,
+              "p90": 720,
+              "max": 750
+            }
+          }
+        },
+        {
+          "origin": "hk_katsura",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 29,
+            "distinctAlternatives": 136,
+            "attempted": 162,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 0,
+              "p90": 600,
+              "max": 900
+            }
+          }
+        },
+        {
+          "origin": "hk_kita_senri",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 41,
+            "distinctAlternatives": 154,
+            "attempted": 202,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 0,
+              "p90": 300,
+              "max": 985
+            }
+          }
+        },
+        {
+          "origin": "hk_kyoto_kawaramachi",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 15,
+            "distinctAlternatives": 115,
+            "attempted": 132,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 185,
+              "p90": 720,
+              "max": 3684
+            }
+          }
+        },
+        {
+          "origin": "hk_minami_ibaraki",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 44,
+            "distinctAlternatives": 135,
+            "attempted": 177,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 0,
+              "p90": 150,
+              "max": 600
+            }
+          }
+        },
+        {
+          "origin": "hk_minami_senri",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 41,
+            "distinctAlternatives": 154,
+            "attempted": 202,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 0,
+              "p90": 300,
+              "max": 985
+            }
+          }
+        },
+        {
+          "origin": "hk_minase",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 33,
+            "distinctAlternatives": 136,
+            "attempted": 175,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 0,
+              "p90": 600,
+              "max": 803
+            }
+          }
+        },
+        {
+          "origin": "hk_nagaoka_tenjin",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 35,
+            "distinctAlternatives": 134,
+            "attempted": 156,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 0,
+              "p90": 600,
+              "max": 900
+            }
+          }
+        },
+        {
+          "origin": "hk_omiya",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 14,
+            "distinctAlternatives": 137,
+            "attempted": 171,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 252,
+              "p90": 720,
+              "max": 2849
+            }
+          }
+        },
+        {
+          "origin": "hk_osaka_umeda",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 21,
+            "distinctAlternatives": 112,
+            "attempted": 156,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 164,
+              "p90": 600,
+              "max": 1700
+            }
+          }
+        },
+        {
+          "origin": "hk_oyamazaki",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 24,
+            "distinctAlternatives": 126,
+            "attempted": 165,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 33,
+              "p90": 885,
+              "max": 1448
+            }
+          }
+        },
+        {
+          "origin": "hk_suita",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 35,
+            "distinctAlternatives": 144,
+            "attempted": 192,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 0,
+              "p90": 517,
+              "max": 1835
+            }
+          }
+        },
+        {
+          "origin": "hk_takatsukishi",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 17,
+            "distinctAlternatives": 109,
+            "attempted": 155,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 117,
+              "p90": 900,
+              "max": 1628
+            }
+          }
+        },
+        {
+          "origin": "hk_tenjinbashisuji6",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 14,
+            "distinctAlternatives": 137,
+            "attempted": 181,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 158,
+              "p90": 678,
+              "max": 1433
+            }
+          }
+        },
+        {
+          "origin": "jr_awaji",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 16,
+            "distinctAlternatives": 119,
+            "attempted": 166,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 263,
+              "p90": 900,
+              "max": 1702
+            }
+          }
+        },
+        {
+          "origin": "jr_ibaraki",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 22,
+            "distinctAlternatives": 140,
+            "attempted": 168,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 83,
+              "p90": 720,
+              "max": 900
+            }
+          }
+        },
+        {
+          "origin": "jr_inari",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 15,
+            "distinctAlternatives": 117,
+            "attempted": 159,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 267,
+              "p90": 886,
+              "max": 1087
+            }
+          }
+        },
+        {
+          "origin": "jr_kyobashi",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 12,
+            "distinctAlternatives": 114,
+            "attempted": 153,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 212,
+              "p90": 720,
+              "max": 2181
+            }
+          }
+        },
+        {
+          "origin": "jr_kyoto",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 2,
+            "distinctAlternatives": 102,
+            "attempted": 139,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 325,
+              "p90": 853,
+              "max": 900
+            }
+          }
+        },
+        {
+          "origin": "jr_nagaokakyo",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 12,
+            "distinctAlternatives": 129,
+            "attempted": 152,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 300,
+              "p90": 900,
+              "max": 900
+            }
+          }
+        },
+        {
+          "origin": "jr_nijo",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 8,
+            "distinctAlternatives": 140,
+            "attempted": 172,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 333,
+              "p90": 900,
+              "max": 2204
+            }
+          }
+        },
+        {
+          "origin": "jr_noe",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 11,
+            "distinctAlternatives": 147,
+            "attempted": 189,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 348,
+              "p90": 720,
+              "max": 3910
+            }
+          }
+        },
+        {
+          "origin": "jr_osaka",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 18,
+            "distinctAlternatives": 115,
+            "attempted": 143,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 300,
+              "p90": 900,
+              "max": 1979
+            }
+          }
+        },
+        {
+          "origin": "jr_rokujizo",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 23,
+            "distinctAlternatives": 142,
+            "attempted": 171,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 153,
+              "p90": 720,
+              "max": 2222
+            }
+          }
+        },
+        {
+          "origin": "jr_saga_arashiyama",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 18,
+            "distinctAlternatives": 160,
+            "attempted": 181,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 300,
+              "p90": 900,
+              "max": 2172
+            }
+          }
+        },
+        {
+          "origin": "jr_sakuranomiya",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 24,
+            "distinctAlternatives": 132,
+            "attempted": 175,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 23,
+              "p90": 700,
+              "max": 900
+            }
+          }
+        },
+        {
+          "origin": "jr_shimamoto",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 17,
+            "distinctAlternatives": 112,
+            "attempted": 170,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 153,
+              "p90": 900,
+              "max": 1064
+            }
+          }
+        },
+        {
+          "origin": "jr_shinosaka",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 5,
+            "distinctAlternatives": 123,
+            "attempted": 150,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 300,
+              "p90": 900,
+              "max": 900
+            }
+          }
+        },
+        {
+          "origin": "jr_suita",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 16,
+            "distinctAlternatives": 153,
+            "attempted": 170,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 300,
+              "p90": 900,
+              "max": 1872
+            }
+          }
+        },
+        {
+          "origin": "jr_takatsuki",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 12,
+            "distinctAlternatives": 124,
+            "attempted": 141,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 300,
+              "p90": 720,
+              "max": 1364
+            }
+          }
+        },
+        {
+          "origin": "jr_tenma",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 27,
+            "distinctAlternatives": 135,
+            "attempted": 175,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 25,
+              "p90": 720,
+              "max": 1576
+            }
+          }
+        },
+        {
+          "origin": "jr_tofukuji",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 15,
+            "distinctAlternatives": 123,
+            "attempted": 159,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 277,
+              "p90": 886,
+              "max": 1450
+            }
+          }
+        },
+        {
+          "origin": "jr_uji",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 19,
+            "distinctAlternatives": 158,
+            "attempted": 188,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 263,
+              "p90": 832,
+              "max": 1181
+            }
+          }
+        },
+        {
+          "origin": "jr_uzumasa",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 18,
+            "distinctAlternatives": 161,
+            "attempted": 182,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 300,
+              "p90": 848,
+              "max": 900
+            }
+          }
+        },
+        {
+          "origin": "jr_yamazaki",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 17,
+            "distinctAlternatives": 119,
+            "attempted": 170,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 153,
+              "p90": 900,
+              "max": 1185
+            }
+          }
+        },
+        {
+          "origin": "kh_chushojima",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 19,
+            "distinctAlternatives": 146,
+            "attempted": 167,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 267,
+              "p90": 720,
+              "max": 886
+            }
+          }
+        },
+        {
+          "origin": "kh_demachiyanagi",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 47,
+            "distinctAlternatives": 151,
+            "attempted": 178,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 0,
+              "p90": 175,
+              "max": 750
+            }
+          }
+        },
+        {
+          "origin": "kh_fushimi_inari",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 15,
+            "distinctAlternatives": 104,
+            "attempted": 154,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 269,
+              "p90": 900,
+              "max": 1372
+            }
+          }
+        },
+        {
+          "origin": "kh_gion_shijo",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 20,
+            "distinctAlternatives": 123,
+            "attempted": 142,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 252,
+              "p90": 720,
+              "max": 3485
+            }
+          }
+        },
+        {
+          "origin": "kh_hirakatashi",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 23,
+            "distinctAlternatives": 150,
+            "attempted": 186,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 185,
+              "p90": 553,
+              "max": 823
+            }
+          }
+        },
+        {
+          "origin": "kh_kitahama",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 38,
+            "distinctAlternatives": 131,
+            "attempted": 195,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 0,
+              "p90": 530,
+              "max": 1167
+            }
+          }
+        },
+        {
+          "origin": "kh_kuzuha",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 19,
+            "distinctAlternatives": 147,
+            "attempted": 166,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 300,
+              "p90": 720,
+              "max": 720
+            }
+          }
+        },
+        {
+          "origin": "kh_kyobashi",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 10,
+            "distinctAlternatives": 98,
+            "attempted": 150,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 300,
+              "p90": 900,
+              "max": 2593
+            }
+          }
+        },
+        {
+          "origin": "kh_moriguchishi",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 19,
+            "distinctAlternatives": 141,
+            "attempted": 182,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 168,
+              "p90": 697,
+              "max": 1167
+            }
+          }
+        },
+        {
+          "origin": "kh_neyagawashi",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 13,
+            "distinctAlternatives": 149,
+            "attempted": 177,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 264,
+              "p90": 558,
+              "max": 720
+            }
+          }
+        },
+        {
+          "origin": "kh_noe",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 11,
+            "distinctAlternatives": 117,
+            "attempted": 183,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 337,
+              "p90": 720,
+              "max": 3074
+            }
+          }
+        },
+        {
+          "origin": "kh_rokujizo",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 17,
+            "distinctAlternatives": 153,
+            "attempted": 204,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 263,
+              "p90": 720,
+              "max": 2036
+            }
+          }
+        },
+        {
+          "origin": "kh_sanjo",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 13,
+            "distinctAlternatives": 138,
+            "attempted": 163,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 277,
+              "p90": 720,
+              "max": 784
+            }
+          }
+        },
+        {
+          "origin": "kh_shichijo",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 19,
+            "distinctAlternatives": 110,
+            "attempted": 135,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 215,
+              "p90": 720,
+              "max": 900
+            }
+          }
+        },
+        {
+          "origin": "kh_tambabashi",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 20,
+            "distinctAlternatives": 151,
+            "attempted": 172,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 237,
+              "p90": 720,
+              "max": 886
+            }
+          }
+        },
+        {
+          "origin": "kh_temmabashi",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 13,
+            "distinctAlternatives": 160,
+            "attempted": 182,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 233,
+              "p90": 720,
+              "max": 720
+            }
+          }
+        },
+        {
+          "origin": "kh_tofukuji",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 12,
+            "distinctAlternatives": 102,
+            "attempted": 148,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 315,
+              "p90": 720,
+              "max": 1312
+            }
+          }
+        },
+        {
+          "origin": "kh_uji",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 21,
+            "distinctAlternatives": 159,
+            "attempted": 210,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 246,
+              "p90": 720,
+              "max": 1752
+            }
+          }
+        },
+        {
+          "origin": "kh_yodo",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 13,
+            "distinctAlternatives": 146,
+            "attempted": 179,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 300,
+              "p90": 720,
+              "max": 832
+            }
+          }
+        },
+        {
+          "origin": "kh_yodoyabashi",
+          "metrics": {
+            "pairs": 58,
+            "baselineReachable": 58,
+            "alternativeReachable": 58,
+            "zeroDelay": 34,
+            "distinctAlternatives": 131,
+            "attempted": 154,
+            "omitted": 0,
+            "unreachableExclusions": 0,
+            "bestDelaySeconds": {
+              "p50": 0,
+              "p90": 520,
+              "max": 1200
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "pairedAbsoluteSeconds": {
+    "baselineALLFaster": 2363,
+    "baselineRHKFaster": 0,
+    "baselineEqual": 1059,
+    "alternativeALLFaster": 2680,
+    "alternativeRHKFaster": 0,
+    "alternativeEqual": 742
+  },
+  "pairedAdditionalDelay": {
+    "ALLLower": 1361,
+    "RHKLower": 757,
+    "equal": 1304
+  }
+}
