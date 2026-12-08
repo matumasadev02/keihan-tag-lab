@@ -1,0 +1,95 @@
+{
+  "status": "image_verified_four_trip_sample_only",
+  "base": "94b1fa93834e903357753f69e287c11c8bcec75c",
+  "observationBlob": "3b06ebbc700e5a41a830aec6ff48f1cfc85ac63f",
+  "planBlob": "2135955e2de507de44c73f8fa6803d371fe5285b",
+  "review": "https://github.com/matumasadev02/keihan-tag-lab/pull/208#pullrequestreview-6235992789",
+  "reviewedHead": "a78f9900a500561b2aec1185763e785b31d767cc",
+  "environment": {
+    "os": "linux x64",
+    "node": "18.20.4",
+    "poppler": "22.12.0"
+  },
+  "pdfEvidence": [
+    {
+      "direction": "up",
+      "page": 5,
+      "columns": [
+        3,
+        10
+      ],
+      "pngSha256": "1bd22ec41e47aaefda290f7d2fb95de46b60b043abaa3ab115b198a079db1115"
+    },
+    {
+      "direction": "down",
+      "page": 5,
+      "columns": [
+        24
+      ],
+      "pngSha256": "419ad9b52b27c59cf0990da1a2cd1cfd47c1b67fd9f17f16b7a2c6967379aca6"
+    },
+    {
+      "direction": "down",
+      "page": 6,
+      "columns": [
+        1
+      ],
+      "pngSha256": "035ff6779f098f6e7350253d4b5887f1614fbe9ded364a2a1e7486b8550cdc7a"
+    }
+  ],
+  "targets": [
+    {
+      "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+      "origin": "KH01",
+      "terminal": "KH21",
+      "sourceDirection": "up",
+      "compilerDirectionId": "reverse",
+      "visualVersionVerified": true,
+      "individualTripsVerified": true,
+      "sampleCount": 2,
+      "observedTrips": [
+        {
+          "page": 5,
+          "column": 3
+        },
+        {
+          "page": 5,
+          "column": 10
+        }
+      ],
+      "sourcePdf": {
+        "url": "https://www.keihan.co.jp/traffic/time-fare/pdf/time01-1.pdf",
+        "sha256": "c11fb9506e431a1936036e51b88f779032d27a9542d4a21a4d3369ace00cb113"
+      }
+    },
+    {
+      "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+      "origin": "KH21",
+      "terminal": "KH01",
+      "sourceDirection": "down",
+      "compilerDirectionId": "forward",
+      "visualVersionVerified": true,
+      "individualTripsVerified": true,
+      "sampleCount": 2,
+      "observedTrips": [
+        {
+          "page": 5,
+          "column": 24
+        },
+        {
+          "page": 6,
+          "column": 1
+        }
+      ],
+      "sourcePdf": {
+        "url": "https://www.keihan.co.jp/traffic/time-fare/pdf/time01-2.pdf",
+        "sha256": "75459223576db1e4405cacd4cae97decfedfaf2bcfa5d6911098c95064927400"
+      }
+    }
+  ],
+  "remainingUnverifiedTargets": 10,
+  "limitations": [
+    "Independent reviewer confirmed four reported trips, endpoints and specified exclusions; no full-day or all-service claim.",
+    "No adoption, actual platform/dwell/second-resolution/phase verification, or raw PDF archival. Historical observation and plan blobs retained."
+  ]
+}
