@@ -1,0 +1,150 @@
+{
+  "status": "unadopted full common OD comparison",
+  "base": "3dc968637c0af1e15cc82393cdd7a8467b905f32",
+  "sourceBlobs": {
+    "scripts/validate-graph.mjs": "0fdf18622626eca45aba03db137b27d134ffd2e3",
+    "engine/routing/periodic-schedule.mjs": "7e9a5e75281874e413c11130ec9abc8549f20950",
+    "engine/routing/earliest-arrival.mjs": "b0ad7e161bf52232004e17490f462deb1e7835b7",
+    "experiments/routing-e3b/restrict.mjs": "e9f9e62417b0cb97ec39e6f2e45c75749d890126",
+    "data/keihan-3way/stations.json": "3ea50316c987e6c33746fc77c18bd094747fb7d9",
+    "data/keihan-3way/rail-edges.json": "efb6d6465d26d7877e9524a57683ff75072cc0c2",
+    "data/keihan-3way/walk-edges.json": "8eb32b9a39f2e6f812efb4a2afefd2d4987bb393",
+    "data/keihan-3way/hankyu-service-patterns.json": "7fe17fbc05a1968a7877ef71472e71c02483640f",
+    "experiments/base-mobility-candidates.json": "a09727ffc2e552ca61414c80e6157c25d4dd7e6c",
+    "experiments/board-station-access/compare.mjs": "9709143006ffdfb3348abccbe18b4f65fbe7d69b",
+    "experiments/board-station-access/summary.json": "6956d0b7ce2be5b0813bb15fa8b179bb459f494e",
+    "experiments/board-station-access/compare-batch.mjs": "83f1df09daa869aa6edfd5ca1017aed30420398b"
+  },
+  "options": {
+    "horizon": 23400,
+    "firstDeparture": 0,
+    "lastDeparture": 23400,
+    "dwellSeconds": 20,
+    "seed": 20261202,
+    "buffers": {
+      "initial": 0,
+      "walk": 120,
+      "samePlatform": 60,
+      "differentPlatform": 180
+    }
+  },
+  "startTime": 3600,
+  "candidates": [
+    "jr_uzumasa",
+    "hk_minami_senri",
+    "kh_kitahama"
+  ],
+  "name": "ALL",
+  "sample": {
+    "baselineSearches": 232,
+    "results": [
+      {
+        "stationId": "jr_uzumasa",
+        "totalCommonPairs": 3306,
+        "excludedEndpointPairs": 116,
+        "comparedPairs": 228,
+        "baselineReachable": 228,
+        "lockedReachable": 228,
+        "unchanged": 228,
+        "worsened": 0,
+        "lost": 0,
+        "alreadyUnreachable": 0,
+        "maxDelaySeconds": 0,
+        "changes": [],
+        "witnessUnchanged": 228,
+        "unreachableByMonotonicity": 0,
+        "rerunPairs": 0
+      },
+      {
+        "stationId": "hk_minami_senri",
+        "totalCommonPairs": 3306,
+        "excludedEndpointPairs": 116,
+        "comparedPairs": 228,
+        "baselineReachable": 228,
+        "lockedReachable": 228,
+        "unchanged": 228,
+        "worsened": 0,
+        "lost": 0,
+        "alreadyUnreachable": 0,
+        "maxDelaySeconds": 0,
+        "changes": [],
+        "witnessUnchanged": 228,
+        "unreachableByMonotonicity": 0,
+        "rerunPairs": 0
+      },
+      {
+        "stationId": "kh_kitahama",
+        "totalCommonPairs": 3306,
+        "excludedEndpointPairs": 116,
+        "comparedPairs": 228,
+        "baselineReachable": 228,
+        "lockedReachable": 228,
+        "unchanged": 228,
+        "worsened": 0,
+        "lost": 0,
+        "alreadyUnreachable": 0,
+        "maxDelaySeconds": 0,
+        "changes": [],
+        "witnessUnchanged": 228,
+        "unreachableByMonotonicity": 0,
+        "rerunPairs": 0
+      }
+    ]
+  },
+  "full": {
+    "baselineSearches": 3422,
+    "results": [
+      {
+        "stationId": "jr_uzumasa",
+        "totalCommonPairs": 3306,
+        "excludedEndpointPairs": 116,
+        "comparedPairs": 3306,
+        "baselineReachable": 3306,
+        "lockedReachable": 3306,
+        "unchanged": 3306,
+        "worsened": 0,
+        "lost": 0,
+        "alreadyUnreachable": 0,
+        "maxDelaySeconds": 0,
+        "changes": [],
+        "witnessUnchanged": 3306,
+        "unreachableByMonotonicity": 0,
+        "rerunPairs": 0
+      },
+      {
+        "stationId": "hk_minami_senri",
+        "totalCommonPairs": 3306,
+        "excludedEndpointPairs": 116,
+        "comparedPairs": 3306,
+        "baselineReachable": 3306,
+        "lockedReachable": 3306,
+        "unchanged": 3306,
+        "worsened": 0,
+        "lost": 0,
+        "alreadyUnreachable": 0,
+        "maxDelaySeconds": 0,
+        "changes": [],
+        "witnessUnchanged": 3306,
+        "unreachableByMonotonicity": 0,
+        "rerunPairs": 0
+      },
+      {
+        "stationId": "kh_kitahama",
+        "totalCommonPairs": 3306,
+        "excludedEndpointPairs": 116,
+        "comparedPairs": 3306,
+        "baselineReachable": 3306,
+        "lockedReachable": 3306,
+        "unchanged": 3306,
+        "worsened": 0,
+        "lost": 0,
+        "alreadyUnreachable": 0,
+        "maxDelaySeconds": 0,
+        "changes": [],
+        "witnessUnchanged": 3306,
+        "unreachableByMonotonicity": 0,
+        "rerunPairs": 0
+      }
+    ]
+  }
+}
