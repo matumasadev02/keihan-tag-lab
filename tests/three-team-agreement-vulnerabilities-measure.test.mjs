@@ -11,3 +11,9 @@ test("R4 B13 diagnostic grid and baseline invariance",()=>{
  for(const c of cases()){const r=rows.find(x=>key(x.config)===key(c));assert.ok(r);assert.equal(r.status,"verified");compare(r.base,base.find(x=>key(x)===key(c)));assert.equal(r.metrics.states,r.base.states);for(const k of ["weakPair","strictPair","hunterWeakPair","hunterStrictPair","king","localImpossible"])assert.ok(r.metrics[k]>=0&&r.metrics[k]<=r.metrics.states);}
  const c=cases()[0],r=evaluateLocal(c);compare(r,rows.find(x=>key(x.config)===key(c)));compare(r.base,deterministic(evaluate(c)));
 });
+
+test("R4 B19 M1/M2 registered subset and baseline invariance",()=>{
+ const rows=read("../experiments/three-team-agreement-vulnerabilities/B19.json"),base=["B19-M1","B19-M2-low","B19-M2-high"].flatMap(n=>read("../experiments/three-team-agreement-strategy/"+n+".json"));
+ assert.equal(rows.length,12);assert.equal(new Set(rows.map(x=>key(x.config))).size,12);for(const c of cases(19)){const r=rows.find(x=>key(x.config)===key(c));assert.ok(r);assert.equal(r.status,"verified");compare(r.base,base.find(x=>key(x)===key(c)));assert.equal(r.metrics.states,r.base.states);for(const k of ["weakPair","strictPair","hunterWeakPair","hunterStrictPair","king","localImpossible"])assert.ok(r.metrics[k]>=0&&r.metrics[k]<=r.metrics.states);}
+ assert.equal(rows.reduce((s,r)=>s+r.metrics.hunterStrictPair,0),64);assert.throws(()=>cases(20));
+});

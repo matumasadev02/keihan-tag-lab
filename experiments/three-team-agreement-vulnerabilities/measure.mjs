@@ -1,6 +1,6 @@
 import {evaluate,deterministic,configs} from "../three-team-agreement-strategy/solve.mjs";
 import {analyzeLocal} from "./local.mjs";
-export function cases(){return configs([13]).filter(x=>["M0","M2"].includes(x.model)&&[0,3,5].includes(x.share));}
+export function cases(B=13){if(![13,19].includes(B))throw Error("budget");return configs([B]).filter(x=>(B===13?["M0","M2"]:["M1","M2"]).includes(x.model)&&[0,3,5].includes(x.share));}
 export function evaluateLocal(c,options={}){
  const metrics={states:0,weakPair:0,strictPair:0,hunterWeakPair:0,hunterStrictPair:0,king:0,localImpossible:0,uncertainImpossible:0,maxPairGain:0,maxKingShift:0},examples={};
  const base=evaluate(c,{...options,onState:x=>{
