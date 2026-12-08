@@ -44,9 +44,11 @@ Actionsの手動実行（workflow_dispatch、main反映後に利用可能）で�
 
 - [S4/H3 β=.1の追加内生均衡感度](scoring-d018-beta-point-one/README.md)（#16、70条件・うち新規62、未採用）
 
-## 3チーム制の独立競争・停止・得点・戦略（#17、未採用）
+## 3チーム制の独立競争・停止・得点・戦略（#17、D021採用原則と比較研究）
 
-[研究統合・3C比較基準・独立レビュー台帳](../research/2026-12-03-three-team-3b-synthesis.md) を参照。各実験の保存値は異なる仮定・条件に依存する。
+[研究統合・3C比較基準・独立レビュー台帳](../research/2026-12-03-three-team-3b-synthesis.md) を参照。各実験の保存値は異なる仮定・条件に依存する。[R7最終採用協議](../research/phase1-r7-final-consultation.md)を経てD021では通常均等巡M1・役割別平均・独立競争・単独100%/同時50:50のみを採用。具体配点・実時計・例外・安全/認証等は未決定で、研究モデル・抽象係数・協定機能の有効化を意味しない。M2/E'無効保留、F不採用、期限型保留。
+
+- [D021合成参考契約](three-team-d021-contract/contract.mjs)・[回帰](../tests/three-team-d021-contract.test.mjs)：通常均等巡候補と予約、実D020確定裁定・訂正保留/2チーム入力拒否、奇数原資の厳密均分、役割別平均の厳密順位。信頼済み入力の参考であり本番エンジンではない。
 
 - [3A 固定方策参照](three-team-fixed-policy/README.md)（#79）
 - [3B-1 停止・集計](three-team-cycle-aggregation/README.md)（#83）
@@ -66,9 +68,11 @@ Actionsの手動実行（workflow_dispatch、main反映後に利用可能）で�
 - [3C-1c 固定分配の戦略内生化](three-team-agreement-strategy/README.md)（#107初期格子マージ・独立レビュー済み、B19延長24条件マージ・独立再レビュー済み、未採用）
 - [3C-1c B13/B16/B19確保ハザード感度](three-team-agreement-hazard/README.md)（B13/B16/B19 各72条件マージ・独立レビュー済み、未採用）
 - [3C-1c B13/B16/B19ミッション報酬感度](three-team-agreement-bonus/README.md)（B13/B16/B19 各48条件マージ・独立レビュー済み、未採用）
-- [3C-1c B13/B16/B19目的関数感度](three-team-agreement-objective/README.md)（B13/B16 各72条件マージ・独立レビュー済み、B19 72条件マージ・独立レビュー済み（roleWin24条件独立再現、残48条件は保存値検証）、未採用）
+- [3C-1c B13/B16/B19目的関数感度](three-team-agreement-objective/README.md)（B13/B16 各72条件マージ・独立レビュー済み、B19 72条件マージ・独立レビュー済み（残48条件も#190の監視付き独立再現完了）、未採用）
 
-## イベント裁定・同時刻・遅着・終端（#20、未採用）
+- [残66条件の独立再現台帳](phase1-reproduction-audit/README.md)（#190、66/66再現完了。固定分配678/684、6未解決）
+
+## イベント裁定・同時刻・遅着・終端（#20、D020構造原則採用・実験値未採用）
 
 - [E1 裁定方式比較](../research/2026-12-03-event-adjudication-proposal.md)（#95、独立レビュー済み）
 - [E2 有限裁定reducer](event-adjudication-e2/README.md)（#97、独立再レビュー済み）

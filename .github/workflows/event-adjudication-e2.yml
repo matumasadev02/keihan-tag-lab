@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'engine/adjudication/**'
+      - 'experiments/three-team-d021-contract/**'
+      - 'tests/three-team-d021-contract.test.mjs'
       - 'experiments/three-team-agreement-release/**'
       - 'tests/three-team-agreement-release*.test.mjs'
       - 'experiments/three-team-settlement-contract/**'
@@ -25,6 +27,8 @@ jobs:
         with:
           node-version: '22'
       - run: node --check engine/adjudication/adjudicate.mjs
+      - run: node --check experiments/three-team-d021-contract/contract.mjs
+      - run: node --test tests/three-team-d021-contract.test.mjs
       - run: node --check experiments/event-adjudication-e2/reducer.mjs
       - run: node --check experiments/event-adjudication-e3/lifecycle.mjs
       - run: node --check experiments/event-adjudication-e4a/adapter.mjs
