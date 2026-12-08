@@ -1,0 +1,147 @@
+{
+  "status": "unverified_collection_plan",
+  "base": "43c84c8b252f1171524dd2943ebf58782aff180f",
+  "candidateBlob": "afa3540f48901b2773e2d83b94d82e1434b2d677",
+  "captureBlob": "039433e7f79ece1518916d0a46eda71b8ec4dcad",
+  "referenceReview": "https://github.com/matumasadev02/keihan-tag-lab/pull/204#pullrequestreview-6234811344",
+  "serviceDate": "2026-08-24",
+  "dayType": "weekday",
+  "window": {
+    "startInclusive": "10:00",
+    "endExclusive": "15:00",
+    "basis": "departure from actual service origin, JST"
+  },
+  "referencePdf": {
+    "up": {
+      "url": "https://www.keihan.co.jp/traffic/time-fare/pdf/time01-1.pdf",
+      "sha256": "c11fb9506e431a1936036e51b88f779032d27a9542d4a21a4d3369ace00cb113"
+    },
+    "down": {
+      "url": "https://www.keihan.co.jp/traffic/time-fare/pdf/time01-2.pdf",
+      "sha256": "75459223576db1e4405cacd4cae97decfedfaf2bcfa5d6911098c95064927400"
+    }
+  },
+  "selection": "For each candidate and endpoint orientation, take first two consecutive matching complete trips with origin departure in window. If unavailable, record reason; never substitute different service or infer from headway.",
+  "targets": [
+    {
+      "serviceId": "[\"explicit\",\"kh_local_nakanoshima_demachiyanagi\"]",
+      "origin": "KH54",
+      "terminal": "KH42",
+      "sourceDirection": null,
+      "compilerDirectionId": null,
+      "status": "unverified",
+      "observedTrips": [],
+      "unavailableReason": null
+    },
+    {
+      "serviceId": "[\"explicit\",\"kh_local_nakanoshima_demachiyanagi\"]",
+      "origin": "KH42",
+      "terminal": "KH54",
+      "sourceDirection": null,
+      "compilerDirectionId": null,
+      "status": "unverified",
+      "observedTrips": [],
+      "unavailableReason": null
+    },
+    {
+      "serviceId": "[\"explicit\",\"kh_local_nakanoshima_kayashima\"]",
+      "origin": "KH54",
+      "terminal": "KH16",
+      "sourceDirection": null,
+      "compilerDirectionId": null,
+      "status": "unverified",
+      "observedTrips": [],
+      "unavailableReason": null
+    },
+    {
+      "serviceId": "[\"explicit\",\"kh_local_nakanoshima_kayashima\"]",
+      "origin": "KH16",
+      "terminal": "KH54",
+      "sourceDirection": null,
+      "compilerDirectionId": null,
+      "status": "unverified",
+      "observedTrips": [],
+      "unavailableReason": null
+    },
+    {
+      "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+      "origin": "KH01",
+      "terminal": "KH21",
+      "sourceDirection": null,
+      "compilerDirectionId": null,
+      "status": "unverified",
+      "observedTrips": [],
+      "unavailableReason": null
+    },
+    {
+      "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+      "origin": "KH21",
+      "terminal": "KH01",
+      "sourceDirection": null,
+      "compilerDirectionId": null,
+      "status": "unverified",
+      "observedTrips": [],
+      "unavailableReason": null
+    },
+    {
+      "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+      "origin": "KH01",
+      "terminal": "KH42",
+      "sourceDirection": null,
+      "compilerDirectionId": null,
+      "status": "unverified",
+      "observedTrips": [],
+      "unavailableReason": null
+    },
+    {
+      "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+      "origin": "KH42",
+      "terminal": "KH01",
+      "sourceDirection": null,
+      "compilerDirectionId": null,
+      "status": "unverified",
+      "observedTrips": [],
+      "unavailableReason": null
+    },
+    {
+      "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"semi_express\"]",
+      "origin": "KH01",
+      "terminal": "KH42",
+      "sourceDirection": null,
+      "compilerDirectionId": null,
+      "status": "unverified",
+      "observedTrips": [],
+      "unavailableReason": null
+    },
+    {
+      "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"semi_express\"]",
+      "origin": "KH42",
+      "terminal": "KH01",
+      "sourceDirection": null,
+      "compilerDirectionId": null,
+      "status": "unverified",
+      "observedTrips": [],
+      "unavailableReason": null
+    },
+    {
+      "serviceId": "[\"fallback\",\"keihan\",\"kh_uji\",\"local\"]",
+      "origin": "KH28",
+      "terminal": "KH77",
+      "sourceDirection": null,
+      "compilerDirectionId": null,
+      "status": "unverified",
+      "observedTrips": [],
+      "unavailableReason": null
+    },
+    {
+      "serviceId": "[\"fallback\",\"keihan\",\"kh_uji\",\"local\"]",
+      "origin": "KH77",
+      "terminal": "KH28",
+      "sourceDirection": null,
+      "compilerDirectionId": null,
+      "status": "unverified",
+      "observedTrips": [],
+      "unavailableReason": null
+    }
+  ]
+}
