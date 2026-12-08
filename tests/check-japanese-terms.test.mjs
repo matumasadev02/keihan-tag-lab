@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   checkMarkdownLines,
+  extractVisibleProseLines,
   isExcludedMarkdownPath,
   parseFlagFile,
   parseUnifiedDiffAddedLines,
@@ -15,6 +16,14 @@ import {
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT_PATH = path.join(ROOT_DIR, 'scripts', 'check-japanese-terms.mjs');
+
+function runGit(args, cwd) {
+  const res = spawnSync('git', args, { cwd, encoding: 'utf8' });
+  if (res.status !== 0) {
+    throw new Error(`git ${args.join(' ')} failed: ${res.stderr || res.stdout}`);
+  }
+  return res.stdout;
+}
 
 test('parseFlagFile parses tab-separated rules and skips comments/blank lines', () => {
   const rules = parseFlagFile('# comment\n\n硬期限\t最終期限\nfail-closed\t安全側で保留する\n');
@@ -58,6 +67,32 @@ test('stripIgnoredSpans and fenced code blocks suppress inline code, URLs, HTML 
   );
 });
 
+test('P2-1: multiline HTML comments and fences inside HTML comments are handled accurately', () => {
+  const rules = parseFlagFile('硬期限\t最終期限\n');
+  const commentOnly = [
+    '<!--',
+    '複数行コメント内の硬期限は無視する',
+    '```',
+    '-->',
+    '通常の本文です。',
+  ];
+  assert.deepEqual(checkMarkdownLines({ filePath: 'docs/a.md', lines: commentOnly, rules }), []);
+
+  const fenceInsideComment = [
+    '<!--',
+    '```js',
+    '-->',
+    'コメント後の本文の硬期限は検出する',
+  ];
+  const visible = extractVisibleProseLines(fenceInsideComment);
+  assert.match(visible[3], /硬期限/);
+  const res = checkMarkdownLines({ filePath: 'docs/a.md', lines: fenceInsideComment, rules });
+  assert.deepEqual(
+    res.map((v) => ({ line: v.line, term: v.term })),
+    [{ line: 4, term: '硬期限' }],
+  );
+});
+
 test('isExcludedMarkdownPath excludes tmp/, .agents/, and non-markdown files', () => {
   assert.equal(isExcludedMarkdownPath('tmp/draft.md'), true);
   assert.equal(isExcludedMarkdownPath('.agents/skills/yomiyasu/SKILL.md'), true);
@@ -65,35 +100,56 @@ test('isExcludedMarkdownPath excludes tmp/, .agents/, and non-markdown files', (
   assert.equal(isExcludedMarkdownPath('docs/rules.md'), false);
 });
 
-test('parseUnifiedDiffAddedLines extracts only added line numbers per file', () => {
+test('P1-2: parseUnifiedDiffAddedLines distinguishes +++ added lines inside hunks from file headers', () => {
   const diff = [
     'diff --git a/docs/a.md b/docs/a.md',
     '--- a/docs/a.md',
     '+++ b/docs/a.md',
-    '@@ -10,0 +11,2 @@',
+    '@@ -10,0 +11,3 @@',
     '+追加1',
-    '+追加2',
-    '@@ -20 +22 @@',
+    '+++ ライフサイクル',
+    '+硬期限',
+    '@@ -20 +23 @@',
     '-削除',
     '+置換',
   ].join('\n');
   const map = parseUnifiedDiffAddedLines(diff);
-  assert.deepEqual(map.get('docs/a.md'), [11, 12, 22]);
+  assert.deepEqual(map.get('docs/a.md'), [11, 12, 13, 23]);
 });
 
-test('CLI exits 1 on violation, 0 on clean file, 0 when default flag file is absent, and 2 on missing explicit flag file', () => {
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'jp-terms-'));
+test('P1-1: CLI honors isolated --root for default flag.txt presence/absence and explicit --flag-file', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'jp-terms-root-'));
   try {
-    const flagPath = path.join(tmpDir, 'flag.txt');
     const badMd = path.join(tmpDir, 'bad.md');
     const goodMd = path.join(tmpDir, 'good.md');
-    fs.writeFileSync(flagPath, '硬期限\t最終期限\n', 'utf8');
     fs.writeFileSync(badMd, 'ここに硬期限がある。\n', 'utf8');
     fs.writeFileSync(goodMd, 'ここは最終期限です。\n', 'utf8');
 
+    // Default flag.txt absent in isolated root -> skip (exit 0)
+    const missingDefaultRes = spawnSync(
+      process.execPath,
+      [SCRIPT_PATH, '--root', tmpDir, '--files', 'bad.md'],
+      { cwd: ROOT_DIR, encoding: 'utf8' },
+    );
+    assert.equal(missingDefaultRes.status, 0);
+    assert.match(missingDefaultRes.stdout, /スキップ/);
+
+    // Explicit missing flag file -> exit 2
+    const missingExplicitRes = spawnSync(
+      process.execPath,
+      [SCRIPT_PATH, '--root', tmpDir, '--files', 'good.md', '--flag-file', 'nope.txt'],
+      { cwd: ROOT_DIR, encoding: 'utf8' },
+    );
+    assert.equal(missingExplicitRes.status, 2);
+
+    // Create default .yomiyasu-words/flag.txt in isolated root
+    const wordsDir = path.join(tmpDir, '.yomiyasu-words');
+    fs.mkdirSync(wordsDir, { recursive: true });
+    fs.writeFileSync(path.join(wordsDir, 'flag.txt'), '硬期限\t最終期限\n', 'utf8');
+
     const failRes = spawnSync(
       process.execPath,
-      [SCRIPT_PATH, '--files', badMd, '--flag-file', flagPath],
+      [SCRIPT_PATH, '--root', tmpDir, '--files', 'bad.md'],
       { cwd: ROOT_DIR, encoding: 'utf8' },
     );
     assert.equal(failRes.status, 1);
@@ -101,25 +157,61 @@ test('CLI exits 1 on violation, 0 on clean file, 0 when default flag file is abs
 
     const passRes = spawnSync(
       process.execPath,
-      [SCRIPT_PATH, '--files', goodMd, '--flag-file', flagPath],
+      [SCRIPT_PATH, '--root', tmpDir, '--files', 'good.md'],
       { cwd: ROOT_DIR, encoding: 'utf8' },
     );
     assert.equal(passRes.status, 0);
-
-    const missingDefaultRes = spawnSync(process.execPath, [SCRIPT_PATH, '--files', goodMd], {
-      cwd: ROOT_DIR,
-      encoding: 'utf8',
-    });
-    assert.equal(missingDefaultRes.status, 0);
-    assert.match(missingDefaultRes.stdout, /スキップ/);
-
-    const missingExplicitRes = spawnSync(
-      process.execPath,
-      [SCRIPT_PATH, '--files', goodMd, '--flag-file', path.join(tmpDir, 'nope.txt')],
-      { cwd: ROOT_DIR, encoding: 'utf8' },
-    );
-    assert.equal(missingExplicitRes.status, 2);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('P1-2: real git diff detects Japanese filenames, untracked Japanese files, and +++ added lines under core.quotePath=true', () => {
+  const repoDir = fs.mkdtempSync(path.join(os.tmpdir(), 'jp-terms-git-'));
+  try {
+    runGit(['init', '-b', 'main'], repoDir);
+    runGit(['config', 'user.email', 'test@example.com'], repoDir);
+    runGit(['config', 'user.name', 'Test User'], repoDir);
+    runGit(['config', 'core.quotePath', 'true'], repoDir);
+
+    fs.mkdirSync(path.join(repoDir, '.yomiyasu-words'), { recursive: true });
+    fs.writeFileSync(
+      path.join(repoDir, '.yomiyasu-words', 'flag.txt'),
+      '硬期限\t最終期限\nライフサイクル\t状態の流れ\n',
+      'utf8',
+    );
+    fs.writeFileSync(path.join(repoDir, 'ascii.md'), '初期行\n', 'utf8');
+    runGit(['add', '.'], repoDir);
+    runGit(['commit', '-m', 'init'], repoDir);
+
+    // 1. Committed Japanese filename + ASCII file with ++ added line
+    runGit(['checkout', '-b', 'feat'], repoDir);
+    fs.writeFileSync(path.join(repoDir, '日本語.md'), 'ここに硬期限がある。\n', 'utf8');
+    fs.writeFileSync(path.join(repoDir, 'ascii.md'), '初期行\n++ ライフサイクル\n硬期限\n', 'utf8');
+    runGit(['add', '.'], repoDir);
+    runGit(['commit', '-m', 'add violations'], repoDir);
+
+    const commitRes = spawnSync(
+      process.execPath,
+      [SCRIPT_PATH, '--root', repoDir, '--base', 'main', '--head', 'feat'],
+      { cwd: ROOT_DIR, encoding: 'utf8' },
+    );
+    assert.equal(commitRes.status, 1);
+    assert.match(commitRes.stderr, /日本語\.md:1: 禁止語「硬期限」/);
+    assert.match(commitRes.stderr, /ascii\.md:2: 禁止語「ライフサイクル」/);
+    assert.match(commitRes.stderr, /ascii\.md:3: 禁止語「硬期限」/);
+
+    // 2. Untracked Japanese filename
+    runGit(['checkout', 'main'], repoDir);
+    fs.writeFileSync(path.join(repoDir, '日本語未追跡.md'), '未追跡の硬期限。\n', 'utf8');
+    const untrackedRes = spawnSync(
+      process.execPath,
+      [SCRIPT_PATH, '--root', repoDir, '--base', 'main'],
+      { cwd: ROOT_DIR, encoding: 'utf8' },
+    );
+    assert.equal(untrackedRes.status, 1);
+    assert.match(untrackedRes.stderr, /日本語未追跡\.md:1: 禁止語「硬期限」/);
+  } finally {
+    fs.rmSync(repoDir, { recursive: true, force: true });
   }
 });

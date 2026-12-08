@@ -75,17 +75,111 @@ export function findFenceLines(lines) {
   return fenced;
 }
 
+export function extractVisibleProseLines(lines) {
+  const visibleLines = [];
+  let activeFence = null;
+  let inHtmlComment = false;
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+
+    if (activeFence) {
+      const closeMatch = line.match(/^\s{0,3}(`{3,}|~{3,})/);
+      if (
+        closeMatch &&
+        closeMatch[1][0] === activeFence.char &&
+        closeMatch[1].length >= activeFence.len &&
+        /^\s*$/.test(line.slice(closeMatch[0].length))
+      ) {
+        activeFence = null;
+      }
+      visibleLines.push('');
+      continue;
+    }
+
+    if (!inHtmlComment) {
+      const openMatch = line.match(/^\s{0,3}(`{3,}|~{3,})/);
+      if (openMatch) {
+        activeFence = { char: openMatch[1][0], len: openMatch[1].length };
+        visibleLines.push('');
+        continue;
+      }
+    }
+
+    let pos = 0;
+    let out = '';
+    while (pos < line.length) {
+      if (inHtmlComment) {
+        const endIdx = line.indexOf('-->', pos);
+        if (endIdx === -1) {
+          pos = line.length;
+        } else {
+          inHtmlComment = false;
+          pos = endIdx + 3;
+          out += ' ';
+        }
+        continue;
+      }
+
+      if (line[pos] === '`') {
+        let tickLen = 1;
+        while (pos + tickLen < line.length && line[pos + tickLen] === '`') {
+          tickLen++;
+        }
+        const closeMarker = '`'.repeat(tickLen);
+        let searchFrom = pos + tickLen;
+        let closeIdx = -1;
+        while (searchFrom < line.length) {
+          const found = line.indexOf(closeMarker, searchFrom);
+          if (found === -1) break;
+          const beforeOk = line[found - 1] !== '`';
+          const afterOk = line[found + tickLen] !== '`';
+          if (beforeOk && afterOk) {
+            closeIdx = found;
+            break;
+          }
+          searchFrom = found + 1;
+        }
+        if (closeIdx !== -1) {
+          pos = closeIdx + tickLen;
+          out += ' ';
+          continue;
+        }
+      }
+
+      if (line.startsWith('<!--', pos)) {
+        const endIdx = line.indexOf('-->', pos + 4);
+        if (endIdx === -1) {
+          inHtmlComment = true;
+          pos = line.length;
+        } else {
+          pos = endIdx + 3;
+          out += ' ';
+        }
+        continue;
+      }
+
+      out += line[pos];
+      pos++;
+    }
+
+    out = out.replace(/\]\([^)]+\)/g, ']()').replace(/https?:\/\/\S+/g, ' ');
+    visibleLines.push(out);
+  }
+
+  return visibleLines;
+}
+
 export function checkMarkdownLines({ filePath, lines, targetLineNumbers = null, rules }) {
   if (isExcludedMarkdownPath(filePath)) return [];
-  const fenced = findFenceLines(lines);
+  const visibleLines = extractVisibleProseLines(lines);
   const violations = [];
   const lineSet = targetLineNumbers ? new Set(targetLineNumbers) : null;
 
-  for (let i = 0; i < lines.length; i++) {
+  for (let i = 0; i < visibleLines.length; i++) {
     const lineNumber = i + 1;
     if (lineSet && !lineSet.has(lineNumber)) continue;
-    if (fenced.has(lineNumber)) continue;
-    const cleaned = stripIgnoredSpans(lines[i]);
+    const cleaned = visibleLines[i];
     if (!cleaned.trim()) continue;
     for (const rule of rules) {
       if (rule.pattern.test(cleaned)) {
@@ -105,39 +199,59 @@ export function parseUnifiedDiffAddedLines(diffText) {
   const result = new Map();
   let currentFile = null;
   let nextNewLine = 0;
+  let remainingOld = 0;
+  let remainingNew = 0;
 
   for (const rawLine of diffText.split(/\r?\n/)) {
-    if (rawLine.startsWith('+++ ')) {
-      const target = rawLine.slice(4).trim();
-      if (target === '/dev/null') {
-        currentFile = null;
-      } else {
-        currentFile = target.startsWith('b/') ? target.slice(2) : target;
-        if (!result.has(currentFile)) result.set(currentFile, []);
+    const inHunk = remainingOld > 0 || remainingNew > 0;
+    if (!inHunk) {
+      if (rawLine.startsWith('+++ ')) {
+        const target = rawLine.slice(4).trim();
+        if (target === '/dev/null') {
+          currentFile = null;
+        } else {
+          currentFile = target.startsWith('b/') ? target.slice(2) : target;
+          if (!result.has(currentFile)) result.set(currentFile, []);
+        }
+        continue;
+      }
+      if (rawLine.startsWith('diff --git ') || rawLine.startsWith('--- ')) {
+        continue;
+      }
+      if (rawLine.startsWith('@@ ')) {
+        const m = rawLine.match(/^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/);
+        if (m) {
+          remainingOld = m[2] === undefined ? 1 : Number(m[2]);
+          nextNewLine = Number(m[3]);
+          remainingNew = m[4] === undefined ? 1 : Number(m[4]);
+        }
+        continue;
       }
       continue;
     }
-    if (rawLine.startsWith('diff --git ') || rawLine.startsWith('--- ')) {
-      continue;
-    }
-    if (rawLine.startsWith('@@ ')) {
-      const m = rawLine.match(/\+(\d+)(?:,(\d+))?/);
-      nextNewLine = m ? Number(m[1]) : 0;
-      continue;
-    }
-    if (!currentFile || nextNewLine <= 0) continue;
-    if (rawLine.startsWith('+') && !rawLine.startsWith('+++')) {
-      result.get(currentFile).push(nextNewLine);
+
+    if (rawLine.startsWith('+')) {
+      if (currentFile && nextNewLine > 0) {
+        result.get(currentFile).push(nextNewLine);
+      }
       nextNewLine++;
+      if (remainingNew > 0) remainingNew--;
+    } else if (rawLine.startsWith('-')) {
+      if (remainingOld > 0) remainingOld--;
     } else if (rawLine.startsWith(' ')) {
       nextNewLine++;
+      if (remainingOld > 0) remainingOld--;
+      if (remainingNew > 0) remainingNew--;
     }
   }
   return result;
 }
 
 function runGit(args, cwd) {
-  const res = spawnSync('git', args, { cwd, encoding: 'utf8' });
+  const res = spawnSync('git', ['-c', 'core.quotePath=false', ...args], {
+    cwd,
+    encoding: 'utf8',
+  });
   if (res.error) throw res.error;
   if (res.status !== 0) {
     throw new Error(`git ${args.join(' ')} failed: ${(res.stderr || res.stdout || '').trim()}`);
@@ -145,11 +259,19 @@ function runGit(args, cwd) {
   return res.stdout ?? '';
 }
 
+function splitNulPaths(output) {
+  return output
+    .split('\0')
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
 export function parseArgs(argv) {
   const opts = {
     base: 'main',
     head: null,
     files: null,
+    root: ROOT_DIR,
     flagFile: DEFAULT_FLAG_FILE,
     explicitFlagFile: false,
   };
@@ -165,6 +287,10 @@ export function parseArgs(argv) {
       const raw = argv[++i];
       if (!raw) throw new Error('--files にはファイルパスが必要です');
       opts.files = raw.split(',').map((s) => s.trim()).filter(Boolean);
+    } else if (arg === '--root') {
+      const raw = argv[++i];
+      if (!raw) throw new Error('--root にはディレクトリパスが必要です');
+      opts.root = path.resolve(raw);
     } else if (arg === '--flag-file') {
       opts.flagFile = argv[++i];
       opts.explicitFlagFile = true;
@@ -198,12 +324,12 @@ function main() {
   }
   if (opts.help) {
     console.log(
-      '使い方: node scripts/check-japanese-terms.mjs [--base <ref>] [--head <ref>] [--files <p1,p2>] [--flag-file <path>]',
+      '使い方: node scripts/check-japanese-terms.mjs [--root <dir>] [--base <ref>] [--head <ref>] [--files <p1,p2>] [--flag-file <path>]',
     );
     process.exit(0);
   }
 
-  const flagPath = path.resolve(ROOT_DIR, opts.flagFile);
+  const flagPath = path.resolve(opts.root, opts.flagFile);
   if (!fs.existsSync(flagPath)) {
     if (opts.explicitFlagFile) {
       console.error(`エラー: flag ファイルが見つかりません: ${opts.flagFile}`);
@@ -225,30 +351,34 @@ function main() {
   if (opts.files) {
     for (const filePath of opts.files) {
       if (isExcludedMarkdownPath(filePath)) continue;
-      const lines = readTargetLines(filePath, opts.head, ROOT_DIR);
+      const lines = readTargetLines(filePath, opts.head, opts.root);
       if (!lines) continue;
       allViolations.push(...checkMarkdownLines({ filePath, lines, rules }));
     }
   } else {
-    const diffArgs = opts.head
-      ? ['diff', '--unified=0', '--no-color', `${opts.base}...${opts.head}`, '--', '*.md']
-      : ['diff', '--unified=0', '--no-color', opts.base, '--', '*.md'];
-    const diffText = runGit(diffArgs, ROOT_DIR);
-    const addedMap = parseUnifiedDiffAddedLines(diffText);
+    const rangeArg = opts.head ? `${opts.base}...${opts.head}` : opts.base;
+    const changedFiles = splitNulPaths(
+      runGit(['diff', '-z', '--name-only', '--diff-filter=ACMR', rangeArg, '--', '*.md'], opts.root),
+    );
+    const untrackedFiles = opts.head
+      ? []
+      : splitNulPaths(
+          runGit(['ls-files', '-z', '--others', '--exclude-standard', '--', '*.md'], opts.root),
+        );
 
-    if (!opts.head) {
-      const untracked = runGit(['ls-files', '--others', '--exclude-standard', '--', '*.md'], ROOT_DIR)
-        .split(/\r?\n/)
-        .map((s) => s.trim())
-        .filter(Boolean);
-      for (const filePath of untracked) {
-        if (!addedMap.has(filePath)) addedMap.set(filePath, null);
-      }
-    }
-
-    for (const [filePath, targetLineNumbers] of addedMap.entries()) {
+    const targetFiles = new Set([...changedFiles, ...untrackedFiles]);
+    for (const filePath of targetFiles) {
       if (isExcludedMarkdownPath(filePath)) continue;
-      const lines = readTargetLines(filePath, opts.head, ROOT_DIR);
+      let targetLineNumbers = null;
+      if (changedFiles.includes(filePath)) {
+        const diffText = runGit(
+          ['diff', '--unified=0', '--no-color', rangeArg, '--', filePath],
+          opts.root,
+        );
+        const addedMap = parseUnifiedDiffAddedLines(diffText);
+        targetLineNumbers = addedMap.get(filePath) ?? [];
+      }
+      const lines = readTargetLines(filePath, opts.head, opts.root);
       if (!lines) continue;
       allViolations.push(
         ...checkMarkdownLines({ filePath, lines, targetLineNumbers, rules }),
