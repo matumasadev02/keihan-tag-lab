@@ -37,9 +37,9 @@ const lateControl = { tick: 8, inning: 'i1', recipients: ['A', 'B'], status: 'fa
 const safetyNotice = { tick: 7, recipients: ['A', 'B', 'C'], notice: 'safety-stop' };
 
 const scenarios = [
-  { id: 'normal-live-failure', input: { ...knownFailure, resolvedAt: 3, endedAt: 7, nextStart: 8 },
+  { id: 'normal-live-failure', input: { ...knownFailure, resolvedAt: 4, endedAt: 7, nextStart: 8 },
     pending: [], expected: [oldLive, oldLive, oldLive] },
-  { id: 'normal-live-undetermined', input: { ...knownFailure, responsibility: 'undetermined', resolvedAt: 3, endedAt: 7, nextStart: 8 },
+  { id: 'normal-live-undetermined', input: { ...knownFailure, responsibility: 'undetermined', resolvedAt: 4, endedAt: 7, nextStart: 8 },
     pending: [], expected: policies.map(() => ({ ...oldLive, effect: null })) },
   { id: 'early-achieved-a', input: { ...knownFailure, status: 'achieved', resolvedAt: 1, endedAt: 7, nextStart: 8 },
     pending: [], expected: policies.map(() => ({ ...oldLive, status: 'achieved', effect: null })) },
@@ -57,6 +57,14 @@ const scenarios = [
     pending: [4], expected: [null, null, oldLate] },
   { id: 'no-final-result', input: { ...knownFailure, resolvedAt: null, endedAt: 9, nextStart: 10 },
     pending: [4, 8], expected: [null, null, null] },
+  { id: 'capture-before-main-deadline', input: {
+    status: 'expired', responsibility: 'undetermined', resolvedAt: 3, endedAt: 3, nextStart: 5,
+  }, pending: [], expected: [
+    { ...lateControl, status: 'expired', effect: null }, null, { ...oldLate, tick: 4, status: 'expired' },
+  ] },
+  { id: 'safety-while-result-unresolved', input: {
+    ...knownFailure, resolvedAt: null, endedAt: 7, endCause: 'safety', nextStart: null,
+  }, pending: [4], expected: [null, null, null], safety: safetyNotice },
   { id: 'safety-on-non-publication-tick', input: {
     ...knownFailure, status: 'interrupted', resolvedAt: 7, endedAt: 7, endCause: 'safety', nextStart: null,
   }, pending: [4], expected: [null, null, null], safety: safetyNotice },
