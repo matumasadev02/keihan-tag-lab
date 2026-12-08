@@ -1,0 +1,323 @@
+{
+  "base": "2f7e2000ecef28629f8188a36e7c1e6241cdb383",
+  "sourceBlobs": {
+    "experiments/service-boundary-audit/summary.json": "6dfd49cf93cf0424cf137a6d81b3e552d696e7b2",
+    "experiments/keihan-timetable-evidence/representative-trip-plan.json": "2135955e2de507de44c73f8fa6803d371fe5285b",
+    "experiments/keihan-timetable-evidence/rapid-express-reviewed-evidence.json": "e1ee09bc02e6e37b94083115f129a0271b2cfbfd"
+  },
+  "status": "evidence inventory; no production adoption",
+  "services": [
+    {
+      "company": "hankyu",
+      "serviceId": "[\"explicit\",\"hk_express_umeda_kawaramachi\"]",
+      "boardTerminals": [
+        "hk_osaka_umeda",
+        "hk_kyoto_kawaramachi"
+      ],
+      "compilerPhysicalScope": "known-stop-order-only",
+      "evidence": "existing physical stop order; actual timetable not established"
+    },
+    {
+      "company": "hankyu",
+      "serviceId": "[\"explicit\",\"hk_local_tengachaya_kitasenri\"]",
+      "boardTerminals": [
+        "hk_tenjinbashisuji6",
+        "hk_kita_senri"
+      ],
+      "compilerPhysicalScope": "known-stop-order-only",
+      "evidence": "existing physical stop order; actual timetable not established"
+    },
+    {
+      "company": "hankyu",
+      "serviceId": "[\"explicit\",\"hk_local_tengachaya_takatsuki\"]",
+      "boardTerminals": [
+        "hk_tenjinbashisuji6",
+        "hk_takatsukishi"
+      ],
+      "compilerPhysicalScope": "known-stop-order-only",
+      "evidence": "existing physical stop order; actual timetable not established"
+    },
+    {
+      "company": "hankyu",
+      "serviceId": "[\"explicit\",\"hk_local_umeda_kitasenri\"]",
+      "boardTerminals": [
+        "hk_osaka_umeda",
+        "hk_kita_senri"
+      ],
+      "compilerPhysicalScope": "known-stop-order-only",
+      "evidence": "existing physical stop order; actual timetable not established"
+    },
+    {
+      "company": "hankyu",
+      "serviceId": "[\"explicit\",\"hk_local_umeda_takatsuki\"]",
+      "boardTerminals": [
+        "hk_osaka_umeda",
+        "hk_takatsukishi"
+      ],
+      "compilerPhysicalScope": "known-stop-order-only",
+      "evidence": "existing physical stop order; actual timetable not established"
+    },
+    {
+      "company": "hankyu",
+      "serviceId": "[\"explicit\",\"hk_semi_express_umeda_kawaramachi\"]",
+      "boardTerminals": [
+        "hk_osaka_umeda",
+        "hk_kyoto_kawaramachi"
+      ],
+      "compilerPhysicalScope": "known-stop-order-only",
+      "evidence": "existing physical stop order; actual timetable not established"
+    },
+    {
+      "company": "jr",
+      "serviceId": "[\"explicit\",\"jr_kyoto_local_takatsuki\"]",
+      "boardTerminals": [
+        "jr_osaka",
+        "jr_takatsuki"
+      ],
+      "compilerPhysicalScope": "board-projection-only",
+      "evidence": "projection only; external physical sequence not yet verified"
+    },
+    {
+      "company": "keihan",
+      "serviceId": "[\"explicit\",\"kh_local_nakanoshima_demachiyanagi\"]",
+      "boardTerminals": [
+        "kh_demachiyanagi",
+        "kh_temmabashi"
+      ],
+      "compilerPhysicalScope": "board-projection-only",
+      "evidence": "candidate_stop_order; four rapid express trips separately image reviewed"
+    },
+    {
+      "company": "keihan",
+      "serviceId": "[\"explicit\",\"kh_local_nakanoshima_kayashima\"]",
+      "boardTerminals": [
+        "kh_moriguchishi",
+        "kh_temmabashi"
+      ],
+      "compilerPhysicalScope": "board-projection-only",
+      "evidence": "candidate_stop_order; four rapid express trips separately image reviewed"
+    },
+    {
+      "company": "keihan",
+      "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+      "boardTerminals": [
+        "kh_hirakatashi",
+        "kh_yodoyabashi"
+      ],
+      "compilerPhysicalScope": "board-projection-only",
+      "evidence": "candidate_stop_order; four rapid express trips separately image reviewed"
+    },
+    {
+      "company": "hankyu",
+      "serviceId": "[\"fallback\",\"hankyu\",\"hk_arashiyama\",\"local\"]",
+      "boardTerminals": [
+        "hk_arashiyama",
+        "hk_katsura"
+      ],
+      "compilerPhysicalScope": "board-projection-only",
+      "evidence": "projection only; external physical sequence not yet verified"
+    },
+    {
+      "company": "jr",
+      "serviceId": "[\"fallback\",\"jr\",\"jr_kyoto\",\"rapid\"]",
+      "boardTerminals": [
+        "jr_kyoto",
+        "jr_osaka"
+      ],
+      "compilerPhysicalScope": "board-projection-only",
+      "evidence": "projection only; external physical sequence not yet verified"
+    },
+    {
+      "company": "jr",
+      "serviceId": "[\"fallback\",\"jr\",\"jr_kyoto\",\"special_rapid\"]",
+      "boardTerminals": [
+        "jr_kyoto",
+        "jr_osaka"
+      ],
+      "compilerPhysicalScope": "board-projection-only",
+      "evidence": "projection only; external physical sequence not yet verified"
+    },
+    {
+      "company": "jr",
+      "serviceId": "[\"fallback\",\"jr\",\"jr_loop_north\",\"local\"]",
+      "boardTerminals": [
+        "jr_kyobashi",
+        "jr_osaka"
+      ],
+      "compilerPhysicalScope": "board-projection-only",
+      "evidence": "projection only; external physical sequence not yet verified"
+    },
+    {
+      "company": "jr",
+      "serviceId": "[\"fallback\",\"jr\",\"jr_nara\",\"local\"]",
+      "boardTerminals": [
+        "jr_kyoto",
+        "jr_uji"
+      ],
+      "compilerPhysicalScope": "board-projection-only",
+      "evidence": "projection only; external physical sequence not yet verified"
+    },
+    {
+      "company": "jr",
+      "serviceId": "[\"fallback\",\"jr\",\"jr_nara\",\"rapid\"]",
+      "boardTerminals": [
+        "jr_kyoto",
+        "jr_uji"
+      ],
+      "compilerPhysicalScope": "board-projection-only",
+      "evidence": "projection only; external physical sequence not yet verified"
+    },
+    {
+      "company": "jr",
+      "serviceId": "[\"fallback\",\"jr\",\"jr_osaka_east\",\"local\"]",
+      "boardTerminals": [
+        "jr_noe",
+        "jr_shinosaka"
+      ],
+      "compilerPhysicalScope": "board-projection-only",
+      "evidence": "projection only; external physical sequence not yet verified"
+    },
+    {
+      "company": "jr",
+      "serviceId": "[\"fallback\",\"jr\",\"jr_sagano\",\"local\"]",
+      "boardTerminals": [
+        "jr_kyoto",
+        "jr_saga_arashiyama"
+      ],
+      "compilerPhysicalScope": "board-projection-only",
+      "evidence": "projection only; external physical sequence not yet verified"
+    },
+    {
+      "company": "keihan",
+      "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+      "boardTerminals": [
+        "kh_demachiyanagi",
+        "kh_yodoyabashi"
+      ],
+      "compilerPhysicalScope": "board-projection-only",
+      "evidence": "candidate_stop_order; four rapid express trips separately image reviewed"
+    },
+    {
+      "company": "keihan",
+      "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"semi_express\"]",
+      "boardTerminals": [
+        "kh_demachiyanagi",
+        "kh_yodoyabashi"
+      ],
+      "compilerPhysicalScope": "board-projection-only",
+      "evidence": "candidate_stop_order; four rapid express trips separately image reviewed"
+    },
+    {
+      "company": "keihan",
+      "serviceId": "[\"fallback\",\"keihan\",\"kh_uji\",\"local\"]",
+      "boardTerminals": [
+        "kh_chushojima",
+        "kh_uji"
+      ],
+      "compilerPhysicalScope": "board-projection-only",
+      "evidence": "candidate_stop_order; four rapid express trips separately image reviewed"
+    }
+  ],
+  "keihanTargets": [
+    {
+      "serviceId": "[\"explicit\",\"kh_local_nakanoshima_demachiyanagi\"]",
+      "origin": "KH54",
+      "terminal": "KH42",
+      "status": "unverified_pending_collection",
+      "reviewedTrips": 0,
+      "reason": "not collected; source version verified, individual columns not yet inspected"
+    },
+    {
+      "serviceId": "[\"explicit\",\"kh_local_nakanoshima_demachiyanagi\"]",
+      "origin": "KH42",
+      "terminal": "KH54",
+      "status": "unverified_pending_collection",
+      "reviewedTrips": 0,
+      "reason": "not collected; source version verified, individual columns not yet inspected"
+    },
+    {
+      "serviceId": "[\"explicit\",\"kh_local_nakanoshima_kayashima\"]",
+      "origin": "KH54",
+      "terminal": "KH16",
+      "status": "unverified_pending_collection",
+      "reviewedTrips": 0,
+      "reason": "not collected; source version verified, individual columns not yet inspected"
+    },
+    {
+      "serviceId": "[\"explicit\",\"kh_local_nakanoshima_kayashima\"]",
+      "origin": "KH16",
+      "terminal": "KH54",
+      "status": "unverified_pending_collection",
+      "reviewedTrips": 0,
+      "reason": "not collected; source version verified, individual columns not yet inspected"
+    },
+    {
+      "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+      "origin": "KH01",
+      "terminal": "KH21",
+      "status": "four_trip_review_overlay_in_scope",
+      "reviewedTrips": 2,
+      "reason": null
+    },
+    {
+      "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+      "origin": "KH21",
+      "terminal": "KH01",
+      "status": "four_trip_review_overlay_in_scope",
+      "reviewedTrips": 2,
+      "reason": null
+    },
+    {
+      "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+      "origin": "KH01",
+      "terminal": "KH42",
+      "status": "unverified_pending_collection",
+      "reviewedTrips": 0,
+      "reason": "not collected; source version verified, individual columns not yet inspected"
+    },
+    {
+      "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+      "origin": "KH42",
+      "terminal": "KH01",
+      "status": "unverified_pending_collection",
+      "reviewedTrips": 0,
+      "reason": "not collected; source version verified, individual columns not yet inspected"
+    },
+    {
+      "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"semi_express\"]",
+      "origin": "KH01",
+      "terminal": "KH42",
+      "status": "unverified_pending_collection",
+      "reviewedTrips": 0,
+      "reason": "not collected; source version verified, individual columns not yet inspected"
+    },
+    {
+      "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"semi_express\"]",
+      "origin": "KH42",
+      "terminal": "KH01",
+      "status": "unverified_pending_collection",
+      "reviewedTrips": 0,
+      "reason": "not collected; source version verified, individual columns not yet inspected"
+    },
+    {
+      "serviceId": "[\"fallback\",\"keihan\",\"kh_uji\",\"local\"]",
+      "origin": "KH28",
+      "terminal": "KH77",
+      "status": "unverified_pending_collection",
+      "reviewedTrips": 0,
+      "reason": "not collected; source version verified, individual columns not yet inspected"
+    },
+    {
+      "serviceId": "[\"fallback\",\"keihan\",\"kh_uji\",\"local\"]",
+      "origin": "KH77",
+      "terminal": "KH28",
+      "status": "unverified_pending_collection",
+      "reviewedTrips": 0,
+      "reason": "not collected; source version verified, individual columns not yet inspected"
+    }
+  ],
+  "limits": [
+    "No new external source retrieval in this PR.",
+    "No service is verified for all actual trips or phases."
+  ]
+}
