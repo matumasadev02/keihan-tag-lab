@@ -146,6 +146,19 @@ const SUITES = {
       return 0;
     },
   },
+  'japanese-terms': {
+    description: 'Markdown差分行の日本語禁止語チェック（.yomiyasu-words/flag.txt）と単体テスト',
+    run() {
+      const s1 = runNode(['--check', 'scripts/check-japanese-terms.mjs'], 'japanese-terms syntax');
+      if (s1 !== 0) return s1;
+      const testFile = 'tests/check-japanese-terms.test.mjs';
+      if (fs.existsSync(path.join(ROOT_DIR, testFile))) {
+        const s2 = runNode(['--test', testFile], 'japanese-terms tests');
+        if (s2 !== 0) return s2;
+      }
+      return runNode(['scripts/check-japanese-terms.mjs', '--base', 'main'], 'japanese-terms diff check');
+    },
+  },
 };
 
 export const SUITE_ORDER = [
@@ -156,6 +169,7 @@ export const SUITE_ORDER = [
   'three-team',
   'verify-local',
   'workflows',
+  'japanese-terms',
 ];
 
 function runGit(args, { trim = true } = {}) {
@@ -269,6 +283,15 @@ export function detectTargets(changedFiles) {
     }
     if (file.startsWith('.github/workflows/')) {
       selected.add('workflows');
+      matched = true;
+    }
+    if (
+      file.startsWith('.yomiyasu-words/') ||
+      file === 'scripts/check-japanese-terms.mjs' ||
+      file === 'tests/check-japanese-terms.test.mjs' ||
+      (file.toLowerCase().endsWith('.md') && !file.startsWith('tmp/') && !file.startsWith('.agents/'))
+    ) {
+      selected.add('japanese-terms');
       matched = true;
     }
 

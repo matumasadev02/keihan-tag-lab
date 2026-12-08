@@ -13,9 +13,15 @@ import {
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT_PATH = path.join(ROOT_DIR, 'scripts', 'verify-local.mjs');
 
-test('docs-only changes select zero suites and zero unclassified files', () => {
+test('docs-only changes select japanese-terms suite and zero unclassified files', () => {
   const res = detectTargets(['README.md', 'research/foo.md', 'docs/rules.md']);
-  assert.deepEqual(res.suites, []);
+  assert.deepEqual(res.suites, ['japanese-terms']);
+  assert.deepEqual(res.unclassified, []);
+});
+
+test('yomiyasu-words changes select japanese-terms suite', () => {
+  const res = detectTargets(['.yomiyasu-words/flag.txt']);
+  assert.deepEqual(res.suites, ['japanese-terms']);
   assert.deepEqual(res.unclassified, []);
 });
 
