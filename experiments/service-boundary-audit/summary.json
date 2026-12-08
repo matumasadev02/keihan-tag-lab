@@ -1,0 +1,289 @@
+{
+  "status": "internal projection audit; no new external timetable verification",
+  "base": "ae1c6c8a9f1cbe8573ce583637cb292b8cae83b5",
+  "sourceBlobs": {
+    "scripts/validate-graph.mjs": "0fdf18622626eca45aba03db137b27d134ffd2e3",
+    "engine/routing/periodic-schedule.mjs": "7e9a5e75281874e413c11130ec9abc8549f20950",
+    "data/keihan-3way/stations.json": "3ea50316c987e6c33746fc77c18bd094747fb7d9",
+    "data/keihan-3way/rail-edges.json": "efb6d6465d26d7877e9524a57683ff75072cc0c2",
+    "data/keihan-3way/walk-edges.json": "8eb32b9a39f2e6f812efb4a2afefd2d4987bb393",
+    "data/keihan-3way/hankyu-service-patterns.json": "7fe17fbc05a1968a7877ef71472e71c02483640f",
+    "data/keihan-3way/README.md": "189c5715544ba825bd6e1a7b1fcce515e96d9a7c",
+    "research/2026-12-01-rail-graph-audit.md": "c4c32df231996c9c60d5095044fdd6182febb842"
+  },
+  "summary": {
+    "services": 21,
+    "directions": 42,
+    "counts": {
+      "hankyu": {
+        "services": 7,
+        "knownStopOrder": 6,
+        "projectionOnly": 1
+      },
+      "jr": {
+        "services": 8,
+        "knownStopOrder": 0,
+        "projectionOnly": 8
+      },
+      "keihan": {
+        "services": 6,
+        "knownStopOrder": 0,
+        "projectionOnly": 6
+      }
+    },
+    "rows": [
+      {
+        "company": "hankyu",
+        "service": "[\"explicit\",\"hk_express_umeda_kawaramachi\"]",
+        "grade": "express",
+        "boardTerminals": [
+          "hk_osaka_umeda",
+          "hk_kyoto_kawaramachi"
+        ],
+        "boardStops": 9,
+        "physicalStops": 9,
+        "scope": "known-stop-order-only"
+      },
+      {
+        "company": "hankyu",
+        "service": "[\"explicit\",\"hk_local_tengachaya_kitasenri\"]",
+        "grade": "local",
+        "boardTerminals": [
+          "hk_tenjinbashisuji6",
+          "hk_kita_senri"
+        ],
+        "boardStops": 5,
+        "physicalStops": 11,
+        "scope": "known-stop-order-only"
+      },
+      {
+        "company": "hankyu",
+        "service": "[\"explicit\",\"hk_local_tengachaya_takatsuki\"]",
+        "grade": "local",
+        "boardTerminals": [
+          "hk_tenjinbashisuji6",
+          "hk_takatsukishi"
+        ],
+        "boardStops": 5,
+        "physicalStops": 12,
+        "scope": "known-stop-order-only"
+      },
+      {
+        "company": "hankyu",
+        "service": "[\"explicit\",\"hk_local_umeda_kitasenri\"]",
+        "grade": "local",
+        "boardTerminals": [
+          "hk_osaka_umeda",
+          "hk_kita_senri"
+        ],
+        "boardStops": 6,
+        "physicalStops": 13,
+        "scope": "known-stop-order-only"
+      },
+      {
+        "company": "hankyu",
+        "service": "[\"explicit\",\"hk_local_umeda_takatsuki\"]",
+        "grade": "local",
+        "boardTerminals": [
+          "hk_osaka_umeda",
+          "hk_takatsukishi"
+        ],
+        "boardStops": 6,
+        "physicalStops": 14,
+        "scope": "known-stop-order-only"
+      },
+      {
+        "company": "hankyu",
+        "service": "[\"explicit\",\"hk_semi_express_umeda_kawaramachi\"]",
+        "grade": "semi_express",
+        "boardTerminals": [
+          "hk_osaka_umeda",
+          "hk_kyoto_kawaramachi"
+        ],
+        "boardStops": 13,
+        "physicalStops": 22,
+        "scope": "known-stop-order-only"
+      },
+      {
+        "company": "jr",
+        "service": "[\"explicit\",\"jr_kyoto_local_takatsuki\"]",
+        "grade": "local",
+        "boardTerminals": [
+          "jr_osaka",
+          "jr_takatsuki"
+        ],
+        "boardStops": 5,
+        "physicalStops": null,
+        "scope": "board-projection-only"
+      },
+      {
+        "company": "keihan",
+        "service": "[\"explicit\",\"kh_local_nakanoshima_demachiyanagi\"]",
+        "grade": "local",
+        "boardTerminals": [
+          "kh_demachiyanagi",
+          "kh_temmabashi"
+        ],
+        "boardStops": 16,
+        "physicalStops": null,
+        "scope": "board-projection-only"
+      },
+      {
+        "company": "keihan",
+        "service": "[\"explicit\",\"kh_local_nakanoshima_kayashima\"]",
+        "grade": "local",
+        "boardTerminals": [
+          "kh_moriguchishi",
+          "kh_temmabashi"
+        ],
+        "boardStops": 4,
+        "physicalStops": null,
+        "scope": "board-projection-only"
+      },
+      {
+        "company": "keihan",
+        "service": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+        "grade": "rapid_express",
+        "boardTerminals": [
+          "kh_hirakatashi",
+          "kh_yodoyabashi"
+        ],
+        "boardStops": 7,
+        "physicalStops": null,
+        "scope": "board-projection-only"
+      },
+      {
+        "company": "hankyu",
+        "service": "[\"fallback\",\"hankyu\",\"hk_arashiyama\",\"local\"]",
+        "grade": "local",
+        "boardTerminals": [
+          "hk_arashiyama",
+          "hk_katsura"
+        ],
+        "boardStops": 2,
+        "physicalStops": null,
+        "scope": "board-projection-only"
+      },
+      {
+        "company": "jr",
+        "service": "[\"fallback\",\"jr\",\"jr_kyoto\",\"rapid\"]",
+        "grade": "rapid",
+        "boardTerminals": [
+          "jr_kyoto",
+          "jr_osaka"
+        ],
+        "boardStops": 8,
+        "physicalStops": null,
+        "scope": "board-projection-only"
+      },
+      {
+        "company": "jr",
+        "service": "[\"fallback\",\"jr\",\"jr_kyoto\",\"special_rapid\"]",
+        "grade": "special_rapid",
+        "boardTerminals": [
+          "jr_kyoto",
+          "jr_osaka"
+        ],
+        "boardStops": 4,
+        "physicalStops": null,
+        "scope": "board-projection-only"
+      },
+      {
+        "company": "jr",
+        "service": "[\"fallback\",\"jr\",\"jr_loop_north\",\"local\"]",
+        "grade": "local",
+        "boardTerminals": [
+          "jr_kyobashi",
+          "jr_osaka"
+        ],
+        "boardStops": 4,
+        "physicalStops": null,
+        "scope": "board-projection-only"
+      },
+      {
+        "company": "jr",
+        "service": "[\"fallback\",\"jr\",\"jr_nara\",\"local\"]",
+        "grade": "local",
+        "boardTerminals": [
+          "jr_kyoto",
+          "jr_uji"
+        ],
+        "boardStops": 5,
+        "physicalStops": null,
+        "scope": "board-projection-only"
+      },
+      {
+        "company": "jr",
+        "service": "[\"fallback\",\"jr\",\"jr_nara\",\"rapid\"]",
+        "grade": "rapid",
+        "boardTerminals": [
+          "jr_kyoto",
+          "jr_uji"
+        ],
+        "boardStops": 5,
+        "physicalStops": null,
+        "scope": "board-projection-only"
+      },
+      {
+        "company": "jr",
+        "service": "[\"fallback\",\"jr\",\"jr_osaka_east\",\"local\"]",
+        "grade": "local",
+        "boardTerminals": [
+          "jr_noe",
+          "jr_shinosaka"
+        ],
+        "boardStops": 3,
+        "physicalStops": null,
+        "scope": "board-projection-only"
+      },
+      {
+        "company": "jr",
+        "service": "[\"fallback\",\"jr\",\"jr_sagano\",\"local\"]",
+        "grade": "local",
+        "boardTerminals": [
+          "jr_kyoto",
+          "jr_saga_arashiyama"
+        ],
+        "boardStops": 4,
+        "physicalStops": null,
+        "scope": "board-projection-only"
+      },
+      {
+        "company": "keihan",
+        "service": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+        "grade": "express",
+        "boardTerminals": [
+          "kh_demachiyanagi",
+          "kh_yodoyabashi"
+        ],
+        "boardStops": 12,
+        "physicalStops": null,
+        "scope": "board-projection-only"
+      },
+      {
+        "company": "keihan",
+        "service": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"semi_express\"]",
+        "grade": "semi_express",
+        "boardTerminals": [
+          "kh_demachiyanagi",
+          "kh_yodoyabashi"
+        ],
+        "boardStops": 17,
+        "physicalStops": null,
+        "scope": "board-projection-only"
+      },
+      {
+        "company": "keihan",
+        "service": "[\"fallback\",\"keihan\",\"kh_uji\",\"local\"]",
+        "grade": "local",
+        "boardTerminals": [
+          "kh_chushojima",
+          "kh_uji"
+        ],
+        "boardStops": 3,
+        "physicalStops": null,
+        "scope": "board-projection-only"
+      }
+    ]
+  }
+}
