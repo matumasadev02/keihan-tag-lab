@@ -1,0 +1,56 @@
+{
+  "status": "joint witness certificate; not adopted",
+  "basis": "same baseline witness in each full compareAccessBatch run; excludes candidates that required any rerun in either condition",
+  "reportBlobs": {
+    "experiments/board-station-access/degree2-rhk.json": "922400852ea89b4ae00aa8a4f5aff68975ef6b55",
+    "experiments/board-station-access/degree2-all.json": "f8e7695347f7249800499fa52ee547b66ff499a5"
+  },
+  "candidates": [
+    "hk_juso",
+    "hk_minami_ibaraki",
+    "hk_minami_senri",
+    "jr_sakuranomiya",
+    "jr_uzumasa",
+    "kh_kitahama",
+    "kh_neyagawashi",
+    "kh_yodo"
+  ],
+  "results": [
+    {
+      "name": "RHK",
+      "stationIds": [
+        "hk_juso",
+        "hk_minami_ibaraki",
+        "hk_minami_senri",
+        "jr_sakuranomiya",
+        "jr_uzumasa",
+        "kh_kitahama",
+        "kh_neyagawashi",
+        "kh_yodo"
+      ],
+      "remainingStations": 51,
+      "commonPairs": 2550,
+      "excludedEndpointPairs": 872,
+      "unchanged": 2550,
+      "additionalSearches": 0
+    },
+    {
+      "name": "ALL",
+      "stationIds": [
+        "hk_juso",
+        "hk_minami_ibaraki",
+        "hk_minami_senri",
+        "jr_sakuranomiya",
+        "jr_uzumasa",
+        "kh_kitahama",
+        "kh_neyagawashi",
+        "kh_yodo"
+      ],
+      "remainingStations": 51,
+      "commonPairs": 2550,
+      "excludedEndpointPairs": 872,
+      "unchanged": 2550,
+      "additionalSearches": 0
+    }
+  ]
+}
