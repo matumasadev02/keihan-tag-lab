@@ -1,0 +1,37 @@
+{
+  "base": "7f35dcf0146efbe0be127a919f625b136507de81",
+  "firstSampleBase": "498dbceab2cc7a3c80374df5194aaa6fb257c901",
+  "recordNames": [
+    "sample-first-origin.json",
+    "sample-three-origins.json",
+    "sample-three-terminal-origins.json",
+    "pooled-13-origins.json",
+    "pooled-21-origins.json",
+    "pooled-31-origins.json",
+    "partition-b.json",
+    "partition-c.json",
+    "partition-d.json"
+  ],
+  "blobs": {
+    "data/keihan-3way/stations.json": "3ea50316c987e6c33746fc77c18bd094747fb7d9",
+    "experiments/routing-alternative-evaluation/aggregate.mjs": "f42fff50c98f67f124219d57bc78577e31a90fb3",
+    "experiments/routing-alternative-evaluation/sample-first-origin.json": "002f531f46334b3cc803c74ffe05add6c3162c83",
+    "experiments/routing-alternative-evaluation/sample-three-origins.json": "029a81274b7f3aa01235767119922845aa69b096",
+    "experiments/routing-alternative-evaluation/sample-three-terminal-origins.json": "6efcdcb2f401a15b04d91c84b29f82114f56af32",
+    "experiments/routing-alternative-evaluation/pooled-13-origins.json": "85b63b8c41e3a3d1d0c3ac544c2112e9ec973e3f",
+    "experiments/routing-alternative-evaluation/pooled-21-origins.json": "581c787f7a95e4714c01eaa90d390bb64dfc2ddf",
+    "experiments/routing-alternative-evaluation/pooled-31-origins.json": "55fa85259e0aaada1003237caa6274c223458f8a",
+    "experiments/routing-alternative-evaluation/partition-b.json": "b7cbf7819cfb8c48f5aa128f0dd12d251aff1441",
+    "experiments/routing-alternative-evaluation/partition-c.json": "15f90d2bfb6acf34dd7f7e4364149017a547ea6d",
+    "experiments/routing-alternative-evaluation/partition-d.json": "494d7da8a06f1674810b02ee09cf79c921af40b0",
+    "scripts/validate-graph.mjs": "0fdf18622626eca45aba03db137b27d134ffd2e3",
+    "engine/routing/periodic-schedule.mjs": "7e9a5e75281874e413c11130ec9abc8549f20950",
+    "engine/routing/earliest-arrival.mjs": "b0ad7e161bf52232004e17490f462deb1e7835b7",
+    "experiments/routing-e3b/restrict.mjs": "e9f9e62417b0cb97ec39e6f2e45c75749d890126",
+    "engine/routing/single-exclusion-alternatives.mjs": "7c04711039bec9141aec52dfe0abfc4885e23d63",
+    "data/keihan-3way/rail-edges.json": "efb6d6465d26d7877e9524a57683ff75072cc0c2",
+    "data/keihan-3way/walk-edges.json": "8eb32b9a39f2e6f812efb4a2afefd2d4987bb393",
+    "data/keihan-3way/hankyu-service-patterns.json": "7fe17fbc05a1968a7877ef71472e71c02483640f",
+    "experiments/base-mobility-candidates.json": "a09727ffc2e552ca61414c80e6157c25d4dd7e6c"
+  }
+}
