@@ -1,0 +1,32 @@
+name: Phase 2 final reproduction
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/phase2-final-reproduction.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fixed reference identity
+        run: |
+          git rev-parse HEAD
+          node --version
+          git hash-object data/keihan-3way/stations.json data/keihan-3way/rail-edges.json data/keihan-3way/walk-edges.json data/keihan-3way/distance-provenance.json
+      - name: Permanent graph and routing regression
+        run: |
+          node scripts/validate-graph.mjs
+          node --test tests/graph-validation.test.mjs tests/distance-provenance.test.mjs tests/hankyu-service-patterns.test.mjs tests/routing-*.test.mjs tests/verify-local.test.mjs tests/station-coordinate-audit.test.mjs
+      - name: First full board condition
+        run: node experiments/keihan-reviewed-rapid-sensitivity/verify-board.mjs
+      - name: Second full board condition and extreme routes
+        run: node experiments/keihan-reviewed-rapid-sensitivity/verify-board-second.mjs
