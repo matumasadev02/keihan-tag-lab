@@ -3,7 +3,7 @@ function experiment(){
  // All values are in half-point units, T=4 and K=8 illustrative points.
  // No real capture, mission or resource events; input is an abstract normal outcome.
  function inning(teams,runner,L,capturers,mission,mode,Q,bonus,penalty){
-  if(![2,3].includes(teams)||!Number.isInteger(L)||L<0||L>4||!Number.isInteger(runner)||runner<0||runner>=teams||new Set(capturers).size!==capturers.length||capturers.some(i=>!Number.isInteger(i)||i<0||i>=teams||i===runner)||(L===4?capturers.length!==0:!capturers.length))throw Error("outcome");
+  if(!["fixed","time","hybrid"].includes(mode)||![2,3].includes(teams)||!Number.isInteger(L)||L<0||L>4||!Number.isInteger(runner)||runner<0||runner>=teams||new Set(capturers).size!==capturers.length||capturers.some(i=>!Number.isInteger(i)||i<0||i>=teams||i===runner)||(L===4?capturers.length!==0:!capturers.length))throw Error("outcome");
   const values=Array(teams).fill(0);values[runner]=4*L;
   const pool=teams===2?4*(4-L):L===4?0:mode==="fixed"?2*Q:mode==="time"?Q*(4-L)/2:Q+Q*(4-L)/4;
   if(capturers.length)for(const i of capturers)values[i]=pool/capturers.length;
@@ -46,6 +46,7 @@ function experiment(){
   }
   rows.push({teams,mode,Q,bonus,penalty,logs:logs.length,tie,changed,penaltyChanged,subGain:subGain/logs.length});
  }
+ ck("invalid-mode",(()=>{try{inning(3,0,1,[1],{sub:0,mainFailed:0},"typo",8,0,0);return false;}catch(e){return e.message==="outcome";}})());
  ck("grid",rows.length===63);
  ck("zero-mission",rows.filter(x=>x.bonus===0).every(x=>x.changed===0)&&rows.filter(x=>x.penalty===0).every(x=>x.penaltyChanged===0));
  return {cases,rows,summary:rows.filter(x=>x.bonus===1&&x.penalty===1).map(({teams,mode,Q,logs,tie,changed,penaltyChanged})=>({teams,mode,Q,logs,tie,changed,penaltyChanged}))};
