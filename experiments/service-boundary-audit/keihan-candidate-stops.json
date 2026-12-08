@@ -1,0 +1,570 @@
+{
+  "status": "candidate stop order inferred from operator route diagram plus representative service endpoints; not actual trip timetable",
+  "base": "8c0a63d30ecc2618dbe25763a7dffda9b947c461",
+  "checkedOn": "2026-12-08",
+  "sources": {
+    "stationCodes": "https://www.keihan.co.jp/traffic/station/",
+    "stopDiagram": "https://www.keihan.co.jp/traffic/station/pdf/rosenzu.pdf",
+    "representativeServices": "https://www.keihan.co.jp/corporate/info/release/assets/260626_keihan-railway2.pdf",
+    "announcement": "https://www.keihan.co.jp/traffic/news/2026/detail/2026-08henkou.html",
+    "upTimetable": "https://www.keihan.co.jp/traffic/time-fare/pdf/time01-1.pdf",
+    "downTimetable": "https://www.keihan.co.jp/traffic/time-fare/pdf/time01-2.pdf"
+  },
+  "weekdayEffective": "2026-08-24",
+  "holidayEffective": "2026-08-22",
+  "sourceBlobs": {
+    "scripts/validate-graph.mjs": "0fdf18622626eca45aba03db137b27d134ffd2e3",
+    "engine/routing/periodic-schedule.mjs": "7e9a5e75281874e413c11130ec9abc8549f20950",
+    "data/keihan-3way/stations.json": "3ea50316c987e6c33746fc77c18bd094747fb7d9",
+    "data/keihan-3way/rail-edges.json": "efb6d6465d26d7877e9524a57683ff75072cc0c2",
+    "data/keihan-3way/walk-edges.json": "8eb32b9a39f2e6f812efb4a2afefd2d4987bb393",
+    "data/keihan-3way/hankyu-service-patterns.json": "7fe17fbc05a1968a7877ef71472e71c02483640f"
+  },
+  "boardStationByPhysicalStop": {
+    "KH01": "kh_yodoyabashi",
+    "KH02": "kh_kitahama",
+    "KH03": "kh_temmabashi",
+    "KH04": "kh_kyobashi",
+    "KH05": "kh_noe",
+    "KH11": "kh_moriguchishi",
+    "KH17": "kh_neyagawashi",
+    "KH21": "kh_hirakatashi",
+    "KH24": "kh_kuzuha",
+    "KH27": "kh_yodo",
+    "KH28": "kh_chushojima",
+    "KH30": "kh_tambabashi",
+    "KH34": "kh_fushimi_inari",
+    "KH36": "kh_tofukuji",
+    "KH37": "kh_shichijo",
+    "KH39": "kh_gion_shijo",
+    "KH40": "kh_sanjo",
+    "KH42": "kh_demachiyanagi",
+    "KH73": "kh_rokujizo",
+    "KH77": "kh_uji"
+  },
+  "rows": [
+    {
+      "serviceId": "[\"explicit\",\"kh_local_nakanoshima_demachiyanagi\"]",
+      "physicalStops": [
+        "KH54",
+        "KH53",
+        "KH52",
+        "KH51",
+        "KH03",
+        "KH04",
+        "KH05",
+        "KH06",
+        "KH07",
+        "KH08",
+        "KH09",
+        "KH10",
+        "KH11",
+        "KH12",
+        "KH13",
+        "KH14",
+        "KH15",
+        "KH16",
+        "KH17",
+        "KH18",
+        "KH19",
+        "KH20",
+        "KH21",
+        "KH22",
+        "KH23",
+        "KH24",
+        "KH25",
+        "KH26",
+        "KH27",
+        "KH28",
+        "KH29",
+        "KH30",
+        "KH31",
+        "KH32",
+        "KH33",
+        "KH34",
+        "KH35",
+        "KH36",
+        "KH37",
+        "KH38",
+        "KH39",
+        "KH40",
+        "KH41",
+        "KH42"
+      ],
+      "headwayMinutes": 24,
+      "projected": [
+        "kh_temmabashi",
+        "kh_kyobashi",
+        "kh_noe",
+        "kh_moriguchishi",
+        "kh_neyagawashi",
+        "kh_hirakatashi",
+        "kh_kuzuha",
+        "kh_yodo",
+        "kh_chushojima",
+        "kh_tambabashi",
+        "kh_fushimi_inari",
+        "kh_tofukuji",
+        "kh_shichijo",
+        "kh_gion_shijo",
+        "kh_sanjo",
+        "kh_demachiyanagi"
+      ],
+      "unmappedStops": [
+        "KH54",
+        "KH53",
+        "KH52",
+        "KH51",
+        "KH06",
+        "KH07",
+        "KH08",
+        "KH09",
+        "KH10",
+        "KH12",
+        "KH13",
+        "KH14",
+        "KH15",
+        "KH16",
+        "KH18",
+        "KH19",
+        "KH20",
+        "KH22",
+        "KH23",
+        "KH25",
+        "KH26",
+        "KH29",
+        "KH31",
+        "KH32",
+        "KH33",
+        "KH35",
+        "KH38",
+        "KH41"
+      ],
+      "checks": [
+        {
+          "directionId": "forward",
+          "projectedMatches": true,
+          "headwayMatches": true,
+          "boardStops": [
+            "kh_demachiyanagi",
+            "kh_sanjo",
+            "kh_gion_shijo",
+            "kh_shichijo",
+            "kh_tofukuji",
+            "kh_fushimi_inari",
+            "kh_tambabashi",
+            "kh_chushojima",
+            "kh_yodo",
+            "kh_kuzuha",
+            "kh_hirakatashi",
+            "kh_neyagawashi",
+            "kh_moriguchishi",
+            "kh_noe",
+            "kh_kyobashi",
+            "kh_temmabashi"
+          ]
+        },
+        {
+          "directionId": "reverse",
+          "projectedMatches": true,
+          "headwayMatches": true,
+          "boardStops": [
+            "kh_temmabashi",
+            "kh_kyobashi",
+            "kh_noe",
+            "kh_moriguchishi",
+            "kh_neyagawashi",
+            "kh_hirakatashi",
+            "kh_kuzuha",
+            "kh_yodo",
+            "kh_chushojima",
+            "kh_tambabashi",
+            "kh_fushimi_inari",
+            "kh_tofukuji",
+            "kh_shichijo",
+            "kh_gion_shijo",
+            "kh_sanjo",
+            "kh_demachiyanagi"
+          ]
+        }
+      ]
+    },
+    {
+      "serviceId": "[\"explicit\",\"kh_local_nakanoshima_kayashima\"]",
+      "physicalStops": [
+        "KH54",
+        "KH53",
+        "KH52",
+        "KH51",
+        "KH03",
+        "KH04",
+        "KH05",
+        "KH06",
+        "KH07",
+        "KH08",
+        "KH09",
+        "KH10",
+        "KH11",
+        "KH12",
+        "KH13",
+        "KH14",
+        "KH15",
+        "KH16"
+      ],
+      "headwayMinutes": 24,
+      "projected": [
+        "kh_temmabashi",
+        "kh_kyobashi",
+        "kh_noe",
+        "kh_moriguchishi"
+      ],
+      "unmappedStops": [
+        "KH54",
+        "KH53",
+        "KH52",
+        "KH51",
+        "KH06",
+        "KH07",
+        "KH08",
+        "KH09",
+        "KH10",
+        "KH12",
+        "KH13",
+        "KH14",
+        "KH15",
+        "KH16"
+      ],
+      "checks": [
+        {
+          "directionId": "forward",
+          "projectedMatches": true,
+          "headwayMatches": true,
+          "boardStops": [
+            "kh_moriguchishi",
+            "kh_noe",
+            "kh_kyobashi",
+            "kh_temmabashi"
+          ]
+        },
+        {
+          "directionId": "reverse",
+          "projectedMatches": true,
+          "headwayMatches": true,
+          "boardStops": [
+            "kh_temmabashi",
+            "kh_kyobashi",
+            "kh_noe",
+            "kh_moriguchishi"
+          ]
+        }
+      ]
+    },
+    {
+      "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+      "physicalStops": [
+        "KH01",
+        "KH02",
+        "KH03",
+        "KH04",
+        "KH11",
+        "KH17",
+        "KH18",
+        "KH21"
+      ],
+      "headwayMinutes": 24,
+      "projected": [
+        "kh_yodoyabashi",
+        "kh_kitahama",
+        "kh_temmabashi",
+        "kh_kyobashi",
+        "kh_moriguchishi",
+        "kh_neyagawashi",
+        "kh_hirakatashi"
+      ],
+      "unmappedStops": [
+        "KH18"
+      ],
+      "checks": [
+        {
+          "directionId": "forward",
+          "projectedMatches": true,
+          "headwayMatches": true,
+          "boardStops": [
+            "kh_hirakatashi",
+            "kh_neyagawashi",
+            "kh_moriguchishi",
+            "kh_kyobashi",
+            "kh_temmabashi",
+            "kh_kitahama",
+            "kh_yodoyabashi"
+          ]
+        },
+        {
+          "directionId": "reverse",
+          "projectedMatches": true,
+          "headwayMatches": true,
+          "boardStops": [
+            "kh_yodoyabashi",
+            "kh_kitahama",
+            "kh_temmabashi",
+            "kh_kyobashi",
+            "kh_moriguchishi",
+            "kh_neyagawashi",
+            "kh_hirakatashi"
+          ]
+        }
+      ]
+    },
+    {
+      "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+      "physicalStops": [
+        "KH01",
+        "KH02",
+        "KH03",
+        "KH04",
+        "KH21",
+        "KH24",
+        "KH28",
+        "KH30",
+        "KH37",
+        "KH39",
+        "KH40",
+        "KH42"
+      ],
+      "headwayMinutes": 12,
+      "projected": [
+        "kh_yodoyabashi",
+        "kh_kitahama",
+        "kh_temmabashi",
+        "kh_kyobashi",
+        "kh_hirakatashi",
+        "kh_kuzuha",
+        "kh_chushojima",
+        "kh_tambabashi",
+        "kh_shichijo",
+        "kh_gion_shijo",
+        "kh_sanjo",
+        "kh_demachiyanagi"
+      ],
+      "unmappedStops": [],
+      "checks": [
+        {
+          "directionId": "forward",
+          "projectedMatches": true,
+          "headwayMatches": true,
+          "boardStops": [
+            "kh_demachiyanagi",
+            "kh_sanjo",
+            "kh_gion_shijo",
+            "kh_shichijo",
+            "kh_tambabashi",
+            "kh_chushojima",
+            "kh_kuzuha",
+            "kh_hirakatashi",
+            "kh_kyobashi",
+            "kh_temmabashi",
+            "kh_kitahama",
+            "kh_yodoyabashi"
+          ]
+        },
+        {
+          "directionId": "reverse",
+          "projectedMatches": true,
+          "headwayMatches": true,
+          "boardStops": [
+            "kh_yodoyabashi",
+            "kh_kitahama",
+            "kh_temmabashi",
+            "kh_kyobashi",
+            "kh_hirakatashi",
+            "kh_kuzuha",
+            "kh_chushojima",
+            "kh_tambabashi",
+            "kh_shichijo",
+            "kh_gion_shijo",
+            "kh_sanjo",
+            "kh_demachiyanagi"
+          ]
+        }
+      ]
+    },
+    {
+      "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"semi_express\"]",
+      "physicalStops": [
+        "KH01",
+        "KH02",
+        "KH03",
+        "KH04",
+        "KH11",
+        "KH16",
+        "KH17",
+        "KH18",
+        "KH19",
+        "KH20",
+        "KH21",
+        "KH22",
+        "KH23",
+        "KH24",
+        "KH25",
+        "KH26",
+        "KH27",
+        "KH28",
+        "KH29",
+        "KH30",
+        "KH31",
+        "KH32",
+        "KH33",
+        "KH34",
+        "KH35",
+        "KH36",
+        "KH37",
+        "KH38",
+        "KH39",
+        "KH40",
+        "KH41",
+        "KH42"
+      ],
+      "headwayMinutes": 24,
+      "projected": [
+        "kh_yodoyabashi",
+        "kh_kitahama",
+        "kh_temmabashi",
+        "kh_kyobashi",
+        "kh_moriguchishi",
+        "kh_neyagawashi",
+        "kh_hirakatashi",
+        "kh_kuzuha",
+        "kh_yodo",
+        "kh_chushojima",
+        "kh_tambabashi",
+        "kh_fushimi_inari",
+        "kh_tofukuji",
+        "kh_shichijo",
+        "kh_gion_shijo",
+        "kh_sanjo",
+        "kh_demachiyanagi"
+      ],
+      "unmappedStops": [
+        "KH16",
+        "KH18",
+        "KH19",
+        "KH20",
+        "KH22",
+        "KH23",
+        "KH25",
+        "KH26",
+        "KH29",
+        "KH31",
+        "KH32",
+        "KH33",
+        "KH35",
+        "KH38",
+        "KH41"
+      ],
+      "checks": [
+        {
+          "directionId": "forward",
+          "projectedMatches": true,
+          "headwayMatches": true,
+          "boardStops": [
+            "kh_demachiyanagi",
+            "kh_sanjo",
+            "kh_gion_shijo",
+            "kh_shichijo",
+            "kh_tofukuji",
+            "kh_fushimi_inari",
+            "kh_tambabashi",
+            "kh_chushojima",
+            "kh_yodo",
+            "kh_kuzuha",
+            "kh_hirakatashi",
+            "kh_neyagawashi",
+            "kh_moriguchishi",
+            "kh_kyobashi",
+            "kh_temmabashi",
+            "kh_kitahama",
+            "kh_yodoyabashi"
+          ]
+        },
+        {
+          "directionId": "reverse",
+          "projectedMatches": true,
+          "headwayMatches": true,
+          "boardStops": [
+            "kh_yodoyabashi",
+            "kh_kitahama",
+            "kh_temmabashi",
+            "kh_kyobashi",
+            "kh_moriguchishi",
+            "kh_neyagawashi",
+            "kh_hirakatashi",
+            "kh_kuzuha",
+            "kh_yodo",
+            "kh_chushojima",
+            "kh_tambabashi",
+            "kh_fushimi_inari",
+            "kh_tofukuji",
+            "kh_shichijo",
+            "kh_gion_shijo",
+            "kh_sanjo",
+            "kh_demachiyanagi"
+          ]
+        }
+      ]
+    },
+    {
+      "serviceId": "[\"fallback\",\"keihan\",\"kh_uji\",\"local\"]",
+      "physicalStops": [
+        "KH28",
+        "KH71",
+        "KH72",
+        "KH73",
+        "KH74",
+        "KH75",
+        "KH76",
+        "KH77"
+      ],
+      "headwayMinutes": 12,
+      "projected": [
+        "kh_chushojima",
+        "kh_rokujizo",
+        "kh_uji"
+      ],
+      "unmappedStops": [
+        "KH71",
+        "KH72",
+        "KH74",
+        "KH75",
+        "KH76"
+      ],
+      "checks": [
+        {
+          "directionId": "forward",
+          "projectedMatches": true,
+          "headwayMatches": true,
+          "boardStops": [
+            "kh_chushojima",
+            "kh_rokujizo",
+            "kh_uji"
+          ]
+        },
+        {
+          "directionId": "reverse",
+          "projectedMatches": true,
+          "headwayMatches": true,
+          "boardStops": [
+            "kh_uji",
+            "kh_rokujizo",
+            "kh_chushojima"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Stop diagram is general by grade, not verified per individual train.",
+    "Both timetable page 6 screenshots show 2025-10-14 to 2025-10-24, despite extracted text reporting 2026-08-24; do not use for current segment times.",
+    "Direction-specific stop sequences, actual times, phases, platforms and terminal operations remain unverified.",
+    "Candidate data is not loaded by production compiler."
+  ]
+}
