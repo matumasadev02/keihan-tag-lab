@@ -107,10 +107,19 @@ const correctionInput = {
   match, inning: config.inning, revision: 'r2', supersedes: revision, reason: 'review',
   evidenceRef: 'synthetic', proposedResult: { ...early.result, sub: [] },
 };
+const beforeCorrection = structuredClone(early.ledger);
 const ledgerWithCorrection = correct(early.ledger, correctionInput);
 check('pending-correction-audit-only',
-  { settlements: ledgerWithCorrection.settlements, appliedEffects: ledgerWithCorrection.appliedEffects },
-  { settlements: early.ledger.settlements, appliedEffects: early.ledger.appliedEffects });
+  { input: early.ledger, returned: ledgerWithCorrection },
+  {
+    input: beforeCorrection,
+    returned: {
+      ...beforeCorrection,
+      corrections: [{
+        ...correctionInput, key: JSON.stringify([match, config.inning]), status: 'review-required',
+      }],
+    },
+  });
 check('pending-correction-not-a-wait-override',
   replayWaiting(earlyRaw, { ...early, ledger: ledgerWithCorrection }), { kind: 'blocked' });
 
