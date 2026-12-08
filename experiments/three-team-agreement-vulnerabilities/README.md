@@ -8,3 +8,6 @@ V8合成テスト関数3/3成功、Nodeテスト未実施。
 
 ## R4b-3a B19 M1/M2診断（独立レビュー待ち）
 #158独立再現12/12・対象9/9・CI5/5。事前登録L2のうちM1/M2×share0/3/5×pursue/waitの12条件をV8計算、旧保存値の全キー一致。集計（状態×条件、発生確率ではない） {"states":97974,"weakPair":43941,"strictPair":1941,"hunterWeakPair":17756,"hunterStrictPair":64,"king":14707,"localImpossible":64458}。share0でも待機優先のM1/M2それぞれ3状態で鬼2者厳密共同改善が存在。協定なしの候補でも共同逸脱は消えない。M0の6条件一括実行は実行環境の時間制限により中断、結果なし。研究上の計算ガード変更なし。L2 M0とL3 6条件は未実施・後続バッチ、初回到達確率・強い優勝不能・相関混合・R3比較は未検証。再現 node experiments/three-team-agreement-vulnerabilities/reproduce.mjs 19（B13旧引数互換）。Node/OS外部監視・CI・独立再現未確認。既存ソルバー・正式仕様不変。
+
+## R4b-3b B19 M0 L2/L3（独立レビュー待ち）
+#162独立再現12/12・テスト2/2・CI成功。先行一括タイムアウトを分配率・選択別バッチに変更し、残12条件すべてV8 verified、旧保存値全キー一致。M0集計（状態×条件、発生確率ではない） {"states":151476,"weakPair":73392,"strictPair":4717,"hunterWeakPair":30169,"hunterStrictPair":934,"king":34558,"localImpossible":117518}。M0 share5の同一構造・選択別比較で、鬼2者厳密共同改善はroleRank 135/146、roleWin 65/131、sumRank 21/48、sumWin 14/19（pursue/wait）。いずれも残存反例あり。異なる効用尺度の改善幅の直接比較はしない。L1/L2/L3計36条件の状態集計 {"states":255960,"weakPair":120285,"strictPair":6859,"hunterWeakPair":49007,"hunterStrictPair":1018,"king":50363,"localImpossible":186602}。初回到達確率、相関混合、強い優勝不能、任意協定比較は未検証。再現 node experiments/three-team-agreement-vulnerabilities/reproduce.mjs 19-M0。Node/CI/外部監視/独立再現未確認。既存ソルバー・計算ガード・正式仕様不変。
