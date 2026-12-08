@@ -19,9 +19,9 @@ function integration(api){
   if(n===3){const both=[...raw,ev(3,50,"capture",null,hunters[1])],sim=call(both);ck("simultaneous",sim.kind==="settled"&&sim.result.captureTeams.join()===hunters.join());cases.push(["simultaneous",sim,both,cfg]);}
   for(const [id,x,input,config] of cases){
    const settled=x.kind==="settled",share=settled?x.result.captureTeams.map(team=>({team,fraction:1/x.result.captureTeams.length})):null;
-   const normalAdvanceCandidate=settled&&api.remaining(config.now,400,7,3)>=n*(100+5+10+5);
+   const newFullUnitReservationCandidate=settled&&api.remaining(config.now,400,7,3)>=n*(100+5+10+5);
    // A local normal result is not a complete match rank or authorization to start.
-   const row={teams:n,id,kind:x.kind,emitted:x.emitted.length,terminal:settled?x.result.terminal:null,share,normalAdvanceCandidate,matchRank:null};
+   const row={teams:n,id,kind:x.kind,emitted:x.emitted.length,terminal:settled?x.result.terminal:null,share,newFullUnitReservationCandidate,matchRank:null};
    rows.push(row);logs.push({settings:"synthetic-v1",id,teams,config,raw:input,expected:row});
   }
  }
@@ -35,7 +35,9 @@ function integration(api){
  const x=api.publicFrame({...publicInput,privateSub:"accepted",balance:4,recipient:"H1"}),y=api.publicFrame({...publicInput,privateSub:null,balance:0,recipient:"H2"});
  ck("private-pair",JSON.stringify(x)===JSON.stringify(y));
  ck("no-rank-for-local",rows.every(x=>x.matchRank===null));
- ck("no-normal-advance-unsettled",rows.filter(x=>x.kind!=="settled").every(x=>!x.normalAdvanceCandidate));
+ ck("no-new-unit-unsettled",rows.filter(x=>x.kind!=="settled").every(x=>!x.newFullUnitReservationCandidate));
+ ck("reservation-boundary",rows.every(x=>x.newFullUnitReservationCandidate===(x.teams===2&&x.kind==="settled")));
+ ck("share-conservation",rows.filter(x=>x.share?.length).every(x=>x.share.reduce((s,y)=>s+y.fraction,0)===1));
  return {checks,rows,logs,extra:{pair,rank:api.comparePairs(pair,["A","B"]),safeExit:exit({balance:0,safety:true}),publicPair:[x,y]}};
 }
 console.log(JSON.stringify(integration(api),null,2));
