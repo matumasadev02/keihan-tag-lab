@@ -13,3 +13,6 @@
 
 12構造試行・2 complete・10 unresolved。B19は4選択×6=24戦略条件の上限到達根拠として保持し、B16に切替。長時間側主格子はB16の24条件で、M1の8条件だけを後続均衡計算の対象、M0/M2の16条件はpreflight unresolved（B19の24と重複して実験完了数には加えない）。計算した8条件だけを比較し、B16全モデルまたはB19への一般化不可。completeでもworkEdgesや均衡探索が上限を超える可能性あり。既存計算ガード・正式仕様変更なし。
 V8列挙12試行、Node/外部監視/独立再現未確認。再現 node experiments/three-team-agreement-endogenous/reproduce-long-reach.mjs 16|19 [0..5]（予算別・条件別プロセス推奨）。R3b #173とは変更ファイル非重複、次の均衡計算は両PRの独立レビュー後。保存値回帰のみ追加（新CIジョブなし）。
+
+## R3d B16均衡（独立レビュー待ち）
+#173 24/24監視付き独立再現、#174 12/12構造再現済み。長時間側B16の24戦略条件中8 verified・16 preflight unresolved（B19は切替根拠）。V8の8条件構造照合一致、拒否優先4条件の旧share0対照一致。{"consent":59544,"pursuit":119088,"maxKeys":32425,"maxWork":1742567,"maxRegret":0,"maxGlobal":0}。成立優先は20/30%とも追跡優先34.1049%、待機優先36.4374%の少なくとも一度の成立確率。拒否優先は0%。厳密待機・遅延の期待回数は8条件すべて0、待機優先の協力者受取期待点は20%で0.065876、30%で0.098306。B13+長時間側48条件中32 verified・16 unresolved、独立再現残8。B16 M1のみからM0/M2/B19の結論は出せない。既存ガード不変。再現 node experiments/three-team-agreement-endogenous/reproduce-long.mjs [0..7]（各条件別外部監視推奨）。Node/CI/独立再現未確認。R4/R5/R6比較は後続、正式採用なし。
