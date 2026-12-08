@@ -1,0 +1,708 @@
+{
+  "status": "unadopted targeted transfer sensitivity",
+  "base": "8c0a63d30ecc2618dbe25763a7dffda9b947c461",
+  "sourceBlobs": {
+    "scripts/validate-graph.mjs": "0fdf18622626eca45aba03db137b27d134ffd2e3",
+    "engine/routing/periodic-schedule.mjs": "7e9a5e75281874e413c11130ec9abc8549f20950",
+    "engine/routing/earliest-arrival.mjs": "b0ad7e161bf52232004e17490f462deb1e7835b7",
+    "experiments/routing-e3b/restrict.mjs": "e9f9e62417b0cb97ec39e6f2e45c75749d890126",
+    "data/keihan-3way/stations.json": "3ea50316c987e6c33746fc77c18bd094747fb7d9",
+    "data/keihan-3way/rail-edges.json": "efb6d6465d26d7877e9524a57683ff75072cc0c2",
+    "data/keihan-3way/walk-edges.json": "8eb32b9a39f2e6f812efb4a2afefd2d4987bb393",
+    "data/keihan-3way/hankyu-service-patterns.json": "7fe17fbc05a1968a7877ef71472e71c02483640f",
+    "experiments/base-mobility-candidates.json": "a09727ffc2e552ca61414c80e6157c25d4dd7e6c",
+    "experiments/physical-stop-refinement/refine.mjs": "10a15ce0305e297d237ba1d5bdb686775b546ecf",
+    "experiments/physical-stop-refinement/sample.json": "caae8d0ee2c5a9a8281d6f58c31484a945667a75"
+  },
+  "result": {
+    "stationId": "physical_hk_hk64",
+    "origin": "hk_tenjinbashisuji6",
+    "destinations": [
+      "hk_minase",
+      "hk_oyamazaki",
+      "jr_shimamoto",
+      "jr_yamazaki"
+    ],
+    "startTime": 3600,
+    "variants": [
+      "baseline",
+      "HK64-closed",
+      "all-hidden-open"
+    ],
+    "cases": [
+      {
+        "seed": 20261202,
+        "differentPlatform": 120,
+        "rows": [
+          {
+            "destination": "hk_minase",
+            "elapsedSeconds": [
+              1905,
+              1905,
+              1905
+            ],
+            "hk64Actions": []
+          },
+          {
+            "destination": "hk_oyamazaki",
+            "elapsedSeconds": [
+              2085,
+              2085,
+              2085
+            ],
+            "hk64Actions": []
+          },
+          {
+            "destination": "jr_shimamoto",
+            "elapsedSeconds": [
+              2445,
+              2445,
+              2445
+            ],
+            "hk64Actions": []
+          },
+          {
+            "destination": "jr_yamazaki",
+            "elapsedSeconds": [
+              2385,
+              2385,
+              2385
+            ],
+            "hk64Actions": []
+          }
+        ]
+      },
+      {
+        "seed": 20261202,
+        "differentPlatform": 180,
+        "rows": [
+          {
+            "destination": "hk_minase",
+            "elapsedSeconds": [
+              2505,
+              2505,
+              1905
+            ],
+            "hk64Actions": [
+              {
+                "kind": "alight",
+                "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_local_tengachaya_takatsuki\\\\\\\"]\\\",\\\"outbound\\\"]\",3662]",
+                "stopIndex": 3,
+                "station": "physical_hk_hk64",
+                "platform": "[\"[\\\"explicit\\\",\\\"hk_local_tengachaya_takatsuki\\\"]\",\"outbound\"]",
+                "start": 4126,
+                "end": 4126
+              },
+              {
+                "kind": "board",
+                "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"outbound\\\"]\",3605]",
+                "serviceId": "[\"explicit\",\"hk_semi_express_umeda_kawaramachi\"]",
+                "fromIndex": 4,
+                "toIndex": 5,
+                "from": "physical_hk_hk64",
+                "to": "hk_minami_ibaraki",
+                "start": 4126,
+                "departure": 4375,
+                "end": 4605,
+                "requiredBuffer": 180
+              }
+            ]
+          },
+          {
+            "destination": "hk_oyamazaki",
+            "elapsedSeconds": [
+              2685,
+              2685,
+              2085
+            ],
+            "hk64Actions": [
+              {
+                "kind": "alight",
+                "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_local_tengachaya_takatsuki\\\\\\\"]\\\",\\\"outbound\\\"]\",3662]",
+                "stopIndex": 3,
+                "station": "physical_hk_hk64",
+                "platform": "[\"[\\\"explicit\\\",\\\"hk_local_tengachaya_takatsuki\\\"]\",\"outbound\"]",
+                "start": 4126,
+                "end": 4126
+              },
+              {
+                "kind": "board",
+                "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"outbound\\\"]\",3605]",
+                "serviceId": "[\"explicit\",\"hk_semi_express_umeda_kawaramachi\"]",
+                "fromIndex": 4,
+                "toIndex": 5,
+                "from": "physical_hk_hk64",
+                "to": "hk_minami_ibaraki",
+                "start": 4126,
+                "departure": 4375,
+                "end": 4605,
+                "requiredBuffer": 180
+              }
+            ]
+          },
+          {
+            "destination": "jr_shimamoto",
+            "elapsedSeconds": [
+              2468,
+              2468,
+              2445
+            ],
+            "hk64Actions": [
+              {
+                "kind": "alight",
+                "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_local_tengachaya_takatsuki\\\\\\\"]\\\",\\\"outbound\\\"]\",3662]",
+                "stopIndex": 3,
+                "station": "physical_hk_hk64",
+                "platform": "[\"[\\\"explicit\\\",\\\"hk_local_tengachaya_takatsuki\\\"]\",\"outbound\"]",
+                "start": 4126,
+                "end": 4126
+              },
+              {
+                "kind": "board",
+                "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"outbound\\\"]\",3605]",
+                "serviceId": "[\"explicit\",\"hk_semi_express_umeda_kawaramachi\"]",
+                "fromIndex": 4,
+                "toIndex": 5,
+                "from": "physical_hk_hk64",
+                "to": "hk_minami_ibaraki",
+                "start": 4126,
+                "departure": 4375,
+                "end": 4605,
+                "requiredBuffer": 180
+              }
+            ]
+          },
+          {
+            "destination": "jr_yamazaki",
+            "elapsedSeconds": [
+              2648,
+              2648,
+              2385
+            ],
+            "hk64Actions": [
+              {
+                "kind": "alight",
+                "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_local_tengachaya_takatsuki\\\\\\\"]\\\",\\\"outbound\\\"]\",3662]",
+                "stopIndex": 3,
+                "station": "physical_hk_hk64",
+                "platform": "[\"[\\\"explicit\\\",\\\"hk_local_tengachaya_takatsuki\\\"]\",\"outbound\"]",
+                "start": 4126,
+                "end": 4126
+              },
+              {
+                "kind": "board",
+                "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"outbound\\\"]\",3605]",
+                "serviceId": "[\"explicit\",\"hk_semi_express_umeda_kawaramachi\"]",
+                "fromIndex": 4,
+                "toIndex": 5,
+                "from": "physical_hk_hk64",
+                "to": "hk_minami_ibaraki",
+                "start": 4126,
+                "departure": 4375,
+                "end": 4605,
+                "requiredBuffer": 180
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "seed": 20261202,
+        "differentPlatform": 240,
+        "rows": [
+          {
+            "destination": "hk_minase",
+            "elapsedSeconds": [
+              2505,
+              2505,
+              1905
+            ],
+            "hk64Actions": [
+              {
+                "kind": "alight",
+                "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_local_tengachaya_takatsuki\\\\\\\"]\\\",\\\"outbound\\\"]\",3662]",
+                "stopIndex": 3,
+                "station": "physical_hk_hk64",
+                "platform": "[\"[\\\"explicit\\\",\\\"hk_local_tengachaya_takatsuki\\\"]\",\"outbound\"]",
+                "start": 4126,
+                "end": 4126
+              },
+              {
+                "kind": "board",
+                "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"outbound\\\"]\",3605]",
+                "serviceId": "[\"explicit\",\"hk_semi_express_umeda_kawaramachi\"]",
+                "fromIndex": 4,
+                "toIndex": 5,
+                "from": "physical_hk_hk64",
+                "to": "hk_minami_ibaraki",
+                "start": 4126,
+                "departure": 4375,
+                "end": 4605,
+                "requiredBuffer": 240
+              }
+            ]
+          },
+          {
+            "destination": "hk_oyamazaki",
+            "elapsedSeconds": [
+              2685,
+              2685,
+              2085
+            ],
+            "hk64Actions": [
+              {
+                "kind": "alight",
+                "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_local_tengachaya_takatsuki\\\\\\\"]\\\",\\\"outbound\\\"]\",3662]",
+                "stopIndex": 3,
+                "station": "physical_hk_hk64",
+                "platform": "[\"[\\\"explicit\\\",\\\"hk_local_tengachaya_takatsuki\\\"]\",\"outbound\"]",
+                "start": 4126,
+                "end": 4126
+              },
+              {
+                "kind": "board",
+                "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"outbound\\\"]\",3605]",
+                "serviceId": "[\"explicit\",\"hk_semi_express_umeda_kawaramachi\"]",
+                "fromIndex": 4,
+                "toIndex": 5,
+                "from": "physical_hk_hk64",
+                "to": "hk_minami_ibaraki",
+                "start": 4126,
+                "departure": 4375,
+                "end": 4605,
+                "requiredBuffer": 240
+              }
+            ]
+          },
+          {
+            "destination": "jr_shimamoto",
+            "elapsedSeconds": [
+              2468,
+              2468,
+              2445
+            ],
+            "hk64Actions": [
+              {
+                "kind": "alight",
+                "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_local_tengachaya_takatsuki\\\\\\\"]\\\",\\\"outbound\\\"]\",3662]",
+                "stopIndex": 3,
+                "station": "physical_hk_hk64",
+                "platform": "[\"[\\\"explicit\\\",\\\"hk_local_tengachaya_takatsuki\\\"]\",\"outbound\"]",
+                "start": 4126,
+                "end": 4126
+              },
+              {
+                "kind": "board",
+                "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"outbound\\\"]\",3605]",
+                "serviceId": "[\"explicit\",\"hk_semi_express_umeda_kawaramachi\"]",
+                "fromIndex": 4,
+                "toIndex": 5,
+                "from": "physical_hk_hk64",
+                "to": "hk_minami_ibaraki",
+                "start": 4126,
+                "departure": 4375,
+                "end": 4605,
+                "requiredBuffer": 240
+              }
+            ]
+          },
+          {
+            "destination": "jr_yamazaki",
+            "elapsedSeconds": [
+              2648,
+              2648,
+              2385
+            ],
+            "hk64Actions": [
+              {
+                "kind": "alight",
+                "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_local_tengachaya_takatsuki\\\\\\\"]\\\",\\\"outbound\\\"]\",3662]",
+                "stopIndex": 3,
+                "station": "physical_hk_hk64",
+                "platform": "[\"[\\\"explicit\\\",\\\"hk_local_tengachaya_takatsuki\\\"]\",\"outbound\"]",
+                "start": 4126,
+                "end": 4126
+              },
+              {
+                "kind": "board",
+                "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"outbound\\\"]\",3605]",
+                "serviceId": "[\"explicit\",\"hk_semi_express_umeda_kawaramachi\"]",
+                "fromIndex": 4,
+                "toIndex": 5,
+                "from": "physical_hk_hk64",
+                "to": "hk_minami_ibaraki",
+                "start": 4126,
+                "departure": 4375,
+                "end": 4605,
+                "requiredBuffer": 240
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "seed": 20261202,
+        "differentPlatform": 250,
+        "rows": [
+          {
+            "destination": "hk_minase",
+            "elapsedSeconds": [
+              2505,
+              2505,
+              2505
+            ],
+            "hk64Actions": []
+          },
+          {
+            "destination": "hk_oyamazaki",
+            "elapsedSeconds": [
+              2685,
+              2685,
+              2685
+            ],
+            "hk64Actions": []
+          },
+          {
+            "destination": "jr_shimamoto",
+            "elapsedSeconds": [
+              2468,
+              2468,
+              2468
+            ],
+            "hk64Actions": []
+          },
+          {
+            "destination": "jr_yamazaki",
+            "elapsedSeconds": [
+              2648,
+              2648,
+              2648
+            ],
+            "hk64Actions": []
+          }
+        ]
+      },
+      {
+        "seed": 20261202,
+        "differentPlatform": 300,
+        "rows": [
+          {
+            "destination": "hk_minase",
+            "elapsedSeconds": [
+              2505,
+              2505,
+              2505
+            ],
+            "hk64Actions": []
+          },
+          {
+            "destination": "hk_oyamazaki",
+            "elapsedSeconds": [
+              2685,
+              2685,
+              2685
+            ],
+            "hk64Actions": []
+          },
+          {
+            "destination": "jr_shimamoto",
+            "elapsedSeconds": [
+              2468,
+              2468,
+              2468
+            ],
+            "hk64Actions": []
+          },
+          {
+            "destination": "jr_yamazaki",
+            "elapsedSeconds": [
+              2648,
+              2648,
+              2648
+            ],
+            "hk64Actions": []
+          }
+        ]
+      },
+      {
+        "seed": 20261203,
+        "differentPlatform": 120,
+        "rows": [
+          {
+            "destination": "hk_minase",
+            "elapsedSeconds": [
+              3082,
+              3082,
+              3082
+            ],
+            "hk64Actions": []
+          },
+          {
+            "destination": "hk_oyamazaki",
+            "elapsedSeconds": [
+              3197,
+              3197,
+              3197
+            ],
+            "hk64Actions": []
+          },
+          {
+            "destination": "jr_shimamoto",
+            "elapsedSeconds": [
+              2717,
+              2717,
+              2717
+            ],
+            "hk64Actions": []
+          },
+          {
+            "destination": "jr_yamazaki",
+            "elapsedSeconds": [
+              2897,
+              2897,
+              2897
+            ],
+            "hk64Actions": []
+          }
+        ]
+      },
+      {
+        "seed": 20261203,
+        "differentPlatform": 180,
+        "rows": [
+          {
+            "destination": "hk_minase",
+            "elapsedSeconds": [
+              3082,
+              3082,
+              3082
+            ],
+            "hk64Actions": [
+              {
+                "kind": "alight",
+                "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_local_tengachaya_takatsuki\\\\\\\"]\\\",\\\"outbound\\\"]\",4789]",
+                "stopIndex": 3,
+                "station": "physical_hk_hk64",
+                "platform": "[\"[\\\"explicit\\\",\\\"hk_local_tengachaya_takatsuki\\\"]\",\"outbound\"]",
+                "start": 5253,
+                "end": 5253
+              },
+              {
+                "kind": "board",
+                "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"outbound\\\"]\",4782]",
+                "serviceId": "[\"explicit\",\"hk_semi_express_umeda_kawaramachi\"]",
+                "fromIndex": 4,
+                "toIndex": 5,
+                "from": "physical_hk_hk64",
+                "to": "hk_minami_ibaraki",
+                "start": 5253,
+                "departure": 5552,
+                "end": 5782,
+                "requiredBuffer": 180
+              }
+            ]
+          },
+          {
+            "destination": "hk_oyamazaki",
+            "elapsedSeconds": [
+              3197,
+              3197,
+              3197
+            ],
+            "hk64Actions": []
+          },
+          {
+            "destination": "jr_shimamoto",
+            "elapsedSeconds": [
+              2717,
+              2717,
+              2717
+            ],
+            "hk64Actions": []
+          },
+          {
+            "destination": "jr_yamazaki",
+            "elapsedSeconds": [
+              2897,
+              2897,
+              2897
+            ],
+            "hk64Actions": []
+          }
+        ]
+      },
+      {
+        "seed": 20261203,
+        "differentPlatform": 240,
+        "rows": [
+          {
+            "destination": "hk_minase",
+            "elapsedSeconds": [
+              3082,
+              3082,
+              3082
+            ],
+            "hk64Actions": [
+              {
+                "kind": "alight",
+                "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_local_tengachaya_takatsuki\\\\\\\"]\\\",\\\"outbound\\\"]\",4789]",
+                "stopIndex": 3,
+                "station": "physical_hk_hk64",
+                "platform": "[\"[\\\"explicit\\\",\\\"hk_local_tengachaya_takatsuki\\\"]\",\"outbound\"]",
+                "start": 5253,
+                "end": 5253
+              },
+              {
+                "kind": "board",
+                "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"outbound\\\"]\",4782]",
+                "serviceId": "[\"explicit\",\"hk_semi_express_umeda_kawaramachi\"]",
+                "fromIndex": 4,
+                "toIndex": 5,
+                "from": "physical_hk_hk64",
+                "to": "hk_minami_ibaraki",
+                "start": 5253,
+                "departure": 5552,
+                "end": 5782,
+                "requiredBuffer": 240
+              }
+            ]
+          },
+          {
+            "destination": "hk_oyamazaki",
+            "elapsedSeconds": [
+              3197,
+              3197,
+              3197
+            ],
+            "hk64Actions": []
+          },
+          {
+            "destination": "jr_shimamoto",
+            "elapsedSeconds": [
+              2717,
+              2717,
+              2717
+            ],
+            "hk64Actions": []
+          },
+          {
+            "destination": "jr_yamazaki",
+            "elapsedSeconds": [
+              2897,
+              2897,
+              2897
+            ],
+            "hk64Actions": []
+          }
+        ]
+      },
+      {
+        "seed": 20261203,
+        "differentPlatform": 250,
+        "rows": [
+          {
+            "destination": "hk_minase",
+            "elapsedSeconds": [
+              3082,
+              3082,
+              3082
+            ],
+            "hk64Actions": [
+              {
+                "kind": "alight",
+                "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_local_tengachaya_takatsuki\\\\\\\"]\\\",\\\"outbound\\\"]\",4789]",
+                "stopIndex": 3,
+                "station": "physical_hk_hk64",
+                "platform": "[\"[\\\"explicit\\\",\\\"hk_local_tengachaya_takatsuki\\\"]\",\"outbound\"]",
+                "start": 5253,
+                "end": 5253
+              },
+              {
+                "kind": "board",
+                "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"outbound\\\"]\",4782]",
+                "serviceId": "[\"explicit\",\"hk_semi_express_umeda_kawaramachi\"]",
+                "fromIndex": 4,
+                "toIndex": 5,
+                "from": "physical_hk_hk64",
+                "to": "hk_minami_ibaraki",
+                "start": 5253,
+                "departure": 5552,
+                "end": 5782,
+                "requiredBuffer": 250
+              }
+            ]
+          },
+          {
+            "destination": "hk_oyamazaki",
+            "elapsedSeconds": [
+              3197,
+              3197,
+              3197
+            ],
+            "hk64Actions": []
+          },
+          {
+            "destination": "jr_shimamoto",
+            "elapsedSeconds": [
+              2717,
+              2717,
+              2717
+            ],
+            "hk64Actions": []
+          },
+          {
+            "destination": "jr_yamazaki",
+            "elapsedSeconds": [
+              2897,
+              2897,
+              2897
+            ],
+            "hk64Actions": []
+          }
+        ]
+      },
+      {
+        "seed": 20261203,
+        "differentPlatform": 300,
+        "rows": [
+          {
+            "destination": "hk_minase",
+            "elapsedSeconds": [
+              3082,
+              3082,
+              3082
+            ],
+            "hk64Actions": []
+          },
+          {
+            "destination": "hk_oyamazaki",
+            "elapsedSeconds": [
+              3197,
+              3197,
+              3197
+            ],
+            "hk64Actions": []
+          },
+          {
+            "destination": "jr_shimamoto",
+            "elapsedSeconds": [
+              2717,
+              2717,
+              2717
+            ],
+            "hk64Actions": []
+          },
+          {
+            "destination": "jr_yamazaki",
+            "elapsedSeconds": [
+              2897,
+              2897,
+              2897
+            ],
+            "hk64Actions": []
+          }
+        ]
+      }
+    ]
+  }
+}
