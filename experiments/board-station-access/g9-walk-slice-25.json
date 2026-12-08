@@ -1,0 +1,100 @@
+{
+  "status": "unadopted endpoint-only walk comparison",
+  "base": "740e1cdd2de62bff11f78c520522377f7acb00d6",
+  "sourceBlobs": {
+    "scripts/validate-graph.mjs": "0fdf18622626eca45aba03db137b27d134ffd2e3",
+    "engine/routing/periodic-schedule.mjs": "7e9a5e75281874e413c11130ec9abc8549f20950",
+    "engine/routing/earliest-arrival.mjs": "b0ad7e161bf52232004e17490f462deb1e7835b7",
+    "experiments/routing-e3b/restrict.mjs": "e9f9e62417b0cb97ec39e6f2e45c75749d890126",
+    "data/keihan-3way/stations.json": "3ea50316c987e6c33746fc77c18bd094747fb7d9",
+    "data/keihan-3way/rail-edges.json": "efb6d6465d26d7877e9524a57683ff75072cc0c2",
+    "data/keihan-3way/walk-edges.json": "8eb32b9a39f2e6f812efb4a2afefd2d4987bb393",
+    "data/keihan-3way/hankyu-service-patterns.json": "7fe17fbc05a1968a7877ef71472e71c02483640f",
+    "experiments/base-mobility-candidates.json": "a09727ffc2e552ca61414c80e6157c25d4dd7e6c",
+    "experiments/board-station-access/groups-rhk.json": "91458a41919d8c506aad6b130959f1ff6c132452",
+    "experiments/board-station-access/compare-walks.mjs": "3cbcc0f0b98f4d586f5cca18a78f1b3a9ce0d680"
+  },
+  "options": {
+    "horizon": 23400,
+    "firstDeparture": 0,
+    "lastDeparture": 23400,
+    "dwellSeconds": 20,
+    "seed": 20261202,
+    "buffers": {
+      "initial": 0,
+      "walk": 120,
+      "samePlatform": 60,
+      "differentPlatform": 180
+    }
+  },
+  "startTime": 3600,
+  "excluded": [
+    "hk_juso",
+    "hk_minami_ibaraki",
+    "hk_minami_senri",
+    "jr_sakuranomiya",
+    "jr_uzumasa",
+    "kh_kitahama",
+    "kh_neyagawashi",
+    "kh_yodo",
+    "kh_sanjo"
+  ],
+  "baseline": "RHK",
+  "expanded": "RHKYT",
+  "result": {
+    "offset": 25,
+    "count": 25,
+    "origins": [
+      "jr_saga_arashiyama",
+      "jr_shimamoto",
+      "jr_shinosaka",
+      "jr_suita",
+      "jr_takatsuki",
+      "jr_tenma",
+      "jr_tofukuji",
+      "jr_uji",
+      "jr_yamazaki",
+      "kh_chushojima",
+      "kh_demachiyanagi",
+      "kh_fushimi_inari",
+      "kh_gion_shijo",
+      "kh_hirakatashi",
+      "kh_kuzuha",
+      "kh_kyobashi",
+      "kh_moriguchishi",
+      "kh_noe",
+      "kh_rokujizo",
+      "kh_shichijo",
+      "kh_tambabashi",
+      "kh_temmabashi",
+      "kh_tofukuji",
+      "kh_uji",
+      "kh_yodoyabashi"
+    ],
+    "endpointCount": 50,
+    "comparedPairs": 1225,
+    "improved": 2,
+    "unchanged": 1223,
+    "gained": 0,
+    "alreadyUnreachable": 0,
+    "maxGainSeconds": 387,
+    "baselineWithin1800": 259,
+    "expandedWithin1800": 260,
+    "baselineWithin3600": 692,
+    "expandedWithin3600": 692,
+    "changes": [
+      {
+        "origin": "kh_temmabashi",
+        "destination": "kh_yodoyabashi",
+        "baseline": 1887,
+        "expanded": 1500
+      },
+      {
+        "origin": "kh_yodoyabashi",
+        "destination": "kh_temmabashi",
+        "baseline": 1644,
+        "expanded": 1500
+      }
+    ]
+  }
+}
