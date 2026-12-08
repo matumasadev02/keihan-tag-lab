@@ -35,6 +35,7 @@ function checks(api){
  check("second-offer-ineligible",()=>{const x=run([request,offer,ev(3,3,"offer","g","S",{deadline:8,challengeLength:50}),ev(4,4,"reject","g")]);return x.kind==="offline-verified"&&x.offers.length===1;});
  check("same-tick-offer-ineligible",()=>{const x=run([request,{...offer,tick:1,receipt:1,resolvedAt:1}]);return x.kind==="offline-verified"&&x.offers.length===0;});
  check("capture-before-offer",()=>{const raw=[request,ev(2,2,"capture",null,"H"),{...offer,seq:3,tick:3,receipt:3,resolvedAt:3}];const x=run(raw);return x.kind==="offline-verified"&&x.offers.length===0;});
+ check("capture-same-tick-offer",()=>{const raw=[request,ev(2,2,"capture",null,"H"),{...offer,seq:3}];const x=run(raw);return x.kind==="offline-verified"&&x.offers.length===0;});
  check("pending-local-end",()=>{const cfg={...config,now:4,closedThrough:4};const s=settle([request,offer,reject],cfg);return s.kind==="pending"&&inspect(api,cfg,[request,offer,reject],s).kind==="blocked";});
  check("unresolved-request",()=>run([{...request,verdict:"pending"},offer,reject]).kind==="blocked");
  check("safety-stop",()=>run([request,offer],{...config,stop:{kind:"safety",tick:3}}).kind==="blocked");
