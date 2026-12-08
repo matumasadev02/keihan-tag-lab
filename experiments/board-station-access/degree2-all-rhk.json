@@ -1,0 +1,851 @@
+{
+  "status": "unadopted single-station comparisons",
+  "base": "2c803388997395aee8bfef7fda332665fcb4c7b2",
+  "sourceBlobs": {
+    "scripts/validate-graph.mjs": "0fdf18622626eca45aba03db137b27d134ffd2e3",
+    "engine/routing/periodic-schedule.mjs": "7e9a5e75281874e413c11130ec9abc8549f20950",
+    "engine/routing/earliest-arrival.mjs": "b0ad7e161bf52232004e17490f462deb1e7835b7",
+    "experiments/routing-e3b/restrict.mjs": "e9f9e62417b0cb97ec39e6f2e45c75749d890126",
+    "data/keihan-3way/stations.json": "3ea50316c987e6c33746fc77c18bd094747fb7d9",
+    "data/keihan-3way/rail-edges.json": "efb6d6465d26d7877e9524a57683ff75072cc0c2",
+    "data/keihan-3way/walk-edges.json": "8eb32b9a39f2e6f812efb4a2afefd2d4987bb393",
+    "data/keihan-3way/hankyu-service-patterns.json": "7fe17fbc05a1968a7877ef71472e71c02483640f",
+    "experiments/base-mobility-candidates.json": "a09727ffc2e552ca61414c80e6157c25d4dd7e6c",
+    "experiments/board-station-access/compare-batch.mjs": "83f1df09daa869aa6edfd5ca1017aed30420398b",
+    "experiments/board-station-access/full-rhk.json": "3fc641940c4a9f9aaf89a5e94cde7e0670162c0c",
+    "experiments/board-station-access/select-degree2.mjs": "e7740fddb5a881601c8c55734e6a4b8c6f8a8d2c"
+  },
+  "options": {
+    "horizon": 23400,
+    "firstDeparture": 0,
+    "lastDeparture": 23400,
+    "dwellSeconds": 20,
+    "seed": 20261202,
+    "buffers": {
+      "initial": 0,
+      "walk": 120,
+      "samePlatform": 60,
+      "differentPlatform": 180
+    }
+  },
+  "startTime": 3600,
+  "candidates": [
+    "hk_juso",
+    "hk_minami_ibaraki",
+    "hk_minami_senri",
+    "jr_sakuranomiya",
+    "jr_uzumasa",
+    "kh_kitahama",
+    "kh_neyagawashi",
+    "kh_sanjo",
+    "kh_temmabashi",
+    "kh_yodo"
+  ],
+  "name": "RHK",
+  "full": {
+    "baselineSearches": 3422,
+    "results": [
+      {
+        "stationId": "hk_juso",
+        "totalCommonPairs": 3306,
+        "excludedEndpointPairs": 116,
+        "comparedPairs": 3306,
+        "baselineReachable": 3306,
+        "lockedReachable": 3306,
+        "unchanged": 3306,
+        "worsened": 0,
+        "lost": 0,
+        "alreadyUnreachable": 0,
+        "maxDelaySeconds": 0,
+        "changes": [],
+        "witnessUnchanged": 3306,
+        "unreachableByMonotonicity": 0,
+        "rerunPairs": 0
+      },
+      {
+        "stationId": "hk_minami_ibaraki",
+        "totalCommonPairs": 3306,
+        "excludedEndpointPairs": 116,
+        "comparedPairs": 3306,
+        "baselineReachable": 3306,
+        "lockedReachable": 3306,
+        "unchanged": 3306,
+        "worsened": 0,
+        "lost": 0,
+        "alreadyUnreachable": 0,
+        "maxDelaySeconds": 0,
+        "changes": [],
+        "witnessUnchanged": 3306,
+        "unreachableByMonotonicity": 0,
+        "rerunPairs": 0
+      },
+      {
+        "stationId": "hk_minami_senri",
+        "totalCommonPairs": 3306,
+        "excludedEndpointPairs": 116,
+        "comparedPairs": 3306,
+        "baselineReachable": 3306,
+        "lockedReachable": 3306,
+        "unchanged": 3306,
+        "worsened": 0,
+        "lost": 0,
+        "alreadyUnreachable": 0,
+        "maxDelaySeconds": 0,
+        "changes": [],
+        "witnessUnchanged": 3306,
+        "unreachableByMonotonicity": 0,
+        "rerunPairs": 0
+      },
+      {
+        "stationId": "jr_sakuranomiya",
+        "totalCommonPairs": 3306,
+        "excludedEndpointPairs": 116,
+        "comparedPairs": 3306,
+        "baselineReachable": 3306,
+        "lockedReachable": 3306,
+        "unchanged": 3306,
+        "worsened": 0,
+        "lost": 0,
+        "alreadyUnreachable": 0,
+        "maxDelaySeconds": 0,
+        "changes": [],
+        "witnessUnchanged": 3306,
+        "unreachableByMonotonicity": 0,
+        "rerunPairs": 0
+      },
+      {
+        "stationId": "jr_uzumasa",
+        "totalCommonPairs": 3306,
+        "excludedEndpointPairs": 116,
+        "comparedPairs": 3306,
+        "baselineReachable": 3306,
+        "lockedReachable": 3306,
+        "unchanged": 3306,
+        "worsened": 0,
+        "lost": 0,
+        "alreadyUnreachable": 0,
+        "maxDelaySeconds": 0,
+        "changes": [],
+        "witnessUnchanged": 3306,
+        "unreachableByMonotonicity": 0,
+        "rerunPairs": 0
+      },
+      {
+        "stationId": "kh_kitahama",
+        "totalCommonPairs": 3306,
+        "excludedEndpointPairs": 116,
+        "comparedPairs": 3306,
+        "baselineReachable": 3306,
+        "lockedReachable": 3306,
+        "unchanged": 3306,
+        "worsened": 0,
+        "lost": 0,
+        "alreadyUnreachable": 0,
+        "maxDelaySeconds": 0,
+        "changes": [],
+        "witnessUnchanged": 3306,
+        "unreachableByMonotonicity": 0,
+        "rerunPairs": 0
+      },
+      {
+        "stationId": "kh_neyagawashi",
+        "totalCommonPairs": 3306,
+        "excludedEndpointPairs": 116,
+        "comparedPairs": 3306,
+        "baselineReachable": 3306,
+        "lockedReachable": 3306,
+        "unchanged": 3306,
+        "worsened": 0,
+        "lost": 0,
+        "alreadyUnreachable": 0,
+        "maxDelaySeconds": 0,
+        "changes": [],
+        "witnessUnchanged": 3306,
+        "unreachableByMonotonicity": 0,
+        "rerunPairs": 0
+      },
+      {
+        "stationId": "kh_sanjo",
+        "totalCommonPairs": 3306,
+        "excludedEndpointPairs": 116,
+        "comparedPairs": 3306,
+        "baselineReachable": 3306,
+        "lockedReachable": 3306,
+        "unchanged": 3306,
+        "worsened": 0,
+        "lost": 0,
+        "alreadyUnreachable": 0,
+        "maxDelaySeconds": 0,
+        "changes": [],
+        "witnessUnchanged": 3306,
+        "unreachableByMonotonicity": 0,
+        "rerunPairs": 0
+      },
+      {
+        "stationId": "kh_temmabashi",
+        "totalCommonPairs": 3306,
+        "excludedEndpointPairs": 116,
+        "comparedPairs": 3306,
+        "baselineReachable": 3306,
+        "lockedReachable": 3306,
+        "unchanged": 3201,
+        "worsened": 105,
+        "lost": 0,
+        "alreadyUnreachable": 0,
+        "maxDelaySeconds": 4320,
+        "changes": [
+          {
+            "origin": "hk_karasuma",
+            "destination": "kh_kitahama",
+            "baseline": 6067,
+            "locked": 7284
+          },
+          {
+            "origin": "hk_kyoto_kawaramachi",
+            "destination": "kh_kitahama",
+            "baseline": 6067,
+            "locked": 7284
+          },
+          {
+            "origin": "jr_inari",
+            "destination": "kh_kitahama",
+            "baseline": 4627,
+            "locked": 7284
+          },
+          {
+            "origin": "jr_inari",
+            "destination": "kh_yodoyabashi",
+            "baseline": 4767,
+            "locked": 5660
+          },
+          {
+            "origin": "jr_kyobashi",
+            "destination": "kh_kitahama",
+            "baseline": 1747,
+            "locked": 2964
+          },
+          {
+            "origin": "jr_nijo",
+            "destination": "kh_kitahama",
+            "baseline": 6067,
+            "locked": 7284
+          },
+          {
+            "origin": "jr_noe",
+            "destination": "kh_kitahama",
+            "baseline": 1747,
+            "locked": 4404
+          },
+          {
+            "origin": "jr_noe",
+            "destination": "kh_yodoyabashi",
+            "baseline": 1887,
+            "locked": 2898
+          },
+          {
+            "origin": "jr_rokujizo",
+            "destination": "kh_kitahama",
+            "baseline": 6067,
+            "locked": 7284
+          },
+          {
+            "origin": "jr_sakuranomiya",
+            "destination": "kh_kitahama",
+            "baseline": 1747,
+            "locked": 2964
+          },
+          {
+            "origin": "jr_tenma",
+            "destination": "kh_kitahama",
+            "baseline": 1747,
+            "locked": 2964
+          },
+          {
+            "origin": "jr_tofukuji",
+            "destination": "kh_kitahama",
+            "baseline": 4627,
+            "locked": 7284
+          },
+          {
+            "origin": "jr_tofukuji",
+            "destination": "kh_yodoyabashi",
+            "baseline": 4767,
+            "locked": 5660
+          },
+          {
+            "origin": "jr_uji",
+            "destination": "kh_kitahama",
+            "baseline": 6067,
+            "locked": 7284
+          },
+          {
+            "origin": "jr_uji",
+            "destination": "kh_yodoyabashi",
+            "baseline": 6207,
+            "locked": 6620
+          },
+          {
+            "origin": "kh_chushojima",
+            "destination": "kh_kitahama",
+            "baseline": 4627,
+            "locked": 7284
+          },
+          {
+            "origin": "kh_chushojima",
+            "destination": "kh_yodoyabashi",
+            "baseline": 4767,
+            "locked": 5898
+          },
+          {
+            "origin": "kh_demachiyanagi",
+            "destination": "kh_kitahama",
+            "baseline": 6067,
+            "locked": 8724
+          },
+          {
+            "origin": "kh_demachiyanagi",
+            "destination": "kh_yodoyabashi",
+            "baseline": 6207,
+            "locked": 7100
+          },
+          {
+            "origin": "kh_fushimi_inari",
+            "destination": "kh_kitahama",
+            "baseline": 4627,
+            "locked": 7284
+          },
+          {
+            "origin": "kh_fushimi_inari",
+            "destination": "kh_yodoyabashi",
+            "baseline": 4767,
+            "locked": 5660
+          },
+          {
+            "origin": "kh_gion_shijo",
+            "destination": "kh_kitahama",
+            "baseline": 4627,
+            "locked": 7284
+          },
+          {
+            "origin": "kh_gion_shijo",
+            "destination": "kh_yodoyabashi",
+            "baseline": 4767,
+            "locked": 5898
+          },
+          {
+            "origin": "kh_hirakatashi",
+            "destination": "kh_kitahama",
+            "baseline": 3187,
+            "locked": 5844
+          },
+          {
+            "origin": "kh_hirakatashi",
+            "destination": "kh_yodoyabashi",
+            "baseline": 3327,
+            "locked": 4398
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "hk_arashiyama",
+            "baseline": 7092,
+            "locked": 7992
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "hk_awaji",
+            "baseline": 2497,
+            "locked": 4555
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "hk_ibarakishi",
+            "baseline": 3522,
+            "locked": 5255
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "hk_juso",
+            "baseline": 2995,
+            "locked": 4195
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "hk_karasuma",
+            "baseline": 5324,
+            "locked": 7785
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "hk_katsura",
+            "baseline": 5864,
+            "locked": 7245
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "hk_kita_senri",
+            "baseline": 4472,
+            "locked": 5672
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "hk_kyoto_kawaramachi",
+            "baseline": 5050,
+            "locked": 7925
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "hk_minami_ibaraki",
+            "baseline": 3342,
+            "locked": 5095
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "hk_minami_senri",
+            "baseline": 4152,
+            "locked": 5352
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "hk_minase",
+            "baseline": 4808,
+            "locked": 5708
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "hk_nagaoka_tenjin",
+            "baseline": 5325,
+            "locked": 6368
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "hk_omiya",
+            "baseline": 5444,
+            "locked": 7665
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "hk_osaka_umeda",
+            "baseline": 2358,
+            "locked": 3207
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "hk_oyamazaki",
+            "baseline": 4748,
+            "locked": 5648
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "hk_suita",
+            "baseline": 3515,
+            "locked": 4475
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "hk_takatsukishi",
+            "baseline": 3902,
+            "locked": 5215
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "hk_tenjinbashisuji6",
+            "baseline": 2338,
+            "locked": 4013
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "jr_awaji",
+            "baseline": 2137,
+            "locked": 4614
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "jr_ibaraki",
+            "baseline": 3335,
+            "locked": 4295
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "jr_inari",
+            "baseline": 4510,
+            "locked": 7012
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "jr_kyobashi",
+            "baseline": 1330,
+            "locked": 3733
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "jr_kyoto",
+            "baseline": 5363,
+            "locked": 6268
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "jr_nagaokakyo",
+            "baseline": 4688,
+            "locked": 5588
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "jr_nijo",
+            "baseline": 6284,
+            "locked": 7289
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "jr_noe",
+            "baseline": 1390,
+            "locked": 4718
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "jr_osaka",
+            "baseline": 1998,
+            "locked": 3087
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "jr_rokujizo",
+            "baseline": 4641,
+            "locked": 7492
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "jr_saga_arashiyama",
+            "baseline": 7129,
+            "locked": 7849
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "jr_sakuranomiya",
+            "baseline": 1678,
+            "locked": 3593
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "jr_shimamoto",
+            "baseline": 4268,
+            "locked": 5168
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "jr_shinosaka",
+            "baseline": 2397,
+            "locked": 3575
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "jr_suita",
+            "baseline": 2915,
+            "locked": 3875
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "jr_takatsuki",
+            "baseline": 3715,
+            "locked": 4675
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "jr_tenma",
+            "baseline": 1798,
+            "locked": 3473
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "jr_tofukuji",
+            "baseline": 4570,
+            "locked": 6832
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "jr_uji",
+            "baseline": 5232,
+            "locked": 7932
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "jr_uzumasa",
+            "baseline": 6929,
+            "locked": 7649
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "jr_yamazaki",
+            "baseline": 4448,
+            "locked": 5348
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "kh_chushojima",
+            "baseline": 3790,
+            "locked": 8110
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "kh_demachiyanagi",
+            "baseline": 5310,
+            "locked": 8190
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "kh_fushimi_inari",
+            "baseline": 4270,
+            "locked": 7252
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "kh_gion_shijo",
+            "baseline": 4810,
+            "locked": 7690
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "kh_hirakatashi",
+            "baseline": 2590,
+            "locked": 6910
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "kh_kuzuha",
+            "baseline": 3130,
+            "locked": 7450
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "kh_kyobashi",
+            "baseline": 1090,
+            "locked": 3973
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "kh_moriguchishi",
+            "baseline": 1570,
+            "locked": 4918
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "kh_neyagawashi",
+            "baseline": 2110,
+            "locked": 6430
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "kh_noe",
+            "baseline": 1210,
+            "locked": 4538
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "kh_rokujizo",
+            "baseline": 4341,
+            "locked": 7792
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "kh_sanjo",
+            "baseline": 4990,
+            "locked": 7870
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "kh_shichijo",
+            "baseline": 4570,
+            "locked": 7168
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "kh_tambabashi",
+            "baseline": 3970,
+            "locked": 8137
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "kh_tofukuji",
+            "baseline": 4450,
+            "locked": 6952
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "kh_uji",
+            "baseline": 4841,
+            "locked": 8441
+          },
+          {
+            "origin": "kh_kitahama",
+            "destination": "kh_yodo",
+            "baseline": 3550,
+            "locked": 7870
+          },
+          {
+            "origin": "kh_kuzuha",
+            "destination": "kh_kitahama",
+            "baseline": 3187,
+            "locked": 5844
+          },
+          {
+            "origin": "kh_kuzuha",
+            "destination": "kh_yodoyabashi",
+            "baseline": 3327,
+            "locked": 4398
+          },
+          {
+            "origin": "kh_kyobashi",
+            "destination": "kh_kitahama",
+            "baseline": 1747,
+            "locked": 2964
+          },
+          {
+            "origin": "kh_kyobashi",
+            "destination": "kh_yodoyabashi",
+            "baseline": 1887,
+            "locked": 1998
+          },
+          {
+            "origin": "kh_moriguchishi",
+            "destination": "kh_kitahama",
+            "baseline": 1747,
+            "locked": 4404
+          },
+          {
+            "origin": "kh_moriguchishi",
+            "destination": "kh_yodoyabashi",
+            "baseline": 1887,
+            "locked": 2898
+          },
+          {
+            "origin": "kh_neyagawashi",
+            "destination": "kh_kitahama",
+            "baseline": 3187,
+            "locked": 5844
+          },
+          {
+            "origin": "kh_neyagawashi",
+            "destination": "kh_yodoyabashi",
+            "baseline": 3327,
+            "locked": 4398
+          },
+          {
+            "origin": "kh_noe",
+            "destination": "kh_kitahama",
+            "baseline": 1747,
+            "locked": 4404
+          },
+          {
+            "origin": "kh_noe",
+            "destination": "kh_yodoyabashi",
+            "baseline": 1887,
+            "locked": 2898
+          },
+          {
+            "origin": "kh_rokujizo",
+            "destination": "kh_kitahama",
+            "baseline": 4627,
+            "locked": 7284
+          },
+          {
+            "origin": "kh_rokujizo",
+            "destination": "kh_yodoyabashi",
+            "baseline": 4767,
+            "locked": 5898
+          },
+          {
+            "origin": "kh_sanjo",
+            "destination": "kh_kitahama",
+            "baseline": 6067,
+            "locked": 8724
+          },
+          {
+            "origin": "kh_sanjo",
+            "destination": "kh_yodoyabashi",
+            "baseline": 6207,
+            "locked": 7100
+          },
+          {
+            "origin": "kh_shichijo",
+            "destination": "kh_kitahama",
+            "baseline": 4627,
+            "locked": 7284
+          },
+          {
+            "origin": "kh_shichijo",
+            "destination": "kh_yodoyabashi",
+            "baseline": 4767,
+            "locked": 5660
+          },
+          {
+            "origin": "kh_tambabashi",
+            "destination": "kh_kitahama",
+            "baseline": 4627,
+            "locked": 7284
+          },
+          {
+            "origin": "kh_tambabashi",
+            "destination": "kh_yodoyabashi",
+            "baseline": 4767,
+            "locked": 5898
+          },
+          {
+            "origin": "kh_tofukuji",
+            "destination": "kh_kitahama",
+            "baseline": 4627,
+            "locked": 7284
+          },
+          {
+            "origin": "kh_tofukuji",
+            "destination": "kh_yodoyabashi",
+            "baseline": 4767,
+            "locked": 5660
+          },
+          {
+            "origin": "kh_uji",
+            "destination": "kh_kitahama",
+            "baseline": 6067,
+            "locked": 8724
+          },
+          {
+            "origin": "kh_uji",
+            "destination": "kh_yodoyabashi",
+            "baseline": 6207,
+            "locked": 7100
+          },
+          {
+            "origin": "kh_yodo",
+            "destination": "kh_kitahama",
+            "baseline": 4627,
+            "locked": 7284
+          },
+          {
+            "origin": "kh_yodo",
+            "destination": "kh_yodoyabashi",
+            "baseline": 4767,
+            "locked": 5898
+          }
+        ],
+        "witnessUnchanged": 3201,
+        "unreachableByMonotonicity": 0,
+        "rerunPairs": 105
+      },
+      {
+        "stationId": "kh_yodo",
+        "totalCommonPairs": 3306,
+        "excludedEndpointPairs": 116,
+        "comparedPairs": 3306,
+        "baselineReachable": 3306,
+        "lockedReachable": 3306,
+        "unchanged": 3306,
+        "worsened": 0,
+        "lost": 0,
+        "alreadyUnreachable": 0,
+        "maxDelaySeconds": 0,
+        "changes": [],
+        "witnessUnchanged": 3306,
+        "unreachableByMonotonicity": 0,
+        "rerunPairs": 0
+      }
+    ]
+  }
+}
