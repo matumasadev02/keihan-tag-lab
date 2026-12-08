@@ -1,0 +1,719 @@
+{
+  "sourceCommit": "5a2f2ef466056bdb6714f95f1df8009f90b82fe9",
+  "groups": [
+    {
+      "id": "sumRank-M0",
+      "reference": "experiments/three-team-agreement-objective/B19-sumRank.json",
+      "conditions": [
+        {
+          "B": 19,
+          "model": "M0",
+          "share": 0,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumRank",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M0",
+          "share": 0,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumRank",
+          "selection": "wait"
+        },
+        {
+          "B": 19,
+          "model": "M0",
+          "share": 2,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumRank",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M0",
+          "share": 2,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumRank",
+          "selection": "wait"
+        },
+        {
+          "B": 19,
+          "model": "M0",
+          "share": 3,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumRank",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M0",
+          "share": 3,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumRank",
+          "selection": "wait"
+        },
+        {
+          "B": 19,
+          "model": "M0",
+          "share": 5,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumRank",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M0",
+          "share": 5,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumRank",
+          "selection": "wait"
+        }
+      ]
+    },
+    {
+      "id": "sumRank-M1",
+      "reference": "experiments/three-team-agreement-objective/B19-sumRank.json",
+      "conditions": [
+        {
+          "B": 19,
+          "model": "M1",
+          "share": 0,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumRank",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M1",
+          "share": 0,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumRank",
+          "selection": "wait"
+        },
+        {
+          "B": 19,
+          "model": "M1",
+          "share": 2,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumRank",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M1",
+          "share": 2,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumRank",
+          "selection": "wait"
+        },
+        {
+          "B": 19,
+          "model": "M1",
+          "share": 3,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumRank",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M1",
+          "share": 3,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumRank",
+          "selection": "wait"
+        },
+        {
+          "B": 19,
+          "model": "M1",
+          "share": 5,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumRank",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M1",
+          "share": 5,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumRank",
+          "selection": "wait"
+        }
+      ]
+    },
+    {
+      "id": "sumRank-M2",
+      "reference": "experiments/three-team-agreement-objective/B19-sumRank.json",
+      "conditions": [
+        {
+          "B": 19,
+          "model": "M2",
+          "share": 0,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumRank",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M2",
+          "share": 0,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumRank",
+          "selection": "wait"
+        },
+        {
+          "B": 19,
+          "model": "M2",
+          "share": 2,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumRank",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M2",
+          "share": 2,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumRank",
+          "selection": "wait"
+        },
+        {
+          "B": 19,
+          "model": "M2",
+          "share": 3,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumRank",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M2",
+          "share": 3,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumRank",
+          "selection": "wait"
+        },
+        {
+          "B": 19,
+          "model": "M2",
+          "share": 5,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumRank",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M2",
+          "share": 5,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumRank",
+          "selection": "wait"
+        }
+      ]
+    },
+    {
+      "id": "sumWin-M0",
+      "reference": "experiments/three-team-agreement-objective/B19-sumWin.json",
+      "conditions": [
+        {
+          "B": 19,
+          "model": "M0",
+          "share": 0,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumWin",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M0",
+          "share": 0,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumWin",
+          "selection": "wait"
+        },
+        {
+          "B": 19,
+          "model": "M0",
+          "share": 2,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumWin",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M0",
+          "share": 2,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumWin",
+          "selection": "wait"
+        },
+        {
+          "B": 19,
+          "model": "M0",
+          "share": 3,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumWin",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M0",
+          "share": 3,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumWin",
+          "selection": "wait"
+        },
+        {
+          "B": 19,
+          "model": "M0",
+          "share": 5,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumWin",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M0",
+          "share": 5,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumWin",
+          "selection": "wait"
+        }
+      ]
+    },
+    {
+      "id": "sumWin-M1",
+      "reference": "experiments/three-team-agreement-objective/B19-sumWin.json",
+      "conditions": [
+        {
+          "B": 19,
+          "model": "M1",
+          "share": 0,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumWin",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M1",
+          "share": 0,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumWin",
+          "selection": "wait"
+        },
+        {
+          "B": 19,
+          "model": "M1",
+          "share": 2,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumWin",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M1",
+          "share": 2,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumWin",
+          "selection": "wait"
+        },
+        {
+          "B": 19,
+          "model": "M1",
+          "share": 3,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumWin",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M1",
+          "share": 3,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumWin",
+          "selection": "wait"
+        },
+        {
+          "B": 19,
+          "model": "M1",
+          "share": 5,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumWin",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M1",
+          "share": 5,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumWin",
+          "selection": "wait"
+        }
+      ]
+    },
+    {
+      "id": "sumWin-M2",
+      "reference": "experiments/three-team-agreement-objective/B19-sumWin.json",
+      "conditions": [
+        {
+          "B": 19,
+          "model": "M2",
+          "share": 0,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumWin",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M2",
+          "share": 0,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumWin",
+          "selection": "wait"
+        },
+        {
+          "B": 19,
+          "model": "M2",
+          "share": 2,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumWin",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M2",
+          "share": 2,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumWin",
+          "selection": "wait"
+        },
+        {
+          "B": 19,
+          "model": "M2",
+          "share": 3,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumWin",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M2",
+          "share": 3,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumWin",
+          "selection": "wait"
+        },
+        {
+          "B": 19,
+          "model": "M2",
+          "share": 5,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumWin",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M2",
+          "share": 5,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "attributed",
+          "objective": "sumWin",
+          "selection": "wait"
+        }
+      ]
+    },
+    {
+      "id": "equal-M0",
+      "reference": "experiments/three-team-agreement-simultaneous/B19.json",
+      "conditions": [
+        {
+          "B": 19,
+          "model": "M0",
+          "share": 5,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "equal",
+          "objective": "roleRank",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M0",
+          "share": 5,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "equal",
+          "objective": "roleRank",
+          "selection": "wait"
+        }
+      ]
+    },
+    {
+      "id": "equal-M1",
+      "reference": "experiments/three-team-agreement-simultaneous/B19.json",
+      "conditions": [
+        {
+          "B": 19,
+          "model": "M1",
+          "share": 0,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "equal",
+          "objective": "roleRank",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M1",
+          "share": 0,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "equal",
+          "objective": "roleRank",
+          "selection": "wait"
+        },
+        {
+          "B": 19,
+          "model": "M1",
+          "share": 2,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "equal",
+          "objective": "roleRank",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M1",
+          "share": 2,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "equal",
+          "objective": "roleRank",
+          "selection": "wait"
+        },
+        {
+          "B": 19,
+          "model": "M1",
+          "share": 3,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "equal",
+          "objective": "roleRank",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M1",
+          "share": 3,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "equal",
+          "objective": "roleRank",
+          "selection": "wait"
+        },
+        {
+          "B": 19,
+          "model": "M1",
+          "share": 5,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "equal",
+          "objective": "roleRank",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M1",
+          "share": 5,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "equal",
+          "objective": "roleRank",
+          "selection": "wait"
+        }
+      ]
+    },
+    {
+      "id": "equal-M2",
+      "reference": "experiments/three-team-agreement-simultaneous/B19.json",
+      "conditions": [
+        {
+          "B": 19,
+          "model": "M2",
+          "share": 0,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "equal",
+          "objective": "roleRank",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M2",
+          "share": 0,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "equal",
+          "objective": "roleRank",
+          "selection": "wait"
+        },
+        {
+          "B": 19,
+          "model": "M2",
+          "share": 2,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "equal",
+          "objective": "roleRank",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M2",
+          "share": 2,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "equal",
+          "objective": "roleRank",
+          "selection": "wait"
+        },
+        {
+          "B": 19,
+          "model": "M2",
+          "share": 3,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "equal",
+          "objective": "roleRank",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M2",
+          "share": 3,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "equal",
+          "objective": "roleRank",
+          "selection": "wait"
+        },
+        {
+          "B": 19,
+          "model": "M2",
+          "share": 5,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "equal",
+          "objective": "roleRank",
+          "selection": "pursue"
+        },
+        {
+          "B": 19,
+          "model": "M2",
+          "share": 5,
+          "bonus": 1,
+          "mode": "asymmetric",
+          "simultaneous": "equal",
+          "objective": "roleRank",
+          "selection": "wait"
+        }
+      ]
+    }
+  ]
+}
