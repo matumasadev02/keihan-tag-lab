@@ -85,7 +85,7 @@
         "kh_temmabashi"
       ],
       "compilerPhysicalScope": "board-projection-only",
-      "evidence": "candidate_stop_order; four rapid express trips separately image reviewed"
+      "evidence": "candidate_stop_order; individual trips not yet reviewed"
     },
     {
       "company": "keihan",
@@ -95,7 +95,7 @@
         "kh_temmabashi"
       ],
       "compilerPhysicalScope": "board-projection-only",
-      "evidence": "candidate_stop_order; four rapid express trips separately image reviewed"
+      "evidence": "candidate_stop_order; individual trips not yet reviewed"
     },
     {
       "company": "keihan",
@@ -195,7 +195,7 @@
         "kh_yodoyabashi"
       ],
       "compilerPhysicalScope": "board-projection-only",
-      "evidence": "candidate_stop_order; four rapid express trips separately image reviewed"
+      "evidence": "candidate_stop_order; individual trips not yet reviewed"
     },
     {
       "company": "keihan",
@@ -205,7 +205,7 @@
         "kh_yodoyabashi"
       ],
       "compilerPhysicalScope": "board-projection-only",
-      "evidence": "candidate_stop_order; four rapid express trips separately image reviewed"
+      "evidence": "candidate_stop_order; individual trips not yet reviewed"
     },
     {
       "company": "keihan",
@@ -215,7 +215,7 @@
         "kh_uji"
       ],
       "compilerPhysicalScope": "board-projection-only",
-      "evidence": "candidate_stop_order; four rapid express trips separately image reviewed"
+      "evidence": "candidate_stop_order; individual trips not yet reviewed"
     }
   ],
   "keihanTargets": [
