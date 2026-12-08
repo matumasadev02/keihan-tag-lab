@@ -21,7 +21,8 @@ for (const teamCount of [2, 3]) {
   const revision = 'v1';
   const config = {
     inning: `i${teamCount}`, s: 0, T: 100, W: 10, V: 5, now: 115, closedThrough: 110,
-    hard: 200, stop: null, runner: 'T1', hunters: teamCount === 2 ? ['T2'] : ['T2', 'T3'],
+    hard: reservation.totalDeadline - reservation.fixedReserve - reservation.unusedBuffer,
+    stop: null, runner: 'T1', hunters: teamCount === 2 ? ['T2'] : ['T2', 'T3'],
     systemActors: ['S'], mainPlan: [{ id: 'm1', start: 0, deadline: 40 }],
   };
   const event = (seq, tick, kind, target, actor) => ({
@@ -87,10 +88,14 @@ for (const teamCount of [2, 3]) {
     });
   }
 
+  const ledgerBeforeRetry = structuredClone(capture.ledger);
   const retry = settleWithBC({ ...input, ledger: capture.ledger });
   check(`${teamCount}-retry`, {
-    kind: retry.kind, duplicate: retry.duplicate, emitted: retry.emitted, ledger: retry.ledger,
-  }, { kind: 'settled', duplicate: true, emitted: [], ledger: capture.ledger });
+    kind: retry.kind, duplicate: retry.duplicate, emitted: retry.emitted,
+    ledger: retry.ledger, inputLedger: capture.ledger,
+  }, {
+    kind: 'settled', duplicate: true, emitted: [], ledger: ledgerBeforeRetry, inputLedger: ledgerBeforeRetry,
+  });
 
   const boundaryDeadline = teamCount === 2 ? 365 : 485;
   check(`${teamCount}-reservation-boundary`, [-1, 0, 1].map(offset => fitsNewFullUnit(config, teamCount, {
