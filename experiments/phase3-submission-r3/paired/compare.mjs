@@ -44,8 +44,6 @@ function checks(){const a={H:4,p:1,qLow:.15,dHigh:1,dLow:1,quota:4,wait:0,fee:0,
 
 function grid(){const rows=[];for(const H of [5,10])for(const p of [.25,.75])for(const [dHigh,dLow] of [[1,1],[2,2],[3,1],[1,3]])for(const mode of ["A0","A1","A2","A3","A4","A4C"])for(const period of [0,2])for(const timing of ["head","end"])for(const guard of ["legacy","some","all"]){const c={H,p,qLow:.15,dHigh,dLow,quota:["A2","A3"].includes(mode)?2:H,wait:["A1","A3","A4C"].includes(mode)?2:0,fee:["A4","A4C"].includes(mode)?1:0,initial:2,cap:4,period,timing,guard,alt:.75};const all=solve(c,"all"),select=solve(c,"select"),opt=solve(c);for(const x of [all,select,opt])if(x.fee+x.spend>c.initial+x.credited+1e-9||x.offers>c.quota+1e-9||x.infeasible>x.offers+1e-9||guard==="all"&&x.infeasible>1e-9)throw Error("invariant");if(opt.utility+1e-9<Math.max(all.utility,select.utility))throw Error("dominance");rows.push({mode,...c,all,select,opt});}return rows;}
 
-function summary(rows){return ["legacy","some","all"].map(guard=>{const a=rows.filter(x=>x.guard===guard),avg=f=>a.reduce((s,x)=>s+f(x),0)/a.length;return {guard,n:a.length,utility:avg(x=>x.opt.utility),infeasible:avg(x=>x.opt.infeasible),fixedInfeasible:avg(x=>x.all.infeasible),offers:avg(x=>x.opt.offers)};});}
-
 function paired(rows){
  const key=(x,omit)=>JSON.stringify(Object.fromEntries(Object.entries(x).filter(([k])=>!["all","select","opt",...omit].includes(k))));
  function compare(axis,left,right,filter=()=>true){
@@ -57,4 +55,5 @@ function paired(rows){
  }
  return [compare("guard","legacy","some"),compare("guard","legacy","all"),compare("timing","end","head",x=>x.period>0),compare("timing","end","head",x=>x.period===0),...["A0","A1","A2","A3","A4","A4C"].map(m=>({...compare("guard","legacy","all",x=>x.mode===m),mode:m}))];
 }
+const cases=checks();
 const rows=grid();console.log(JSON.stringify(paired(rows),null,2));
