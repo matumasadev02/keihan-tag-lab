@@ -10,6 +10,25 @@
     "upTimetable": "https://www.keihan.co.jp/traffic/time-fare/pdf/time01-1.pdf",
     "downTimetable": "https://www.keihan.co.jp/traffic/time-fare/pdf/time01-2.pdf"
   },
+  "timetableVersionEvidence": {
+    "review": "https://github.com/matumasadev02/keihan-tag-lab/pull/199#pullrequestreview-6234236265",
+    "reviewedOn": "2026-12-08",
+    "method": "Direct download from official URLs; extract text and render PDF page 6 with Poppler from the same bytes for each direction.",
+    "page": 6,
+    "observedEffective": "2026-08-24",
+    "rapidExpressColumnConfirmed": true,
+    "up": {
+      "url": "https://www.keihan.co.jp/traffic/time-fare/pdf/time01-1.pdf",
+      "sha256": "c11fb9506e431a1936036e51b88f779032d27a9542d4a21a4d3369ace00cb113"
+    },
+    "down": {
+      "url": "https://www.keihan.co.jp/traffic/time-fare/pdf/time01-2.pdf",
+      "sha256": "75459223576db1e4405cacd4cae97decfedfaf2bcfa5d6911098c95064927400"
+    },
+    "historicalObservation": "Initial extracted text reported 2026-08-24 while displayed page 6 images showed 2025-10-14 to 2025-10-24; exact display route and byte identity were not established, and original bytes/hash were not retained.",
+    "rawPdfArchivedInRepository": false,
+    "individualTripsFullyVerified": false
+  },
   "weekdayEffective": "2026-08-24",
   "holidayEffective": "2026-08-22",
   "sourceBlobs": {
@@ -563,7 +582,7 @@
   ],
   "limitations": [
     "Stop diagram is general by grade, not verified per individual train.",
-    "Both timetable page 6 screenshots show 2025-10-14 to 2025-10-24, despite extracted text reporting 2026-08-24; do not use for current segment times.",
+    "Initial version discrepancy is historical; independent review directly obtained matching 2026-08-24 text and page 6 images in both directions. Individual trips remain unverified; do not use for current segment times.",
     "Direction-specific stop sequences, actual times, phases, platforms and terminal operations remain unverified.",
     "Candidate data is not loaded by production compiler."
   ]
