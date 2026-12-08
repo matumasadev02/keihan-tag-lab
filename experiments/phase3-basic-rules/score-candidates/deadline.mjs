@@ -1,9 +1,9 @@
 // Research only: abstract deadline discontinuity, not an operational action policy.
 function deadline(){
- // Exact normalized rank-margin comparison; one tick before vs at a main deadline.
+ // Exact normalized rank-margin comparison; at a main deadline (capture priority) vs one tick after.
  // Both hypothetical normal outcomes; the earlier capture is NOT a suggested player action.
- const rows=[];for(const teams of [2,3])for(const T of [4,90,120])for(const mode of teams===2?["time"]:["fixed","time","hybrid"])for(const Q of [8,16])for(const P of [0,1,2])for(const d of [1,Math.floor(T/2),T-1]){
-  const K=8, L0=d-1,L1=d;
+ const rows=[];for(const teams of [2,3])for(const T of [4,90,120])for(const mode of teams===2?["time"]:["fixed","time","hybrid"])for(const Q of [8,16])for(const P of [0,1,2])for(const d of [...new Set([1,Math.floor(T/2),T-2])]){
+  const K=8, L0=d,L1=d+1;
   // integer scale 2T; Q in points, pool allocated to one hunter; rank = (teams-1)R+H.
   const runner=(L,failed)=>2*K*L-2*T*P*failed;
   const hunter=L=>teams===2?2*K*(T-L):mode==="fixed"?2*T*Q:mode==="time"?2*Q*(T-L):Q*(2*T-L);
