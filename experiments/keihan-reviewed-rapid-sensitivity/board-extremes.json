@@ -1,0 +1,3260 @@
+{
+  "base": "32970aed9029012b093209ab6ec7366791371f7c",
+  "sourceBlobs": {
+    "experiments/keihan-timetable-evidence/rapid-express-provisional.json": "3b06ebbc700e5a41a830aec6ff48f1cfc85ac63f",
+    "experiments/keihan-timetable-evidence/rapid-express-reviewed-evidence.json": "e1ee09bc02e6e37b94083115f129a0271b2cfbfd",
+    "data/keihan-3way/stations.json": "3ea50316c987e6c33746fc77c18bd094747fb7d9",
+    "data/keihan-3way/rail-edges.json": "efb6d6465d26d7877e9524a57683ff75072cc0c2",
+    "data/keihan-3way/walk-edges.json": "8eb32b9a39f2e6f812efb4a2afefd2d4987bb393",
+    "data/keihan-3way/hankyu-service-patterns.json": "7fe17fbc05a1968a7877ef71472e71c02483640f",
+    "experiments/base-mobility-candidates.json": "a09727ffc2e552ca61414c80e6157c25d4dd7e6c",
+    "engine/routing/periodic-schedule.mjs": "7e9a5e75281874e413c11130ec9abc8549f20950",
+    "engine/routing/earliest-arrival.mjs": "b0ad7e161bf52232004e17490f462deb1e7835b7",
+    "scripts/validate-graph.mjs": "0fdf18622626eca45aba03db137b27d134ffd2e3",
+    "experiments/routing-e3b/restrict.mjs": "e9f9e62417b0cb97ec39e6f2e45c75749d890126",
+    "experiments/keihan-reviewed-rapid-sensitivity/scenario.mjs": "dc6ffd51275e59b66d3dd12ceab50c3e26608bd3",
+    "experiments/keihan-reviewed-rapid-sensitivity/board-slice-00-10.json": "6bc0073ad4ed4f283be39bb097bce5973f363809",
+    "experiments/keihan-reviewed-rapid-sensitivity/board-slice-10-24.json": "cf4935704ba6d315c0bc7d63b6dd8c3a0d54ca7d",
+    "experiments/keihan-reviewed-rapid-sensitivity/board-slice-34-25.json": "da39462d12440f26a971d36fb77d329c78b0e35a"
+  },
+  "variants": [
+    "baseline",
+    "rapid3",
+    "reviewed"
+  ],
+  "options": {
+    "horizon": 23400,
+    "firstDeparture": 0,
+    "lastDeparture": 23400,
+    "dwellSeconds": 20,
+    "seed": 20261202,
+    "buffers": {
+      "initial": 0,
+      "walk": 120,
+      "samePlatform": 60,
+      "differentPlatform": 180
+    }
+  },
+  "startTime": 3600,
+  "min": -476,
+  "max": 120,
+  "rows": [
+    {
+      "origin": "hk_awaji",
+      "destination": "kh_kitahama",
+      "elapsed": [
+        2781,
+        2781,
+        2305
+      ],
+      "deltaSeconds": -476,
+      "journeys": [
+        {
+          "arrivalTime": 6381,
+          "elapsedSeconds": 2781,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"inbound\\\"]\",424]",
+              "serviceId": "[\"explicit\",\"hk_semi_express_umeda_kawaramachi\"]",
+              "fromIndex": 10,
+              "toIndex": 11,
+              "from": "hk_awaji",
+              "to": "hk_juso",
+              "start": 3600,
+              "departure": 3604,
+              "end": 3944,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"inbound\\\"]\",424]",
+              "fromIndex": 11,
+              "toIndex": 12,
+              "from": "hk_juso",
+              "to": "hk_osaka_umeda",
+              "start": 3944,
+              "departure": 3964,
+              "end": 4144
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"inbound\\\"]\",424]",
+              "stopIndex": 12,
+              "station": "hk_osaka_umeda",
+              "platform": "[\"[\\\"explicit\\\",\\\"hk_semi_express_umeda_kawaramachi\\\"]\",\"inbound\"]",
+              "start": 4144,
+              "end": 4144
+            },
+            {
+              "kind": "walk",
+              "linkId": "[\"walk\",\"hk_osaka_umeda\",\"kh_yodoyabashi\"]",
+              "from": "hk_osaka_umeda",
+              "to": "kh_yodoyabashi",
+              "start": 4144,
+              "end": 5464
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"reverse\\\"]\",6281]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+              "fromIndex": 0,
+              "toIndex": 1,
+              "from": "kh_yodoyabashi",
+              "to": "kh_kitahama",
+              "start": 5464,
+              "departure": 6281,
+              "end": 6381,
+              "requiredBuffer": 120
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"reverse\\\"]\",6281]",
+              "stopIndex": 1,
+              "station": "kh_kitahama",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"express\\\"]\",\"reverse\"]",
+              "start": 6381,
+              "end": 6381
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 821,
+            "requiredBufferSeconds": 120,
+            "rideSeconds": 640,
+            "walkSeconds": 1320,
+            "boardings": 2,
+            "transfers": 1
+          }
+        },
+        {
+          "arrivalTime": 6381,
+          "elapsedSeconds": 2781,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"inbound\\\"]\",424]",
+              "serviceId": "[\"explicit\",\"hk_semi_express_umeda_kawaramachi\"]",
+              "fromIndex": 10,
+              "toIndex": 11,
+              "from": "hk_awaji",
+              "to": "hk_juso",
+              "start": 3600,
+              "departure": 3604,
+              "end": 3944,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"inbound\\\"]\",424]",
+              "fromIndex": 11,
+              "toIndex": 12,
+              "from": "hk_juso",
+              "to": "hk_osaka_umeda",
+              "start": 3944,
+              "departure": 3964,
+              "end": 4144
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"inbound\\\"]\",424]",
+              "stopIndex": 12,
+              "station": "hk_osaka_umeda",
+              "platform": "[\"[\\\"explicit\\\",\\\"hk_semi_express_umeda_kawaramachi\\\"]\",\"inbound\"]",
+              "start": 4144,
+              "end": 4144
+            },
+            {
+              "kind": "walk",
+              "linkId": "[\"walk\",\"hk_osaka_umeda\",\"kh_yodoyabashi\"]",
+              "from": "hk_osaka_umeda",
+              "to": "kh_yodoyabashi",
+              "start": 4144,
+              "end": 5464
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"reverse\\\"]\",6281]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+              "fromIndex": 0,
+              "toIndex": 1,
+              "from": "kh_yodoyabashi",
+              "to": "kh_kitahama",
+              "start": 5464,
+              "departure": 6281,
+              "end": 6381,
+              "requiredBuffer": 120
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"reverse\\\"]\",6281]",
+              "stopIndex": 1,
+              "station": "kh_kitahama",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"express\\\"]\",\"reverse\"]",
+              "start": 6381,
+              "end": 6381
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 821,
+            "requiredBufferSeconds": 120,
+            "rideSeconds": 640,
+            "walkSeconds": 1320,
+            "boardings": 2,
+            "transfers": 1
+          }
+        },
+        {
+          "arrivalTime": 5905,
+          "elapsedSeconds": 2305,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_local_tengachaya_takatsuki\\\\\\\"]\\\",\\\"inbound\\\"]\",2861]",
+              "serviceId": "[\"explicit\",\"hk_local_tengachaya_takatsuki\"]",
+              "fromIndex": 3,
+              "toIndex": 4,
+              "from": "hk_awaji",
+              "to": "hk_tenjinbashisuji6",
+              "start": 3600,
+              "departure": 3941,
+              "end": 4301,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_local_tengachaya_takatsuki\\\\\\\"]\\\",\\\"inbound\\\"]\",2861]",
+              "stopIndex": 4,
+              "station": "hk_tenjinbashisuji6",
+              "platform": "[\"[\\\"explicit\\\",\\\"hk_local_tengachaya_takatsuki\\\"]\",\"inbound\"]",
+              "start": 4301,
+              "end": 4301
+            },
+            {
+              "kind": "walk",
+              "linkId": "[\"walk\",\"hk_tenjinbashisuji6\",\"jr_tenma\"]",
+              "from": "hk_tenjinbashisuji6",
+              "to": "jr_tenma",
+              "start": 4301,
+              "end": 4841
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"jr\\\\\\\",\\\\\\\"jr_loop_north\\\\\\\",\\\\\\\"local\\\\\\\"]\\\",\\\"reverse\\\"]\",4813]",
+              "serviceId": "[\"fallback\",\"jr\",\"jr_loop_north\",\"local\"]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "jr_tenma",
+              "to": "jr_sakuranomiya",
+              "start": 4841,
+              "departure": 4993,
+              "end": 5093,
+              "requiredBuffer": 120
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"jr\\\\\\\",\\\\\\\"jr_loop_north\\\\\\\",\\\\\\\"local\\\\\\\"]\\\",\\\"reverse\\\"]\",4813]",
+              "fromIndex": 2,
+              "toIndex": 3,
+              "from": "jr_sakuranomiya",
+              "to": "jr_kyobashi",
+              "start": 5093,
+              "departure": 5113,
+              "end": 5233
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"jr\\\\\\\",\\\\\\\"jr_loop_north\\\\\\\",\\\\\\\"local\\\\\\\"]\\\",\\\"reverse\\\"]\",4813]",
+              "stopIndex": 3,
+              "station": "jr_kyobashi",
+              "platform": "[\"[\\\"fallback\\\",\\\"jr\\\",\\\"jr_loop_north\\\",\\\"local\\\"]\",\"reverse\"]",
+              "start": 5233,
+              "end": 5233
+            },
+            {
+              "kind": "walk",
+              "linkId": "[\"walk\",\"jr_kyobashi\",\"kh_kyobashi\"]",
+              "from": "jr_kyobashi",
+              "to": "kh_kyobashi",
+              "start": 5233,
+              "end": 5473
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",4485]",
+              "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+              "fromIndex": 3,
+              "toIndex": 4,
+              "from": "kh_kyobashi",
+              "to": "kh_temmabashi",
+              "start": 5473,
+              "departure": 5625,
+              "end": 5785,
+              "requiredBuffer": 120
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",4485]",
+              "fromIndex": 4,
+              "toIndex": 5,
+              "from": "kh_temmabashi",
+              "to": "kh_kitahama",
+              "start": 5785,
+              "departure": 5805,
+              "end": 5905
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",4485]",
+              "stopIndex": 5,
+              "station": "kh_kitahama",
+              "platform": "[\"[\\\"explicit\\\",\\\"kh_rapid_express_hirakatashi\\\"]\",\"forward\"]",
+              "start": 5905,
+              "end": 5905
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 645,
+            "requiredBufferSeconds": 240,
+            "rideSeconds": 880,
+            "walkSeconds": 780,
+            "boardings": 3,
+            "transfers": 2
+          }
+        }
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "kh_kitahama",
+      "elapsed": [
+        2781,
+        2781,
+        2305
+      ],
+      "deltaSeconds": -476,
+      "journeys": [
+        {
+          "arrivalTime": 6381,
+          "elapsedSeconds": 2781,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"inbound\\\"]\",424]",
+              "serviceId": "[\"explicit\",\"hk_semi_express_umeda_kawaramachi\"]",
+              "fromIndex": 11,
+              "toIndex": 12,
+              "from": "hk_juso",
+              "to": "hk_osaka_umeda",
+              "start": 3600,
+              "departure": 3964,
+              "end": 4144,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"inbound\\\"]\",424]",
+              "stopIndex": 12,
+              "station": "hk_osaka_umeda",
+              "platform": "[\"[\\\"explicit\\\",\\\"hk_semi_express_umeda_kawaramachi\\\"]\",\"inbound\"]",
+              "start": 4144,
+              "end": 4144
+            },
+            {
+              "kind": "walk",
+              "linkId": "[\"walk\",\"hk_osaka_umeda\",\"kh_yodoyabashi\"]",
+              "from": "hk_osaka_umeda",
+              "to": "kh_yodoyabashi",
+              "start": 4144,
+              "end": 5464
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"reverse\\\"]\",6281]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+              "fromIndex": 0,
+              "toIndex": 1,
+              "from": "kh_yodoyabashi",
+              "to": "kh_kitahama",
+              "start": 5464,
+              "departure": 6281,
+              "end": 6381,
+              "requiredBuffer": 120
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"reverse\\\"]\",6281]",
+              "stopIndex": 1,
+              "station": "kh_kitahama",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"express\\\"]\",\"reverse\"]",
+              "start": 6381,
+              "end": 6381
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 1181,
+            "requiredBufferSeconds": 120,
+            "rideSeconds": 280,
+            "walkSeconds": 1320,
+            "boardings": 2,
+            "transfers": 1
+          }
+        },
+        {
+          "arrivalTime": 6381,
+          "elapsedSeconds": 2781,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"inbound\\\"]\",424]",
+              "serviceId": "[\"explicit\",\"hk_semi_express_umeda_kawaramachi\"]",
+              "fromIndex": 11,
+              "toIndex": 12,
+              "from": "hk_juso",
+              "to": "hk_osaka_umeda",
+              "start": 3600,
+              "departure": 3964,
+              "end": 4144,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"inbound\\\"]\",424]",
+              "stopIndex": 12,
+              "station": "hk_osaka_umeda",
+              "platform": "[\"[\\\"explicit\\\",\\\"hk_semi_express_umeda_kawaramachi\\\"]\",\"inbound\"]",
+              "start": 4144,
+              "end": 4144
+            },
+            {
+              "kind": "walk",
+              "linkId": "[\"walk\",\"hk_osaka_umeda\",\"kh_yodoyabashi\"]",
+              "from": "hk_osaka_umeda",
+              "to": "kh_yodoyabashi",
+              "start": 4144,
+              "end": 5464
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"reverse\\\"]\",6281]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+              "fromIndex": 0,
+              "toIndex": 1,
+              "from": "kh_yodoyabashi",
+              "to": "kh_kitahama",
+              "start": 5464,
+              "departure": 6281,
+              "end": 6381,
+              "requiredBuffer": 120
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"reverse\\\"]\",6281]",
+              "stopIndex": 1,
+              "station": "kh_kitahama",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"express\\\"]\",\"reverse\"]",
+              "start": 6381,
+              "end": 6381
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 1181,
+            "requiredBufferSeconds": 120,
+            "rideSeconds": 280,
+            "walkSeconds": 1320,
+            "boardings": 2,
+            "transfers": 1
+          }
+        },
+        {
+          "arrivalTime": 5905,
+          "elapsedSeconds": 2305,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"inbound\\\"]\",424]",
+              "serviceId": "[\"explicit\",\"hk_semi_express_umeda_kawaramachi\"]",
+              "fromIndex": 11,
+              "toIndex": 12,
+              "from": "hk_juso",
+              "to": "hk_osaka_umeda",
+              "start": 3600,
+              "departure": 3964,
+              "end": 4144,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"inbound\\\"]\",424]",
+              "stopIndex": 12,
+              "station": "hk_osaka_umeda",
+              "platform": "[\"[\\\"explicit\\\",\\\"hk_semi_express_umeda_kawaramachi\\\"]\",\"inbound\"]",
+              "start": 4144,
+              "end": 4144
+            },
+            {
+              "kind": "walk",
+              "linkId": "[\"walk\",\"hk_osaka_umeda\",\"jr_osaka\"]",
+              "from": "hk_osaka_umeda",
+              "to": "jr_osaka",
+              "start": 4144,
+              "end": 4504
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"jr\\\\\\\",\\\\\\\"jr_loop_north\\\\\\\",\\\\\\\"local\\\\\\\"]\\\",\\\"reverse\\\"]\",4813]",
+              "serviceId": "[\"fallback\",\"jr\",\"jr_loop_north\",\"local\"]",
+              "fromIndex": 0,
+              "toIndex": 1,
+              "from": "jr_osaka",
+              "to": "jr_tenma",
+              "start": 4504,
+              "departure": 4813,
+              "end": 4973,
+              "requiredBuffer": 120
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"jr\\\\\\\",\\\\\\\"jr_loop_north\\\\\\\",\\\\\\\"local\\\\\\\"]\\\",\\\"reverse\\\"]\",4813]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "jr_tenma",
+              "to": "jr_sakuranomiya",
+              "start": 4973,
+              "departure": 4993,
+              "end": 5093
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"jr\\\\\\\",\\\\\\\"jr_loop_north\\\\\\\",\\\\\\\"local\\\\\\\"]\\\",\\\"reverse\\\"]\",4813]",
+              "fromIndex": 2,
+              "toIndex": 3,
+              "from": "jr_sakuranomiya",
+              "to": "jr_kyobashi",
+              "start": 5093,
+              "departure": 5113,
+              "end": 5233
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"jr\\\\\\\",\\\\\\\"jr_loop_north\\\\\\\",\\\\\\\"local\\\\\\\"]\\\",\\\"reverse\\\"]\",4813]",
+              "stopIndex": 3,
+              "station": "jr_kyobashi",
+              "platform": "[\"[\\\"fallback\\\",\\\"jr\\\",\\\"jr_loop_north\\\",\\\"local\\\"]\",\"reverse\"]",
+              "start": 5233,
+              "end": 5233
+            },
+            {
+              "kind": "walk",
+              "linkId": "[\"walk\",\"jr_kyobashi\",\"kh_kyobashi\"]",
+              "from": "jr_kyobashi",
+              "to": "kh_kyobashi",
+              "start": 5233,
+              "end": 5473
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",4485]",
+              "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+              "fromIndex": 3,
+              "toIndex": 4,
+              "from": "kh_kyobashi",
+              "to": "kh_temmabashi",
+              "start": 5473,
+              "departure": 5625,
+              "end": 5785,
+              "requiredBuffer": 120
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",4485]",
+              "fromIndex": 4,
+              "toIndex": 5,
+              "from": "kh_temmabashi",
+              "to": "kh_kitahama",
+              "start": 5785,
+              "departure": 5805,
+              "end": 5905
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",4485]",
+              "stopIndex": 5,
+              "station": "kh_kitahama",
+              "platform": "[\"[\\\"explicit\\\",\\\"kh_rapid_express_hirakatashi\\\"]\",\"forward\"]",
+              "start": 5905,
+              "end": 5905
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 825,
+            "requiredBufferSeconds": 240,
+            "rideSeconds": 880,
+            "walkSeconds": 600,
+            "boardings": 3,
+            "transfers": 2
+          }
+        }
+      ]
+    },
+    {
+      "origin": "hk_omiya",
+      "destination": "kh_moriguchishi",
+      "elapsed": [
+        4525,
+        4525,
+        4645
+      ],
+      "deltaSeconds": 120,
+      "journeys": [
+        {
+          "arrivalTime": 8125,
+          "elapsedSeconds": 4525,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"outbound\\\"]\",605]",
+              "serviceId": "[\"explicit\",\"hk_semi_express_umeda_kawaramachi\"]",
+              "fromIndex": 10,
+              "toIndex": 11,
+              "from": "hk_omiya",
+              "to": "hk_karasuma",
+              "start": 3600,
+              "departure": 4085,
+              "end": 4185,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"outbound\\\"]\",605]",
+              "fromIndex": 11,
+              "toIndex": 12,
+              "from": "hk_karasuma",
+              "to": "hk_kyoto_kawaramachi",
+              "start": 4185,
+              "departure": 4205,
+              "end": 4325
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"outbound\\\"]\",605]",
+              "stopIndex": 12,
+              "station": "hk_kyoto_kawaramachi",
+              "platform": "[\"[\\\"explicit\\\",\\\"hk_semi_express_umeda_kawaramachi\\\"]\",\"outbound\"]",
+              "start": 4325,
+              "end": 4325
+            },
+            {
+              "kind": "walk",
+              "linkId": "[\"walk\",\"hk_kyoto_kawaramachi\",\"kh_gion_shijo\"]",
+              "from": "hk_kyoto_kawaramachi",
+              "to": "kh_gion_shijo",
+              "start": 4325,
+              "end": 4565
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",4882]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+              "fromIndex": 2,
+              "toIndex": 3,
+              "from": "kh_gion_shijo",
+              "to": "kh_shichijo",
+              "start": 4565,
+              "departure": 5242,
+              "end": 5402,
+              "requiredBuffer": 120
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",4882]",
+              "fromIndex": 3,
+              "toIndex": 4,
+              "from": "kh_shichijo",
+              "to": "kh_tambabashi",
+              "start": 5402,
+              "departure": 5422,
+              "end": 5822
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",4882]",
+              "fromIndex": 4,
+              "toIndex": 5,
+              "from": "kh_tambabashi",
+              "to": "kh_chushojima",
+              "start": 5822,
+              "departure": 5842,
+              "end": 5942
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",4882]",
+              "fromIndex": 5,
+              "toIndex": 6,
+              "from": "kh_chushojima",
+              "to": "kh_kuzuha",
+              "start": 5942,
+              "departure": 5962,
+              "end": 6482
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",4882]",
+              "fromIndex": 6,
+              "toIndex": 7,
+              "from": "kh_kuzuha",
+              "to": "kh_hirakatashi",
+              "start": 6482,
+              "departure": 6502,
+              "end": 6842
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",4882]",
+              "stopIndex": 7,
+              "station": "kh_hirakatashi",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"express\\\"]\",\"forward\"]",
+              "start": 6842,
+              "end": 6842
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",7365]",
+              "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+              "fromIndex": 0,
+              "toIndex": 1,
+              "from": "kh_hirakatashi",
+              "to": "kh_neyagawashi",
+              "start": 6842,
+              "departure": 7365,
+              "end": 7765,
+              "requiredBuffer": 180
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",7365]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "kh_neyagawashi",
+              "to": "kh_moriguchishi",
+              "start": 7765,
+              "departure": 7785,
+              "end": 8125
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",7365]",
+              "stopIndex": 2,
+              "station": "kh_moriguchishi",
+              "platform": "[\"[\\\"explicit\\\",\\\"kh_rapid_express_hirakatashi\\\"]\",\"forward\"]",
+              "start": 8125,
+              "end": 8125
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 1685,
+            "requiredBufferSeconds": 300,
+            "rideSeconds": 2600,
+            "walkSeconds": 240,
+            "boardings": 3,
+            "transfers": 2
+          }
+        },
+        {
+          "arrivalTime": 8125,
+          "elapsedSeconds": 4525,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"outbound\\\"]\",605]",
+              "serviceId": "[\"explicit\",\"hk_semi_express_umeda_kawaramachi\"]",
+              "fromIndex": 10,
+              "toIndex": 11,
+              "from": "hk_omiya",
+              "to": "hk_karasuma",
+              "start": 3600,
+              "departure": 4085,
+              "end": 4185,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"outbound\\\"]\",605]",
+              "fromIndex": 11,
+              "toIndex": 12,
+              "from": "hk_karasuma",
+              "to": "hk_kyoto_kawaramachi",
+              "start": 4185,
+              "departure": 4205,
+              "end": 4325
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"outbound\\\"]\",605]",
+              "stopIndex": 12,
+              "station": "hk_kyoto_kawaramachi",
+              "platform": "[\"[\\\"explicit\\\",\\\"hk_semi_express_umeda_kawaramachi\\\"]\",\"outbound\"]",
+              "start": 4325,
+              "end": 4325
+            },
+            {
+              "kind": "walk",
+              "linkId": "[\"walk\",\"hk_kyoto_kawaramachi\",\"kh_gion_shijo\"]",
+              "from": "hk_kyoto_kawaramachi",
+              "to": "kh_gion_shijo",
+              "start": 4325,
+              "end": 4565
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",4882]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+              "fromIndex": 2,
+              "toIndex": 3,
+              "from": "kh_gion_shijo",
+              "to": "kh_shichijo",
+              "start": 4565,
+              "departure": 5242,
+              "end": 5402,
+              "requiredBuffer": 120
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",4882]",
+              "fromIndex": 3,
+              "toIndex": 4,
+              "from": "kh_shichijo",
+              "to": "kh_tambabashi",
+              "start": 5402,
+              "departure": 5422,
+              "end": 5822
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",4882]",
+              "fromIndex": 4,
+              "toIndex": 5,
+              "from": "kh_tambabashi",
+              "to": "kh_chushojima",
+              "start": 5822,
+              "departure": 5842,
+              "end": 5942
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",4882]",
+              "fromIndex": 5,
+              "toIndex": 6,
+              "from": "kh_chushojima",
+              "to": "kh_kuzuha",
+              "start": 5942,
+              "departure": 5962,
+              "end": 6482
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",4882]",
+              "fromIndex": 6,
+              "toIndex": 7,
+              "from": "kh_kuzuha",
+              "to": "kh_hirakatashi",
+              "start": 6482,
+              "departure": 6502,
+              "end": 6842
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",4882]",
+              "stopIndex": 7,
+              "station": "kh_hirakatashi",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"express\\\"]\",\"forward\"]",
+              "start": 6842,
+              "end": 6842
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",7365]",
+              "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+              "fromIndex": 0,
+              "toIndex": 1,
+              "from": "kh_hirakatashi",
+              "to": "kh_neyagawashi",
+              "start": 6842,
+              "departure": 7365,
+              "end": 7765,
+              "requiredBuffer": 180
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",7365]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "kh_neyagawashi",
+              "to": "kh_moriguchishi",
+              "start": 7765,
+              "departure": 7785,
+              "end": 8125
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",7365]",
+              "stopIndex": 2,
+              "station": "kh_moriguchishi",
+              "platform": "[\"[\\\"explicit\\\",\\\"kh_rapid_express_hirakatashi\\\"]\",\"forward\"]",
+              "start": 8125,
+              "end": 8125
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 1685,
+            "requiredBufferSeconds": 300,
+            "rideSeconds": 2600,
+            "walkSeconds": 240,
+            "boardings": 3,
+            "transfers": 2
+          }
+        },
+        {
+          "arrivalTime": 8245,
+          "elapsedSeconds": 4645,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"outbound\\\"]\",605]",
+              "serviceId": "[\"explicit\",\"hk_semi_express_umeda_kawaramachi\"]",
+              "fromIndex": 10,
+              "toIndex": 11,
+              "from": "hk_omiya",
+              "to": "hk_karasuma",
+              "start": 3600,
+              "departure": 4085,
+              "end": 4185,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"outbound\\\"]\",605]",
+              "fromIndex": 11,
+              "toIndex": 12,
+              "from": "hk_karasuma",
+              "to": "hk_kyoto_kawaramachi",
+              "start": 4185,
+              "departure": 4205,
+              "end": 4325
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"hk_semi_express_umeda_kawaramachi\\\\\\\"]\\\",\\\"outbound\\\"]\",605]",
+              "stopIndex": 12,
+              "station": "hk_kyoto_kawaramachi",
+              "platform": "[\"[\\\"explicit\\\",\\\"hk_semi_express_umeda_kawaramachi\\\"]\",\"outbound\"]",
+              "start": 4325,
+              "end": 4325
+            },
+            {
+              "kind": "walk",
+              "linkId": "[\"walk\",\"hk_kyoto_kawaramachi\",\"kh_gion_shijo\"]",
+              "from": "hk_kyoto_kawaramachi",
+              "to": "kh_gion_shijo",
+              "start": 4325,
+              "end": 4565
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",4882]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+              "fromIndex": 2,
+              "toIndex": 3,
+              "from": "kh_gion_shijo",
+              "to": "kh_shichijo",
+              "start": 4565,
+              "departure": 5242,
+              "end": 5402,
+              "requiredBuffer": 120
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",4882]",
+              "fromIndex": 3,
+              "toIndex": 4,
+              "from": "kh_shichijo",
+              "to": "kh_tambabashi",
+              "start": 5402,
+              "departure": 5422,
+              "end": 5822
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",4882]",
+              "fromIndex": 4,
+              "toIndex": 5,
+              "from": "kh_tambabashi",
+              "to": "kh_chushojima",
+              "start": 5822,
+              "departure": 5842,
+              "end": 5942
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",4882]",
+              "fromIndex": 5,
+              "toIndex": 6,
+              "from": "kh_chushojima",
+              "to": "kh_kuzuha",
+              "start": 5942,
+              "departure": 5962,
+              "end": 6482
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",4882]",
+              "fromIndex": 6,
+              "toIndex": 7,
+              "from": "kh_kuzuha",
+              "to": "kh_hirakatashi",
+              "start": 6482,
+              "departure": 6502,
+              "end": 6842
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",4882]",
+              "stopIndex": 7,
+              "station": "kh_hirakatashi",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"express\\\"]\",\"forward\"]",
+              "start": 6842,
+              "end": 6842
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",7365]",
+              "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+              "fromIndex": 0,
+              "toIndex": 1,
+              "from": "kh_hirakatashi",
+              "to": "kh_neyagawashi",
+              "start": 6842,
+              "departure": 7365,
+              "end": 7825,
+              "requiredBuffer": 180
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",7365]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "kh_neyagawashi",
+              "to": "kh_moriguchishi",
+              "start": 7825,
+              "departure": 7845,
+              "end": 8245
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",7365]",
+              "stopIndex": 2,
+              "station": "kh_moriguchishi",
+              "platform": "[\"[\\\"explicit\\\",\\\"kh_rapid_express_hirakatashi\\\"]\",\"forward\"]",
+              "start": 8245,
+              "end": 8245
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 1685,
+            "requiredBufferSeconds": 300,
+            "rideSeconds": 2720,
+            "walkSeconds": 240,
+            "boardings": 3,
+            "transfers": 2
+          }
+        }
+      ]
+    },
+    {
+      "origin": "jr_awaji",
+      "destination": "kh_kitahama",
+      "elapsed": [
+        2781,
+        2781,
+        2305
+      ],
+      "deltaSeconds": -476,
+      "journeys": [
+        {
+          "arrivalTime": 6381,
+          "elapsedSeconds": 2781,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"jr\\\\\\\",\\\\\\\"jr_osaka_east\\\\\\\",\\\\\\\"local\\\\\\\"]\\\",\\\"forward\\\"]\",3537]",
+              "serviceId": "[\"fallback\",\"jr\",\"jr_osaka_east\",\"local\"]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "jr_awaji",
+              "to": "jr_shinosaka",
+              "start": 3600,
+              "departure": 3957,
+              "end": 4197,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"jr\\\\\\\",\\\\\\\"jr_osaka_east\\\\\\\",\\\\\\\"local\\\\\\\"]\\\",\\\"forward\\\"]\",3537]",
+              "stopIndex": 2,
+              "station": "jr_shinosaka",
+              "platform": "[\"[\\\"fallback\\\",\\\"jr\\\",\\\"jr_osaka_east\\\",\\\"local\\\"]\",\"forward\"]",
+              "start": 4197,
+              "end": 4197
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"jr_kyoto_local_takatsuki\\\\\\\"]\\\",\\\"reverse\\\"]\",3380]",
+              "serviceId": "[\"explicit\",\"jr_kyoto_local_takatsuki\"]",
+              "fromIndex": 3,
+              "toIndex": 4,
+              "from": "jr_shinosaka",
+              "to": "jr_osaka",
+              "start": 4197,
+              "departure": 4460,
+              "end": 4700,
+              "requiredBuffer": 180
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"jr_kyoto_local_takatsuki\\\\\\\"]\\\",\\\"reverse\\\"]\",3380]",
+              "stopIndex": 4,
+              "station": "jr_osaka",
+              "platform": "[\"[\\\"explicit\\\",\\\"jr_kyoto_local_takatsuki\\\"]\",\"reverse\"]",
+              "start": 4700,
+              "end": 4700
+            },
+            {
+              "kind": "walk",
+              "linkId": "[\"walk\",\"jr_osaka\",\"kh_yodoyabashi\"]",
+              "from": "jr_osaka",
+              "to": "kh_yodoyabashi",
+              "start": 4700,
+              "end": 5900
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"reverse\\\"]\",6281]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+              "fromIndex": 0,
+              "toIndex": 1,
+              "from": "kh_yodoyabashi",
+              "to": "kh_kitahama",
+              "start": 5900,
+              "departure": 6281,
+              "end": 6381,
+              "requiredBuffer": 120
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"reverse\\\"]\",6281]",
+              "stopIndex": 1,
+              "station": "kh_kitahama",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"express\\\"]\",\"reverse\"]",
+              "start": 6381,
+              "end": 6381
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 1001,
+            "requiredBufferSeconds": 300,
+            "rideSeconds": 580,
+            "walkSeconds": 1200,
+            "boardings": 3,
+            "transfers": 2
+          }
+        },
+        {
+          "arrivalTime": 6381,
+          "elapsedSeconds": 2781,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"jr\\\\\\\",\\\\\\\"jr_osaka_east\\\\\\\",\\\\\\\"local\\\\\\\"]\\\",\\\"forward\\\"]\",3537]",
+              "serviceId": "[\"fallback\",\"jr\",\"jr_osaka_east\",\"local\"]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "jr_awaji",
+              "to": "jr_shinosaka",
+              "start": 3600,
+              "departure": 3957,
+              "end": 4197,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"jr\\\\\\\",\\\\\\\"jr_osaka_east\\\\\\\",\\\\\\\"local\\\\\\\"]\\\",\\\"forward\\\"]\",3537]",
+              "stopIndex": 2,
+              "station": "jr_shinosaka",
+              "platform": "[\"[\\\"fallback\\\",\\\"jr\\\",\\\"jr_osaka_east\\\",\\\"local\\\"]\",\"forward\"]",
+              "start": 4197,
+              "end": 4197
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"jr_kyoto_local_takatsuki\\\\\\\"]\\\",\\\"reverse\\\"]\",3380]",
+              "serviceId": "[\"explicit\",\"jr_kyoto_local_takatsuki\"]",
+              "fromIndex": 3,
+              "toIndex": 4,
+              "from": "jr_shinosaka",
+              "to": "jr_osaka",
+              "start": 4197,
+              "departure": 4460,
+              "end": 4700,
+              "requiredBuffer": 180
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"jr_kyoto_local_takatsuki\\\\\\\"]\\\",\\\"reverse\\\"]\",3380]",
+              "stopIndex": 4,
+              "station": "jr_osaka",
+              "platform": "[\"[\\\"explicit\\\",\\\"jr_kyoto_local_takatsuki\\\"]\",\"reverse\"]",
+              "start": 4700,
+              "end": 4700
+            },
+            {
+              "kind": "walk",
+              "linkId": "[\"walk\",\"jr_osaka\",\"kh_yodoyabashi\"]",
+              "from": "jr_osaka",
+              "to": "kh_yodoyabashi",
+              "start": 4700,
+              "end": 5900
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"reverse\\\"]\",6281]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+              "fromIndex": 0,
+              "toIndex": 1,
+              "from": "kh_yodoyabashi",
+              "to": "kh_kitahama",
+              "start": 5900,
+              "departure": 6281,
+              "end": 6381,
+              "requiredBuffer": 120
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"reverse\\\"]\",6281]",
+              "stopIndex": 1,
+              "station": "kh_kitahama",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"express\\\"]\",\"reverse\"]",
+              "start": 6381,
+              "end": 6381
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 1001,
+            "requiredBufferSeconds": 300,
+            "rideSeconds": 580,
+            "walkSeconds": 1200,
+            "boardings": 3,
+            "transfers": 2
+          }
+        },
+        {
+          "arrivalTime": 5905,
+          "elapsedSeconds": 2305,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"jr\\\\\\\",\\\\\\\"jr_osaka_east\\\\\\\",\\\\\\\"local\\\\\\\"]\\\",\\\"reverse\\\"]\",3494]",
+              "serviceId": "[\"fallback\",\"jr\",\"jr_osaka_east\",\"local\"]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "jr_awaji",
+              "to": "jr_noe",
+              "start": 3600,
+              "departure": 3734,
+              "end": 4154,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"jr\\\\\\\",\\\\\\\"jr_osaka_east\\\\\\\",\\\\\\\"local\\\\\\\"]\\\",\\\"reverse\\\"]\",3494]",
+              "stopIndex": 2,
+              "station": "jr_noe",
+              "platform": "[\"[\\\"fallback\\\",\\\"jr\\\",\\\"jr_osaka_east\\\",\\\"local\\\"]\",\"reverse\"]",
+              "start": 4154,
+              "end": 4154
+            },
+            {
+              "kind": "walk",
+              "linkId": "[\"walk\",\"jr_noe\",\"kh_noe\"]",
+              "from": "jr_noe",
+              "to": "kh_noe",
+              "start": 4154,
+              "end": 4334
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_local_nakanoshima_demachiyanagi\\\\\\\"]\\\",\\\"reverse\\\"]\",4530]",
+              "serviceId": "[\"explicit\",\"kh_local_nakanoshima_demachiyanagi\"]",
+              "fromIndex": 2,
+              "toIndex": 3,
+              "from": "kh_noe",
+              "to": "kh_moriguchishi",
+              "start": 4334,
+              "departure": 4830,
+              "end": 5170,
+              "requiredBuffer": 120
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_local_nakanoshima_demachiyanagi\\\\\\\"]\\\",\\\"reverse\\\"]\",4530]",
+              "stopIndex": 3,
+              "station": "kh_moriguchishi",
+              "platform": "[\"[\\\"explicit\\\",\\\"kh_local_nakanoshima_demachiyanagi\\\"]\",\"reverse\"]",
+              "start": 5170,
+              "end": 5170
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",4485]",
+              "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+              "fromIndex": 2,
+              "toIndex": 3,
+              "from": "kh_moriguchishi",
+              "to": "kh_kyobashi",
+              "start": 5170,
+              "departure": 5385,
+              "end": 5605,
+              "requiredBuffer": 180
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",4485]",
+              "fromIndex": 3,
+              "toIndex": 4,
+              "from": "kh_kyobashi",
+              "to": "kh_temmabashi",
+              "start": 5605,
+              "departure": 5625,
+              "end": 5785
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",4485]",
+              "fromIndex": 4,
+              "toIndex": 5,
+              "from": "kh_temmabashi",
+              "to": "kh_kitahama",
+              "start": 5785,
+              "departure": 5805,
+              "end": 5905
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",4485]",
+              "stopIndex": 5,
+              "station": "kh_kitahama",
+              "platform": "[\"[\\\"explicit\\\",\\\"kh_rapid_express_hirakatashi\\\"]\",\"forward\"]",
+              "start": 5905,
+              "end": 5905
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 845,
+            "requiredBufferSeconds": 300,
+            "rideSeconds": 1280,
+            "walkSeconds": 180,
+            "boardings": 3,
+            "transfers": 2
+          }
+        }
+      ]
+    },
+    {
+      "origin": "jr_ibaraki",
+      "destination": "kh_kitahama",
+      "elapsed": [
+        2781,
+        2781,
+        2305
+      ],
+      "deltaSeconds": -476,
+      "journeys": [
+        {
+          "arrivalTime": 6381,
+          "elapsedSeconds": 2781,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"jr\\\\\\\",\\\\\\\"jr_kyoto\\\\\\\",\\\\\\\"rapid\\\\\\\"]\\\",\\\"forward\\\"]\",2083]",
+              "serviceId": "[\"fallback\",\"jr\",\"jr_kyoto\",\"rapid\"]",
+              "fromIndex": 5,
+              "toIndex": 6,
+              "from": "jr_ibaraki",
+              "to": "jr_shinosaka",
+              "start": 3600,
+              "departure": 3763,
+              "end": 4223,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"jr\\\\\\\",\\\\\\\"jr_kyoto\\\\\\\",\\\\\\\"rapid\\\\\\\"]\\\",\\\"forward\\\"]\",2083]",
+              "fromIndex": 6,
+              "toIndex": 7,
+              "from": "jr_shinosaka",
+              "to": "jr_osaka",
+              "start": 4223,
+              "departure": 4243,
+              "end": 4483
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"jr\\\\\\\",\\\\\\\"jr_kyoto\\\\\\\",\\\\\\\"rapid\\\\\\\"]\\\",\\\"forward\\\"]\",2083]",
+              "stopIndex": 7,
+              "station": "jr_osaka",
+              "platform": "[\"[\\\"fallback\\\",\\\"jr\\\",\\\"jr_kyoto\\\",\\\"rapid\\\"]\",\"forward\"]",
+              "start": 4483,
+              "end": 4483
+            },
+            {
+              "kind": "walk",
+              "linkId": "[\"walk\",\"jr_osaka\",\"kh_yodoyabashi\"]",
+              "from": "jr_osaka",
+              "to": "kh_yodoyabashi",
+              "start": 4483,
+              "end": 5683
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"reverse\\\"]\",6281]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+              "fromIndex": 0,
+              "toIndex": 1,
+              "from": "kh_yodoyabashi",
+              "to": "kh_kitahama",
+              "start": 5683,
+              "departure": 6281,
+              "end": 6381,
+              "requiredBuffer": 120
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"reverse\\\"]\",6281]",
+              "stopIndex": 1,
+              "station": "kh_kitahama",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"express\\\"]\",\"reverse\"]",
+              "start": 6381,
+              "end": 6381
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 761,
+            "requiredBufferSeconds": 120,
+            "rideSeconds": 820,
+            "walkSeconds": 1200,
+            "boardings": 2,
+            "transfers": 1
+          }
+        },
+        {
+          "arrivalTime": 6381,
+          "elapsedSeconds": 2781,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"jr\\\\\\\",\\\\\\\"jr_kyoto\\\\\\\",\\\\\\\"rapid\\\\\\\"]\\\",\\\"forward\\\"]\",2083]",
+              "serviceId": "[\"fallback\",\"jr\",\"jr_kyoto\",\"rapid\"]",
+              "fromIndex": 5,
+              "toIndex": 6,
+              "from": "jr_ibaraki",
+              "to": "jr_shinosaka",
+              "start": 3600,
+              "departure": 3763,
+              "end": 4223,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"jr\\\\\\\",\\\\\\\"jr_kyoto\\\\\\\",\\\\\\\"rapid\\\\\\\"]\\\",\\\"forward\\\"]\",2083]",
+              "fromIndex": 6,
+              "toIndex": 7,
+              "from": "jr_shinosaka",
+              "to": "jr_osaka",
+              "start": 4223,
+              "departure": 4243,
+              "end": 4483
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"jr\\\\\\\",\\\\\\\"jr_kyoto\\\\\\\",\\\\\\\"rapid\\\\\\\"]\\\",\\\"forward\\\"]\",2083]",
+              "stopIndex": 7,
+              "station": "jr_osaka",
+              "platform": "[\"[\\\"fallback\\\",\\\"jr\\\",\\\"jr_kyoto\\\",\\\"rapid\\\"]\",\"forward\"]",
+              "start": 4483,
+              "end": 4483
+            },
+            {
+              "kind": "walk",
+              "linkId": "[\"walk\",\"jr_osaka\",\"kh_yodoyabashi\"]",
+              "from": "jr_osaka",
+              "to": "kh_yodoyabashi",
+              "start": 4483,
+              "end": 5683
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"reverse\\\"]\",6281]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+              "fromIndex": 0,
+              "toIndex": 1,
+              "from": "kh_yodoyabashi",
+              "to": "kh_kitahama",
+              "start": 5683,
+              "departure": 6281,
+              "end": 6381,
+              "requiredBuffer": 120
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"reverse\\\"]\",6281]",
+              "stopIndex": 1,
+              "station": "kh_kitahama",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"express\\\"]\",\"reverse\"]",
+              "start": 6381,
+              "end": 6381
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 761,
+            "requiredBufferSeconds": 120,
+            "rideSeconds": 820,
+            "walkSeconds": 1200,
+            "boardings": 2,
+            "transfers": 1
+          }
+        },
+        {
+          "arrivalTime": 5905,
+          "elapsedSeconds": 2305,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"jr\\\\\\\",\\\\\\\"jr_kyoto\\\\\\\",\\\\\\\"rapid\\\\\\\"]\\\",\\\"forward\\\"]\",2083]",
+              "serviceId": "[\"fallback\",\"jr\",\"jr_kyoto\",\"rapid\"]",
+              "fromIndex": 5,
+              "toIndex": 6,
+              "from": "jr_ibaraki",
+              "to": "jr_shinosaka",
+              "start": 3600,
+              "departure": 3763,
+              "end": 4223,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"jr\\\\\\\",\\\\\\\"jr_kyoto\\\\\\\",\\\\\\\"rapid\\\\\\\"]\\\",\\\"forward\\\"]\",2083]",
+              "fromIndex": 6,
+              "toIndex": 7,
+              "from": "jr_shinosaka",
+              "to": "jr_osaka",
+              "start": 4223,
+              "departure": 4243,
+              "end": 4483
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"jr\\\\\\\",\\\\\\\"jr_kyoto\\\\\\\",\\\\\\\"rapid\\\\\\\"]\\\",\\\"forward\\\"]\",2083]",
+              "stopIndex": 7,
+              "station": "jr_osaka",
+              "platform": "[\"[\\\"fallback\\\",\\\"jr\\\",\\\"jr_kyoto\\\",\\\"rapid\\\"]\",\"forward\"]",
+              "start": 4483,
+              "end": 4483
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"jr\\\\\\\",\\\\\\\"jr_loop_north\\\\\\\",\\\\\\\"local\\\\\\\"]\\\",\\\"reverse\\\"]\",4813]",
+              "serviceId": "[\"fallback\",\"jr\",\"jr_loop_north\",\"local\"]",
+              "fromIndex": 0,
+              "toIndex": 1,
+              "from": "jr_osaka",
+              "to": "jr_tenma",
+              "start": 4483,
+              "departure": 4813,
+              "end": 4973,
+              "requiredBuffer": 180
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"jr\\\\\\\",\\\\\\\"jr_loop_north\\\\\\\",\\\\\\\"local\\\\\\\"]\\\",\\\"reverse\\\"]\",4813]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "jr_tenma",
+              "to": "jr_sakuranomiya",
+              "start": 4973,
+              "departure": 4993,
+              "end": 5093
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"jr\\\\\\\",\\\\\\\"jr_loop_north\\\\\\\",\\\\\\\"local\\\\\\\"]\\\",\\\"reverse\\\"]\",4813]",
+              "fromIndex": 2,
+              "toIndex": 3,
+              "from": "jr_sakuranomiya",
+              "to": "jr_kyobashi",
+              "start": 5093,
+              "departure": 5113,
+              "end": 5233
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"jr\\\\\\\",\\\\\\\"jr_loop_north\\\\\\\",\\\\\\\"local\\\\\\\"]\\\",\\\"reverse\\\"]\",4813]",
+              "stopIndex": 3,
+              "station": "jr_kyobashi",
+              "platform": "[\"[\\\"fallback\\\",\\\"jr\\\",\\\"jr_loop_north\\\",\\\"local\\\"]\",\"reverse\"]",
+              "start": 5233,
+              "end": 5233
+            },
+            {
+              "kind": "walk",
+              "linkId": "[\"walk\",\"jr_kyobashi\",\"kh_kyobashi\"]",
+              "from": "jr_kyobashi",
+              "to": "kh_kyobashi",
+              "start": 5233,
+              "end": 5473
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",4485]",
+              "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+              "fromIndex": 3,
+              "toIndex": 4,
+              "from": "kh_kyobashi",
+              "to": "kh_temmabashi",
+              "start": 5473,
+              "departure": 5625,
+              "end": 5785,
+              "requiredBuffer": 120
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",4485]",
+              "fromIndex": 4,
+              "toIndex": 5,
+              "from": "kh_temmabashi",
+              "to": "kh_kitahama",
+              "start": 5785,
+              "departure": 5805,
+              "end": 5905
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",4485]",
+              "stopIndex": 5,
+              "station": "kh_kitahama",
+              "platform": "[\"[\\\"explicit\\\",\\\"kh_rapid_express_hirakatashi\\\"]\",\"forward\"]",
+              "start": 5905,
+              "end": 5905
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 645,
+            "requiredBufferSeconds": 300,
+            "rideSeconds": 1420,
+            "walkSeconds": 240,
+            "boardings": 3,
+            "transfers": 2
+          }
+        }
+      ]
+    },
+    {
+      "origin": "kh_gion_shijo",
+      "destination": "kh_moriguchishi",
+      "elapsed": [
+        3085,
+        3085,
+        3205
+      ],
+      "deltaSeconds": 120,
+      "journeys": [
+        {
+          "arrivalTime": 6685,
+          "elapsedSeconds": 3085,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+              "fromIndex": 2,
+              "toIndex": 3,
+              "from": "kh_gion_shijo",
+              "to": "kh_shichijo",
+              "start": 3600,
+              "departure": 3802,
+              "end": 3962,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 3,
+              "toIndex": 4,
+              "from": "kh_shichijo",
+              "to": "kh_tambabashi",
+              "start": 3962,
+              "departure": 3982,
+              "end": 4382
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 4,
+              "toIndex": 5,
+              "from": "kh_tambabashi",
+              "to": "kh_chushojima",
+              "start": 4382,
+              "departure": 4402,
+              "end": 4502
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 5,
+              "toIndex": 6,
+              "from": "kh_chushojima",
+              "to": "kh_kuzuha",
+              "start": 4502,
+              "departure": 4522,
+              "end": 5042
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 6,
+              "toIndex": 7,
+              "from": "kh_kuzuha",
+              "to": "kh_hirakatashi",
+              "start": 5042,
+              "departure": 5062,
+              "end": 5402
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "stopIndex": 7,
+              "station": "kh_hirakatashi",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"express\\\"]\",\"forward\"]",
+              "start": 5402,
+              "end": 5402
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+              "fromIndex": 0,
+              "toIndex": 1,
+              "from": "kh_hirakatashi",
+              "to": "kh_neyagawashi",
+              "start": 5402,
+              "departure": 5925,
+              "end": 6325,
+              "requiredBuffer": 180
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "kh_neyagawashi",
+              "to": "kh_moriguchishi",
+              "start": 6325,
+              "departure": 6345,
+              "end": 6685
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "stopIndex": 2,
+              "station": "kh_moriguchishi",
+              "platform": "[\"[\\\"explicit\\\",\\\"kh_rapid_express_hirakatashi\\\"]\",\"forward\"]",
+              "start": 6685,
+              "end": 6685
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 725,
+            "requiredBufferSeconds": 180,
+            "rideSeconds": 2360,
+            "walkSeconds": 0,
+            "boardings": 2,
+            "transfers": 1
+          }
+        },
+        {
+          "arrivalTime": 6685,
+          "elapsedSeconds": 3085,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+              "fromIndex": 2,
+              "toIndex": 3,
+              "from": "kh_gion_shijo",
+              "to": "kh_shichijo",
+              "start": 3600,
+              "departure": 3802,
+              "end": 3962,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 3,
+              "toIndex": 4,
+              "from": "kh_shichijo",
+              "to": "kh_tambabashi",
+              "start": 3962,
+              "departure": 3982,
+              "end": 4382
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 4,
+              "toIndex": 5,
+              "from": "kh_tambabashi",
+              "to": "kh_chushojima",
+              "start": 4382,
+              "departure": 4402,
+              "end": 4502
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 5,
+              "toIndex": 6,
+              "from": "kh_chushojima",
+              "to": "kh_kuzuha",
+              "start": 4502,
+              "departure": 4522,
+              "end": 5042
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 6,
+              "toIndex": 7,
+              "from": "kh_kuzuha",
+              "to": "kh_hirakatashi",
+              "start": 5042,
+              "departure": 5062,
+              "end": 5402
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "stopIndex": 7,
+              "station": "kh_hirakatashi",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"express\\\"]\",\"forward\"]",
+              "start": 5402,
+              "end": 5402
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+              "fromIndex": 0,
+              "toIndex": 1,
+              "from": "kh_hirakatashi",
+              "to": "kh_neyagawashi",
+              "start": 5402,
+              "departure": 5925,
+              "end": 6325,
+              "requiredBuffer": 180
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "kh_neyagawashi",
+              "to": "kh_moriguchishi",
+              "start": 6325,
+              "departure": 6345,
+              "end": 6685
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "stopIndex": 2,
+              "station": "kh_moriguchishi",
+              "platform": "[\"[\\\"explicit\\\",\\\"kh_rapid_express_hirakatashi\\\"]\",\"forward\"]",
+              "start": 6685,
+              "end": 6685
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 725,
+            "requiredBufferSeconds": 180,
+            "rideSeconds": 2360,
+            "walkSeconds": 0,
+            "boardings": 2,
+            "transfers": 1
+          }
+        },
+        {
+          "arrivalTime": 6805,
+          "elapsedSeconds": 3205,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+              "fromIndex": 2,
+              "toIndex": 3,
+              "from": "kh_gion_shijo",
+              "to": "kh_shichijo",
+              "start": 3600,
+              "departure": 3802,
+              "end": 3962,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 3,
+              "toIndex": 4,
+              "from": "kh_shichijo",
+              "to": "kh_tambabashi",
+              "start": 3962,
+              "departure": 3982,
+              "end": 4382
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 4,
+              "toIndex": 5,
+              "from": "kh_tambabashi",
+              "to": "kh_chushojima",
+              "start": 4382,
+              "departure": 4402,
+              "end": 4502
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 5,
+              "toIndex": 6,
+              "from": "kh_chushojima",
+              "to": "kh_kuzuha",
+              "start": 4502,
+              "departure": 4522,
+              "end": 5042
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 6,
+              "toIndex": 7,
+              "from": "kh_kuzuha",
+              "to": "kh_hirakatashi",
+              "start": 5042,
+              "departure": 5062,
+              "end": 5402
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "stopIndex": 7,
+              "station": "kh_hirakatashi",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"express\\\"]\",\"forward\"]",
+              "start": 5402,
+              "end": 5402
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+              "fromIndex": 0,
+              "toIndex": 1,
+              "from": "kh_hirakatashi",
+              "to": "kh_neyagawashi",
+              "start": 5402,
+              "departure": 5925,
+              "end": 6385,
+              "requiredBuffer": 180
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "kh_neyagawashi",
+              "to": "kh_moriguchishi",
+              "start": 6385,
+              "departure": 6405,
+              "end": 6805
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "stopIndex": 2,
+              "station": "kh_moriguchishi",
+              "platform": "[\"[\\\"explicit\\\",\\\"kh_rapid_express_hirakatashi\\\"]\",\"forward\"]",
+              "start": 6805,
+              "end": 6805
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 725,
+            "requiredBufferSeconds": 180,
+            "rideSeconds": 2480,
+            "walkSeconds": 0,
+            "boardings": 2,
+            "transfers": 1
+          }
+        }
+      ]
+    },
+    {
+      "origin": "kh_kuzuha",
+      "destination": "kh_moriguchishi",
+      "elapsed": [
+        1645,
+        1645,
+        1765
+      ],
+      "deltaSeconds": 120,
+      "journeys": [
+        {
+          "arrivalTime": 5245,
+          "elapsedSeconds": 1645,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",2002]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+              "fromIndex": 6,
+              "toIndex": 7,
+              "from": "kh_kuzuha",
+              "to": "kh_hirakatashi",
+              "start": 3600,
+              "departure": 3622,
+              "end": 3962,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",2002]",
+              "stopIndex": 7,
+              "station": "kh_hirakatashi",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"express\\\"]\",\"forward\"]",
+              "start": 3962,
+              "end": 3962
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",4485]",
+              "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+              "fromIndex": 0,
+              "toIndex": 1,
+              "from": "kh_hirakatashi",
+              "to": "kh_neyagawashi",
+              "start": 3962,
+              "departure": 4485,
+              "end": 4885,
+              "requiredBuffer": 180
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",4485]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "kh_neyagawashi",
+              "to": "kh_moriguchishi",
+              "start": 4885,
+              "departure": 4905,
+              "end": 5245
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",4485]",
+              "stopIndex": 2,
+              "station": "kh_moriguchishi",
+              "platform": "[\"[\\\"explicit\\\",\\\"kh_rapid_express_hirakatashi\\\"]\",\"forward\"]",
+              "start": 5245,
+              "end": 5245
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 545,
+            "requiredBufferSeconds": 180,
+            "rideSeconds": 1100,
+            "walkSeconds": 0,
+            "boardings": 2,
+            "transfers": 1
+          }
+        },
+        {
+          "arrivalTime": 5245,
+          "elapsedSeconds": 1645,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",2002]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+              "fromIndex": 6,
+              "toIndex": 7,
+              "from": "kh_kuzuha",
+              "to": "kh_hirakatashi",
+              "start": 3600,
+              "departure": 3622,
+              "end": 3962,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",2002]",
+              "stopIndex": 7,
+              "station": "kh_hirakatashi",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"express\\\"]\",\"forward\"]",
+              "start": 3962,
+              "end": 3962
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",4485]",
+              "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+              "fromIndex": 0,
+              "toIndex": 1,
+              "from": "kh_hirakatashi",
+              "to": "kh_neyagawashi",
+              "start": 3962,
+              "departure": 4485,
+              "end": 4885,
+              "requiredBuffer": 180
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",4485]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "kh_neyagawashi",
+              "to": "kh_moriguchishi",
+              "start": 4885,
+              "departure": 4905,
+              "end": 5245
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",4485]",
+              "stopIndex": 2,
+              "station": "kh_moriguchishi",
+              "platform": "[\"[\\\"explicit\\\",\\\"kh_rapid_express_hirakatashi\\\"]\",\"forward\"]",
+              "start": 5245,
+              "end": 5245
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 545,
+            "requiredBufferSeconds": 180,
+            "rideSeconds": 1100,
+            "walkSeconds": 0,
+            "boardings": 2,
+            "transfers": 1
+          }
+        },
+        {
+          "arrivalTime": 5365,
+          "elapsedSeconds": 1765,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",2002]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+              "fromIndex": 6,
+              "toIndex": 7,
+              "from": "kh_kuzuha",
+              "to": "kh_hirakatashi",
+              "start": 3600,
+              "departure": 3622,
+              "end": 3962,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",2002]",
+              "stopIndex": 7,
+              "station": "kh_hirakatashi",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"express\\\"]\",\"forward\"]",
+              "start": 3962,
+              "end": 3962
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",4485]",
+              "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+              "fromIndex": 0,
+              "toIndex": 1,
+              "from": "kh_hirakatashi",
+              "to": "kh_neyagawashi",
+              "start": 3962,
+              "departure": 4485,
+              "end": 4945,
+              "requiredBuffer": 180
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",4485]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "kh_neyagawashi",
+              "to": "kh_moriguchishi",
+              "start": 4945,
+              "departure": 4965,
+              "end": 5365
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",4485]",
+              "stopIndex": 2,
+              "station": "kh_moriguchishi",
+              "platform": "[\"[\\\"explicit\\\",\\\"kh_rapid_express_hirakatashi\\\"]\",\"forward\"]",
+              "start": 5365,
+              "end": 5365
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 545,
+            "requiredBufferSeconds": 180,
+            "rideSeconds": 1220,
+            "walkSeconds": 0,
+            "boardings": 2,
+            "transfers": 1
+          }
+        }
+      ]
+    },
+    {
+      "origin": "kh_rokujizo",
+      "destination": "kh_moriguchishi",
+      "elapsed": [
+        3085,
+        3085,
+        3205
+      ],
+      "deltaSeconds": 120,
+      "journeys": [
+        {
+          "arrivalTime": 6685,
+          "elapsedSeconds": 3085,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_uji\\\\\\\",\\\\\\\"local\\\\\\\"]\\\",\\\"reverse\\\"]\",3502]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_uji\",\"local\"]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "kh_rokujizo",
+              "to": "kh_chushojima",
+              "start": 3600,
+              "departure": 3982,
+              "end": 4342,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_uji\\\\\\\",\\\\\\\"local\\\\\\\"]\\\",\\\"reverse\\\"]\",3502]",
+              "stopIndex": 2,
+              "station": "kh_chushojima",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_uji\\\",\\\"local\\\"]\",\"reverse\"]",
+              "start": 4342,
+              "end": 4342
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+              "fromIndex": 5,
+              "toIndex": 6,
+              "from": "kh_chushojima",
+              "to": "kh_kuzuha",
+              "start": 4342,
+              "departure": 4522,
+              "end": 5042,
+              "requiredBuffer": 180
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 6,
+              "toIndex": 7,
+              "from": "kh_kuzuha",
+              "to": "kh_hirakatashi",
+              "start": 5042,
+              "departure": 5062,
+              "end": 5402
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "stopIndex": 7,
+              "station": "kh_hirakatashi",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"express\\\"]\",\"forward\"]",
+              "start": 5402,
+              "end": 5402
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+              "fromIndex": 0,
+              "toIndex": 1,
+              "from": "kh_hirakatashi",
+              "to": "kh_neyagawashi",
+              "start": 5402,
+              "departure": 5925,
+              "end": 6325,
+              "requiredBuffer": 180
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "kh_neyagawashi",
+              "to": "kh_moriguchishi",
+              "start": 6325,
+              "departure": 6345,
+              "end": 6685
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "stopIndex": 2,
+              "station": "kh_moriguchishi",
+              "platform": "[\"[\\\"explicit\\\",\\\"kh_rapid_express_hirakatashi\\\"]\",\"forward\"]",
+              "start": 6685,
+              "end": 6685
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 1085,
+            "requiredBufferSeconds": 360,
+            "rideSeconds": 2000,
+            "walkSeconds": 0,
+            "boardings": 3,
+            "transfers": 2
+          }
+        },
+        {
+          "arrivalTime": 6685,
+          "elapsedSeconds": 3085,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_uji\\\\\\\",\\\\\\\"local\\\\\\\"]\\\",\\\"reverse\\\"]\",3502]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_uji\",\"local\"]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "kh_rokujizo",
+              "to": "kh_chushojima",
+              "start": 3600,
+              "departure": 3982,
+              "end": 4342,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_uji\\\\\\\",\\\\\\\"local\\\\\\\"]\\\",\\\"reverse\\\"]\",3502]",
+              "stopIndex": 2,
+              "station": "kh_chushojima",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_uji\\\",\\\"local\\\"]\",\"reverse\"]",
+              "start": 4342,
+              "end": 4342
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+              "fromIndex": 5,
+              "toIndex": 6,
+              "from": "kh_chushojima",
+              "to": "kh_kuzuha",
+              "start": 4342,
+              "departure": 4522,
+              "end": 5042,
+              "requiredBuffer": 180
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 6,
+              "toIndex": 7,
+              "from": "kh_kuzuha",
+              "to": "kh_hirakatashi",
+              "start": 5042,
+              "departure": 5062,
+              "end": 5402
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "stopIndex": 7,
+              "station": "kh_hirakatashi",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"express\\\"]\",\"forward\"]",
+              "start": 5402,
+              "end": 5402
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+              "fromIndex": 0,
+              "toIndex": 1,
+              "from": "kh_hirakatashi",
+              "to": "kh_neyagawashi",
+              "start": 5402,
+              "departure": 5925,
+              "end": 6325,
+              "requiredBuffer": 180
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "kh_neyagawashi",
+              "to": "kh_moriguchishi",
+              "start": 6325,
+              "departure": 6345,
+              "end": 6685
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "stopIndex": 2,
+              "station": "kh_moriguchishi",
+              "platform": "[\"[\\\"explicit\\\",\\\"kh_rapid_express_hirakatashi\\\"]\",\"forward\"]",
+              "start": 6685,
+              "end": 6685
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 1085,
+            "requiredBufferSeconds": 360,
+            "rideSeconds": 2000,
+            "walkSeconds": 0,
+            "boardings": 3,
+            "transfers": 2
+          }
+        },
+        {
+          "arrivalTime": 6805,
+          "elapsedSeconds": 3205,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_uji\\\\\\\",\\\\\\\"local\\\\\\\"]\\\",\\\"reverse\\\"]\",3502]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_uji\",\"local\"]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "kh_rokujizo",
+              "to": "kh_chushojima",
+              "start": 3600,
+              "departure": 3982,
+              "end": 4342,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_uji\\\\\\\",\\\\\\\"local\\\\\\\"]\\\",\\\"reverse\\\"]\",3502]",
+              "stopIndex": 2,
+              "station": "kh_chushojima",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_uji\\\",\\\"local\\\"]\",\"reverse\"]",
+              "start": 4342,
+              "end": 4342
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+              "fromIndex": 5,
+              "toIndex": 6,
+              "from": "kh_chushojima",
+              "to": "kh_kuzuha",
+              "start": 4342,
+              "departure": 4522,
+              "end": 5042,
+              "requiredBuffer": 180
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 6,
+              "toIndex": 7,
+              "from": "kh_kuzuha",
+              "to": "kh_hirakatashi",
+              "start": 5042,
+              "departure": 5062,
+              "end": 5402
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "stopIndex": 7,
+              "station": "kh_hirakatashi",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"express\\\"]\",\"forward\"]",
+              "start": 5402,
+              "end": 5402
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+              "fromIndex": 0,
+              "toIndex": 1,
+              "from": "kh_hirakatashi",
+              "to": "kh_neyagawashi",
+              "start": 5402,
+              "departure": 5925,
+              "end": 6385,
+              "requiredBuffer": 180
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "kh_neyagawashi",
+              "to": "kh_moriguchishi",
+              "start": 6385,
+              "departure": 6405,
+              "end": 6805
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "stopIndex": 2,
+              "station": "kh_moriguchishi",
+              "platform": "[\"[\\\"explicit\\\",\\\"kh_rapid_express_hirakatashi\\\"]\",\"forward\"]",
+              "start": 6805,
+              "end": 6805
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 1085,
+            "requiredBufferSeconds": 360,
+            "rideSeconds": 2120,
+            "walkSeconds": 0,
+            "boardings": 3,
+            "transfers": 2
+          }
+        }
+      ]
+    },
+    {
+      "origin": "kh_sanjo",
+      "destination": "kh_moriguchishi",
+      "elapsed": [
+        3085,
+        3085,
+        3205
+      ],
+      "deltaSeconds": 120,
+      "journeys": [
+        {
+          "arrivalTime": 6685,
+          "elapsedSeconds": 3085,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "kh_sanjo",
+              "to": "kh_gion_shijo",
+              "start": 3600,
+              "departure": 3682,
+              "end": 3782,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 2,
+              "toIndex": 3,
+              "from": "kh_gion_shijo",
+              "to": "kh_shichijo",
+              "start": 3782,
+              "departure": 3802,
+              "end": 3962
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 3,
+              "toIndex": 4,
+              "from": "kh_shichijo",
+              "to": "kh_tambabashi",
+              "start": 3962,
+              "departure": 3982,
+              "end": 4382
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 4,
+              "toIndex": 5,
+              "from": "kh_tambabashi",
+              "to": "kh_chushojima",
+              "start": 4382,
+              "departure": 4402,
+              "end": 4502
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 5,
+              "toIndex": 6,
+              "from": "kh_chushojima",
+              "to": "kh_kuzuha",
+              "start": 4502,
+              "departure": 4522,
+              "end": 5042
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 6,
+              "toIndex": 7,
+              "from": "kh_kuzuha",
+              "to": "kh_hirakatashi",
+              "start": 5042,
+              "departure": 5062,
+              "end": 5402
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "stopIndex": 7,
+              "station": "kh_hirakatashi",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"express\\\"]\",\"forward\"]",
+              "start": 5402,
+              "end": 5402
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+              "fromIndex": 0,
+              "toIndex": 1,
+              "from": "kh_hirakatashi",
+              "to": "kh_neyagawashi",
+              "start": 5402,
+              "departure": 5925,
+              "end": 6325,
+              "requiredBuffer": 180
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "kh_neyagawashi",
+              "to": "kh_moriguchishi",
+              "start": 6325,
+              "departure": 6345,
+              "end": 6685
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "stopIndex": 2,
+              "station": "kh_moriguchishi",
+              "platform": "[\"[\\\"explicit\\\",\\\"kh_rapid_express_hirakatashi\\\"]\",\"forward\"]",
+              "start": 6685,
+              "end": 6685
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 605,
+            "requiredBufferSeconds": 180,
+            "rideSeconds": 2480,
+            "walkSeconds": 0,
+            "boardings": 2,
+            "transfers": 1
+          }
+        },
+        {
+          "arrivalTime": 6685,
+          "elapsedSeconds": 3085,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "kh_sanjo",
+              "to": "kh_gion_shijo",
+              "start": 3600,
+              "departure": 3682,
+              "end": 3782,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 2,
+              "toIndex": 3,
+              "from": "kh_gion_shijo",
+              "to": "kh_shichijo",
+              "start": 3782,
+              "departure": 3802,
+              "end": 3962
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 3,
+              "toIndex": 4,
+              "from": "kh_shichijo",
+              "to": "kh_tambabashi",
+              "start": 3962,
+              "departure": 3982,
+              "end": 4382
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 4,
+              "toIndex": 5,
+              "from": "kh_tambabashi",
+              "to": "kh_chushojima",
+              "start": 4382,
+              "departure": 4402,
+              "end": 4502
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 5,
+              "toIndex": 6,
+              "from": "kh_chushojima",
+              "to": "kh_kuzuha",
+              "start": 4502,
+              "departure": 4522,
+              "end": 5042
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 6,
+              "toIndex": 7,
+              "from": "kh_kuzuha",
+              "to": "kh_hirakatashi",
+              "start": 5042,
+              "departure": 5062,
+              "end": 5402
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "stopIndex": 7,
+              "station": "kh_hirakatashi",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"express\\\"]\",\"forward\"]",
+              "start": 5402,
+              "end": 5402
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+              "fromIndex": 0,
+              "toIndex": 1,
+              "from": "kh_hirakatashi",
+              "to": "kh_neyagawashi",
+              "start": 5402,
+              "departure": 5925,
+              "end": 6325,
+              "requiredBuffer": 180
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "kh_neyagawashi",
+              "to": "kh_moriguchishi",
+              "start": 6325,
+              "departure": 6345,
+              "end": 6685
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "stopIndex": 2,
+              "station": "kh_moriguchishi",
+              "platform": "[\"[\\\"explicit\\\",\\\"kh_rapid_express_hirakatashi\\\"]\",\"forward\"]",
+              "start": 6685,
+              "end": 6685
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 605,
+            "requiredBufferSeconds": 180,
+            "rideSeconds": 2480,
+            "walkSeconds": 0,
+            "boardings": 2,
+            "transfers": 1
+          }
+        },
+        {
+          "arrivalTime": 6805,
+          "elapsedSeconds": 3205,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "kh_sanjo",
+              "to": "kh_gion_shijo",
+              "start": 3600,
+              "departure": 3682,
+              "end": 3782,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 2,
+              "toIndex": 3,
+              "from": "kh_gion_shijo",
+              "to": "kh_shichijo",
+              "start": 3782,
+              "departure": 3802,
+              "end": 3962
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 3,
+              "toIndex": 4,
+              "from": "kh_shichijo",
+              "to": "kh_tambabashi",
+              "start": 3962,
+              "departure": 3982,
+              "end": 4382
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 4,
+              "toIndex": 5,
+              "from": "kh_tambabashi",
+              "to": "kh_chushojima",
+              "start": 4382,
+              "departure": 4402,
+              "end": 4502
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 5,
+              "toIndex": 6,
+              "from": "kh_chushojima",
+              "to": "kh_kuzuha",
+              "start": 4502,
+              "departure": 4522,
+              "end": 5042
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 6,
+              "toIndex": 7,
+              "from": "kh_kuzuha",
+              "to": "kh_hirakatashi",
+              "start": 5042,
+              "departure": 5062,
+              "end": 5402
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "stopIndex": 7,
+              "station": "kh_hirakatashi",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"express\\\"]\",\"forward\"]",
+              "start": 5402,
+              "end": 5402
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+              "fromIndex": 0,
+              "toIndex": 1,
+              "from": "kh_hirakatashi",
+              "to": "kh_neyagawashi",
+              "start": 5402,
+              "departure": 5925,
+              "end": 6385,
+              "requiredBuffer": 180
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "kh_neyagawashi",
+              "to": "kh_moriguchishi",
+              "start": 6385,
+              "departure": 6405,
+              "end": 6805
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "stopIndex": 2,
+              "station": "kh_moriguchishi",
+              "platform": "[\"[\\\"explicit\\\",\\\"kh_rapid_express_hirakatashi\\\"]\",\"forward\"]",
+              "start": 6805,
+              "end": 6805
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 605,
+            "requiredBufferSeconds": 180,
+            "rideSeconds": 2600,
+            "walkSeconds": 0,
+            "boardings": 2,
+            "transfers": 1
+          }
+        }
+      ]
+    },
+    {
+      "origin": "kh_shichijo",
+      "destination": "kh_moriguchishi",
+      "elapsed": [
+        3085,
+        3085,
+        3205
+      ],
+      "deltaSeconds": 120,
+      "journeys": [
+        {
+          "arrivalTime": 6685,
+          "elapsedSeconds": 3085,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+              "fromIndex": 3,
+              "toIndex": 4,
+              "from": "kh_shichijo",
+              "to": "kh_tambabashi",
+              "start": 3600,
+              "departure": 3982,
+              "end": 4382,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 4,
+              "toIndex": 5,
+              "from": "kh_tambabashi",
+              "to": "kh_chushojima",
+              "start": 4382,
+              "departure": 4402,
+              "end": 4502
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 5,
+              "toIndex": 6,
+              "from": "kh_chushojima",
+              "to": "kh_kuzuha",
+              "start": 4502,
+              "departure": 4522,
+              "end": 5042
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 6,
+              "toIndex": 7,
+              "from": "kh_kuzuha",
+              "to": "kh_hirakatashi",
+              "start": 5042,
+              "departure": 5062,
+              "end": 5402
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "stopIndex": 7,
+              "station": "kh_hirakatashi",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"express\\\"]\",\"forward\"]",
+              "start": 5402,
+              "end": 5402
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+              "fromIndex": 0,
+              "toIndex": 1,
+              "from": "kh_hirakatashi",
+              "to": "kh_neyagawashi",
+              "start": 5402,
+              "departure": 5925,
+              "end": 6325,
+              "requiredBuffer": 180
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "kh_neyagawashi",
+              "to": "kh_moriguchishi",
+              "start": 6325,
+              "departure": 6345,
+              "end": 6685
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "stopIndex": 2,
+              "station": "kh_moriguchishi",
+              "platform": "[\"[\\\"explicit\\\",\\\"kh_rapid_express_hirakatashi\\\"]\",\"forward\"]",
+              "start": 6685,
+              "end": 6685
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 905,
+            "requiredBufferSeconds": 180,
+            "rideSeconds": 2180,
+            "walkSeconds": 0,
+            "boardings": 2,
+            "transfers": 1
+          }
+        },
+        {
+          "arrivalTime": 6685,
+          "elapsedSeconds": 3085,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+              "fromIndex": 3,
+              "toIndex": 4,
+              "from": "kh_shichijo",
+              "to": "kh_tambabashi",
+              "start": 3600,
+              "departure": 3982,
+              "end": 4382,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 4,
+              "toIndex": 5,
+              "from": "kh_tambabashi",
+              "to": "kh_chushojima",
+              "start": 4382,
+              "departure": 4402,
+              "end": 4502
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 5,
+              "toIndex": 6,
+              "from": "kh_chushojima",
+              "to": "kh_kuzuha",
+              "start": 4502,
+              "departure": 4522,
+              "end": 5042
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 6,
+              "toIndex": 7,
+              "from": "kh_kuzuha",
+              "to": "kh_hirakatashi",
+              "start": 5042,
+              "departure": 5062,
+              "end": 5402
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "stopIndex": 7,
+              "station": "kh_hirakatashi",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"express\\\"]\",\"forward\"]",
+              "start": 5402,
+              "end": 5402
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+              "fromIndex": 0,
+              "toIndex": 1,
+              "from": "kh_hirakatashi",
+              "to": "kh_neyagawashi",
+              "start": 5402,
+              "departure": 5925,
+              "end": 6325,
+              "requiredBuffer": 180
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "kh_neyagawashi",
+              "to": "kh_moriguchishi",
+              "start": 6325,
+              "departure": 6345,
+              "end": 6685
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "stopIndex": 2,
+              "station": "kh_moriguchishi",
+              "platform": "[\"[\\\"explicit\\\",\\\"kh_rapid_express_hirakatashi\\\"]\",\"forward\"]",
+              "start": 6685,
+              "end": 6685
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 905,
+            "requiredBufferSeconds": 180,
+            "rideSeconds": 2180,
+            "walkSeconds": 0,
+            "boardings": 2,
+            "transfers": 1
+          }
+        },
+        {
+          "arrivalTime": 6805,
+          "elapsedSeconds": 3205,
+          "actions": [
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "serviceId": "[\"fallback\",\"keihan\",\"kh_main_oto\",\"express\"]",
+              "fromIndex": 3,
+              "toIndex": 4,
+              "from": "kh_shichijo",
+              "to": "kh_tambabashi",
+              "start": 3600,
+              "departure": 3982,
+              "end": 4382,
+              "requiredBuffer": 0
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 4,
+              "toIndex": 5,
+              "from": "kh_tambabashi",
+              "to": "kh_chushojima",
+              "start": 4382,
+              "departure": 4402,
+              "end": 4502
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 5,
+              "toIndex": 6,
+              "from": "kh_chushojima",
+              "to": "kh_kuzuha",
+              "start": 4502,
+              "departure": 4522,
+              "end": 5042
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "fromIndex": 6,
+              "toIndex": 7,
+              "from": "kh_kuzuha",
+              "to": "kh_hirakatashi",
+              "start": 5042,
+              "departure": 5062,
+              "end": 5402
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"fallback\\\\\\\",\\\\\\\"keihan\\\\\\\",\\\\\\\"kh_main_oto\\\\\\\",\\\\\\\"express\\\\\\\"]\\\",\\\"forward\\\"]\",3442]",
+              "stopIndex": 7,
+              "station": "kh_hirakatashi",
+              "platform": "[\"[\\\"fallback\\\",\\\"keihan\\\",\\\"kh_main_oto\\\",\\\"express\\\"]\",\"forward\"]",
+              "start": 5402,
+              "end": 5402
+            },
+            {
+              "kind": "board",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+              "fromIndex": 0,
+              "toIndex": 1,
+              "from": "kh_hirakatashi",
+              "to": "kh_neyagawashi",
+              "start": 5402,
+              "departure": 5925,
+              "end": 6385,
+              "requiredBuffer": 180
+            },
+            {
+              "kind": "continue",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "fromIndex": 1,
+              "toIndex": 2,
+              "from": "kh_neyagawashi",
+              "to": "kh_moriguchishi",
+              "start": 6385,
+              "departure": 6405,
+              "end": 6805
+            },
+            {
+              "kind": "alight",
+              "tripId": "[\"[\\\"[\\\\\\\"explicit\\\\\\\",\\\\\\\"kh_rapid_express_hirakatashi\\\\\\\"]\\\",\\\"forward\\\"]\",5925]",
+              "stopIndex": 2,
+              "station": "kh_moriguchishi",
+              "platform": "[\"[\\\"explicit\\\",\\\"kh_rapid_express_hirakatashi\\\"]\",\"forward\"]",
+              "start": 6805,
+              "end": 6805
+            }
+          ],
+          "metrics": {
+            "waitSeconds": 905,
+            "requiredBufferSeconds": 180,
+            "rideSeconds": 2300,
+            "walkSeconds": 0,
+            "boardings": 2,
+            "transfers": 1
+          }
+        }
+      ]
+    }
+  ]
+}

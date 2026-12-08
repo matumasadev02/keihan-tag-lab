@@ -1,0 +1,5297 @@
+{
+  "base": "32970aed9029012b093209ab6ec7366791371f7c",
+  "sourceBlobs": {
+    "experiments/keihan-timetable-evidence/rapid-express-provisional.json": "3b06ebbc700e5a41a830aec6ff48f1cfc85ac63f",
+    "experiments/keihan-timetable-evidence/rapid-express-reviewed-evidence.json": "e1ee09bc02e6e37b94083115f129a0271b2cfbfd",
+    "data/keihan-3way/stations.json": "3ea50316c987e6c33746fc77c18bd094747fb7d9",
+    "data/keihan-3way/rail-edges.json": "efb6d6465d26d7877e9524a57683ff75072cc0c2",
+    "data/keihan-3way/walk-edges.json": "8eb32b9a39f2e6f812efb4a2afefd2d4987bb393",
+    "data/keihan-3way/hankyu-service-patterns.json": "7fe17fbc05a1968a7877ef71472e71c02483640f",
+    "experiments/base-mobility-candidates.json": "a09727ffc2e552ca61414c80e6157c25d4dd7e6c",
+    "engine/routing/periodic-schedule.mjs": "7e9a5e75281874e413c11130ec9abc8549f20950",
+    "engine/routing/earliest-arrival.mjs": "b0ad7e161bf52232004e17490f462deb1e7835b7",
+    "scripts/validate-graph.mjs": "0fdf18622626eca45aba03db137b27d134ffd2e3",
+    "experiments/routing-e3b/restrict.mjs": "e9f9e62417b0cb97ec39e6f2e45c75749d890126",
+    "experiments/keihan-reviewed-rapid-sensitivity/scenario.mjs": "dc6ffd51275e59b66d3dd12ceab50c3e26608bd3",
+    "experiments/keihan-reviewed-rapid-sensitivity/board-compare.mjs": "f929f108898ce21bb98058b0aa1d65f6c57c9de4"
+  },
+  "variants": [
+    "baseline",
+    "rapid3",
+    "reviewed"
+  ],
+  "options": {
+    "horizon": 23400,
+    "firstDeparture": 0,
+    "lastDeparture": 23400,
+    "dwellSeconds": 20,
+    "seed": 20261203,
+    "buffers": {
+      "initial": 0,
+      "walk": 120,
+      "samePlatform": 60,
+      "differentPlatform": 180
+    }
+  },
+  "startTime": 3900,
+  "offset": 0,
+  "count": 10,
+  "totalOrigins": 59,
+  "totalPairs": 3422,
+  "origins": [
+    "hk_arashiyama",
+    "hk_awaji",
+    "hk_ibarakishi",
+    "hk_juso",
+    "hk_karasuma",
+    "hk_katsura",
+    "hk_kita_senri",
+    "hk_kyoto_kawaramachi",
+    "hk_minami_ibaraki",
+    "hk_minami_senri"
+  ],
+  "rhkInputIdentical": true,
+  "nonTargetInputIdentical": true,
+  "summary": {
+    "rapid3": {
+      "improved": 1,
+      "worsened": 0,
+      "unchanged": 579,
+      "gained": 0,
+      "lost": 0,
+      "minDelta": -60,
+      "maxDelta": 0
+    },
+    "reviewed": {
+      "improved": 0,
+      "worsened": 6,
+      "unchanged": 574,
+      "gained": 0,
+      "lost": 0,
+      "minDelta": 0,
+      "maxDelta": 120
+    }
+  },
+  "rows": [
+    {
+      "origin": "hk_arashiyama",
+      "destination": "hk_awaji",
+      "elapsed": [
+        3166,
+        3166,
+        3166
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "hk_ibarakishi",
+      "elapsed": [
+        2566,
+        2566,
+        2566
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "hk_juso",
+      "elapsed": [
+        3466,
+        3466,
+        3466
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "hk_karasuma",
+      "elapsed": [
+        1735,
+        1735,
+        1735
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "hk_katsura",
+      "elapsed": [
+        864,
+        864,
+        864
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "hk_kita_senri",
+      "elapsed": [
+        4566,
+        4566,
+        4566
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "hk_kyoto_kawaramachi",
+      "elapsed": [
+        1875,
+        1875,
+        1875
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "hk_minami_ibaraki",
+      "elapsed": [
+        3041,
+        3041,
+        3041
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "hk_minami_senri",
+      "elapsed": [
+        4246,
+        4246,
+        4246
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "hk_minase",
+      "elapsed": [
+        2461,
+        2461,
+        2461
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "hk_nagaoka_tenjin",
+      "elapsed": [
+        1786,
+        1786,
+        1786
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "hk_omiya",
+      "elapsed": [
+        1942,
+        1942,
+        1942
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "hk_osaka_umeda",
+      "elapsed": [
+        3666,
+        3666,
+        3666
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "hk_oyamazaki",
+      "elapsed": [
+        2281,
+        2281,
+        2281
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "hk_suita",
+      "elapsed": [
+        3766,
+        3766,
+        3766
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "hk_takatsukishi",
+      "elapsed": [
+        2266,
+        2266,
+        2266
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "hk_tenjinbashisuji6",
+      "elapsed": [
+        3853,
+        3853,
+        3853
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "jr_awaji",
+      "elapsed": [
+        3526,
+        3526,
+        3526
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "jr_ibaraki",
+      "elapsed": [
+        3407,
+        3407,
+        3407
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "jr_inari",
+      "elapsed": [
+        3078,
+        3078,
+        3078
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "jr_kyobashi",
+      "elapsed": [
+        4802,
+        4802,
+        4802
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "jr_kyoto",
+      "elapsed": [
+        2445,
+        2445,
+        2445
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "jr_nagaokakyo",
+      "elapsed": [
+        2566,
+        2566,
+        2566
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "jr_nijo",
+      "elapsed": [
+        2065,
+        2065,
+        2065
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "jr_noe",
+      "elapsed": [
+        4301,
+        4301,
+        4301
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "jr_osaka",
+      "elapsed": [
+        4026,
+        4026,
+        4026
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "jr_rokujizo",
+      "elapsed": [
+        3655,
+        3655,
+        3655
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "jr_saga_arashiyama",
+      "elapsed": [
+        1320,
+        1320,
+        1320
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "jr_sakuranomiya",
+      "elapsed": [
+        4662,
+        4662,
+        4662
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "jr_shimamoto",
+      "elapsed": [
+        2958,
+        2958,
+        2958
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "jr_shinosaka",
+      "elapsed": [
+        4038,
+        4038,
+        4038
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "jr_suita",
+      "elapsed": [
+        3827,
+        3827,
+        3827
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "jr_takatsuki",
+      "elapsed": [
+        2806,
+        2806,
+        2806
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "jr_tenma",
+      "elapsed": [
+        4393,
+        4393,
+        4393
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "jr_tofukuji",
+      "elapsed": [
+        2778,
+        2778,
+        2778
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "jr_uji",
+      "elapsed": [
+        4095,
+        4095,
+        4095
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "jr_uzumasa",
+      "elapsed": [
+        1705,
+        1705,
+        1705
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "jr_yamazaki",
+      "elapsed": [
+        2581,
+        2581,
+        2581
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "kh_chushojima",
+      "elapsed": [
+        3318,
+        3318,
+        3318
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "kh_demachiyanagi",
+      "elapsed": [
+        2774,
+        2774,
+        2774
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "kh_fushimi_inari",
+      "elapsed": [
+        2838,
+        2838,
+        2838
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "kh_gion_shijo",
+      "elapsed": [
+        2115,
+        2115,
+        2115
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "kh_hirakatashi",
+      "elapsed": [
+        4253,
+        4253,
+        4253
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "kh_kitahama",
+      "elapsed": [
+        5253,
+        5253,
+        5253
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "kh_kuzuha",
+      "elapsed": [
+        3893,
+        3893,
+        3893
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "kh_kyobashi",
+      "elapsed": [
+        5042,
+        5042,
+        5042
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "kh_moriguchishi",
+      "elapsed": [
+        5538,
+        5538,
+        5538
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "kh_neyagawashi",
+      "elapsed": [
+        4998,
+        4998,
+        4998
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "kh_noe",
+      "elapsed": [
+        4481,
+        4481,
+        4481
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "kh_rokujizo",
+      "elapsed": [
+        3955,
+        3955,
+        3955
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "kh_sanjo",
+      "elapsed": [
+        2514,
+        2514,
+        2514
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "kh_shichijo",
+      "elapsed": [
+        2538,
+        2538,
+        2538
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "kh_tambabashi",
+      "elapsed": [
+        3138,
+        3138,
+        3138
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "kh_temmabashi",
+      "elapsed": [
+        5310,
+        5310,
+        5310
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "kh_tofukuji",
+      "elapsed": [
+        2658,
+        2658,
+        2658
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "kh_uji",
+      "elapsed": [
+        4664,
+        4664,
+        4664
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "kh_yodo",
+      "elapsed": [
+        3558,
+        3558,
+        3558
+      ]
+    },
+    {
+      "origin": "hk_arashiyama",
+      "destination": "kh_yodoyabashi",
+      "elapsed": [
+        4986,
+        4986,
+        4986
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "hk_arashiyama",
+      "elapsed": [
+        2783,
+        2783,
+        2783
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "hk_ibarakishi",
+      "elapsed": [
+        749,
+        749,
+        749
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "hk_juso",
+      "elapsed": [
+        341,
+        341,
+        341
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "hk_karasuma",
+      "elapsed": [
+        2335,
+        2335,
+        2335
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "hk_katsura",
+      "elapsed": [
+        1975,
+        1975,
+        1975
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "hk_kita_senri",
+      "elapsed": [
+        1161,
+        1161,
+        1161
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "hk_kyoto_kawaramachi",
+      "elapsed": [
+        2475,
+        2475,
+        2475
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "hk_minami_ibaraki",
+      "elapsed": [
+        569,
+        569,
+        569
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "hk_minami_senri",
+      "elapsed": [
+        841,
+        841,
+        841
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "hk_minase",
+      "elapsed": [
+        1582,
+        1582,
+        1582
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "hk_nagaoka_tenjin",
+      "elapsed": [
+        1615,
+        1615,
+        1615
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "hk_omiya",
+      "elapsed": [
+        2701,
+        2701,
+        2701
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "hk_osaka_umeda",
+      "elapsed": [
+        541,
+        541,
+        541
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "hk_oyamazaki",
+      "elapsed": [
+        1762,
+        1762,
+        1762
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "hk_suita",
+      "elapsed": [
+        361,
+        361,
+        361
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "hk_takatsukishi",
+      "elapsed": [
+        1129,
+        1129,
+        1129
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "hk_tenjinbashisuji6",
+      "elapsed": [
+        460,
+        460,
+        460
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "jr_awaji",
+      "elapsed": [
+        360,
+        360,
+        360
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "jr_ibaraki",
+      "elapsed": [
+        1620,
+        1620,
+        1620
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "jr_inari",
+      "elapsed": [
+        3610,
+        3610,
+        3610
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "jr_kyobashi",
+      "elapsed": [
+        1502,
+        1502,
+        1502
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "jr_kyoto",
+      "elapsed": [
+        3265,
+        3265,
+        3265
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "jr_nagaokakyo",
+      "elapsed": [
+        2395,
+        2395,
+        2395
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "jr_nijo",
+      "elapsed": [
+        3541,
+        3541,
+        3541
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "jr_noe",
+      "elapsed": [
+        1601,
+        1601,
+        1601
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "jr_osaka",
+      "elapsed": [
+        901,
+        901,
+        901
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "jr_rokujizo",
+      "elapsed": [
+        4555,
+        4555,
+        4555
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "jr_saga_arashiyama",
+      "elapsed": [
+        4103,
+        4103,
+        4103
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "jr_sakuranomiya",
+      "elapsed": [
+        1362,
+        1362,
+        1362
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "jr_shimamoto",
+      "elapsed": [
+        2122,
+        2122,
+        2122
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "jr_shinosaka",
+      "elapsed": [
+        1337,
+        1337,
+        1337
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "jr_suita",
+      "elapsed": [
+        961,
+        961,
+        961
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "jr_takatsuki",
+      "elapsed": [
+        1669,
+        1669,
+        1669
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "jr_tenma",
+      "elapsed": [
+        1000,
+        1000,
+        1000
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "jr_tofukuji",
+      "elapsed": [
+        3310,
+        3310,
+        3310
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "jr_uji",
+      "elapsed": [
+        4995,
+        4995,
+        4995
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "jr_uzumasa",
+      "elapsed": [
+        4094,
+        4094,
+        4094
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "jr_yamazaki",
+      "elapsed": [
+        2062,
+        2062,
+        2062
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "kh_chushojima",
+      "elapsed": [
+        3834,
+        3834,
+        3834
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "kh_demachiyanagi",
+      "elapsed": [
+        3494,
+        3494,
+        3494
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "kh_fushimi_inari",
+      "elapsed": [
+        3370,
+        3370,
+        3370
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "kh_gion_shijo",
+      "elapsed": [
+        2715,
+        2715,
+        2715
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "kh_hirakatashi",
+      "elapsed": [
+        2934,
+        2934,
+        2934
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "kh_kitahama",
+      "elapsed": [
+        2185,
+        2185,
+        2185
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "kh_kuzuha",
+      "elapsed": [
+        3294,
+        3294,
+        3294
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "kh_kyobashi",
+      "elapsed": [
+        1742,
+        1742,
+        1742
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "kh_moriguchishi",
+      "elapsed": [
+        2785,
+        2785,
+        2785
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "kh_neyagawashi",
+      "elapsed": [
+        3325,
+        3325,
+        3325
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "kh_noe",
+      "elapsed": [
+        1781,
+        1781,
+        1781
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "kh_rokujizo",
+      "elapsed": [
+        4855,
+        4855,
+        4855
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "kh_sanjo",
+      "elapsed": [
+        3234,
+        3234,
+        3234
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "kh_shichijo",
+      "elapsed": [
+        3070,
+        3070,
+        3070
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "kh_tambabashi",
+      "elapsed": [
+        3670,
+        3670,
+        3670
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "kh_temmabashi",
+      "elapsed": [
+        2286,
+        2226,
+        2286
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "kh_tofukuji",
+      "elapsed": [
+        3190,
+        3190,
+        3190
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "kh_uji",
+      "elapsed": [
+        5384,
+        5384,
+        5384
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "kh_yodo",
+      "elapsed": [
+        4090,
+        4090,
+        4090
+      ]
+    },
+    {
+      "origin": "hk_awaji",
+      "destination": "kh_yodoyabashi",
+      "elapsed": [
+        1861,
+        1861,
+        1861
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "hk_arashiyama",
+      "elapsed": [
+        2783,
+        2783,
+        2783
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "hk_awaji",
+      "elapsed": [
+        766,
+        766,
+        766
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "hk_juso",
+      "elapsed": [
+        1066,
+        1066,
+        1066
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "hk_karasuma",
+      "elapsed": [
+        1735,
+        1735,
+        1735
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "hk_katsura",
+      "elapsed": [
+        1375,
+        1375,
+        1375
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "hk_kita_senri",
+      "elapsed": [
+        2166,
+        2166,
+        2166
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "hk_kyoto_kawaramachi",
+      "elapsed": [
+        1875,
+        1875,
+        1875
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "hk_minami_ibaraki",
+      "elapsed": [
+        361,
+        361,
+        361
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "hk_minami_senri",
+      "elapsed": [
+        1846,
+        1846,
+        1846
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "hk_minase",
+      "elapsed": [
+        982,
+        982,
+        982
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "hk_nagaoka_tenjin",
+      "elapsed": [
+        1015,
+        1015,
+        1015
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "hk_omiya",
+      "elapsed": [
+        2101,
+        2101,
+        2101
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "hk_osaka_umeda",
+      "elapsed": [
+        1266,
+        1266,
+        1266
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "hk_oyamazaki",
+      "elapsed": [
+        1162,
+        1162,
+        1162
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "hk_suita",
+      "elapsed": [
+        1366,
+        1366,
+        1366
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "hk_takatsukishi",
+      "elapsed": [
+        430,
+        430,
+        430
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "hk_tenjinbashisuji6",
+      "elapsed": [
+        1453,
+        1453,
+        1453
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "jr_awaji",
+      "elapsed": [
+        1126,
+        1126,
+        1126
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "jr_ibaraki",
+      "elapsed": [
+        960,
+        960,
+        960
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "jr_inari",
+      "elapsed": [
+        3078,
+        3078,
+        3078
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "jr_kyobashi",
+      "elapsed": [
+        2402,
+        2402,
+        2402
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "jr_kyoto",
+      "elapsed": [
+        2365,
+        2365,
+        2365
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "jr_nagaokakyo",
+      "elapsed": [
+        1795,
+        1795,
+        1795
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "jr_nijo",
+      "elapsed": [
+        2941,
+        2941,
+        2941
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "jr_noe",
+      "elapsed": [
+        2501,
+        2501,
+        2501
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "jr_osaka",
+      "elapsed": [
+        1626,
+        1626,
+        1626
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "jr_rokujizo",
+      "elapsed": [
+        3655,
+        3655,
+        3655
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "jr_saga_arashiyama",
+      "elapsed": [
+        3574,
+        3574,
+        3574
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "jr_sakuranomiya",
+      "elapsed": [
+        2262,
+        2262,
+        2262
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "jr_shimamoto",
+      "elapsed": [
+        1517,
+        1517,
+        1517
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "jr_shinosaka",
+      "elapsed": [
+        2207,
+        2207,
+        2207
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "jr_suita",
+      "elapsed": [
+        1907,
+        1907,
+        1907
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "jr_takatsuki",
+      "elapsed": [
+        970,
+        970,
+        970
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "jr_tenma",
+      "elapsed": [
+        1993,
+        1993,
+        1993
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "jr_tofukuji",
+      "elapsed": [
+        2778,
+        2778,
+        2778
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "jr_uji",
+      "elapsed": [
+        4095,
+        4095,
+        4095
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "jr_uzumasa",
+      "elapsed": [
+        3374,
+        3374,
+        3374
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "jr_yamazaki",
+      "elapsed": [
+        1462,
+        1462,
+        1462
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "kh_chushojima",
+      "elapsed": [
+        3318,
+        3318,
+        3318
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "kh_demachiyanagi",
+      "elapsed": [
+        2774,
+        2774,
+        2774
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "kh_fushimi_inari",
+      "elapsed": [
+        2838,
+        2838,
+        2838
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "kh_gion_shijo",
+      "elapsed": [
+        2115,
+        2115,
+        2115
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "kh_hirakatashi",
+      "elapsed": [
+        3654,
+        3654,
+        3654
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "kh_kitahama",
+      "elapsed": [
+        3174,
+        3174,
+        3174
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "kh_kuzuha",
+      "elapsed": [
+        3893,
+        3893,
+        3893
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "kh_kyobashi",
+      "elapsed": [
+        2642,
+        2642,
+        2642
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "kh_moriguchishi",
+      "elapsed": [
+        3405,
+        3405,
+        3405
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "kh_neyagawashi",
+      "elapsed": [
+        4266,
+        4266,
+        4326
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "kh_noe",
+      "elapsed": [
+        2681,
+        2681,
+        2681
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "kh_rokujizo",
+      "elapsed": [
+        3955,
+        3955,
+        3955
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "kh_sanjo",
+      "elapsed": [
+        2514,
+        2514,
+        2514
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "kh_shichijo",
+      "elapsed": [
+        2538,
+        2538,
+        2538
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "kh_tambabashi",
+      "elapsed": [
+        3138,
+        3138,
+        3138
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "kh_temmabashi",
+      "elapsed": [
+        3138,
+        3138,
+        3138
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "kh_tofukuji",
+      "elapsed": [
+        2658,
+        2658,
+        2658
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "kh_uji",
+      "elapsed": [
+        4664,
+        4664,
+        4664
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "kh_yodo",
+      "elapsed": [
+        3558,
+        3558,
+        3558
+      ]
+    },
+    {
+      "origin": "hk_ibarakishi",
+      "destination": "kh_yodoyabashi",
+      "elapsed": [
+        2586,
+        2586,
+        2586
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "hk_arashiyama",
+      "elapsed": [
+        3683,
+        3683,
+        3683
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "hk_awaji",
+      "elapsed": [
+        530,
+        530,
+        530
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "hk_ibarakishi",
+      "elapsed": [
+        1250,
+        1250,
+        1250
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "hk_karasuma",
+      "elapsed": [
+        2935,
+        2935,
+        2935
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "hk_katsura",
+      "elapsed": [
+        2575,
+        2575,
+        2575
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "hk_kita_senri",
+      "elapsed": [
+        2166,
+        2166,
+        2166
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "hk_kyoto_kawaramachi",
+      "elapsed": [
+        3075,
+        3075,
+        3075
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "hk_minami_ibaraki",
+      "elapsed": [
+        1070,
+        1070,
+        1070
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "hk_minami_senri",
+      "elapsed": [
+        1846,
+        1846,
+        1846
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "hk_minase",
+      "elapsed": [
+        2182,
+        2182,
+        2182
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "hk_nagaoka_tenjin",
+      "elapsed": [
+        2215,
+        2215,
+        2215
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "hk_omiya",
+      "elapsed": [
+        3301,
+        3301,
+        3301
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "hk_osaka_umeda",
+      "elapsed": [
+        201,
+        201,
+        201
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "hk_oyamazaki",
+      "elapsed": [
+        2362,
+        2362,
+        2362
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "hk_suita",
+      "elapsed": [
+        1366,
+        1366,
+        1366
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "hk_takatsukishi",
+      "elapsed": [
+        1630,
+        1630,
+        1630
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "hk_tenjinbashisuji6",
+      "elapsed": [
+        1453,
+        1453,
+        1453
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "jr_awaji",
+      "elapsed": [
+        890,
+        890,
+        890
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "jr_ibaraki",
+      "elapsed": [
+        1817,
+        1817,
+        1817
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "jr_inari",
+      "elapsed": [
+        3175,
+        3175,
+        3175
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "jr_kyobashi",
+      "elapsed": [
+        1202,
+        1202,
+        1202
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "jr_kyoto",
+      "elapsed": [
+        2365,
+        2365,
+        2365
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "jr_nagaokakyo",
+      "elapsed": [
+        2837,
+        2837,
+        2837
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "jr_nijo",
+      "elapsed": [
+        3014,
+        3014,
+        3014
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "jr_noe",
+      "elapsed": [
+        1601,
+        1601,
+        1601
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "jr_osaka",
+      "elapsed": [
+        561,
+        561,
+        561
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "jr_rokujizo",
+      "elapsed": [
+        3655,
+        3655,
+        3655
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "jr_saga_arashiyama",
+      "elapsed": [
+        3574,
+        3574,
+        3574
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "jr_sakuranomiya",
+      "elapsed": [
+        1062,
+        1062,
+        1062
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "jr_shimamoto",
+      "elapsed": [
+        2417,
+        2417,
+        2417
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "jr_shinosaka",
+      "elapsed": [
+        905,
+        905,
+        905
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "jr_suita",
+      "elapsed": [
+        1680,
+        1680,
+        1680
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "jr_takatsuki",
+      "elapsed": [
+        1565,
+        1565,
+        1565
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "jr_tenma",
+      "elapsed": [
+        942,
+        942,
+        942
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "jr_tofukuji",
+      "elapsed": [
+        2995,
+        2995,
+        2995
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "jr_uji",
+      "elapsed": [
+        4095,
+        4095,
+        4095
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "jr_uzumasa",
+      "elapsed": [
+        3374,
+        3374,
+        3374
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "jr_yamazaki",
+      "elapsed": [
+        2597,
+        2597,
+        2597
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "kh_chushojima",
+      "elapsed": [
+        3834,
+        3834,
+        3834
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "kh_demachiyanagi",
+      "elapsed": [
+        4214,
+        4214,
+        4214
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "kh_fushimi_inari",
+      "elapsed": [
+        3415,
+        3415,
+        3415
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "kh_gion_shijo",
+      "elapsed": [
+        3315,
+        3315,
+        3315
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "kh_hirakatashi",
+      "elapsed": [
+        2934,
+        2934,
+        2934
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "kh_kitahama",
+      "elapsed": [
+        2185,
+        2185,
+        2185
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "kh_kuzuha",
+      "elapsed": [
+        3294,
+        3294,
+        3294
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "kh_kyobashi",
+      "elapsed": [
+        1442,
+        1442,
+        1442
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "kh_moriguchishi",
+      "elapsed": [
+        2785,
+        2785,
+        2785
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "kh_neyagawashi",
+      "elapsed": [
+        3325,
+        3325,
+        3325
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "kh_noe",
+      "elapsed": [
+        1781,
+        1781,
+        1781
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "kh_rokujizo",
+      "elapsed": [
+        3955,
+        3955,
+        3955
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "kh_sanjo",
+      "elapsed": [
+        3954,
+        3954,
+        3954
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "kh_shichijo",
+      "elapsed": [
+        3265,
+        3265,
+        3265
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "kh_tambabashi",
+      "elapsed": [
+        3953,
+        3953,
+        3953
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "kh_temmabashi",
+      "elapsed": [
+        1910,
+        1910,
+        1910
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "kh_tofukuji",
+      "elapsed": [
+        3115,
+        3115,
+        3115
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "kh_uji",
+      "elapsed": [
+        4664,
+        4664,
+        4664
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "kh_yodo",
+      "elapsed": [
+        4765,
+        4765,
+        4765
+      ]
+    },
+    {
+      "origin": "hk_juso",
+      "destination": "kh_yodoyabashi",
+      "elapsed": [
+        1521,
+        1521,
+        1521
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "hk_arashiyama",
+      "elapsed": [
+        1883,
+        1883,
+        1883
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "hk_awaji",
+      "elapsed": [
+        2566,
+        2566,
+        2566
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "hk_ibarakishi",
+      "elapsed": [
+        1966,
+        1966,
+        1966
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "hk_juso",
+      "elapsed": [
+        2866,
+        2866,
+        2866
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "hk_katsura",
+      "elapsed": [
+        721,
+        721,
+        721
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "hk_kita_senri",
+      "elapsed": [
+        4566,
+        4566,
+        4566
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "hk_kyoto_kawaramachi",
+      "elapsed": [
+        402,
+        402,
+        402
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "hk_minami_ibaraki",
+      "elapsed": [
+        2761,
+        2761,
+        2761
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "hk_minami_senri",
+      "elapsed": [
+        4246,
+        4246,
+        4246
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "hk_minase",
+      "elapsed": [
+        1861,
+        1861,
+        1861
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "hk_nagaoka_tenjin",
+      "elapsed": [
+        1186,
+        1186,
+        1186
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "hk_omiya",
+      "elapsed": [
+        301,
+        301,
+        301
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "hk_osaka_umeda",
+      "elapsed": [
+        3066,
+        3066,
+        3066
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "hk_oyamazaki",
+      "elapsed": [
+        1681,
+        1681,
+        1681
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "hk_suita",
+      "elapsed": [
+        3766,
+        3766,
+        3766
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "hk_takatsukishi",
+      "elapsed": [
+        1666,
+        1666,
+        1666
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "hk_tenjinbashisuji6",
+      "elapsed": [
+        3853,
+        3853,
+        3853
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "jr_awaji",
+      "elapsed": [
+        2926,
+        2926,
+        2926
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "jr_ibaraki",
+      "elapsed": [
+        2658,
+        2658,
+        2658
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "jr_inari",
+      "elapsed": [
+        1638,
+        1638,
+        1638
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "jr_kyobashi",
+      "elapsed": [
+        3893,
+        3893,
+        3893
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "jr_kyoto",
+      "elapsed": [
+        1725,
+        1725,
+        1725
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "jr_nagaokakyo",
+      "elapsed": [
+        1966,
+        1966,
+        1966
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "jr_nijo",
+      "elapsed": [
+        1141,
+        1141,
+        1141
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "jr_noe",
+      "elapsed": [
+        4301,
+        4301,
+        4301
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "jr_osaka",
+      "elapsed": [
+        3398,
+        3398,
+        3398
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "jr_rokujizo",
+      "elapsed": [
+        2755,
+        2755,
+        2755
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "jr_saga_arashiyama",
+      "elapsed": [
+        2134,
+        2134,
+        2134
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "jr_sakuranomiya",
+      "elapsed": [
+        4062,
+        4062,
+        4062
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "jr_shimamoto",
+      "elapsed": [
+        2401,
+        2401,
+        2401
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "jr_shinosaka",
+      "elapsed": [
+        3138,
+        3138,
+        3138
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "jr_suita",
+      "elapsed": [
+        3347,
+        3347,
+        3347
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "jr_takatsuki",
+      "elapsed": [
+        2206,
+        2206,
+        2206
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "jr_tenma",
+      "elapsed": [
+        3942,
+        3942,
+        3942
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "jr_tofukuji",
+      "elapsed": [
+        1338,
+        1338,
+        1338
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "jr_uji",
+      "elapsed": [
+        3195,
+        3195,
+        3195
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "jr_uzumasa",
+      "elapsed": [
+        1934,
+        1934,
+        1934
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "jr_yamazaki",
+      "elapsed": [
+        1981,
+        1981,
+        1981
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "kh_chushojima",
+      "elapsed": [
+        1878,
+        1878,
+        1878
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "kh_demachiyanagi",
+      "elapsed": [
+        1334,
+        1334,
+        1334
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "kh_fushimi_inari",
+      "elapsed": [
+        1398,
+        1398,
+        1398
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "kh_gion_shijo",
+      "elapsed": [
+        642,
+        642,
+        642
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "kh_hirakatashi",
+      "elapsed": [
+        2813,
+        2813,
+        2813
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "kh_kitahama",
+      "elapsed": [
+        4013,
+        4013,
+        4013
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "kh_kuzuha",
+      "elapsed": [
+        2453,
+        2453,
+        2453
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "kh_kyobashi",
+      "elapsed": [
+        3653,
+        3653,
+        3653
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "kh_moriguchishi",
+      "elapsed": [
+        4098,
+        4098,
+        4098
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "kh_neyagawashi",
+      "elapsed": [
+        3558,
+        3558,
+        3558
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "kh_noe",
+      "elapsed": [
+        4465,
+        4465,
+        4465
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "kh_rokujizo",
+      "elapsed": [
+        2724,
+        2724,
+        2724
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "kh_sanjo",
+      "elapsed": [
+        1074,
+        1074,
+        1074
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "kh_shichijo",
+      "elapsed": [
+        1098,
+        1098,
+        1098
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "kh_tambabashi",
+      "elapsed": [
+        1698,
+        1698,
+        1698
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "kh_temmabashi",
+      "elapsed": [
+        3893,
+        3893,
+        3893
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "kh_tofukuji",
+      "elapsed": [
+        1218,
+        1218,
+        1218
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "kh_uji",
+      "elapsed": [
+        3224,
+        3224,
+        3224
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "kh_yodo",
+      "elapsed": [
+        2118,
+        2118,
+        2118
+      ]
+    },
+    {
+      "origin": "hk_karasuma",
+      "destination": "kh_yodoyabashi",
+      "elapsed": [
+        4153,
+        4153,
+        4153
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "hk_arashiyama",
+      "elapsed": [
+        983,
+        983,
+        983
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "hk_awaji",
+      "elapsed": [
+        1966,
+        1966,
+        1966
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "hk_ibarakishi",
+      "elapsed": [
+        1366,
+        1366,
+        1366
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "hk_juso",
+      "elapsed": [
+        2266,
+        2266,
+        2266
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "hk_karasuma",
+      "elapsed": [
+        535,
+        535,
+        535
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "hk_kita_senri",
+      "elapsed": [
+        3366,
+        3366,
+        3366
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "hk_kyoto_kawaramachi",
+      "elapsed": [
+        675,
+        675,
+        675
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "hk_minami_ibaraki",
+      "elapsed": [
+        1841,
+        1841,
+        1841
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "hk_minami_senri",
+      "elapsed": [
+        3046,
+        3046,
+        3046
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "hk_minase",
+      "elapsed": [
+        1261,
+        1261,
+        1261
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "hk_nagaoka_tenjin",
+      "elapsed": [
+        586,
+        586,
+        586
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "hk_omiya",
+      "elapsed": [
+        742,
+        742,
+        742
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "hk_osaka_umeda",
+      "elapsed": [
+        2466,
+        2466,
+        2466
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "hk_oyamazaki",
+      "elapsed": [
+        1081,
+        1081,
+        1081
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "hk_suita",
+      "elapsed": [
+        2566,
+        2566,
+        2566
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "hk_takatsukishi",
+      "elapsed": [
+        1066,
+        1066,
+        1066
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "hk_tenjinbashisuji6",
+      "elapsed": [
+        2653,
+        2653,
+        2653
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "jr_awaji",
+      "elapsed": [
+        2326,
+        2326,
+        2326
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "jr_ibaraki",
+      "elapsed": [
+        2326,
+        2326,
+        2326
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "jr_inari",
+      "elapsed": [
+        2170,
+        2170,
+        2170
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "jr_kyobashi",
+      "elapsed": [
+        3602,
+        3602,
+        3602
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "jr_kyoto",
+      "elapsed": [
+        2272,
+        2272,
+        2272
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "jr_nagaokakyo",
+      "elapsed": [
+        1366,
+        1366,
+        1366
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "jr_nijo",
+      "elapsed": [
+        1582,
+        1582,
+        1582
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "jr_noe",
+      "elapsed": [
+        3401,
+        3401,
+        3401
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "jr_osaka",
+      "elapsed": [
+        2826,
+        2826,
+        2826
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "jr_rokujizo",
+      "elapsed": [
+        2755,
+        2755,
+        2755
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "jr_saga_arashiyama",
+      "elapsed": [
+        2303,
+        2303,
+        2303
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "jr_sakuranomiya",
+      "elapsed": [
+        3462,
+        3462,
+        3462
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "jr_shimamoto",
+      "elapsed": [
+        1801,
+        1801,
+        1801
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "jr_shinosaka",
+      "elapsed": [
+        3138,
+        3138,
+        3138
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "jr_suita",
+      "elapsed": [
+        2867,
+        2867,
+        2867
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "jr_takatsuki",
+      "elapsed": [
+        1606,
+        1606,
+        1606
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "jr_tenma",
+      "elapsed": [
+        3193,
+        3193,
+        3193
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "jr_tofukuji",
+      "elapsed": [
+        1870,
+        1870,
+        1870
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "jr_uji",
+      "elapsed": [
+        3195,
+        3195,
+        3195
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "jr_uzumasa",
+      "elapsed": [
+        2654,
+        2654,
+        2654
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "jr_yamazaki",
+      "elapsed": [
+        1381,
+        1381,
+        1381
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "kh_chushojima",
+      "elapsed": [
+        1913,
+        1913,
+        1913
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "kh_demachiyanagi",
+      "elapsed": [
+        2054,
+        2054,
+        2054
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "kh_fushimi_inari",
+      "elapsed": [
+        1930,
+        1930,
+        1930
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "kh_gion_shijo",
+      "elapsed": [
+        915,
+        915,
+        915
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "kh_hirakatashi",
+      "elapsed": [
+        2813,
+        2813,
+        2813
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "kh_kitahama",
+      "elapsed": [
+        4013,
+        4013,
+        4013
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "kh_kuzuha",
+      "elapsed": [
+        2453,
+        2453,
+        2453
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "kh_kyobashi",
+      "elapsed": [
+        3653,
+        3653,
+        3653
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "kh_moriguchishi",
+      "elapsed": [
+        4098,
+        4098,
+        4098
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "kh_neyagawashi",
+      "elapsed": [
+        3558,
+        3558,
+        3558
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "kh_noe",
+      "elapsed": [
+        3581,
+        3581,
+        3581
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "kh_rokujizo",
+      "elapsed": [
+        2724,
+        2724,
+        2724
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "kh_sanjo",
+      "elapsed": [
+        1794,
+        1794,
+        1794
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "kh_shichijo",
+      "elapsed": [
+        1373,
+        1373,
+        1373
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "kh_tambabashi",
+      "elapsed": [
+        1793,
+        1793,
+        1793
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "kh_temmabashi",
+      "elapsed": [
+        3893,
+        3893,
+        3893
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "kh_tofukuji",
+      "elapsed": [
+        1750,
+        1750,
+        1750
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "kh_uji",
+      "elapsed": [
+        3224,
+        3224,
+        3224
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "kh_yodo",
+      "elapsed": [
+        2650,
+        2650,
+        2650
+      ]
+    },
+    {
+      "origin": "hk_katsura",
+      "destination": "kh_yodoyabashi",
+      "elapsed": [
+        3786,
+        3786,
+        3786
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "hk_arashiyama",
+      "elapsed": [
+        4583,
+        4583,
+        4583
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "hk_awaji",
+      "elapsed": [
+        1073,
+        1073,
+        1073
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "hk_ibarakishi",
+      "elapsed": [
+        2002,
+        2002,
+        2002
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "hk_juso",
+      "elapsed": [
+        1666,
+        1666,
+        1666
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "hk_karasuma",
+      "elapsed": [
+        3535,
+        3535,
+        3535
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "hk_katsura",
+      "elapsed": [
+        3175,
+        3175,
+        3175
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "hk_kyoto_kawaramachi",
+      "elapsed": [
+        3675,
+        3675,
+        3675
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "hk_minami_ibaraki",
+      "elapsed": [
+        1882,
+        1882,
+        1882
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "hk_minami_senri",
+      "elapsed": [
+        293,
+        293,
+        293
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "hk_minase",
+      "elapsed": [
+        2782,
+        2782,
+        2782
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "hk_nagaoka_tenjin",
+      "elapsed": [
+        2815,
+        2815,
+        2815
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "hk_omiya",
+      "elapsed": [
+        3901,
+        3901,
+        3901
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "hk_osaka_umeda",
+      "elapsed": [
+        1866,
+        1866,
+        1866
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "hk_oyamazaki",
+      "elapsed": [
+        2962,
+        2962,
+        2962
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "hk_suita",
+      "elapsed": [
+        773,
+        773,
+        773
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "hk_takatsukishi",
+      "elapsed": [
+        2335,
+        2335,
+        2335
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "hk_tenjinbashisuji6",
+      "elapsed": [
+        1453,
+        1453,
+        1453
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "jr_awaji",
+      "elapsed": [
+        1433,
+        1433,
+        1433
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "jr_ibaraki",
+      "elapsed": [
+        2100,
+        2100,
+        2100
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "jr_inari",
+      "elapsed": [
+        4975,
+        4975,
+        4975
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "jr_kyobashi",
+      "elapsed": [
+        2402,
+        2402,
+        2402
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "jr_kyoto",
+      "elapsed": [
+        4165,
+        4165,
+        4165
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "jr_nagaokakyo",
+      "elapsed": [
+        3595,
+        3595,
+        3595
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "jr_nijo",
+      "elapsed": [
+        4741,
+        4741,
+        4741
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "jr_noe",
+      "elapsed": [
+        2501,
+        2501,
+        2501
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "jr_osaka",
+      "elapsed": [
+        2226,
+        2226,
+        2226
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "jr_rokujizo",
+      "elapsed": [
+        5455,
+        5455,
+        5455
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "jr_saga_arashiyama",
+      "elapsed": [
+        5734,
+        5734,
+        5734
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "jr_sakuranomiya",
+      "elapsed": [
+        2262,
+        2262,
+        2262
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "jr_shimamoto",
+      "elapsed": [
+        3317,
+        3317,
+        3317
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "jr_shinosaka",
+      "elapsed": [
+        2207,
+        2207,
+        2207
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "jr_suita",
+      "elapsed": [
+        1373,
+        1373,
+        1373
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "jr_takatsuki",
+      "elapsed": [
+        2480,
+        2480,
+        2480
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "jr_tenma",
+      "elapsed": [
+        1993,
+        1993,
+        1993
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "jr_tofukuji",
+      "elapsed": [
+        4750,
+        4750,
+        4750
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "jr_uji",
+      "elapsed": [
+        5895,
+        5895,
+        5895
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "jr_uzumasa",
+      "elapsed": [
+        5534,
+        5534,
+        5534
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "jr_yamazaki",
+      "elapsed": [
+        3262,
+        3262,
+        3262
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "kh_chushojima",
+      "elapsed": [
+        4554,
+        4554,
+        4554
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "kh_demachiyanagi",
+      "elapsed": [
+        4934,
+        4934,
+        4934
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "kh_fushimi_inari",
+      "elapsed": [
+        4810,
+        4810,
+        4810
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "kh_gion_shijo",
+      "elapsed": [
+        3915,
+        3915,
+        3915
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "kh_hirakatashi",
+      "elapsed": [
+        3654,
+        3654,
+        3654
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "kh_kitahama",
+      "elapsed": [
+        3258,
+        3258,
+        3258
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "kh_kuzuha",
+      "elapsed": [
+        4014,
+        4014,
+        4014
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "kh_kyobashi",
+      "elapsed": [
+        2642,
+        2642,
+        2642
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "kh_moriguchishi",
+      "elapsed": [
+        3405,
+        3405,
+        3405
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "kh_neyagawashi",
+      "elapsed": [
+        4266,
+        4266,
+        4326
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "kh_noe",
+      "elapsed": [
+        2681,
+        2681,
+        2681
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "kh_rokujizo",
+      "elapsed": [
+        5604,
+        5604,
+        5604
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "kh_sanjo",
+      "elapsed": [
+        4674,
+        4674,
+        4674
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "kh_shichijo",
+      "elapsed": [
+        4253,
+        4253,
+        4253
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "kh_tambabashi",
+      "elapsed": [
+        4673,
+        4673,
+        4673
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "kh_temmabashi",
+      "elapsed": [
+        3138,
+        3138,
+        3138
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "kh_tofukuji",
+      "elapsed": [
+        4630,
+        4630,
+        4630
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "kh_uji",
+      "elapsed": [
+        6104,
+        6104,
+        6104
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "kh_yodo",
+      "elapsed": [
+        4765,
+        4765,
+        4765
+      ]
+    },
+    {
+      "origin": "hk_kita_senri",
+      "destination": "kh_yodoyabashi",
+      "elapsed": [
+        3186,
+        3186,
+        3186
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "hk_arashiyama",
+      "elapsed": [
+        1883,
+        1883,
+        1883
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "hk_awaji",
+      "elapsed": [
+        2566,
+        2566,
+        2566
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "hk_ibarakishi",
+      "elapsed": [
+        1966,
+        1966,
+        1966
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "hk_juso",
+      "elapsed": [
+        2866,
+        2866,
+        2866
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "hk_karasuma",
+      "elapsed": [
+        181,
+        181,
+        181
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "hk_katsura",
+      "elapsed": [
+        721,
+        721,
+        721
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "hk_kita_senri",
+      "elapsed": [
+        4566,
+        4566,
+        4566
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "hk_minami_ibaraki",
+      "elapsed": [
+        2761,
+        2761,
+        2761
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "hk_minami_senri",
+      "elapsed": [
+        4246,
+        4246,
+        4246
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "hk_minase",
+      "elapsed": [
+        1861,
+        1861,
+        1861
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "hk_nagaoka_tenjin",
+      "elapsed": [
+        1186,
+        1186,
+        1186
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "hk_omiya",
+      "elapsed": [
+        301,
+        301,
+        301
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "hk_osaka_umeda",
+      "elapsed": [
+        3066,
+        3066,
+        3066
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "hk_oyamazaki",
+      "elapsed": [
+        1681,
+        1681,
+        1681
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "hk_suita",
+      "elapsed": [
+        3766,
+        3766,
+        3766
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "hk_takatsukishi",
+      "elapsed": [
+        1666,
+        1666,
+        1666
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "hk_tenjinbashisuji6",
+      "elapsed": [
+        3853,
+        3853,
+        3853
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "jr_awaji",
+      "elapsed": [
+        2926,
+        2926,
+        2926
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "jr_ibaraki",
+      "elapsed": [
+        2658,
+        2658,
+        2658
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "jr_inari",
+      "elapsed": [
+        1638,
+        1638,
+        1638
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "jr_kyobashi",
+      "elapsed": [
+        3173,
+        3173,
+        3173
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "jr_kyoto",
+      "elapsed": [
+        1553,
+        1553,
+        1553
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "jr_nagaokakyo",
+      "elapsed": [
+        1966,
+        1966,
+        1966
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "jr_nijo",
+      "elapsed": [
+        1141,
+        1141,
+        1141
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "jr_noe",
+      "elapsed": [
+        4101,
+        4101,
+        4101
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "jr_osaka",
+      "elapsed": [
+        3398,
+        3398,
+        3398
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "jr_rokujizo",
+      "elapsed": [
+        2304,
+        2304,
+        2304
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "jr_saga_arashiyama",
+      "elapsed": [
+        2134,
+        2134,
+        2134
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "jr_sakuranomiya",
+      "elapsed": [
+        3441,
+        3441,
+        3441
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "jr_shimamoto",
+      "elapsed": [
+        2401,
+        2401,
+        2401
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "jr_shinosaka",
+      "elapsed": [
+        3138,
+        3138,
+        3138
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "jr_suita",
+      "elapsed": [
+        3347,
+        3347,
+        3347
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "jr_takatsuki",
+      "elapsed": [
+        2206,
+        2206,
+        2206
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "jr_tenma",
+      "elapsed": [
+        3561,
+        3561,
+        3561
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "jr_tofukuji",
+      "elapsed": [
+        1338,
+        1338,
+        1338
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "jr_uji",
+      "elapsed": [
+        3195,
+        3195,
+        3195
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "jr_uzumasa",
+      "elapsed": [
+        1934,
+        1934,
+        1934
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "jr_yamazaki",
+      "elapsed": [
+        1981,
+        1981,
+        1981
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "kh_chushojima",
+      "elapsed": [
+        1193,
+        1193,
+        1193
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "kh_demachiyanagi",
+      "elapsed": [
+        1334,
+        1334,
+        1334
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "kh_fushimi_inari",
+      "elapsed": [
+        1398,
+        1398,
+        1398
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "kh_gion_shijo",
+      "elapsed": [
+        240,
+        240,
+        240
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "kh_hirakatashi",
+      "elapsed": [
+        2093,
+        2093,
+        2093
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "kh_kitahama",
+      "elapsed": [
+        3293,
+        3293,
+        3293
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "kh_kuzuha",
+      "elapsed": [
+        1733,
+        1733,
+        1733
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "kh_kyobashi",
+      "elapsed": [
+        2933,
+        2933,
+        2933
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "kh_moriguchishi",
+      "elapsed": [
+        3186,
+        3186,
+        3306
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "kh_neyagawashi",
+      "elapsed": [
+        2826,
+        2826,
+        2886
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "kh_noe",
+      "elapsed": [
+        3921,
+        3921,
+        3921
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "kh_rokujizo",
+      "elapsed": [
+        2004,
+        2004,
+        2004
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "kh_sanjo",
+      "elapsed": [
+        1074,
+        1074,
+        1074
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "kh_shichijo",
+      "elapsed": [
+        653,
+        653,
+        653
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "kh_tambabashi",
+      "elapsed": [
+        1073,
+        1073,
+        1073
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "kh_temmabashi",
+      "elapsed": [
+        3173,
+        3173,
+        3173
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "kh_tofukuji",
+      "elapsed": [
+        1218,
+        1218,
+        1218
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "kh_uji",
+      "elapsed": [
+        2504,
+        2504,
+        2504
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "kh_yodo",
+      "elapsed": [
+        2118,
+        2118,
+        2118
+      ]
+    },
+    {
+      "origin": "hk_kyoto_kawaramachi",
+      "destination": "kh_yodoyabashi",
+      "elapsed": [
+        3433,
+        3433,
+        3433
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "hk_arashiyama",
+      "elapsed": [
+        2783,
+        2783,
+        2783
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "hk_awaji",
+      "elapsed": [
+        841,
+        841,
+        841
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "hk_ibarakishi",
+      "elapsed": [
+        202,
+        202,
+        202
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "hk_juso",
+      "elapsed": [
+        1201,
+        1201,
+        1201
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "hk_karasuma",
+      "elapsed": [
+        2335,
+        2335,
+        2335
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "hk_katsura",
+      "elapsed": [
+        1975,
+        1975,
+        1975
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "hk_kita_senri",
+      "elapsed": [
+        2166,
+        2166,
+        2166
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "hk_kyoto_kawaramachi",
+      "elapsed": [
+        2475,
+        2475,
+        2475
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "hk_minami_senri",
+      "elapsed": [
+        1846,
+        1846,
+        1846
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "hk_minase",
+      "elapsed": [
+        982,
+        982,
+        982
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "hk_nagaoka_tenjin",
+      "elapsed": [
+        1402,
+        1402,
+        1402
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "hk_omiya",
+      "elapsed": [
+        2542,
+        2542,
+        2542
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "hk_osaka_umeda",
+      "elapsed": [
+        1401,
+        1401,
+        1401
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "hk_oyamazaki",
+      "elapsed": [
+        1162,
+        1162,
+        1162
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "hk_suita",
+      "elapsed": [
+        1366,
+        1366,
+        1366
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "hk_takatsukishi",
+      "elapsed": [
+        682,
+        682,
+        682
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "hk_tenjinbashisuji6",
+      "elapsed": [
+        1453,
+        1453,
+        1453
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "jr_awaji",
+      "elapsed": [
+        1201,
+        1201,
+        1201
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "jr_ibaraki",
+      "elapsed": [
+        1162,
+        1162,
+        1162
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "jr_inari",
+      "elapsed": [
+        3175,
+        3175,
+        3175
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "jr_kyobashi",
+      "elapsed": [
+        2402,
+        2402,
+        2402
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "jr_kyoto",
+      "elapsed": [
+        2365,
+        2365,
+        2365
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "jr_nagaokakyo",
+      "elapsed": [
+        1937,
+        1937,
+        1937
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "jr_nijo",
+      "elapsed": [
+        3014,
+        3014,
+        3014
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "jr_noe",
+      "elapsed": [
+        2501,
+        2501,
+        2501
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "jr_osaka",
+      "elapsed": [
+        1761,
+        1761,
+        1761
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "jr_rokujizo",
+      "elapsed": [
+        3655,
+        3655,
+        3655
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "jr_saga_arashiyama",
+      "elapsed": [
+        3574,
+        3574,
+        3574
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "jr_sakuranomiya",
+      "elapsed": [
+        2262,
+        2262,
+        2262
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "jr_shimamoto",
+      "elapsed": [
+        1522,
+        1522,
+        1522
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "jr_shinosaka",
+      "elapsed": [
+        2207,
+        2207,
+        2207
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "jr_suita",
+      "elapsed": [
+        1907,
+        1907,
+        1907
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "jr_takatsuki",
+      "elapsed": [
+        1222,
+        1222,
+        1222
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "jr_tenma",
+      "elapsed": [
+        1993,
+        1993,
+        1993
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "jr_tofukuji",
+      "elapsed": [
+        2995,
+        2995,
+        2995
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "jr_uji",
+      "elapsed": [
+        4095,
+        4095,
+        4095
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "jr_uzumasa",
+      "elapsed": [
+        3374,
+        3374,
+        3374
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "jr_yamazaki",
+      "elapsed": [
+        1462,
+        1462,
+        1462
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "kh_chushojima",
+      "elapsed": [
+        3850,
+        3850,
+        3850
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "kh_demachiyanagi",
+      "elapsed": [
+        3494,
+        3494,
+        3494
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "kh_fushimi_inari",
+      "elapsed": [
+        3370,
+        3370,
+        3370
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "kh_gion_shijo",
+      "elapsed": [
+        2715,
+        2715,
+        2715
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "kh_hirakatashi",
+      "elapsed": [
+        3654,
+        3654,
+        3654
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "kh_kitahama",
+      "elapsed": [
+        3174,
+        3174,
+        3174
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "kh_kuzuha",
+      "elapsed": [
+        4014,
+        4014,
+        4014
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "kh_kyobashi",
+      "elapsed": [
+        2642,
+        2642,
+        2642
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "kh_moriguchishi",
+      "elapsed": [
+        3405,
+        3405,
+        3405
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "kh_neyagawashi",
+      "elapsed": [
+        4266,
+        4266,
+        4326
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "kh_noe",
+      "elapsed": [
+        2681,
+        2681,
+        2681
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "kh_rokujizo",
+      "elapsed": [
+        3955,
+        3955,
+        3955
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "kh_sanjo",
+      "elapsed": [
+        3234,
+        3234,
+        3234
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "kh_shichijo",
+      "elapsed": [
+        3070,
+        3070,
+        3070
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "kh_tambabashi",
+      "elapsed": [
+        3670,
+        3670,
+        3670
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "kh_temmabashi",
+      "elapsed": [
+        3138,
+        3138,
+        3138
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "kh_tofukuji",
+      "elapsed": [
+        3115,
+        3115,
+        3115
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "kh_uji",
+      "elapsed": [
+        4664,
+        4664,
+        4664
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "kh_yodo",
+      "elapsed": [
+        4090,
+        4090,
+        4090
+      ]
+    },
+    {
+      "origin": "hk_minami_ibaraki",
+      "destination": "kh_yodoyabashi",
+      "elapsed": [
+        2721,
+        2721,
+        2721
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "hk_arashiyama",
+      "elapsed": [
+        4583,
+        4583,
+        4583
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "hk_awaji",
+      "elapsed": [
+        852,
+        852,
+        852
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "hk_ibarakishi",
+      "elapsed": [
+        1949,
+        1949,
+        1949
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "hk_juso",
+      "elapsed": [
+        1212,
+        1212,
+        1212
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "hk_karasuma",
+      "elapsed": [
+        3535,
+        3535,
+        3535
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "hk_katsura",
+      "elapsed": [
+        3175,
+        3175,
+        3175
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "hk_kita_senri",
+      "elapsed": [
+        966,
+        966,
+        966
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "hk_kyoto_kawaramachi",
+      "elapsed": [
+        3675,
+        3675,
+        3675
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "hk_minami_ibaraki",
+      "elapsed": [
+        1769,
+        1769,
+        1769
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "hk_minase",
+      "elapsed": [
+        2782,
+        2782,
+        2782
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "hk_nagaoka_tenjin",
+      "elapsed": [
+        2815,
+        2815,
+        2815
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "hk_omiya",
+      "elapsed": [
+        3901,
+        3901,
+        3901
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "hk_osaka_umeda",
+      "elapsed": [
+        1412,
+        1412,
+        1412
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "hk_oyamazaki",
+      "elapsed": [
+        2962,
+        2962,
+        2962
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "hk_suita",
+      "elapsed": [
+        552,
+        552,
+        552
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "hk_takatsukishi",
+      "elapsed": [
+        2329,
+        2329,
+        2329
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "hk_tenjinbashisuji6",
+      "elapsed": [
+        1453,
+        1453,
+        1453
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "jr_awaji",
+      "elapsed": [
+        1212,
+        1212,
+        1212
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "jr_ibaraki",
+      "elapsed": [
+        2100,
+        2100,
+        2100
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "jr_inari",
+      "elapsed": [
+        4975,
+        4975,
+        4975
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "jr_kyobashi",
+      "elapsed": [
+        2402,
+        2402,
+        2402
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "jr_kyoto",
+      "elapsed": [
+        4165,
+        4165,
+        4165
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "jr_nagaokakyo",
+      "elapsed": [
+        3595,
+        3595,
+        3595
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "jr_nijo",
+      "elapsed": [
+        4741,
+        4741,
+        4741
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "jr_noe",
+      "elapsed": [
+        2501,
+        2501,
+        2501
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "jr_osaka",
+      "elapsed": [
+        1772,
+        1772,
+        1772
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "jr_rokujizo",
+      "elapsed": [
+        5455,
+        5455,
+        5455
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "jr_saga_arashiyama",
+      "elapsed": [
+        5734,
+        5734,
+        5734
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "jr_sakuranomiya",
+      "elapsed": [
+        2262,
+        2262,
+        2262
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "jr_shimamoto",
+      "elapsed": [
+        3317,
+        3317,
+        3317
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "jr_shinosaka",
+      "elapsed": [
+        1727,
+        1727,
+        1727
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "jr_suita",
+      "elapsed": [
+        1152,
+        1152,
+        1152
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "jr_takatsuki",
+      "elapsed": [
+        2480,
+        2480,
+        2480
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "jr_tenma",
+      "elapsed": [
+        1993,
+        1993,
+        1993
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "jr_tofukuji",
+      "elapsed": [
+        4750,
+        4750,
+        4750
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "jr_uji",
+      "elapsed": [
+        5895,
+        5895,
+        5895
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "jr_uzumasa",
+      "elapsed": [
+        5534,
+        5534,
+        5534
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "jr_yamazaki",
+      "elapsed": [
+        3262,
+        3262,
+        3262
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "kh_chushojima",
+      "elapsed": [
+        4554,
+        4554,
+        4554
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "kh_demachiyanagi",
+      "elapsed": [
+        4934,
+        4934,
+        4934
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "kh_fushimi_inari",
+      "elapsed": [
+        4810,
+        4810,
+        4810
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "kh_gion_shijo",
+      "elapsed": [
+        3915,
+        3915,
+        3915
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "kh_hirakatashi",
+      "elapsed": [
+        3654,
+        3654,
+        3654
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "kh_kitahama",
+      "elapsed": [
+        3174,
+        3174,
+        3174
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "kh_kuzuha",
+      "elapsed": [
+        4014,
+        4014,
+        4014
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "kh_kyobashi",
+      "elapsed": [
+        2642,
+        2642,
+        2642
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "kh_moriguchishi",
+      "elapsed": [
+        3405,
+        3405,
+        3405
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "kh_neyagawashi",
+      "elapsed": [
+        4266,
+        4266,
+        4326
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "kh_noe",
+      "elapsed": [
+        2681,
+        2681,
+        2681
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "kh_rokujizo",
+      "elapsed": [
+        5604,
+        5604,
+        5604
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "kh_sanjo",
+      "elapsed": [
+        4674,
+        4674,
+        4674
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "kh_shichijo",
+      "elapsed": [
+        4253,
+        4253,
+        4253
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "kh_tambabashi",
+      "elapsed": [
+        4673,
+        4673,
+        4673
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "kh_temmabashi",
+      "elapsed": [
+        3138,
+        3138,
+        3138
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "kh_tofukuji",
+      "elapsed": [
+        4630,
+        4630,
+        4630
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "kh_uji",
+      "elapsed": [
+        6104,
+        6104,
+        6104
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "kh_yodo",
+      "elapsed": [
+        4765,
+        4765,
+        4765
+      ]
+    },
+    {
+      "origin": "hk_minami_senri",
+      "destination": "kh_yodoyabashi",
+      "elapsed": [
+        2732,
+        2732,
+        2732
+      ]
+    }
+  ]
+}
