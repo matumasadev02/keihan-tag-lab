@@ -3,6 +3,7 @@ import * as api from '../../engine/adjudication/adjudicate.mjs';
 function simulate(cfg, api){
   const {teams,limit,excess,cause,policy,bits,available,closed}=cfg;
   if(![2,3].includes(teams)||!["player","system","unknown"].includes(cause)||!["carry","waive","responsibility"].includes(policy))throw Error("config");
+  if(!Number.isSafeInteger(limit)||limit<1||limit>3||!Number.isSafeInteger(excess)||excess<0||!Number.isSafeInteger(available)||available<0||typeof closed!=="boolean"||!Number.isSafeInteger(bits)||bits<0||bits>7)throw Error("input");
   const T=10,h0=2,W=1,V=1,fixedReserve=3,unusedBuffer=2,now=20;
   const totalDeadline=now+available+fixedReserve+unusedBuffer;
   const remaining=api.remaining(now,totalDeadline,fixedReserve,unusedBuffer);
@@ -44,6 +45,7 @@ function checks(api){
  check("excess-two",()=>simulate({...base,excess:2,cause:"player"},api).affectedRequests===0);
  check("no-guaranteed-success-loss",()=>simulate({...base,bits:1,policy:"carry"},api).lostSuccess===0);
  check("record-not-erased",()=>simulate({...base,policy:"waive"},api).recordExcess===1);
+ for(const bad of [{limit:0},{limit:4},{excess:-1},{available:-1},{closed:1},{bits:8}]){check("invalid-"+Object.keys(bad)[0],()=>{try{simulate({...base,...bad},api);return false;}catch(e){return e.message==="input";}});}
  return names;
 }
 
