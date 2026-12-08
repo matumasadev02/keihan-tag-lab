@@ -1,6 +1,6 @@
 // Synthetic comparison only; no production state transitions or adopted parameters.
 function run(cfg, bits, policy) {
-  let totalUsed=0, attempts=0, successes=0, goodSuccess=0, utility=0, expired=0, rejected=0, abandon=0, requests=0, unavailable=0;
+  let totalUsed=0, attempts=0, successes=0, goodSuccess=0, utility=0, expired=0, rejected=0, timedOut=0, abandon=0, requests=0, unavailable=0;
   const perRole=[];
   for(let role=0;role<2;role++){
     let t=0, used=0, draw=0, roleAttempts=0, roleSuccess=0;
@@ -18,7 +18,9 @@ function run(cfg, bits, policy) {
       if(outcome==="success"){successes++;roleSuccess++;goodSuccess+=Number(good);utility+=good?2:1;}
       else if(outcome==="expired")expired++;
       else if(outcome==="abandon")abandon++;
-      else rejected++;
+      else if(outcome==="reject")rejected++;
+      else if(outcome==="timeout")timedOut++;
+      else throw Error("unknown outcome");
       const charge=outcome!=="expired"||cfg.expiry==="consume";
       if(charge){used++;totalUsed++;}
       const finalized=end+cfg.lag;
@@ -28,7 +30,7 @@ function run(cfg, bits, policy) {
     }
     perRole.push({used,attempts:roleAttempts,successes:roleSuccess});
   }
-  return {attempts,successes,goodSuccess,utility,expired,rejected,abandon,requests,unavailable,totalUsed,firstUsed:perRole[0].used,secondUsed:perRole[1].used,firstAttempts:perRole[0].attempts,secondAttempts:perRole[1].attempts};
+  return {attempts,successes,goodSuccess,utility,expired,rejected,timedOut,abandon,requests,unavailable,totalUsed,firstUsed:perRole[0].used,secondUsed:perRole[1].used,firstAttempts:perRole[0].attempts,secondAttempts:perRole[1].attempts};
 }
 
 function summarize(cfg,policy){
@@ -59,9 +61,12 @@ function main(){
  const pick=(name,policy)=>rows.find(x=>x.name===name&&x.policy===policy);
  if(rows.length!==56)throw Error("row count");
  for(const x of rows){
-   if(x.successes>x.attempts||x.goodSuccess>x.successes||x.totalUsed>x.attempts||x.requests<x.attempts||x.attempts!==x.successes+x.expired+x.rejected+x.abandon)throw Error("conservation");
+   if(x.successes>x.attempts||x.goodSuccess>x.successes||x.totalUsed>x.attempts||x.requests<x.attempts||x.attempts!==x.successes+x.expired+x.rejected+x.timedOut+x.abandon)throw Error("conservation");
    if(x.name!=="A0"&&x.name!=="A1"&&x.totalUsed>4)throw Error("budget");
  }
+ const zero={...base};
+ const timeout=run(zero,0,"timeout"), reject=run(zero,0,"reject");
+ if(timeout.rejected!==0||timeout.timedOut!==4||reject.rejected!==4||reject.timedOut!==0)throw Error("termination distinction");
  if(pick("A0","all").successes<pick("A3","all").successes)throw Error("control");
  if(pick("matchRelease","all").totalUsed>pick("matchConsume","all").totalUsed)throw Error("expiry example");
  return rows;
