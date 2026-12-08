@@ -1,5 +1,6 @@
 // Synthetic trusted online lifecycle comparison; no production commands or authoritative budget changes.
 function classify(g, outcome, mode){
+  if(!["strict","ordinary"].includes(mode))throw Error("mode");
   const {status,attribution}=outcome;
   if(!["achieved","rejected","offer-expired","abandoned","failed","expired","invalid","interrupted"].includes(status)||!["player","non-player","undetermined"].includes(attribution))throw Error("classification");
   if(!g.offered)return "no-offer";
@@ -11,6 +12,7 @@ function classify(g, outcome, mode){
 }
 
 function replay(events, cfg){
+  if(!["strict","ordinary"].includes(cfg.mode)||!["block","capacity"].includes(cfg.admission)||!Number.isSafeInteger(cfg.limit)||cfg.limit<1)throw Error("configuration");
   const rows=new Map(), log=[], seen=new Map(), replies=[];
   let slot=null, frozen=false, lastT=-1,lastSeq=-1;
   const usage=()=>[...rows.values()].filter(g=>["reserved","hold","consume"].includes(g.account)).length;
