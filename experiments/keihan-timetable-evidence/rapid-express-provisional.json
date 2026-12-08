@@ -1,0 +1,471 @@
+{
+  "status": "provisional_review_report_not_image_verified",
+  "base": "2f6d623c9ecf1e205da6dab62711b8b090b05d8a",
+  "referenceReview": "https://github.com/matumasadev02/keihan-tag-lab/pull/205#pullrequestreview-6235749777",
+  "sourceBlobs": {
+    "experiments/service-boundary-audit/keihan-candidate-stops.json": "afa3540f48901b2773e2d83b94d82e1434b2d677",
+    "experiments/keihan-timetable-evidence/representative-trip-plan.json": "2135955e2de507de44c73f8fa6803d371fe5285b",
+    "data/keihan-3way/rail-edges.json": "efb6d6465d26d7877e9524a57683ff75072cc0c2",
+    "engine/routing/periodic-schedule.mjs": "7e9a5e75281874e413c11130ec9abc8549f20950"
+  },
+  "reviewAcquiredAt": "2026-12-08T16:01+09:00",
+  "reviewEnvironment": {
+    "os": "linux x64",
+    "node": "18.20.4",
+    "pdftotext": "22.12.0",
+    "pdftoppm": "22.12.0"
+  },
+  "weekdayEffective": "2026-08-24",
+  "serviceId": "[\"explicit\",\"kh_rapid_express_hirakatashi\"]",
+  "units": "minutes as printed, not second precision",
+  "directions": [
+    {
+      "sourceDirection": "up",
+      "compilerDirectionId": "reverse",
+      "directionMappingBasis": "candidate boardStop sequence, provisional pending visual source check",
+      "sourcePdf": {
+        "url": "https://www.keihan.co.jp/traffic/time-fare/pdf/time01-1.pdf",
+        "sha256": "c11fb9506e431a1936036e51b88f779032d27a9542d4a21a4d3369ace00cb113"
+      },
+      "visualVersionVerified": false,
+      "individualTripsVerified": false,
+      "originBlankCheck": "not reported; pending",
+      "selectionExclusions": "page 4 last rapid express 09:53 Demachiyanagi-bound; outside window and different endpoints",
+      "trips": [
+        {
+          "page": 5,
+          "column": 3,
+          "stops": [
+            {
+              "code": "KH01",
+              "arrival": null,
+              "departure": "10:14"
+            },
+            {
+              "code": "KH02",
+              "arrival": null,
+              "departure": "10:16"
+            },
+            {
+              "code": "KH03",
+              "arrival": null,
+              "departure": "10:18"
+            },
+            {
+              "code": "KH04",
+              "arrival": "10:21",
+              "departure": "10:21"
+            },
+            {
+              "code": "KH11",
+              "arrival": "10:26",
+              "departure": "10:26"
+            },
+            {
+              "code": "KH17",
+              "arrival": null,
+              "departure": "10:32"
+            },
+            {
+              "code": "KH18",
+              "arrival": "10:35",
+              "departure": "10:35"
+            },
+            {
+              "code": "KH21",
+              "arrival": "10:39",
+              "departure": null
+            }
+          ],
+          "segments": [
+            {
+              "from": "kh_yodoyabashi",
+              "to": "kh_kitahama",
+              "modelMinutes": 2,
+              "modelHeadwayMinutes": 24,
+              "endField": "departure",
+              "observedMinutes": 2,
+              "deltaMinutes": 0
+            },
+            {
+              "from": "kh_kitahama",
+              "to": "kh_temmabashi",
+              "modelMinutes": 2,
+              "modelHeadwayMinutes": 24,
+              "endField": "departure",
+              "observedMinutes": 2,
+              "deltaMinutes": 0
+            },
+            {
+              "from": "kh_temmabashi",
+              "to": "kh_kyobashi",
+              "modelMinutes": 4,
+              "modelHeadwayMinutes": 24,
+              "endField": "departure",
+              "observedMinutes": 3,
+              "deltaMinutes": -1
+            },
+            {
+              "from": "kh_kyobashi",
+              "to": "kh_moriguchishi",
+              "modelMinutes": 5,
+              "modelHeadwayMinutes": 24,
+              "endField": "departure",
+              "observedMinutes": 5,
+              "deltaMinutes": 0
+            },
+            {
+              "from": "kh_moriguchishi",
+              "to": "kh_neyagawashi",
+              "modelMinutes": 6,
+              "modelHeadwayMinutes": 24,
+              "endField": "departure",
+              "observedMinutes": 6,
+              "deltaMinutes": 0
+            },
+            {
+              "from": "kh_neyagawashi",
+              "to": "kh_hirakatashi",
+              "modelMinutes": 7,
+              "modelHeadwayMinutes": 24,
+              "endField": "arrival",
+              "observedMinutes": 7,
+              "deltaMinutes": 0
+            }
+          ],
+          "totalMinutes": 25,
+          "modelTotalMinutes": 26
+        },
+        {
+          "page": 5,
+          "column": 10,
+          "stops": [
+            {
+              "code": "KH01",
+              "arrival": null,
+              "departure": "10:38"
+            },
+            {
+              "code": "KH02",
+              "arrival": null,
+              "departure": "10:40"
+            },
+            {
+              "code": "KH03",
+              "arrival": null,
+              "departure": "10:42"
+            },
+            {
+              "code": "KH04",
+              "arrival": "10:45",
+              "departure": "10:45"
+            },
+            {
+              "code": "KH11",
+              "arrival": "10:50",
+              "departure": "10:50"
+            },
+            {
+              "code": "KH17",
+              "arrival": null,
+              "departure": "10:56"
+            },
+            {
+              "code": "KH18",
+              "arrival": "10:59",
+              "departure": "10:59"
+            },
+            {
+              "code": "KH21",
+              "arrival": "11:03",
+              "departure": null
+            }
+          ],
+          "segments": [
+            {
+              "from": "kh_yodoyabashi",
+              "to": "kh_kitahama",
+              "modelMinutes": 2,
+              "modelHeadwayMinutes": 24,
+              "endField": "departure",
+              "observedMinutes": 2,
+              "deltaMinutes": 0
+            },
+            {
+              "from": "kh_kitahama",
+              "to": "kh_temmabashi",
+              "modelMinutes": 2,
+              "modelHeadwayMinutes": 24,
+              "endField": "departure",
+              "observedMinutes": 2,
+              "deltaMinutes": 0
+            },
+            {
+              "from": "kh_temmabashi",
+              "to": "kh_kyobashi",
+              "modelMinutes": 4,
+              "modelHeadwayMinutes": 24,
+              "endField": "departure",
+              "observedMinutes": 3,
+              "deltaMinutes": -1
+            },
+            {
+              "from": "kh_kyobashi",
+              "to": "kh_moriguchishi",
+              "modelMinutes": 5,
+              "modelHeadwayMinutes": 24,
+              "endField": "departure",
+              "observedMinutes": 5,
+              "deltaMinutes": 0
+            },
+            {
+              "from": "kh_moriguchishi",
+              "to": "kh_neyagawashi",
+              "modelMinutes": 6,
+              "modelHeadwayMinutes": 24,
+              "endField": "departure",
+              "observedMinutes": 6,
+              "deltaMinutes": 0
+            },
+            {
+              "from": "kh_neyagawashi",
+              "to": "kh_hirakatashi",
+              "modelMinutes": 7,
+              "modelHeadwayMinutes": 24,
+              "endField": "arrival",
+              "observedMinutes": 7,
+              "deltaMinutes": 0
+            }
+          ],
+          "totalMinutes": 25,
+          "modelTotalMinutes": 26
+        }
+      ],
+      "observedOriginHeadwayMinutes": 24
+    },
+    {
+      "sourceDirection": "down",
+      "compilerDirectionId": "forward",
+      "directionMappingBasis": "candidate boardStop sequence, provisional pending visual source check",
+      "sourcePdf": {
+        "url": "https://www.keihan.co.jp/traffic/time-fare/pdf/time01-2.pdf",
+        "sha256": "75459223576db1e4405cacd4cae97decfedfaf2bcfa5d6911098c95064927400"
+      },
+      "visualVersionVerified": false,
+      "individualTripsVerified": false,
+      "originBlankCheck": "not reported; pending",
+      "selectionExclusions": "page 5 columns 5 and 10 from Demachiyanagi, column 16 from Kuzuha 10:21; different endpoints",
+      "trips": [
+        {
+          "page": 5,
+          "column": 24,
+          "stops": [
+            {
+              "code": "KH21",
+              "arrival": null,
+              "departure": "10:50"
+            },
+            {
+              "code": "KH18",
+              "arrival": "10:55",
+              "departure": "10:55"
+            },
+            {
+              "code": "KH17",
+              "arrival": "10:58",
+              "departure": "10:58"
+            },
+            {
+              "code": "KH11",
+              "arrival": "11:05",
+              "departure": "11:05"
+            },
+            {
+              "code": "KH04",
+              "arrival": "11:09",
+              "departure": "11:09"
+            },
+            {
+              "code": "KH03",
+              "arrival": null,
+              "departure": "11:12"
+            },
+            {
+              "code": "KH02",
+              "arrival": null,
+              "departure": "11:14"
+            },
+            {
+              "code": "KH01",
+              "arrival": "11:16",
+              "departure": null
+            }
+          ],
+          "segments": [
+            {
+              "from": "kh_hirakatashi",
+              "to": "kh_neyagawashi",
+              "modelMinutes": 7,
+              "modelHeadwayMinutes": 24,
+              "endField": "departure",
+              "observedMinutes": 8,
+              "deltaMinutes": 1
+            },
+            {
+              "from": "kh_neyagawashi",
+              "to": "kh_moriguchishi",
+              "modelMinutes": 6,
+              "modelHeadwayMinutes": 24,
+              "endField": "departure",
+              "observedMinutes": 7,
+              "deltaMinutes": 1
+            },
+            {
+              "from": "kh_moriguchishi",
+              "to": "kh_kyobashi",
+              "modelMinutes": 5,
+              "modelHeadwayMinutes": 24,
+              "endField": "departure",
+              "observedMinutes": 4,
+              "deltaMinutes": -1
+            },
+            {
+              "from": "kh_kyobashi",
+              "to": "kh_temmabashi",
+              "modelMinutes": 4,
+              "modelHeadwayMinutes": 24,
+              "endField": "departure",
+              "observedMinutes": 3,
+              "deltaMinutes": -1
+            },
+            {
+              "from": "kh_temmabashi",
+              "to": "kh_kitahama",
+              "modelMinutes": 2,
+              "modelHeadwayMinutes": 24,
+              "endField": "departure",
+              "observedMinutes": 2,
+              "deltaMinutes": 0
+            },
+            {
+              "from": "kh_kitahama",
+              "to": "kh_yodoyabashi",
+              "modelMinutes": 2,
+              "modelHeadwayMinutes": 24,
+              "endField": "arrival",
+              "observedMinutes": 2,
+              "deltaMinutes": 0
+            }
+          ],
+          "totalMinutes": 26,
+          "modelTotalMinutes": 26
+        },
+        {
+          "page": 6,
+          "column": 1,
+          "stops": [
+            {
+              "code": "KH21",
+              "arrival": null,
+              "departure": "11:14"
+            },
+            {
+              "code": "KH18",
+              "arrival": "11:19",
+              "departure": "11:19"
+            },
+            {
+              "code": "KH17",
+              "arrival": "11:22",
+              "departure": "11:22"
+            },
+            {
+              "code": "KH11",
+              "arrival": "11:29",
+              "departure": "11:29"
+            },
+            {
+              "code": "KH04",
+              "arrival": "11:33",
+              "departure": "11:33"
+            },
+            {
+              "code": "KH03",
+              "arrival": null,
+              "departure": "11:36"
+            },
+            {
+              "code": "KH02",
+              "arrival": null,
+              "departure": "11:38"
+            },
+            {
+              "code": "KH01",
+              "arrival": "11:40",
+              "departure": null
+            }
+          ],
+          "segments": [
+            {
+              "from": "kh_hirakatashi",
+              "to": "kh_neyagawashi",
+              "modelMinutes": 7,
+              "modelHeadwayMinutes": 24,
+              "endField": "departure",
+              "observedMinutes": 8,
+              "deltaMinutes": 1
+            },
+            {
+              "from": "kh_neyagawashi",
+              "to": "kh_moriguchishi",
+              "modelMinutes": 6,
+              "modelHeadwayMinutes": 24,
+              "endField": "departure",
+              "observedMinutes": 7,
+              "deltaMinutes": 1
+            },
+            {
+              "from": "kh_moriguchishi",
+              "to": "kh_kyobashi",
+              "modelMinutes": 5,
+              "modelHeadwayMinutes": 24,
+              "endField": "departure",
+              "observedMinutes": 4,
+              "deltaMinutes": -1
+            },
+            {
+              "from": "kh_kyobashi",
+              "to": "kh_temmabashi",
+              "modelMinutes": 4,
+              "modelHeadwayMinutes": 24,
+              "endField": "departure",
+              "observedMinutes": 3,
+              "deltaMinutes": -1
+            },
+            {
+              "from": "kh_temmabashi",
+              "to": "kh_kitahama",
+              "modelMinutes": 2,
+              "modelHeadwayMinutes": 24,
+              "endField": "departure",
+              "observedMinutes": 2,
+              "deltaMinutes": 0
+            },
+            {
+              "from": "kh_kitahama",
+              "to": "kh_yodoyabashi",
+              "modelMinutes": 2,
+              "modelHeadwayMinutes": 24,
+              "endField": "arrival",
+              "observedMinutes": 2,
+              "deltaMinutes": 0
+            }
+          ],
+          "totalMinutes": 26,
+          "modelTotalMinutes": 26
+        }
+      ],
+      "observedOriginHeadwayMinutes": 24
+    }
+  ]
+}
