@@ -31,13 +31,13 @@ function model(cfg, events){
       if(!frozen&&active===null&&!generations.has(e.gen)&&usage()<cfg.limit&&![...corrections.values()].some(c=>c.state==="pending")){
         generations.set(e.gen,{id:e.gen,phase:"active",account:"reserved",version:0});active=e.gen;result="accepted";
       }else result="blocked";
-    }else if(e.type==="settle"&&active===e.gen){
+    }else if(e.type==="settle"&&(active===e.gen||generations.get(e.gen)?.phase==="safety-unsettled")){
       if(!["hold","consume","release","no-offer"].includes(e.account))throw Error("account");
-      const g=generations.get(e.gen);g.phase="ended";g.version=1;change(g,e.account,e.id);active=null;result="settled";
+      const g=generations.get(e.gen);g.phase="ended";g.version=1;change(g,e.account,e.id);if(active===e.gen)active=null;result="settled";
       if(cfg.policy==="queue")drain();
     }else if(e.type==="safety"){
       frozen=true;
-      if(active!==null){const g=generations.get(active);g.phase="ended";g.version=1;change(g,"hold",e.id);active=null;}
+      if(active!==null){const g=generations.get(active);g.phase="safety-unsettled";change(g,"hold",e.id);active=null;}
       result="stopped";
     }else if(e.type==="correction"&&e.approved===true){
       if(typeof e.cid!=="string"||!e.cid||!["hold","consume","release","no-offer"].includes(e.to)||!Number.isSafeInteger(e.expected))throw Error("correction");
@@ -48,7 +48,10 @@ function model(cfg, events){
         corrections.set(e.cid,c);
         const g=generations.get(e.gen);
         // A no-offer record cannot be turned into a presented one by an accounting-only correction.
-        if(g&&(g.account==="no-offer")!==(e.to==="no-offer"))c.state="presentation-review";
+        if(!g)c.state="missing-generation";
+        else if(g.phase!=="ended")c.state="not-settled";
+        else if(g.version!==c.expected)c.state="stale";
+        else if((g.account==="no-offer")!==(e.to==="no-offer"))c.state="presentation-review";
         else if(cfg.policy==="queue"&&[...corrections.values()].some(p=>p!==c&&p.state==="pending")){
           // Positive changes join FIFO; non-increasing changes may release capacity for queued items.
           const delta=g?Number(charged(e.to))-Number(charged(g.account)):0;
@@ -88,8 +91,12 @@ function checks(){
   check("unapproved",()=>{const x=run("queue",[...initial(),corr("a","c","consume",1,false)]);return x.corrections.length===0&&x.responses.at(-1)==="ineligible";});
   check("no-offer-version",()=>{const x=run("queue",[req("a"),end("a","no-offer"),corr("a","c","no-offer")]);return x.generations[0].version===2&&x.usage===0;});
   check("no-offer-presentation-review",()=>{const x=run("queue",[req("a"),end("a","no-offer"),corr("a","c","consume")]);return x.corrections[0].state==="presentation-review"&&x.usage===0;});
-  check("safety-accounting",()=>{const x=run("queue",[...initial(),corr("a","c","consume"),e("safety"),corr("b","d","release"),req("d")]);return x.frozen&&x.active===null&&x.corrections.every(c=>c.state==="applied")&&x.responses.at(-1)==="blocked";});
+  check("safety-accounting",()=>{const x=run("queue",[...initial(),corr("a","c","consume"),e("safety"),end("b","release"),req("d")]);return x.frozen&&x.active===null&&x.corrections.every(c=>c.state==="applied")&&x.responses.at(-1)==="blocked";});
   check("safe-after-overflow",()=>{const x=run("debt",[...initial(),corr("a","c","consume"),e("safety")]);return x.frozen&&x.active===null&&x.debt===1;});
+  check("stale-before-queue",()=>{const x=run("queue",[...initial(),corr("a","c","consume"),corr("a","old","consume",0)]);return x.corrections[0].state==="pending"&&x.corrections[1].state==="stale";});
+  check("unsettled-before-queue",()=>{const x=run("queue",[...initial(),corr("a","c","consume"),corr("b","early","consume",0),corr("missing","absent","consume")]);return x.corrections[1].state==="not-settled"&&x.corrections[2].state==="missing-generation";});
+  check("safety-not-settled",()=>{const x=run("queue",[...initial(),e("safety"),corr("b","early","release",1)]);return x.generations[1].version===0&&x.generations[1].phase==="safety-unsettled"&&x.corrections[0].state==="not-settled";});
+  check("safety-settle-then-correct",()=>{const x=run("queue",[req("a"),e("safety"),end("a","consume"),corr("a","c","release"),req("b")]);return x.frozen&&x.generations[0].version===2&&x.usage===0&&x.responses.at(-1)==="blocked";});
   return cases;
 }
 
