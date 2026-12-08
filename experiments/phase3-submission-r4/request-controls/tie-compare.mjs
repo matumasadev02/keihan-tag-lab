@@ -1,6 +1,7 @@
 // Two abstract runner turns; comparison only; no adopted rules.
 function solve(cfg,policy="optimal",tie="request"){
  const {H,p,low,limit,scope,anchor,exempt,wait}=cfg;
+ if(!["request","wait"].includes(tie))throw Error("tie");
  if(!Number.isSafeInteger(H)||H<0||!Number.isSafeInteger(limit)||limit<0||!Number.isSafeInteger(wait)||wait<0||!["inning","match"].includes(scope)||!["offer","end"].includes(anchor)||typeof exempt!=="boolean"||![p,low].every(x=>Number.isFinite(x)&&x>=0&&x<=1)||!["all","select","optimal"].includes(policy))throw Error("config");
  const memo=new Map(),zero=()=>[0,0,0,0,0,0],add=(v,i,x=1)=>v.map((y,j)=>y+(j===i?x:0)),mix=(a,b,q)=>a.map((x,i)=>q*x+(1-q)*b[i]);
  // utility, success, offers (first inning), offers (second), rejects, abandoned
