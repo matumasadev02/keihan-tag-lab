@@ -1,6 +1,7 @@
+import { pathToFileURL } from 'node:url';
 import * as api from '../../engine/adjudication/adjudicate.mjs';
 // Offline verification only; no online admission, effects or authority.
-function inspect(api, config, raw, settlement){
+export function inspect(api, config, raw, settlement){
   // Only direct normal settlements with no correction candidates are covered by this contract.
   if(settlement.kind!=="settled"||settlement.proof!=="direct"||settlement.ledger.corrections.some(c=>c.inning===config.inning))return {kind:"blocked",offers:[]};
   const {result,adjudication}=settlement;
@@ -44,4 +45,6 @@ function checks(api){
  return names;
 }
 
-console.log(JSON.stringify(checks(api),null,2));
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+ console.log(JSON.stringify(checks(api),null,2));
+}
