@@ -61,8 +61,9 @@ R1/R2/R3をレーンA、R4/R5をレーンB、R6と台帳更新をレーンCと�
 - [x] R4/R5共同逸脱・便乗・順位操作・解除の比較と重大反例の処遇（#194・2026-12-08合意、無効/保留範囲を明示）
 - [x] R6裁定/得点/情報の契約と合成回帰、実地依存の切り分け（#194・2026-12-08合意、無効/保留範囲を明示）
 - [x] R7候補比較・残存リスク・採用協議、オーナーによる採用/不採用/保留と適用範囲の合意（#194・2026-12-08合意、無効/保留範囲を明示）
-- [ ] R8設計判断PRの独立レビューとマージ、正式仕様・決定ログ・回帰の同期
-- [ ] 後続Issueに具体的な引継ぎ、#17の既存完了条件とMilestone内残件の再確認、完了処理
+- [x] R8設計判断PRの独立レビューとマージ、正式仕様・決定ログ・回帰の同期（#196）
+- [x] 後続Issueに具体的な引継ぎ、#17の既存完了条件とMilestone内残件の再確認、#17完了処理
+- [ ] GitHub Milestone 2自体のクローズ（研究PR #10はOpenのまま保持。Milestoneの更新操作は未実施）
 
 未採用案は研究として保持する。未確認の安全性・プライバシーを保証しない。現実の位置共有や競技運用に関わる採用は必要な安全/プライバシー証拠なしに有効化しない。Phase 1で決められない機能は無効/保留を明示し、オーナー合意のうえ後続Issueに引き継ぐ。実地検証や全均衡の証明そのものをPhase 1の終了必須条件にはしないが、既存採用ゲートを黙って緩和しない。
 
@@ -87,3 +88,11 @@ R1/R2/R3をレーンA、R4/R5をレーンB、R6と台帳更新をレーンCと�
 
 ## 9. R8着手（2026-12-08）
 #194マージ・オーナーA〜D明示合意。D021設計判断PRで原則を反映。独立レビュー・マージと具体的引継ぎ、#17完了判定は未実施。Milestone 2のIssue検索で#15/#16 Closed、#17 Openを確認。全体回帰未実施、正式稼働許可なし。
+
+## 10. R8完了・Phase 1設計Issue終了（2026-12-08）
+
+- D021 [#196](https://github.com/matumasadev02/keihan-tag-lab/pull/196) を独立再レビュー（HEAD `930dd449ba188366cf27568837ad3fc427671dbd`、[全文](https://github.com/matumasadev02/keihan-tag-lab/pull/196#pullrequestreview-6234163006)）の全7指摘解消・新規0件確認後、main `742ae8c54aad1b6a722396067ac54d234b3a8eed` にマージ。対象44/44、D018/D019 10/10、CI PASS、リンク159/159。重量級3チーム全体・graph/routingを含む全体回帰は未実施。
+- [#17完了判定](https://github.com/matumasadev02/keihan-tag-lab/issues/17#issuecomment-7505604990) を記録し、completedでClosed。#15/#16/#17は全件Closedを検索・個別更新結果で確認。#10は未マージの研究PRとしてOpen保持。#10のPRメタデータ上、Milestone 2はOpen（open_issues 1、closed_issues 9）。Milestone状態の更新手段は現時点で利用できず、状態変更なし。
+- 引継ぎ記録: [#39](https://github.com/matumasadev02/keihan-tag-lab/issues/39#issuecomment-7505595004)、[#21](https://github.com/matumasadev02/keihan-tag-lab/issues/21#issuecomment-7505593417)、[#53](https://github.com/matumasadev02/keihan-tag-lab/issues/53#issuecomment-7505597346)、[#40](https://github.com/matumasadev02/keihan-tag-lab/issues/40#issuecomment-7505595873)、[#22](https://github.com/matumasadev02/keihan-tag-lab/issues/22#issuecomment-7505594174)、[#41](https://github.com/matumasadev02/keihan-tag-lab/issues/41#issuecomment-7505596572)。
+- 採用は通常対戦のM1・役割別平均・独立競争・単独100%/同時50:50のみ。具体点・時間・例外・ミッション・本番安全/認証/通信は未決、M2/E'無効保留、F不採用、期限型保留。固定分配6・任意協定16未解決と限定診断の残存リスクを保存。後続の有効化条件を緩和しない。
+- Phase 1の設計作業は完了。Phase 2の#39を継続し、独立に着手可能なPhase 3 #21・Phase 4 #53等を既存計画に沿って進める。管理上のMilestoneクローズは別手続き。
