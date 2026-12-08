@@ -65,7 +65,9 @@ function run(){
     const input={match:name,revision:"r1",config:{...earlierConfig,...patch},raw:[],ledger:emptyLedger()};
     const decision=settleWithBC(input);
     const prior=decision.kind==="settled" ? "normal" : decision.adjudication.kind==="exception" ? "exception" : "pending";
-    cases.push([name,{prior,safetyStop},expected]);
+    const {now}=input.config;
+    const receipts=base.teams.map(team=>ready(team,{issuedAt:now,validThrough:now+10}));
+    cases.push([name,{prior,safetyStop,now,receipts},expected]);
     return {name,input,prior,safetyStop};
   });
   const modes=["clock-only","readiness-only","combined"];
