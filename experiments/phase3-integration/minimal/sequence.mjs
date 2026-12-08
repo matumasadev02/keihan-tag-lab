@@ -146,6 +146,12 @@ for (const full of [normalPair, cycle]) {
   const hold = { transition: 'hold', candidates: [] };
   const prefix = `${full.teams.length}-team`;
   cases.push(
+    { ...full, id: `${prefix}-finish-at-hard-deadline`,
+      plan: [{ ...full.plan[0], nowOffset: 26 }, ...full.plan.slice(1)],
+      expected: full.expected.map((step, index) => ({
+        ...step, start: step.start + Number(index > 0), now: step.now + 1,
+        available: step.available - 1, mainEnd: step.mainEnd + Number(index > 0),
+      })) },
     { ...base, id: `${prefix}-exact-reservation`, plan: [{ ...opening, nowOffset: 26 }],
       expected: [{ ...first, now: 30, available: first.available - 1 }] },
     { ...base, id: `${prefix}-short-reservation`, plan: [{ ...opening, nowOffset: 27 }],
