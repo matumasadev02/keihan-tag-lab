@@ -1,0 +1,121 @@
+{
+  "status": "unadopted full-board joint sensitivity",
+  "base": "740e1cdd2de62bff11f78c520522377f7acb00d6",
+  "sourceBlobs": {
+    "scripts/validate-graph.mjs": "0fdf18622626eca45aba03db137b27d134ffd2e3",
+    "engine/routing/periodic-schedule.mjs": "7e9a5e75281874e413c11130ec9abc8549f20950",
+    "engine/routing/earliest-arrival.mjs": "b0ad7e161bf52232004e17490f462deb1e7835b7",
+    "experiments/routing-e3b/restrict.mjs": "e9f9e62417b0cb97ec39e6f2e45c75749d890126",
+    "data/keihan-3way/stations.json": "3ea50316c987e6c33746fc77c18bd094747fb7d9",
+    "data/keihan-3way/rail-edges.json": "efb6d6465d26d7877e9524a57683ff75072cc0c2",
+    "data/keihan-3way/walk-edges.json": "8eb32b9a39f2e6f812efb4a2afefd2d4987bb393",
+    "data/keihan-3way/hankyu-service-patterns.json": "7fe17fbc05a1968a7877ef71472e71c02483640f",
+    "experiments/base-mobility-candidates.json": "a09727ffc2e552ca61414c80e6157c25d4dd7e6c",
+    "experiments/board-station-access/groups-rhk.json": "91458a41919d8c506aad6b130959f1ff6c132452",
+    "experiments/board-station-access/compare-groups.mjs": "707c3e105edcb6b28ac88e9a6e3068cfb4ff0505"
+  },
+  "options": {
+    "horizon": 23400,
+    "firstDeparture": 0,
+    "lastDeparture": 23400,
+    "dwellSeconds": 20,
+    "seed": 20261203,
+    "buffers": {
+      "initial": 0,
+      "walk": 120,
+      "samePlatform": 60,
+      "differentPlatform": 180
+    }
+  },
+  "startTime": 3900,
+  "groups": [
+    {
+      "name": "G8",
+      "stations": [
+        "hk_juso",
+        "hk_minami_ibaraki",
+        "hk_minami_senri",
+        "jr_sakuranomiya",
+        "jr_uzumasa",
+        "kh_kitahama",
+        "kh_neyagawashi",
+        "kh_yodo"
+      ]
+    },
+    {
+      "name": "G9",
+      "stations": [
+        "hk_juso",
+        "hk_minami_ibaraki",
+        "hk_minami_senri",
+        "jr_sakuranomiya",
+        "jr_uzumasa",
+        "kh_kitahama",
+        "kh_neyagawashi",
+        "kh_yodo",
+        "kh_sanjo"
+      ]
+    }
+  ],
+  "name": "RHK",
+  "full": {
+    "baselineSearches": 2550,
+    "results": [
+      {
+        "name": "G8",
+        "stations": [
+          "hk_juso",
+          "hk_minami_ibaraki",
+          "hk_minami_senri",
+          "jr_sakuranomiya",
+          "jr_uzumasa",
+          "kh_kitahama",
+          "kh_neyagawashi",
+          "kh_yodo"
+        ],
+        "commonPairs": 2550,
+        "excludedEndpointPairs": 872,
+        "comparedPairs": 2550,
+        "baselineReachable": 2550,
+        "lockedReachable": 2550,
+        "unchanged": 2550,
+        "worsened": 0,
+        "lost": 0,
+        "alreadyUnreachable": 0,
+        "witnessUnchanged": 2550,
+        "unreachableByMonotonicity": 0,
+        "rerunPairs": 0,
+        "maxDelaySeconds": 0,
+        "changes": []
+      },
+      {
+        "name": "G9",
+        "stations": [
+          "hk_juso",
+          "hk_minami_ibaraki",
+          "hk_minami_senri",
+          "jr_sakuranomiya",
+          "jr_uzumasa",
+          "kh_kitahama",
+          "kh_neyagawashi",
+          "kh_sanjo",
+          "kh_yodo"
+        ],
+        "commonPairs": 2450,
+        "excludedEndpointPairs": 972,
+        "comparedPairs": 2450,
+        "baselineReachable": 2450,
+        "lockedReachable": 2450,
+        "unchanged": 2450,
+        "worsened": 0,
+        "lost": 0,
+        "alreadyUnreachable": 0,
+        "witnessUnchanged": 2450,
+        "unreachableByMonotonicity": 0,
+        "rerunPairs": 0,
+        "maxDelaySeconds": 0,
+        "changes": []
+      }
+    ]
+  }
+}
