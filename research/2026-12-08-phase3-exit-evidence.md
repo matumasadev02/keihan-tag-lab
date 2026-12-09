@@ -350,19 +350,28 @@ H01〜H06は既存Issueへの受入候補であり、オーナー了承・受入
 既存のローカル検証を使用し、同一HEADのクリーンな作業ツリーで全通常テストとPhase 3の実験を再現する。Bashでの実行例（事前に最新mainを取得し、対象SHAと作業ツリーを確認。結果はリポジトリ外に保存）。
 
 ```bash
+set -euo pipefail
 git rev-parse HEAD
-git status --porcelain
+[[ -z $(git status --porcelain) ]]
 node --version
-node scripts/verify-local.mjs --suite all
-node --test $(git ls-files 'tests/*.test.mjs')
-git ls-files experiments | grep -E '^experiments/phase3-.*\\.mjs$' |
-  while IFS= read -r file; do
-    printf '%s\\n' "$file" >&2
-    node "$file" > /dev/null || exit 1
-  done
+log_dir=$(mktemp -d)
+git ls-files 'tests/*.test.mjs' > "$log_dir/tests.list"
+git ls-files experiments | grep -E '^experiments/phase3-.*[.]mjs$' > "$log_dir/experiments.list"
+mapfile -t tests < "$log_dir/tests.list"
+mapfile -t experiments < "$log_dir/experiments.list"
+[[ ${#tests[@]} -eq 67 && ${#experiments[@]} -eq 46 ]]
+node scripts/verify-local.mjs --suite all 2>&1 | tee "$log_dir/local.log"
+node --test "${tests[@]}" 2>&1 | tee "$log_dir/tests.log"
+for file in "${experiments[@]}"; do
+  printf '%s\n' "$file"
+  node "$file" > "$log_dir/${file//\//_}.log" 2>&1
+done
+printf 'PASS: %s experiments; logs: %s\n' "${#experiments[@]}" "$log_dir"
 ```
 
-各終了コード、テスト件数・スキップ理由、実験一覧・結果、OS/Node版、HEADを保存する。上記の標準出力破棄は実行可否確認用であり、G7の期待ログは別途必要な出力を保存する。CI制限で代替検証を採用する場合は理由とオーナー了承を記録する。最終台帳の更新後は差分を照合し、最終mainに対応する検証記録を残す。
+件数67/46は基準mainの一覧に対応する。後続の追加ファイルがある場合は最終HEADで一覧と期待件数を照合し更新してから実行する。0件・件数不一致・子プロセス失敗を成功扱いしない。各終了コード、テスト件数・スキップ理由、実験一覧・出力、OS/Node版、HEADを保存する。CI制限で代替検証を採用する場合は理由とオーナー了承を記録する。最終台帳の更新後は差分を照合し、最終mainに対応する検証記録を残す。
+
+独立レビューのP1に対応し、二重のバックスラッシュを使わない拡張子条件とpipefail、明示的な件数確認、実験別ログ保存へ修正した。別の一時Gitリポジトリで67テスト名・46合成スクリプトの抽出と実行、1件欠落時の失敗、スクリプトの非0終了時の失敗を確認した。実リポジトリの全回帰結果ではない。
 
 ### G1〜G8の判定候補
 
