@@ -60,11 +60,12 @@ function compare(){
   return {balance,held,spent,issued,retired,trip,stopped,role,out};
  }
  const policy={enabled:true,carry:true,roleGrant:{R:3,H:1}}, off={...policy,enabled:false};
- const start={id:"start",kind:"start",trip:"a",delta:original},segment={id:"seg",kind:"segment",trip:"a"},traffic={id:"traffic",kind:"end",trip:"a",reason:"traffic",responsibility:"non-player"},unknown={...traffic,responsibility:"unknown"},replacement={id:"replace",kind:"replace"},next={id:"next",kind:"start",trip:"b",delta:[120]},end={id:"end",kind:"end",trip:"b",reason:"complete",responsibility:"player"},role={id:"role",kind:"role",role:"H"},correction={id:"correct",kind:"correction-pending"},safe={id:"safe",kind:"safe-exit"},purchase={id:"purchase",kind:"resource-purchase"};
+ const start={id:"start",kind:"start",trip:"a",delta:original},segment={id:"seg",kind:"segment",trip:"a"},traffic={id:"traffic",kind:"end",trip:"a",reason:"traffic",responsibility:"non-player"},unknown={...traffic,id:"unknown",responsibility:"unknown"},replacement={id:"replace",kind:"replace"},next={id:"next",kind:"start",trip:"b",delta:[120]},end={id:"end",kind:"end",trip:"b",reason:"complete",responsibility:"player"},role={id:"role",kind:"role",role:"H"},correction={id:"correct",kind:"correction-pending"},safe={id:"safe",kind:"safe-exit"},purchase={id:"purchase",kind:"resource-purchase"};
  ck("no-reprice-record-split",replay([start,segment,segment],policy).held,1);
  ck("replace-blocked-while-held",replay([start,replacement],policy).out,["reserved","hold"]);
  ck("unknown-hold",replay([start,unknown,next,role],policy).out,["reserved","hold","hold","hold"]);
  ck("traffic-release-before-new-plan",replay([start,traffic,replacement,next,end],policy).out,["reserved","released","new-plan-required","reserved","consumed"]);
+ ck("same-id-conflict-preserves-hold",replay([start,unknown,{...traffic,id:unknown.id}],policy).out,["reserved","hold","conflict"]);
  ck("traffic-release-retry",replay([start,traffic,traffic],policy).balance,3);
  ck("pending-correction-no-effect",replay([start,correction],policy).held,1);
  ck("role-carry",replay([role],policy).balance,4);
@@ -78,6 +79,10 @@ function compare(){
  for(const carry of [true,false])for(const roleGrant of [{R:3,H:1},{R:0,H:6}]){
   const events=[start,segment,replacement,unknown,traffic,next,end,role,correction,purchase,safe];
   const enabled=replay(events,{enabled:true,carry,roleGrant}),disabled=replay(events,{enabled:false,carry,roleGrant});
+  const expected=carry?(roleGrant.H===1?[2,0,2,4,0]:[6,0,2,8,0]):(roleGrant.H===1?[1,0,2,4,1]:[6,0,2,9,1]);
+  ck(`enabled-trace-${carry}-${roleGrant.R}`,enabled.out,["reserved","record-only","hold","hold","released","reserved","consumed","role-candidate","audit-only","not-modeled","exit-allowed"]);
+  ck(`enabled-state-${carry}-${roleGrant.R}`,[enabled.balance,enabled.held,enabled.spent,enabled.issued,enabled.retired],expected);
+  ck(`enabled-role-${carry}-${roleGrant.R}`,[enabled.role,enabled.trip,enabled.stopped],["H",null,true]);
   ck(`disabled-zero-${carry}-${roleGrant.R}`,[disabled.balance,disabled.held,disabled.spent,disabled.issued,disabled.retired],[0,0,0,0,0]);
   ck(`disabled-exit-${carry}-${roleGrant.R}`,disabled.out.at(-1),"exit-allowed");
   rows.push({carry,roleGrant,enabled,disabled});
