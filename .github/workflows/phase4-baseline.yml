@@ -33,7 +33,7 @@ jobs:
           node --version
           git rev-parse HEAD
           printf 'PR head: %s\n' "${PR_HEAD_SHA:-manual}"
-          mapfile -d '' -t files < <(find experiments/phase4-baseline -type f \( -name '*.test.mjs' -o -name 'replay.mjs' \) -print0 | sort -z)
+          mapfile -d '' -t files < <(find experiments/phase4-baseline engine/phase4-baseline -type f \( -name '*.test.mjs' -o -name 'replay.mjs' \) -print0 | sort -z)
           if (( ${#files[@]} == 0 )); then
             echo 'No Phase 4 test or replay files found' >&2
             exit 1
