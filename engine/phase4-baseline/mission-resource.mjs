@@ -1,3 +1,4 @@
+import {missionPlan} from './region-evidence.mjs';
 import {runInning} from './vertical-slice.mjs';
 import {savePreparedNormal} from './clocked-pair.mjs';
 import {prepareStopInput} from '../../experiments/phase4-baseline/stop-input/bridge.mjs';
@@ -61,16 +62,19 @@ function mergeFixtureRows(captures,rows,config){
     .map(({r},index)=>({...r,seq:index+1}));
 }
 export function runMissionResourceFixture({seed=42,runner='A',inning='i1',match='mission-fixture',teamCount=2,
-  encounter='denied',safetyAt=null,mainPlan=[],missionRows=[],waitSeconds=6,
+  encounter='denied',safetyAt=null,mainPlan=[],missionRows=[],waitSeconds=6,regionOptions=null,visitMission=false,visitVerified=true,
   ledger=api.emptyLedger(),resourceLedger=[]}={}){
   const teams=teamCount===3?['A','B','C']:['A','B'];
   const hunters=teams.filter(t=>t!==runner);
-  const played=runInning({seed,runner,inning,teamCount,encounter,safetyAt});
+  if(visitMission&&(mainPlan.length||missionRows.length))throw new TypeError('mixed mission fixtures');
+  const played=runInning({seed,runner,inning,teamCount,encounter,safetyAt,regionOptions,visitMission,visitVerified});
+  if(visitMission){mainPlan=missionPlan();missionRows=played.generatedMissionRows;}
   const scope={matchId:match,inningId:inning,teamIds:teams,systemIds:['S']};
   const config={inning,runner,hunters,systemActors:['S'],s:0,T:12,W:2,V:1,hard:17,now:15,
     closedThrough:14,mainPlan};
   const moves=recordFreeMoves(resourceLedger,{match,inning,events:played.events});
-  if(moves.kind!=='recorded')return {kind:'hold',ledger,resourceLedger,rank:null};
+  if(moves.kind!=='recorded')return {kind:'hold',reason:'move-ledger-conflict',ledger,
+    resource:{pointsEnabled:false,safetyExitAllowed:true,ledger:resourceLedger},rank:null,wait:{kind:'hold'}};
   const resource={pointsEnabled:false,safetyExitAllowed:true,ledger:moves.ledger};
   const records=played.records.map(r=>({...r,matchId:match}));
   const local=played.events.find(e=>e.kind==='safety');
@@ -84,5 +88,6 @@ export function runMissionResourceFixture({seed=42,runner='A',inning='i1',match=
   const source=savePreparedNormal({match,revision:'r1',config:cfg,raw,ledger});
   if(source.kind!=='settled')return held(source.reason??source.kind);
   const wait=projectSubWait({config:cfg,raw,source,waitSeconds});
-  return {kind:'settled',source,ledger:source.ledger,resource,wait,rank:null};
+  return {kind:'settled',source,ledger:source.ledger,resource,wait,rank:null,...(visitMission?{generatedMissionRows:played.generatedMissionRows,notices:played.notices}:{}),
+    ...(regionOptions?{regionNotices:played.regionNotices}:{})};
 }
