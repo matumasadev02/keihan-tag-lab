@@ -1,13 +1,17 @@
 import {runInning} from './vertical-slice.mjs';
+import {missionRank} from './mission-rank.mjs';
+import {missionSettings,absoluteMissionRows,recordFreeMoves,mergeFixtureRows} from './mission-rows.mjs';
 import {checkStart} from './readiness.mjs';
 import {prepareStopInput} from '../../experiments/phase4-baseline/stop-input/bridge.mjs';
 import {adjudicateInning,canReservePair,emptyLedger,settleWithBC,comparePairs} from '../adjudication/adjudicate.mjs';
 
 // Step 2 research adapter. A normal-only gate prevents enabling B+C resolution.
-export function saveNormal({scope,config,records,localSafety=null,ledger,revision='r1'}){
+export function saveNormal({scope,config,records,localSafety=null,ledger,revision='r1',missionRows=[]}){
   const prepared=prepareStopInput(scope,config,records,localSafety);
   if(prepared.kind!=='prepared')return {kind:'review-required',reason:prepared.reason,ledger,emitted:[]};
-  return savePreparedNormal({match:scope.matchId,revision,config:{...config,stop:prepared.stop},raw:prepared.raw,ledger});
+  const raw=missionRows.length?mergeFixtureRows(prepared.raw,missionRows,config):prepared.raw;
+  if(new Set(raw.map(r=>JSON.stringify([r.actor,r.id]))).size!==raw.length)return {kind:'review-required',reason:'identity-conflict',ledger,emitted:[]};
+  return savePreparedNormal({match:scope.matchId,revision,config:{...config,stop:prepared.stop},raw,ledger});
 }
 // Trusted research inputs only. No B+C resolution of a non-normal verdict.
 export function savePreparedNormal({match,revision,config,raw,ledger}){
@@ -22,7 +26,7 @@ const tick=x=>Number.isSafeInteger(x)&&x>=0;
 // Explicit fixture readiness, not proof of production readiness.
 // No reuse of a first-inning confirmation for a later inning.
 export function runClockedPair({matchId='clock-fixture',seed,encounter='verified',safetyAt=null,
-  deadline=40,h0=2,fixedReserve=0,unusedBuffer=0,maxPairs=1,readiness=undefined,readinessRecords=null}){
+  deadline=40,h0=2,fixedReserve=0,unusedBuffer=0,maxPairs=1,readiness=undefined,readinessRecords=null,missionByRunner=null,subPoint=0,K=8}){
   if(!Number.isInteger(maxPairs)||maxPairs<1||maxPairs>10)throw new RangeError('fixture unit limit');
   if(readiness===undefined)readiness=Array(2*maxPairs).fill(true);
   if(
@@ -30,9 +34,16 @@ export function runClockedPair({matchId='clock-fixture',seed,encounter='verified
     !Array.isArray(readiness)||readiness.length!==2*maxPairs||!Array.from(readiness).every(x=>typeof x==='boolean'))
     throw new TypeError('fixture clock');
   let now=0,ledger=emptyLedger();
-  const timeline=[],innings=[];
-  const finish=(kind,reason)=>({kind,reason,now,timeline,innings,ledger,
-    winner:kind==='normal'?comparePairs(innings,teams):null});
+  const timeline=[],innings=[],rankRows=[];
+  let resourceLedger=[];
+  const finish=(kind,reason)=>{
+    const baseWinner=kind==='normal'?comparePairs(innings,teams):null;
+    if(missionByRunner===null)return {kind,reason,now,timeline,innings,ledger,winner:baseWinner};
+    const missionRanking=missionRank({match:matchId,teams,T,K,subPoint,normal:kind==='normal',innings:rankRows,ledger});
+    const groups=missionRanking.groups;
+    return {kind,reason,now,timeline,innings,ledger,baseWinner,missionRanking,resourceLedger,
+      winner:groups===null?null:groups[0].length>1?'tie':groups[0][0]};
+  };
   if(!canReservePair(now,deadline,fixedReserve,unusedBuffer,T,h0,W,V))
     return finish('blocked','insufficient-pair-reserve');
   const hard=deadline-fixedReserve-unusedBuffer;
@@ -50,7 +61,14 @@ export function runClockedPair({matchId='clock-fixture',seed,encounter='verified
       return finish('blocked','readiness-missing');
     }
     timeline.push({kind:'start',inning,at:now});
-    const relative=runInning({seed,runner,inning,encounter,safetyAt});
+    const settings=missionSettings(missionByRunner,teams,runner);
+    const relative=runInning({seed,runner,inning,encounter,safetyAt,...settings});
+    const {mainPlan,missionRows}=absoluteMissionRows(relative,start,settings);
+    if(missionByRunner!==null){
+      const moves=recordFreeMoves(resourceLedger,{match:matchId,inning,events:relative.events.map(e=>({...e,at:e.at+start}))});
+      if(moves.kind!=='recorded')return finish('review-required','move-ledger-conflict');
+      resourceLedger=moves.ledger;
+    }
     const records=relative.records.map(r=>({...r,matchId,occurredAt:r.occurredAt+start,receivedAt:r.receivedAt+start}));
     const safety=relative.events.find(e=>e.kind==='safety');
     // Hold the reserved window even after an early stop. No credit for
@@ -63,11 +81,12 @@ export function runClockedPair({matchId='clock-fixture',seed,encounter='verified
     now=settle;
     const scope={matchId,inningId:inning,teamIds:teams,systemIds:['S']};
     const config={inning,runner,hunters:[hunter],systemActors:['S'],s:start,T,W,V,
-      hard,now,closedThrough:close,mainPlan:[]};
-    const saved=saveNormal({scope,config,records,localSafety:safety?safety.at+start:null,ledger});
+      hard,now,closedThrough:close,mainPlan};
+    const saved=saveNormal({scope,config,records,localSafety:safety?safety.at+start:null,ledger,missionRows});
     ledger=saved.ledger;
     timeline.push({kind:'settlement',inning,at:now,status:saved.kind});
     if(saved.kind!=='settled')return finish('review-required',saved.reason??saved.why??saved.kind);
+    rankRows.push({inning,runner,revision:'r1',source:saved});
     innings.push({inning,runner,hunter,pairId:'pair-'+(Math.floor(index/2)+1),...saved.result});
   }
   return finish('normal','completed-pair');
