@@ -5,6 +5,7 @@ const canon=x=>Array.isArray(x)?'['+x.map(canon).join(',')+']':x&&typeof x==='ob
 const hold=()=>({kind:'hold',groups:null});
 // Pure projection of a complete, ordered normal match; caller supplies
 // authoritative role history and current D020 ledger. No new effects.
+// Q is the three-team capture pool coefficient only; two teams use symmetric K.
 export function missionRank({match,teams,T,K,Q=K,subPoint,normal,innings,ledger}){
   if(!id(match)||!Array.isArray(teams)||![2,3].includes(teams.length)||!Array.from(teams).every(id)||
     new Set(teams).size!==teams.length||!nat(T)||!T||!nat(K)||!K||!nat(Q)||!Q||!nat(subPoint))
