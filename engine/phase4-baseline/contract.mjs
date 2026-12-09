@@ -65,6 +65,9 @@ export function policyInput({teamId, at, role, ownPosition, publishedLocations, 
   locations.sort((a,b)=>cmp(a.teamId,b.teamId)||a.observedAt-b.observedAt||
     a.receivedAt-b.receivedAt||cmp(a.stationId,b.stationId));
   hints.sort((a,b)=>cmp(a.actionId,b.actionId));
+  notices.sort((a,b)=>a.tick-b.tick||cmp(a.main.id,b.main.id)||cmp(a.main.kind,b.main.kind)||
+    cmp(a.main.condition,b.main.condition)||a.main.deadline-b.main.deadline||cmp(a.status,b.status)||
+    cmp(JSON.stringify(a.attributes),JSON.stringify(b.attributes)));
   return {version:VERSION,teamId,at,role,ownPosition:{...ownPosition},publishedLocations:locations,actionHints:hints,mainNotices:notices};
 }
 // The synthetic witness is explicit fixture data, not evidence from routing
