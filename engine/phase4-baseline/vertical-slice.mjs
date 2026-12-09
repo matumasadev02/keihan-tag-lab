@@ -1,4 +1,5 @@
 import { policyInput, nextBoundary, syntheticReport } from './contract.mjs';
+import {regionOf,regionFrame,visitEvidence,missionPlan} from './region-evidence.mjs';
 import { projectMainNotice } from './main-notice.mjs';
 import { createRoutingEngine } from '../routing/earliest-arrival.mjs';
 import { comparePairs } from '../adjudication/adjudicate.mjs';
@@ -94,10 +95,12 @@ function complete(state,at) {
   return p.mode;
 }
 
-export function runInning({seed,runner,inning,encounter='verified',safetyAt=null,delay=1,hunterStart='b',invalidProbeTeam=null,noticeRecords=[],teamCount=2,secondHunterStart='d'}) {
+export function runInning({seed,runner,inning,encounter='verified',safetyAt=null,delay=1,hunterStart='b',invalidProbeTeam=null,noticeRecords=[],teamCount=2,secondHunterStart='d',regionOptions=null,visitMission=false,visitVerified=true}) {
   if(!Number.isInteger(seed)||seed<0||seed>0xffffffff||![2,3].includes(teamCount)||!['A','B',...(teamCount===3?['C']:[])].includes(runner)||!['verified','denied','unknown'].includes(encounter)||
       ![0,1,2].includes(delay)||!stations.includes(hunterStart)||!stations.includes(secondHunterStart)||
       (invalidProbeTeam!==null&&!['A','B',...(teamCount===3?['C']:[])].includes(invalidProbeTeam))||!Array.isArray(noticeRecords)||(safetyAt!==null&&(!isTick(safetyAt)||safetyAt>T)))throw new TypeError('fixture');
+  if(regionOptions!==null&&(![0,1,2].includes(regionOptions.delay)||!isTick(regionOptions.maxAge)||typeof regionOptions.verified!=='boolean'))throw new TypeError('region options');
+  if(typeof visitMission!=='boolean'||typeof visitVerified!=='boolean'||(visitMission&&noticeRecords.length))throw new TypeError('visit fixture');
   const activeTeams=teamCount===3?['A','B','C']:teams;
   const hunters=activeTeams.filter(t=>t!==runner),hunter=hunters[0];
   const scope={matchId:'fixture',inningId:inning,teamIds:activeTeams,systemIds:['S']};
@@ -105,9 +108,9 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
   if(teamCount===3)states[hunters[1]]=fresh(secondHunterStart);
   const rng={A:(seed^0x9e3779b9)>>>0,B:(seed^0x85ebca6b)>>>0};
   if(teamCount===3)rng.C=(seed^0xc2b2ae35)>>>0;
-  const events=[],records=[],published=[],decisionTrace=[],rejected=[],notices=[];
+  const events=[],records=[],published=[],decisionTrace=[],rejected=[],notices=[],regionSamples=[],regionNotices=[],generatedMissionRows=[],generatedNotices=[];
   const notification={inning,hunters,s:0,T,hard:T+W+V+2,
-    main:{id:'m1',kind:'example',condition:'synthetic',deadline:4},approvedAttributes:['station-zone']};
+    main:{id:'m1',kind:'example',condition:visitMission?'west at tick 2':'synthetic',deadline:4},approvedAttributes:['station-zone']};
   const slots=[4,8];
   let at=0,priorContacts=new Map(),localSafety=null;
   while(true){
@@ -133,8 +136,17 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
     }
     const receipts=records.filter(r=>r.receivedAt===at);
     if(receipts.some(r=>r.payload.classification==='eligible')){events.push({at,kind:'capture-receipt'});break;}
+    if(visitMission&&at===2){
+      const evidence=visitEvidence({position:states[runner].position,runner,inning,at,verified:visitVerified});
+      if(evidence){generatedMissionRows.push(evidence);generatedNotices.push({inning,verified:true,kind:'result',target:'m1',receipt:at,status:'achieved',responsibility:'undetermined',attributes:[]});}
+    }
+    if(regionOptions&&slots.some(slot=>slot-regionOptions.delay===at)){
+      regionSamples.push({inning,team:runner,observedAt:at,receivedAt:at+regionOptions.delay,region:regionOf(states[runner].position),verified:regionOptions.verified});
+    }
     if(slots.includes(at)){
-      const frame=projectMainNotice(notification,noticeRecords,[],at);
+      if(regionOptions)regionNotices.push(regionFrame({runner,inning,slot:at,samples:regionSamples,maxAge:regionOptions.maxAge}));
+      if(visitMission)generatedNotices.push({inning,verified:true,kind:'continuity',through:at,receipt:at});
+      const frame=projectMainNotice(notification,visitMission?generatedNotices:noticeRecords,[],at);
       if(frame)notices.push(frame);
     }
     for(const t of activeTeams){
@@ -143,9 +155,10 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
       const options=available(s,at);
       const input=policyInput({teamId:t,at,role:t===runner?'runner':'hunter',ownPosition:s.position,
         publishedLocations:published,actionHints:[...options.values()].map(o=>o.hint),
-        mainNotices:notices.filter(n=>n.recipients.includes(t)).map(({recipients,...notice})=>notice)});
+        mainNotices:notices.filter(n=>n.recipients.includes(t)).map(({recipients,...notice})=>notice),
+        regionNotices:t===runner?[]:regionNotices.slice(-1)});
       if(t===invalidProbeTeam&&!rejected.length){
-        const before=structuredClone({states,rng,records,published,notices});
+        const before=structuredClone({states,rng,records,published,notices,regionSamples,regionNotices,generatedMissionRows,generatedNotices});
         const accepted=submit(s,at,options,'invalid-fixture-action');
         const after=structuredClone({states,rng,records,published,notices});
         if(accepted)throw new Error('invalid request accepted');
@@ -160,6 +173,8 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
     }
     const nexts=activeTeams.map(t=>nextBoundary(states[t].position,at).at);
     nexts.push(T,...slots.filter(slot=>slot>at),...records.filter(r=>r.receivedAt>at).map(r=>r.receivedAt));
+    if(regionOptions)nexts.push(...slots.map(slot=>slot-regionOptions.delay).filter(t=>t>at));
+    if(visitMission&&at<2)nexts.push(2);
     if(safetyAt!==null&&safetyAt>at)nexts.push(safetyAt);
     const next=Math.min(...nexts);
     if(next<=at)throw new Error('nonadvancing clock');
@@ -168,12 +183,12 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
   // Wait through the synthetic closure window. Reports outside the bridge
   // boundary are held, not silently removed; no automatic correction.
   const config={inning,runner,hunters,systemActors:['S'],s:0,T,W,V,
-    hard:T+W+V+2,now:T+W+V,closedThrough:T+W,mainPlan:[]};
+    hard:T+W+V+2,now:T+W+V,closedThrough:T+W,mainPlan:visitMission?missionPlan():[]};
   const result=replayPrepared(scope,config,records,localSafety);
   const d=result.adjudication;
   const outcome=d?.kind==='normal'?{kind:'normal',reason:d.reason,L:d.L,T:d.T,score:d.score}:
     {kind:d?.kind??result.kind,reason:d?.cause??result.reason??'unresolved',score:null};
-  return {inning,runner,hunter,...(teamCount===3?{hunters}:{}),pairId:'pair-1',...outcome,events,records,notices,decisionTrace,rejected};
+  return {inning,runner,hunter,...(teamCount===3?{hunters}:{}),pairId:'pair-1',...outcome,events,records,notices,decisionTrace,rejected,...(regionOptions?{regionNotices}:{}),...(visitMission?{generatedMissionRows}: {})};
 }
 export function runMatch(config){
   if(config.teamCount!==undefined&&config.teamCount!==2)throw new TypeError('use three-team cycle');
