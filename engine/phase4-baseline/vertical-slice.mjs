@@ -2,6 +2,7 @@ import { policyInput, nextBoundary, syntheticReport } from './contract.mjs';
 import {createRailTransitions} from './rail-transitions.mjs';
 import {chooseP04Sub,fixedSubSystem} from './p04-sub-policy.mjs';
 import {chooseP04} from './p04-policy.mjs';
+import {createP03} from './p03-policy.mjs';
 import {createP02} from './p02-policy.mjs';
 import {initialSub,subStep} from './sub-admission.mjs';
 import {regionOf,regionFrame,visitEvidence} from './region-evidence.mjs';
@@ -30,7 +31,8 @@ const throughTrips=[0,4,8].map(t=>({tripId:'through-'+t,serviceId:'through',stop
 function railFixture(extended){
   const table={horizon:T,stations,trips:extended?[...trips,...throughTrips]:trips,walks,buffers};
   return {table,routing:createRoutingEngine(table),rail:createRailTransitions(table),
-    p02:createP02(table,{west:['a','b'],east:['c','d']})};
+    p02:createP02(table,{west:['a','b'],east:['c','d']}),
+    p03:createP03(table,{west:['a','b'],east:['c','d']})};
 }
 const simpleRail=railFixture(false),extendedRail=railFixture(true);
 const isTick = x=>Number.isSafeInteger(x)&&x>=0;
@@ -134,7 +136,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
   if(typeof visitMission!=='boolean'||typeof visitVerified!=='boolean'||(visitMission&&noticeRecords.length))throw new TypeError('visit fixture');
   if(subScript!==null&&(!Array.isArray(subScript)||!Array.from(subScript).every(c=>c&&isTick(c.at)&&c.at<T)||new Set(subScript.map(c=>c.at)).size!==subScript.length||!isTick(subWait)))throw new TypeError('sub script');
   if(typeof extendedRailFixture!=='boolean'||(policyByRole!==null&&(!policyByRole||
-    !['P01','P02','P04'].includes(policyByRole.runner)||!['P01','P02'].includes(policyByRole.hunter)))||
+    !['P01','P02','P04'].includes(policyByRole.runner)||!['P01','P02','P03'].includes(policyByRole.hunter)))||
     (missedTransferTeam!==null&&!['A','B',...(teamCount===3?['C']:[])].includes(missedTransferTeam)))throw new TypeError('rail/policy fixture');
   if(typeof autoSub!=='boolean'||typeof autoSubVerified!=='boolean'||
     (autoSub&&(subScript!==null||policyByRole?.runner!=='P04'||!isTick(subWait))))throw new TypeError('auto sub fixture');
@@ -223,6 +225,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
       const policy=policyByRole?.[input.role]??'P01';
       const choice=policy==='P04'?chooseP04({input,estimates:estimates(s,at,options,fixture),rng:rng[t],fallback:fixture.p02,
         objective:visitMission?{kind:'fixed-west-visit',sampleAt:2,verified:true}:null}):
+        policy==='P03'?fixture.p03.choose(input,estimates(s,at,options,fixture),rng[t]):
         policy==='P02'?fixture.p02.choose(input,estimates(s,at,options,fixture),rng[t]):p01(input,rng[t]);
       rng[t]=choice.rng;
       const probe=!missed&&t===missedTransferTeam&&options.get(choice.actionId)?.leg?.kind==='board';
