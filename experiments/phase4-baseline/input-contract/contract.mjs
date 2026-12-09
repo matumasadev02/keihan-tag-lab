@@ -30,12 +30,16 @@ export function validateScenario(s) {
 
 // The caller supplies the authoritative scope. Never expose this scope or
 // the internal validation reason directly to an agent.
-export function validateEnvelope(e, scope) {
+function validateScope(scope) {
   if (!plain(scope) || !id(scope.matchId) || !id(scope.inningId) ||
-      !Array.isArray(scope.teamIds) || !scope.teamIds.every(id) ||
-      !Array.isArray(scope.systemIds) || !scope.systemIds.every(id) ||
+      !Array.isArray(scope.teamIds) || !Array.from(scope.teamIds).every(id) ||
+      !Array.isArray(scope.systemIds) || !Array.from(scope.systemIds).every(id) ||
       new Set([...scope.teamIds, ...scope.systemIds]).size !== scope.teamIds.length + scope.systemIds.length)
     throw new TypeError('invalid scope');
+}
+
+export function validateEnvelope(e, scope) {
+  validateScope(scope);
   if (!plain(e) || !jsonValue(e) || e.contractVersion !== CONTRACT_VERSION ||
       !['action', 'event'].includes(e.type) ||
       !['id', 'matchId', 'inningId', 'ownerId', 'kind'].every(k => id(e[k])) ||
@@ -51,6 +55,7 @@ export function validateEnvelope(e, scope) {
 // Receipt metadata is transport metadata, not event identity. This scan only
 // classifies; it does not accept, settle, apply, or prioritize any event.
 export function inspectReceipts(envelopes, scope) {
+  validateScope(scope);
   const groups = new Map();
   const rows = envelopes.map((e, index) => {
     const status = validateEnvelope(e, scope);
@@ -80,8 +85,6 @@ export function inspectReceipts(envelopes, scope) {
       for (const e of group) e.row.status = 'sequence-conflict';
       continue;
     }
-    const sorted = [...group].sort((a,b) => a.receivedAt-b.receivedAt || a.receiptSequence-b.receiptSequence);
-    for (const e of sorted.slice(1)) e.row.status = 'repeat';
   }
   // A sequence is assumed monotonic in receipt time in this research
   // contract; mark inconsistent batches, do not silently reorder them.
@@ -91,7 +94,14 @@ export function inspectReceipts(envelopes, scope) {
     for (const e of entries) {
       if (e.receivedAt < latest && e.row.status === 'candidate') e.row.status = 'order-conflict';
     }
-    latest = Math.max(latest, ...entries.map(e => e.receivedAt));
+    for (const e of entries) latest = Math.max(latest, e.receivedAt);
+  }
+  // Only consistent entries may become repeats; every repeat has an earlier
+  // candidate in the same identity group. Conflicts retain their classification.
+  for (const group of groups.values()) {
+    const consistent = group.filter(e => e.row.status === 'candidate')
+      .sort((a,b) => a.receiptSequence-b.receiptSequence);
+    for (const e of consistent.slice(1)) e.row.status = 'repeat';
   }
   return rows;
 }
