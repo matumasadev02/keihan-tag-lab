@@ -1,4 +1,5 @@
 import { policyInput, nextBoundary, syntheticReport } from './contract.mjs';
+import {initialSub,subStep} from './sub-admission.mjs';
 import {regionOf,regionFrame,visitEvidence} from './region-evidence.mjs';
 import { projectMainNotice } from './main-notice.mjs';
 import { createRoutingEngine } from '../routing/earliest-arrival.mjs';
@@ -95,12 +96,15 @@ function complete(state,at) {
   return p.mode;
 }
 
-export function runInning({seed,runner,inning,encounter='verified',safetyAt=null,delay=1,hunterStart='b',invalidProbeTeam=null,noticeRecords=[],teamCount=2,secondHunterStart='d',regionOptions=null,visitMission=false,visitVerified=true}) {
+export function runInning({seed,runner,inning,encounter='verified',safetyAt=null,delay=1,hunterStart='b',invalidProbeTeam=null,noticeRecords=[],teamCount=2,secondHunterStart='d',regionOptions=null,visitMission=false,visitVerified=true,subScript=null,subWait=6}) {
   if(!Number.isInteger(seed)||seed<0||seed>0xffffffff||![2,3].includes(teamCount)||!['A','B',...(teamCount===3?['C']:[])].includes(runner)||!['verified','denied','unknown'].includes(encounter)||
       ![0,1,2].includes(delay)||!stations.includes(hunterStart)||!stations.includes(secondHunterStart)||
       (invalidProbeTeam!==null&&!['A','B',...(teamCount===3?['C']:[])].includes(invalidProbeTeam))||!Array.isArray(noticeRecords)||(safetyAt!==null&&(!isTick(safetyAt)||safetyAt>T)))throw new TypeError('fixture');
   if(regionOptions!==null&&(![0,1,2].includes(regionOptions.delay)||!isTick(regionOptions.maxAge)||typeof regionOptions.verified!=='boolean'))throw new TypeError('region options');
   if(typeof visitMission!=='boolean'||typeof visitVerified!=='boolean'||(visitMission&&noticeRecords.length))throw new TypeError('visit fixture');
+  if(subScript!==null&&(!Array.isArray(subScript)||!Array.from(subScript).every(c=>c&&isTick(c.at)&&c.at<T)||new Set(subScript.map(c=>c.at)).size!==subScript.length||!isTick(subWait)))throw new TypeError('sub script');
+  let sub=subScript===null?null:initialSub({inning,runner,waitSeconds:subWait});
+  const subTrace=[];
   const activeTeams=teamCount===3?['A','B','C']:teams;
   const hunters=activeTeams.filter(t=>t!==runner),hunter=hunters[0];
   const scope={matchId:'fixture',inningId:inning,teamIds:activeTeams,systemIds:['S']};
@@ -136,6 +140,13 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
     }
     const receipts=records.filter(r=>r.receivedAt===at);
     if(receipts.some(r=>r.payload.classification==='eligible')){events.push({at,kind:'capture-receipt'});break;}
+    if(sub){
+      const command=subScript.find(c=>c.at===at)??null;
+      const checked=subStep(sub,{at,command,position:states[runner].position,feasible:true,
+        blocked:records.some(r=>r.occurredAt<=at&&(r.payload.classification==='hold'||(r.receivedAt>at&&r.payload.classification==='eligible'))),cap:T});
+      sub=checked.state;
+      if(command)subTrace.push({at,kind:command.kind,generation:command.generation,accepted:checked.accepted,reason:checked.reason});
+    }
     if(visitMission&&at===2){
       const evidence=visitEvidence({position:states[runner].position,runner,inning,at,verified:visitVerified});
       if(evidence){generatedMissionRows.push(evidence);generatedNotices.push({inning,verified:true,kind:'result',target:'m1',receipt:at,status:'achieved',responsibility:'undetermined',attributes:[]});}
@@ -159,9 +170,9 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
         mainNotices:notices.filter(n=>n.recipients.includes(t)).map(({recipients,...notice})=>notice),
         regionNotices:t===runner?[]:regionNotices.slice(-1)});
       if(t===invalidProbeTeam&&!rejected.length){
-        const before=structuredClone({states,rng,records,published,notices,regionSamples,regionNotices,generatedMissionRows,generatedNotices});
+        const before=structuredClone({states,rng,records,published,notices,regionSamples,regionNotices,generatedMissionRows,generatedNotices,sub,subTrace});
         const accepted=submit(s,at,options,'invalid-fixture-action');
-        const after=structuredClone({states,rng,records,published,notices,regionSamples,regionNotices,generatedMissionRows,generatedNotices});
+        const after=structuredClone({states,rng,records,published,notices,regionSamples,regionNotices,generatedMissionRows,generatedNotices,sub,subTrace});
         if(accepted)throw new Error('invalid request accepted');
         rejected.push({at,team:t,accepted,before,after});
       }
@@ -176,6 +187,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
     nexts.push(T,...slots.filter(slot=>slot>at),...records.filter(r=>r.receivedAt>at).map(r=>r.receivedAt));
     if(regionOptions)nexts.push(...slots.map(slot=>slot-regionOptions.delay).filter(t=>t>at));
     if(visitMission&&at<2)nexts.push(2);
+    if(sub){nexts.push(...subScript.filter(c=>c.at>at).map(c=>c.at));if(sub.slot&&sub.slot.deadline>at)nexts.push(sub.slot.deadline);}
     if(safetyAt!==null&&safetyAt>at)nexts.push(safetyAt);
     const next=Math.min(...nexts);
     if(next<=at)throw new Error('nonadvancing clock');
@@ -189,7 +201,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
   const d=result.adjudication;
   const outcome=d?.kind==='normal'?{kind:'normal',reason:d.reason,L:d.L,T:d.T,score:d.score}:
     {kind:d?.kind??result.kind,reason:d?.cause??result.reason??'unresolved',score:null};
-  return {inning,runner,hunter,...(teamCount===3?{hunters}:{}),pairId:'pair-1',...outcome,events,records,notices,decisionTrace,rejected,...(regionOptions?{regionNotices}:{}),...(visitMission?{generatedMissionRows}: {})};
+  return {inning,runner,hunter,...(teamCount===3?{hunters}:{}),pairId:'pair-1',...outcome,events,records,notices,decisionTrace,rejected,...(regionOptions?{regionNotices}:{}),...(visitMission?{generatedMissionRows}: {}),...(sub?{subRows:sub.rows,subTrace}: {})};
 }
 export function runMatch(config){
   if(config.teamCount!==undefined&&config.teamCount!==2)throw new TypeError('use three-team cycle');

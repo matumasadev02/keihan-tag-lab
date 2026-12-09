@@ -62,13 +62,14 @@ function mergeFixtureRows(captures,rows,config){
     .map(({r},index)=>({...r,seq:index+1}));
 }
 export function runMissionResourceFixture({seed=42,runner='A',inning='i1',match='mission-fixture',teamCount=2,
-  encounter='denied',safetyAt=null,mainPlan=[],missionRows=[],waitSeconds=6,regionOptions=null,visitMission=false,visitVerified=true,
+  encounter='denied',safetyAt=null,mainPlan=[],missionRows=[],waitSeconds=6,regionOptions=null,visitMission=false,visitVerified=true,subScript=null,
   ledger=api.emptyLedger(),resourceLedger=[]}={}){
   const teams=teamCount===3?['A','B','C']:['A','B'];
   const hunters=teams.filter(t=>t!==runner);
-  if(visitMission&&(mainPlan.length||missionRows.length))throw new TypeError('mixed mission fixtures');
-  const played=runInning({seed,runner,inning,teamCount,encounter,safetyAt,regionOptions,visitMission,visitVerified});
+  if((visitMission&&(mainPlan.length||missionRows.length))||(subScript!==null&&missionRows.length))throw new TypeError('mixed mission fixtures');
+  const played=runInning({seed,runner,inning,teamCount,encounter,safetyAt,regionOptions,visitMission,visitVerified,subScript,subWait:waitSeconds});
   if(visitMission){mainPlan=missionPlan();missionRows=played.generatedMissionRows;}
+  if(subScript!==null)missionRows=[...missionRows,...played.subRows].sort((a,b)=>a.receipt-b.receipt||a.seq-b.seq).map((r,i)=>({...r,seq:i+1}));
   const scope={matchId:match,inningId:inning,teamIds:teams,systemIds:['S']};
   const config={inning,runner,hunters,systemActors:['S'],s:0,T:12,W:2,V:1,hard:17,now:15,
     closedThrough:14,mainPlan};
@@ -89,5 +90,5 @@ export function runMissionResourceFixture({seed=42,runner='A',inning='i1',match=
   if(source.kind!=='settled')return held(source.reason??source.kind);
   const wait=projectSubWait({config:cfg,raw,source,waitSeconds});
   return {kind:'settled',source,ledger:source.ledger,resource,wait,rank:null,...(visitMission?{generatedMissionRows:played.generatedMissionRows,notices:played.notices}:{}),
-    ...(regionOptions?{regionNotices:played.regionNotices}:{})};
+    ...(regionOptions?{regionNotices:played.regionNotices}:{}),...(subScript!==null?{subTrace:played.subTrace}: {})};
 }
