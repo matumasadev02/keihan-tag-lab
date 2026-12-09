@@ -172,7 +172,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
       if(t===invalidProbeTeam&&!rejected.length){
         const before=structuredClone({states,rng,records,published,notices,regionSamples,regionNotices,generatedMissionRows,generatedNotices,sub,subTrace});
         const accepted=submit(s,at,options,'invalid-fixture-action');
-        const after=structuredClone({states,rng,records,published,notices,regionSamples,regionNotices,generatedMissionRows,generatedNotices});
+        const after=structuredClone({states,rng,records,published,notices,regionSamples,regionNotices,generatedMissionRows,generatedNotices,sub,subTrace});
         if(accepted)throw new Error('invalid request accepted');
         rejected.push({at,team:t,accepted,before,after});
       }
