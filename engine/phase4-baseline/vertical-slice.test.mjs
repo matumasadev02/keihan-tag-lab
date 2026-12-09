@@ -11,7 +11,9 @@ assert.deepEqual(cap.innings.map(i=>i.runner),['A','B']);
 assert.ok(cap.innings.every(i=>i.kind==='normal'&&i.reason==='cap'&&i.L===i.T));
 assert.ok(cap.innings.every(i=>i.records.length===0));
 assert.deepEqual(runMatch({seed:42,encounter:'denied'}),cap);
-const matches=Array.from({length:64},(_,seed)=>runMatch({seed,encounter:'verified'}));
+// Spread fixture seeds across the 32-bit domain instead of adjacent LCG states.
+const seeds=Array.from({length:64},(_,i)=>Math.imul(i,0x9e3779b9)>>>0);
+const matches=seeds.map(seed=>runMatch({seed,encounter:'verified'}));
 const all=matches.flatMap(m=>m.innings);
 assert.ok(all.some(i=>i.kind==='normal'&&i.reason==='capture'));
 assert.ok(all.some(i=>i.events.some(e=>e.position?.mode==='on-train')));
@@ -29,7 +31,7 @@ for(const i of all.filter(i=>i.reason==='capture')){
 const stopped=runMatch({seed:42,encounter:'denied',safetyAt:4});
 assert.equal(stopped.winner,null);
 assert.ok(stopped.innings.every(i=>i.kind==='exception'&&i.score===null));
-const holds=Array.from({length:64},(_,seed)=>runInning({seed,runner:'A',inning:'i1',encounter:'unknown'}));
+const holds=seeds.map(seed=>runInning({seed,runner:'A',inning:'i1',encounter:'unknown'}));
 assert.ok(holds.some(i=>i.kind==='review-required'&&i.score===null));
 assert.ok(holds.every(i=>i.records.every(r=>r.payload.classification==='hold')));
 console.log('P01 vertical-slice checks passed; 64 fixed seeds, 128 paired innings and 64 hold fixtures');
