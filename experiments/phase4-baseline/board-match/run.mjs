@@ -13,11 +13,15 @@ export const clock={deadline:6460,h0:300,T:1800,W:30,V:20,waitSeconds:60};
 export const starts={runner:'jr_takatsuki',hunters:['jr_kyoto','jr_osaka']};
 export const facilities=['jr_takatsuki','jr_kyoto','jr_osaka'];
 
+export function createDefaultBoardMatch(){
+  const board=loadBoardInput({scheduleOptions,competitionStations});
+  return createBoardMatch({board,clock,starts,facilities,K:8,Q:16});
+}
+
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const [teams='2',seed='42',encounter='denied',...extra]=process.argv.slice(2);
   if(extra.length||!['2','3'].includes(teams)||!/^\d+$/.test(seed))
     throw new TypeError('usage: node run.mjs [2|3] [seed] [verified|denied|unknown]');
-  const board=loadBoardInput({scheduleOptions,competitionStations});
-  const run=createBoardMatch({board,clock,starts,facilities,K:8,Q:16});
+  const run=createDefaultBoardMatch();
   console.log(JSON.stringify(run({teamCount:Number(teams),seed:Number(seed),encounter})));
 }
