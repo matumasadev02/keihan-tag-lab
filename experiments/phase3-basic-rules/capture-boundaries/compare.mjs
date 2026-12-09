@@ -16,6 +16,18 @@ function capture(api){
  const rows=variants.map(([id,p])=>({id,station:classify({...base,...p},"station-only"),encounter:classify({...base,...p},"encounter")}));
  const checks=[];const ck=(n,v)=>{if(!v)throw Error(n);checks.push(n);};
  ck("mode-validation",(()=>{try{classify(base,"typo");return false}catch(e){return e.message==="mode"}})());ck("station",rows[0].encounter==="candidate");ck("nonstation-only",rows.slice(1,3).every(x=>x.station==="pending"&&x.encounter==="candidate"));ck("uncertain",rows[7].encounter==="pending"&&rows[8].encounter==="pending");ck("safety",rows.at(-1).encounter==="exception");ck("denied",rows[9].encounter==="invalid");
+ // Coarse labels can agree across a barrier or refer to the wrong service.
+ const identityCases=[
+  ["same-station-separated-by-gate",{reportedStation:"A",reportedArea:"gate 1",actualArea:"gate 2"},{encounter:"denied"},"invalid"],
+  ["same-station-separate-platforms",{reportedStation:"A",reportedArea:"platform 1",possibleAreas:["platform 1","platform 2"]},{encounter:"unknown",error:"crossing"},"pending"],
+  ["wrong-train-identity",{reportedStation:"A",reportedService:"local 1",actualService:"local 2"},{kind:"vehicle",evidence:"conflict"},"invalid"],
+ ];
+ const separatePlaces=identityCases.map(([id,example,classification,expected])=>{
+  const input={...base,...classification};
+  const observed=classify(input,"encounter");
+  ck(id,observed===expected);
+  return {id,example,input,observed,expected};
+ });
  const config={inning:"i1",s:0,T:100,W:10,V:5,now:115,closedThrough:110,hard:200,stop:null,runner:"R",hunters:["H1","H2"],systemActors:["S"],mainPlan:[]};
  const ev=(seq,t,actor,extra={})=>({gate:true,inning:"i1",id:`e${seq}`,seq,tick:t,receipt:t,verdict:"verified",resolvedAt:t,kind:"capture",target:null,actor,...extra});
  function settle(raw,cfg=config,ledger=api.emptyLedger()){return api.settleWithBC({match:"m1",revision:"v1",config:cfg,raw,ledger});}
@@ -33,6 +45,6 @@ function capture(api){
  ck("safety-no-allocation",exception.kind==="review-required"&&allocation(exception)===null&&exception.emitted.length===0);
  const retry=settle([ev(1,50,"H1"),ev(2,50,"H2")],config,both.ledger);
  ck("settlement-retry",retry.kind==="settled"&&retry.emitted.length===0&&JSON.stringify(allocation(retry))===JSON.stringify(allocation(both)));
- return {checks,rows,settlements:[["one",one],["both",both],["repeat",repeat],["late",late],["pending",pending],["exception",exception],["retry",retry]].map(([id,x])=>({id,kind:x.kind,allocation:allocation(x),emitted:x.emitted.length}))};
+ return {checks,rows,separatePlaces,settlements:[["one",one],["both",both],["repeat",repeat],["late",late],["pending",pending],["exception",exception],["retry",retry]].map(([id,x])=>({id,kind:x.kind,allocation:allocation(x),emitted:x.emitted.length}))};
 }
 console.log(JSON.stringify(capture(api),null,2));
