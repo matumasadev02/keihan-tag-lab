@@ -33,9 +33,9 @@ export function nextBoundary(position, at) {
 }
 // The scheduler supplies pre-authorized public/own views, never raw world
 // state. This deliberately small v1 omits mission payloads and opponent truth.
-export function policyInput({teamId, at, role, ownPosition, publishedLocations, actionHints, mainNotices=[]}) {
+export function policyInput({teamId, at, role, ownPosition, publishedLocations, actionHints, mainNotices=[],regionNotices=[]}) {
   if (!id(teamId) || !tick(at) || !oneOf(role,['runner','hunter']) || !validatePosition(ownPosition) ||
-      !Array.isArray(publishedLocations) || !Array.isArray(actionHints) || !Array.isArray(mainNotices)) throw new TypeError('policy input');
+      !Array.isArray(publishedLocations) || !Array.isArray(actionHints) || !Array.isArray(mainNotices)||!Array.isArray(regionNotices)) throw new TypeError('policy input');
   const locations = Array.from(publishedLocations, x => {
     if (!exact(x,['teamId','stationId','observedAt','receivedAt']) || !id(x.teamId) ||
         !id(x.stationId) || !tick(x.observedAt) || !tick(x.receivedAt) ||
@@ -60,6 +60,12 @@ export function policyInput({teamId, at, role, ownPosition, publishedLocations, 
       (n.status!=='failed'&&n.attributes.length!==0))throw new TypeError('main notice');
     return {...n,main:{...n.main},attributes:[...n.attributes]};
   });
+  const regions=Array.from(regionNotices,n=>{
+    if(role!=='hunter'||!exact(n,['slot','teamId','region','observedAt'])||!tick(n.slot)||n.slot>at||!id(n.teamId)||n.teamId===teamId||
+      (n.region===null?n.observedAt!==null:(!oneOf(n.region,['west','east'])||!tick(n.observedAt)||n.observedAt>n.slot)))throw new TypeError('region notice');
+    return {...n};
+  });
+  if(regions.length>1)throw new TypeError('latest region only');
   // Canonical ordering is part of the fixed policy interface.
   const cmp = (a,b) => a < b ? -1 : a > b ? 1 : 0;
   locations.sort((a,b)=>cmp(a.teamId,b.teamId)||a.observedAt-b.observedAt||
@@ -68,7 +74,7 @@ export function policyInput({teamId, at, role, ownPosition, publishedLocations, 
   notices.sort((a,b)=>a.tick-b.tick||cmp(a.main.id,b.main.id)||cmp(a.main.kind,b.main.kind)||
     cmp(a.main.condition,b.main.condition)||a.main.deadline-b.main.deadline||cmp(a.status,b.status)||
     cmp(JSON.stringify(a.attributes),JSON.stringify(b.attributes)));
-  return {version:VERSION,teamId,at,role,ownPosition:{...ownPosition},publishedLocations:locations,actionHints:hints,mainNotices:notices};
+  return {version:VERSION,teamId,at,role,ownPosition:{...ownPosition},publishedLocations:locations,actionHints:hints,mainNotices:notices,regionNotices:regions};
 }
 // The synthetic witness is explicit fixture data, not evidence from routing
 // or inferred actual location. No report when no encounter is witnessed.
