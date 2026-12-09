@@ -17,8 +17,10 @@ function choose(candidates,rng){
 // Scores in units of 1/(2*T); coefficients are explicit research inputs.
 export function runThreeCycle({seed,K,Q,matchId='three-fixture',deadline=60,h0=2,
   fixedReserve=0,unusedBuffer=0,encounter='verified',safetyAt=null,
-  hunterStart='b',secondHunterStart='d',maxCycles=1,readiness=Array(3*maxCycles).fill(true),readinessRecords=null}){
-  if(!Number.isInteger(maxCycles)||maxCycles<1||maxCycles>10||
+  hunterStart='b',secondHunterStart='d',maxCycles=1,readiness=undefined,readinessRecords=null}){
+  if(!Number.isInteger(maxCycles)||maxCycles<1||maxCycles>10)throw new RangeError('fixture unit limit');
+  if(readiness===undefined)readiness=Array(3*maxCycles).fill(true);
+  if(
     (readinessRecords!==null&&!Array.isArray(readinessRecords))||!Number.isInteger(seed)||seed<0||seed>0xffffffff||!Number.isSafeInteger(K)||K<=0||
     !Number.isSafeInteger(Q)||Q<=0||typeof matchId!=='string'||!matchId||
     ![deadline,h0,fixedReserve,unusedBuffer].every(tick)||
