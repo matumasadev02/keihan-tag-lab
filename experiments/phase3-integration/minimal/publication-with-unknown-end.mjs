@@ -7,7 +7,7 @@ const main = { id: 'm1', kind: 'example', condition: 'synthetic', deadline: 4 };
 const inning = 'i1';
 const hunters = ['H1', 'H2'];
 const running = (through, receipt = through) => ({ kind: 'running-proof', inning, through, receipt });
-const failed = { kind: 'main-result', inning, receipt: 5, status: 'failed' };
+const failed = { kind: 'main-result', inning, receipt: 5, target: main.id, status: 'failed' };
 const end = (tick, receipt) => ({ kind: 'end', inning, tick, receipt });
 const safety = { kind: 'safety-stop', inning, tick: 7, receipt: 9 };
 
@@ -25,7 +25,7 @@ function replay(events, cap, requireCurrentProof) {
     const proof = prefix.some(event => event.kind === 'running-proof' && event.through <= event.receipt
       && (!requireCurrentProof || event.through === slot));
     if (!proof) continue;
-    const statuses = new Set(prefix.filter(event => event.kind === 'main-result').map(event => event.status));
+    const statuses = new Set(prefix.filter(event => event.kind === 'main-result' && event.target === main.id).map(event => event.status));
     const status = statuses.size === 1 ? [...statuses][0] : 'pending';
     const frame = publicFrame({ tick: slot, publicMain: main, publicPhase: 'running' });
     mission.push({ recipients: hunters, frame: { ...frame, status } });
@@ -86,4 +86,6 @@ equal('the two hunters receive the same fixed result',
       main: { id: 'm1', kind: 'example', condition: 'synthetic', deadline: 4 },
       safetyNotice: null, status: 'failed' },
   });
+equal('other main result is excluded from this mission',
+  replay([running(4), { ...failed, target: 'm0', receipt: 4 }], 16, true).mission[0].frame.status, 'pending');
 console.log(JSON.stringify({ settings: { inning, slots }, checks, rows }, null, 2));
