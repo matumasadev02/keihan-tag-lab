@@ -7,10 +7,13 @@ import {adjudicateInning,canReservePair,emptyLedger,settleWithBC,comparePairs} f
 export function saveNormal({scope,config,records,localSafety=null,ledger,revision='r1'}){
   const prepared=prepareStopInput(scope,config,records,localSafety);
   if(prepared.kind!=='prepared')return {kind:'review-required',reason:prepared.reason,ledger,emitted:[]};
-  const withStop={...config,stop:prepared.stop};
-  const verdict=adjudicateInning(withStop,prepared.raw);
+  return savePreparedNormal({match:scope.matchId,revision,config:{...config,stop:prepared.stop},raw:prepared.raw,ledger});
+}
+// Trusted research inputs only. No B+C resolution of a non-normal verdict.
+export function savePreparedNormal({match,revision,config,raw,ledger}){
+  const verdict=adjudicateInning(config,raw);
   if(verdict.kind!=='normal')return {kind:verdict.kind,reason:verdict.cause??verdict.why??'unresolved',ledger,emitted:[]};
-  return settleWithBC({match:scope.matchId,revision,config:withStop,raw:prepared.raw,ledger});
+  return settleWithBC({match,revision,config,raw,ledger});
 }
 const teams=['A','B'];
 const T=12,W=2,V=1;
