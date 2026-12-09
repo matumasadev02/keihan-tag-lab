@@ -26,7 +26,7 @@ const tick=x=>Number.isSafeInteger(x)&&x>=0;
 // Explicit fixture readiness, not proof of production readiness.
 // No reuse of a first-inning confirmation for a later inning.
 export function runClockedPair({matchId='clock-fixture',seed,encounter='verified',safetyAt=null,
-  deadline=40,h0=2,fixedReserve=0,unusedBuffer=0,maxPairs=1,readiness=undefined,readinessRecords=null,missionByRunner=null,subPoint=0,K=8}){
+  deadline=40,h0=2,fixedReserve=0,unusedBuffer=0,maxPairs=1,readiness=undefined,readinessRecords=null,missionByRunner=null,policyByRole=null,extendedRailFixture=false,missedTransferTeam=null,subPoint=0,K=8}){
   if(!Number.isInteger(maxPairs)||maxPairs<1||maxPairs>10)throw new RangeError('fixture unit limit');
   if(readiness===undefined)readiness=Array(2*maxPairs).fill(true);
   if(
@@ -62,7 +62,7 @@ export function runClockedPair({matchId='clock-fixture',seed,encounter='verified
     }
     timeline.push({kind:'start',inning,at:now});
     const settings=missionSettings(missionByRunner,teams,runner);
-    const relative=runInning({seed,runner,inning,encounter,safetyAt,...settings});
+    const relative=runInning({seed,runner,inning,encounter,safetyAt,...settings,policyByRole,extendedRailFixture,missedTransferTeam});
     const {mainPlan,missionRows}=absoluteMissionRows(relative,start,settings);
     if(missionByRunner!==null){
       const moves=recordFreeMoves(resourceLedger,{match:matchId,inning,events:relative.events.map(e=>({...e,at:e.at+start}))});
