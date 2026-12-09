@@ -16,7 +16,6 @@ const trips = [0,4,8].flatMap(t=>[trip('a','d',t),trip('d','b',t),trip('b','c',t
 const walks = [['a','b'],['b','c'],['c','d'],['d','a']].flatMap(([a,b])=>
   [[a,b],[b,a]].map(([from,to])=>({linkId:`${from}-${to}`,fromStationId:from,toStationId:to,duration:2})));
 const routing = createRoutingEngine({horizon:T,stations,trips,walks,buffers});
-const cmp = (a,b)=>a<b?-1:a>b?1:0;
 const isTick = x=>Number.isSafeInteger(x)&&x>=0;
 const atStation = p=>['station','waiting','transfer'].includes(p.mode)?p.stationId:null;
 const fresh = stationId=>({position:{mode:'station',stationId,readyAt:0},context:{kind:'initial',arrivedAt:0},walkStreak:0,walkTotal:0});
@@ -102,6 +101,9 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
     if(safetyAt===at){localSafety=at;events.push({at,kind:'safety'});break;}
     if(at===T){events.push({at,kind:'cap'});break;}
     for(const t of teams){const mode=complete(states[t],at);if(mode)events.push({at,team:t,kind:'complete',mode});}
+    if(records.some(r=>r.receivedAt===at&&r.payload.classification==='eligible')){
+      events.push({at,kind:'capture-receipt'});break;
+    }
     // Published positions are fixed empty in this first slice; no opponent
     // truth, encounter evidence or private log is provided to P01.
     const a=atStation(states[runner].position),b=atStation(states[hunter].position);
