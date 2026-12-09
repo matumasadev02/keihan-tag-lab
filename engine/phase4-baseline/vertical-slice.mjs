@@ -1,5 +1,6 @@
 import { policyInput, nextBoundary, syntheticReport } from './contract.mjs';
 import {createRailTransitions} from './rail-transitions.mjs';
+import {chooseP04Sub,fixedSubSystem} from './p04-sub-policy.mjs';
 import {chooseP04} from './p04-policy.mjs';
 import {createP02} from './p02-policy.mjs';
 import {initialSub,subStep} from './sub-admission.mjs';
@@ -125,7 +126,7 @@ function complete(state,at,fixture) {
   return p.mode;
 }
 
-export function runInning({seed,runner,inning,encounter='verified',safetyAt=null,delay=1,hunterStart='b',invalidProbeTeam=null,noticeRecords=[],teamCount=2,secondHunterStart='d',regionOptions=null,visitMission=false,visitVerified=true,subScript=null,subWait=6,extendedRailFixture=false,policyByRole=null,missedTransferTeam=null}) {
+export function runInning({seed,runner,inning,encounter='verified',safetyAt=null,delay=1,hunterStart='b',invalidProbeTeam=null,noticeRecords=[],teamCount=2,secondHunterStart='d',regionOptions=null,visitMission=false,visitVerified=true,subScript=null,subWait=6,extendedRailFixture=false,policyByRole=null,missedTransferTeam=null,autoSub=false,autoSubVerified=true}) {
   if(!Number.isInteger(seed)||seed<0||seed>0xffffffff||![2,3].includes(teamCount)||!['A','B',...(teamCount===3?['C']:[])].includes(runner)||!['verified','denied','unknown'].includes(encounter)||
       ![0,1,2].includes(delay)||!stations.includes(hunterStart)||!stations.includes(secondHunterStart)||
       (invalidProbeTeam!==null&&!['A','B',...(teamCount===3?['C']:[])].includes(invalidProbeTeam))||!Array.isArray(noticeRecords)||(safetyAt!==null&&(!isTick(safetyAt)||safetyAt>T)))throw new TypeError('fixture');
@@ -135,9 +136,11 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
   if(typeof extendedRailFixture!=='boolean'||(policyByRole!==null&&(!policyByRole||
     !['P01','P02','P04'].includes(policyByRole.runner)||!['P01','P02'].includes(policyByRole.hunter)))||
     (missedTransferTeam!==null&&!['A','B',...(teamCount===3?['C']:[])].includes(missedTransferTeam)))throw new TypeError('rail/policy fixture');
+  if(typeof autoSub!=='boolean'||typeof autoSubVerified!=='boolean'||
+    (autoSub&&(subScript!==null||policyByRole?.runner!=='P04'||!isTick(subWait))))throw new TypeError('auto sub fixture');
   const fixture=extendedRailFixture?extendedRail:simpleRail;
   let missed=false;
-  let sub=subScript===null?null:initialSub({inning,runner,waitSeconds:subWait});
+  let sub=subScript===null&&!autoSub?null:initialSub({inning,runner,waitSeconds:subWait});
   const subTrace=[];
   const activeTeams=teamCount===3?['A','B','C']:teams;
   const hunters=activeTeams.filter(t=>t!==runner),hunter=hunters[0];
@@ -175,7 +178,12 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
     const receipts=records.filter(r=>r.receivedAt===at);
     if(receipts.some(r=>r.payload.classification==='eligible')){events.push({at,kind:'capture-receipt'});break;}
     if(sub){
-      const command=subScript.find(c=>c.at===at)??null;
+      const own=states[runner].position;
+      // Only the fixed station-presence evidence classifier sees verification.
+      const command=autoSub?(fixedSubSystem({at,runner,position:own,slot:sub.slot,verified:autoSubVerified})??
+        chooseP04Sub({at,cap:T,runner,position:own,slot:sub.slot?{...sub.slot}:null,
+          waitUntil:Math.max(0,...sub.offers.filter(o=>!o.waived).map(o=>o.until)),mainSampleAt:visitMission?2:0})):
+        subScript.find(c=>c.at===at)??null;
       const checked=subStep(sub,{at,command,position:states[runner].position,feasible:true,
         blocked:records.some(r=>r.occurredAt<=at&&(r.payload.classification==='hold'||(r.receivedAt>at&&r.payload.classification==='eligible'))),cap:T});
       sub=checked.state;
@@ -227,7 +235,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
     nexts.push(T,...slots.filter(slot=>slot>at),...records.filter(r=>r.receivedAt>at).map(r=>r.receivedAt));
     if(regionOptions)nexts.push(...slots.map(slot=>slot-regionOptions.delay).filter(t=>t>at));
     if(visitMission&&at<2)nexts.push(2);
-    if(sub){nexts.push(...subScript.filter(c=>c.at>at).map(c=>c.at));if(sub.slot&&sub.slot.deadline>at)nexts.push(sub.slot.deadline);}
+    if(sub){if(autoSub)nexts.push(at+1);else nexts.push(...subScript.filter(c=>c.at>at).map(c=>c.at));if(sub.slot&&sub.slot.deadline>at)nexts.push(sub.slot.deadline);}
     if(safetyAt!==null&&safetyAt>at)nexts.push(safetyAt);
     const next=Math.min(...nexts);
     if(next<=at)throw new Error('nonadvancing clock');
