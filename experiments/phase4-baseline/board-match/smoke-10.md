@@ -33,7 +33,7 @@ WSL2（Linux 6.18.58.1、x86_64、AMD Ryzen AI 9 HX 370）、Node.js v22.14.0、
 
 ```sh
 out=$(mktemp -d)
-python3 - "$out" <<'PYTHON'
+python3 - "$out" <<'PYTHON' && printf '保存先 %s\n' "$out"
 import hashlib
 import itertools
 import json
@@ -81,5 +81,4 @@ for teams, seed, encounter, status in rows:
                       "innings": [i["reason"] for i in result["innings"]],
                       "sha256": hashlib.sha256(first).hexdigest()}))
 PYTHON
-printf '保存先 %s\n' "$out"
 ```
