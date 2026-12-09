@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {createRoutingEngine} from '../routing/earliest-arrival.mjs';
+import {createRailTransitions} from './rail-transitions.mjs';
+const stop=(stationId,arrival,departure,canBoard,canAlight)=>({stationId,platformId:'p',arrival,departure,canBoard,canAlight});
+const input={horizon:20,stations:['a','b','c'],walks:[],buffers:{initial:0,walk:1,samePlatform:1,differentPlatform:1},
+  trips:[{tripId:'t',serviceId:'s',stops:[stop('a',2,2,true,false),stop('b',5,6,false,false),stop('c',9,9,false,true)]}]};
+const route=createRoutingEngine(input).earliestArrival({origin:'a',destination:'c',startTime:0});
+assert.deepEqual(route.actions.map(x=>x.kind),['board','continue','alight']);
+const [board,cont,alight]=route.actions;
+const engine=createRailTransitions(input);
+const a=engine.board({stationId:'a',at:2,readyAt:0,action:board});
+assert.equal(a.kind,'committed');
+assert.equal(a.position.toStationId,'b');
+assert.equal(engine.arrive({position:a.position,at:4,action:cont}).kind,'hold');
+const b=engine.arrive({position:a.position,at:5,action:cont});
+assert.equal(b.kind,'committed');assert.equal(b.position.mode,'on-train');assert.equal(b.position.toStationId,'c');
+assert.equal(engine.arrive({position:a.position,at:5,action:{kind:'alight',tripId:'t',stopIndex:1,station:'b',start:5,end:5}}).kind,'hold');
+assert.equal(engine.arrive({position:b.position,at:9,action:alight}).position.stationId,'c');
+assert.deepEqual(engine.board({stationId:'a',at:3,readyAt:3,action:board}),{kind:'missed-transfer',position:{mode:'station',stationId:'a',readyAt:3}});
+assert.equal(engine.board({stationId:'a',at:0,readyAt:0,action:board}).kind,'hold');
+assert.equal(engine.board({stationId:'b',at:2,readyAt:0,action:board}).kind,'hold');
+assert.equal(engine.arrive({position:a.position,at:5,action:{...cont,to:'a'}}).kind,'hold');
+console.log('Rail continuation and missed transfer checks passed');
