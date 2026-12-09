@@ -13,15 +13,15 @@ export const clock={deadline:6460,h0:300,T:1800,W:30,V:20,waitSeconds:60};
 export const starts={runner:'jr_takatsuki',hunters:['jr_kyoto','jr_osaka']};
 export const facilities=['jr_takatsuki','jr_kyoto','jr_osaka'];
 
-export function createDefaultBoardMatch(){
+export function createDefaultBoardMatch({policyByRole}={}){
   const board=loadBoardInput({scheduleOptions,competitionStations});
-  return createBoardMatch({board,clock,starts,facilities,K:8,Q:16});
+  return createBoardMatch({board,clock,starts,facilities,K:8,Q:16,policyByRole});
 }
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
-  const [teams='2',seed='42',encounter='denied',...extra]=process.argv.slice(2);
+  const [teams='2',seed='42',encounter='denied',runner='P01',hunter='P01',...extra]=process.argv.slice(2);
   if(extra.length||!['2','3'].includes(teams)||!/^\d+$/.test(seed))
-    throw new TypeError('usage: node run.mjs [2|3] [seed] [verified|denied|unknown]');
-  const run=createDefaultBoardMatch();
+    throw new TypeError('usage: node run.mjs [2|3] [seed] [verified|denied|unknown] [runner P01|P02] [hunter P01|P02]');
+  const run=createDefaultBoardMatch({policyByRole:{runner,hunter}});
   console.log(JSON.stringify(run({teamCount:Number(teams),seed:Number(seed),encounter})));
 }

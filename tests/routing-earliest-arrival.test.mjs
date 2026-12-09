@@ -119,6 +119,15 @@ function generatedCases(){
 
 const {f,model,trip,stop,walk,q}=makeFixtures();
 for(const [name,input,query,expected] of f)test(name,()=>{const result=createRoutingEngine(input).earliestArrival(query);assert.equal(result?.arrivalTime??null,expected);assert.equal(referenceArrival(input,query),expected);validateJourney(input,query,result);});
+test("all-destination arrival times match independent per-station enumeration",()=>{
+ for(const [name,input,{destination,...query}] of f){
+  const engine=createRoutingEngine(input);
+  const arrivals=engine.earliestArrivals(query,input.stations);
+  for(const station of input.stations)
+   assert.equal(arrivals.get(station)??null,referenceArrival(input,{...query,destination:station}),name+" "+station);
+  assert.throws(()=>engine.earliestArrivals(query,[destination,destination]),TypeError);
+ }
+});
 test("3072 deterministic ordered-pair and time/cap comparisons against independent reference",()=>{let count=0;for(const [input,query] of generatedCases()){const r=createRoutingEngine(input).earliestArrival(query);assert.equal(r?.arrivalTime??null,referenceArrival(input,query),JSON.stringify({input,query}));validateJourney(input,query,r);const reversed={...input,trips:[...input.trips].reverse(),walks:[...input.walks].reverse(),stations:[...input.stations].reverse()};assert.deepEqual(createRoutingEngine(reversed).earliestArrival(query),r);count++;}assert.equal(count,3072);});
 test("invalid queries and unsupported initial modes",()=>{const e=createRoutingEngine(model([]));for(const query of [q("A","C",26),q("A","C",-1),q("A","C",0.5),q("Z","C"),q("A","C",3,{deadline:2}),q("A","C",0,{deadline:26}),q("A","C",0,{maxWalkStreak:-1}),q("A","C",0,{maxWalkTotal:0.5}),q("A","C",0,{mode:"on"}),q("A","C",0,{mode:"walk"})])assert.throws(()=>e.earliestArrival(query),TypeError);});
 test("invalid graph records",()=>{const good=()=>model([trip("a",[stop("A",0),stop("B",4)])],[walk("ab","A","B",1)]);const mutations=[x=>x.horizon=-1,x=>x.stations.push("A"),x=>x.trips.push(x.trips[0]),x=>x.trips[0].stops.pop(),x=>x.trips[0].stops[1].stationId="A",x=>x.trips[0].stops[1].stationId="Z",x=>x.trips[0].stops[1].arrival=0,x=>x.trips[0].stops[1].departure=3,x=>x.trips[0].stops[1].departure=26,x=>x.trips[0].stops[0].canBoard=1,x=>x.walks[0].duration=0,x=>x.walks[0].toStationId="Z",x=>x.walks.push(x.walks[0]),x=>x.buffers.initial=-1];for(const mutate of mutations){const input=good();mutate(input);assert.throws(()=>createRoutingEngine(input),TypeError);}});

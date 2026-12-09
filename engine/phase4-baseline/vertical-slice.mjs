@@ -79,8 +79,12 @@ function waitUntil(from,at,fixture){
   return Math.min(T,at+2,...next);
 }
 function estimates(state,at,options,fixture){
-  return [...options.values()].map(o=>({actionId:o.hint.actionId,stationId:o.hint.destination??state.position.stationId,
-    readyAt:!o.leg?waitUntil(state.position.stationId,at,fixture):o.leg.kind==='walk'?o.leg.end:Math.min(T,o.railPlan.at(-1).end+1)}));
+  const from=state.position.stationId;
+  return [...options.values()].map(option=>{
+    const readyAt=option.readyAt??(!option.leg?waitUntil(from,at,fixture):
+      option.leg.kind==='walk'?option.leg.end:Math.min(T,option.railPlan.at(-1).end+1));
+    return {actionId:option.hint.actionId,stationId:option.hint.destination??from,readyAt};
+  });
 }
 function apply(state,at,option,fixture,miss) {
   if(!option)return false;

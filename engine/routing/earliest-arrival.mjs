@@ -95,10 +95,9 @@ export function createRoutingEngine(input){
   return {destination,startTime,deadline,capS,capW,root,prefix};
  }
 
- function earliestArrival(q){
-  const normalized=normalizeQuery(q);
+ function search(normalized,visit){
   if(normalized===null)return null;
-  const {destination,startTime,deadline,capS,capW,root,prefix}=normalized;
+  const {startTime,deadline,capS,capW,root,prefix}=normalized;
   const fronts=new Map(),heap=[];
   let serial=0,expanded=0;
   const less=(a,b)=>a.t<b.t||(a.t===b.t&&a.seq<b.seq);
@@ -160,7 +159,8 @@ export function createRoutingEngine(input){
    if(!a.active)continue;
    expanded++;
    if(a.mode==="off"){
-    if(a.station===destination)return result(a);
+    const found=visit(a,result);
+    if(found!==undefined)return found;
     for(const w of outWalk.get(a.station)){
      if(w.duration>deadline-a.t||(capS!==null&&a.s>=capS)||(capW!==null&&w.duration>capW-a.w))continue;
      add({mode:"off",station:w.toStationId,context:{kind:"walk"},t:a.t+w.duration,s:a.s+1,w:a.w+w.duration},a,{kind:"walk",linkId:w.linkId,from:w.fromStationId,to:w.toStationId,start:a.t,end:a.t+w.duration});
@@ -182,5 +182,23 @@ export function createRoutingEngine(input){
   }
   return null;
  }
- return Object.freeze({earliestArrival});
+ function earliestArrival(q){
+  const normalized=normalizeQuery(q);
+  return search(normalized,(a,result)=>a.station===normalized.destination?result(a):undefined);
+ }
+
+ // First off-train label for each requested station, in one search.
+ // Unlike earliestArrival, this returns only times, without itineraries.
+ function earliestArrivals(q,destinations){
+  req(q!==null&&typeof q==="object"&&!Array.isArray(q)&&!Object.hasOwn(q,"destination"),"invalid multi-destination query");
+  req(dense(destinations)&&destinations.length>0&&destinations.every(s=>stations.has(s)),"invalid destinations");
+  const pending=new Set(destinations),arrivals=new Map();
+  req(pending.size===destinations.length,"duplicate destination");
+  search(normalizeQuery({...q,destination:destinations[0]}),a=>{
+   if(pending.delete(a.station))arrivals.set(a.station,a.t);
+   return pending.size===0?arrivals:undefined;
+  });
+  return arrivals;
+ }
+ return Object.freeze({earliestArrival,earliestArrivals});
 }

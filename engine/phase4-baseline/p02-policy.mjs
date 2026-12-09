@@ -27,9 +27,8 @@ export function createP02(timetable,regionStations){
     const scores=candidates.map(e=>{
       // Deliberately optimistic: start at projected own next ready time;
       // exact transfer context stays in the scheduler's legality checks.
-      const arrivals=(target??stations).map(destination=>router.earliestArrival({origin:e.stationId,destination,startTime:e.readyAt,deadline:horizon})?.arrivalTime??null);
-      const reachable=arrivals.filter(x=>x!==null);
-      const score=target?(reachable.length?Math.min(...reachable):Infinity):-reachable.length;
+      const arrivals=router.earliestArrivals({origin:e.stationId,startTime:e.readyAt,deadline:horizon},target??stations);
+      const score=target?(arrivals.size?Math.min(...arrivals.values()):Infinity):-arrivals.size;
       return {id:e.actionId,score};
     }).sort((a,b)=>cmp(a.score,b.score)||cmp(a.id,b.id));
     const best=scores.filter(x=>x.score===scores[0].score);
