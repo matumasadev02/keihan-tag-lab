@@ -39,4 +39,27 @@ const records = [event(), repeat, event({ id: 'e2', receiptSequence: 3, received
 const before = canonical(records);
 assert.deepEqual(inspectReceipts(records, scope), inspectReceipts(records, scope));
 assert.equal(canonical(records), before);
-console.log('25 input-contract assertions passed');
+// Review P1: receipt-order validation must precede duplicate classification.
+assert.deepEqual(statuses([event({ receivedAt: 10 }), event({ receivedAt: 5, receiptSequence: 2 })]),
+  ['candidate','order-conflict']);
+assert.deepEqual(statuses([event(), event({ id: 'e2', receivedAt: 10, receiptSequence: 2 }),
+  event({ receivedAt: 6, receiptSequence: 3 })]), ['candidate','candidate','order-conflict']);
+assert.deepEqual(statuses([event({ receivedAt: 10, receiptSequence: 2 }),
+  event({ receivedAt: 5, receiptSequence: 3 }), event({ id: 'e2', receivedAt: 11, receiptSequence: 1 })]),
+  ['order-conflict','order-conflict','candidate']);
+assert.deepEqual(statuses([event({ receivedAt: 5, receiptSequence: 2 }), event({ receivedAt: 10 }),
+  event({ receivedAt: 11, receiptSequence: 3 })]), ['order-conflict','candidate','repeat']);
+assert.deepEqual(statuses([event(), event({ id: 'e2', receivedAt: 10, receiptSequence: 2 }),
+  event({ receivedAt: 6, receiptSequence: 3 }), event({ receivedAt: 11, receiptSequence: 4 })]),
+  ['candidate','candidate','order-conflict','repeat']);
+// Conflict precedence is retained even if receipt times also conflict.
+assert.deepEqual(statuses([event({ receivedAt: 10 }), event({ ownerId: 'B', receiptSequence: 2 })]),
+  ['identity-conflict','identity-conflict']);
+assert.deepEqual(statuses([event(), event({ receiptSequence: 2 }), event({ id: 'e2', receiptSequence: 2 })]),
+  ['sequence-conflict','sequence-conflict','sequence-conflict']);
+// Review P2: scope validation also applies to empty batches.
+assert.deepEqual(inspectReceipts([], scope), []);
+assert.throws(() => inspectReceipts([], null), TypeError);
+assert.throws(() => inspectReceipts([], { ...scope, systemIds: ['A'] }), TypeError);
+assert.throws(() => inspectReceipts([], { ...scope, teamIds: Array(1) }), TypeError);
+console.log('36 input-contract assertions passed');
