@@ -94,44 +94,50 @@ function complete(state,at) {
   return p.mode;
 }
 
-export function runInning({seed,runner,inning,encounter='verified',safetyAt=null,delay=1,hunterStart='b',invalidProbeTeam=null,noticeRecords=[]}) {
-  if(!Number.isInteger(seed)||seed<0||seed>0xffffffff||!teams.includes(runner)||!['verified','denied','unknown'].includes(encounter)||
-      ![0,1,2].includes(delay)||!stations.includes(hunterStart)||
-      (invalidProbeTeam!==null&&!teams.includes(invalidProbeTeam))||!Array.isArray(noticeRecords)||(safetyAt!==null&&(!isTick(safetyAt)||safetyAt>T)))throw new TypeError('fixture');
-  const hunter=teams.find(t=>t!==runner),scope={matchId:'fixture',inningId:inning,teamIds:teams,systemIds:['S']};
+export function runInning({seed,runner,inning,encounter='verified',safetyAt=null,delay=1,hunterStart='b',invalidProbeTeam=null,noticeRecords=[],teamCount=2,secondHunterStart='d'}) {
+  if(!Number.isInteger(seed)||seed<0||seed>0xffffffff||![2,3].includes(teamCount)||!['A','B',...(teamCount===3?['C']:[])].includes(runner)||!['verified','denied','unknown'].includes(encounter)||
+      ![0,1,2].includes(delay)||!stations.includes(hunterStart)||!stations.includes(secondHunterStart)||
+      (invalidProbeTeam!==null&&!['A','B',...(teamCount===3?['C']:[])].includes(invalidProbeTeam))||!Array.isArray(noticeRecords)||(safetyAt!==null&&(!isTick(safetyAt)||safetyAt>T)))throw new TypeError('fixture');
+  const activeTeams=teamCount===3?['A','B','C']:teams;
+  const hunters=activeTeams.filter(t=>t!==runner),hunter=hunters[0];
+  const scope={matchId:'fixture',inningId:inning,teamIds:activeTeams,systemIds:['S']};
   const states={[runner]:fresh('a'),[hunter]:fresh(hunterStart)};
+  if(teamCount===3)states[hunters[1]]=fresh(secondHunterStart);
   const rng={A:(seed^0x9e3779b9)>>>0,B:(seed^0x85ebca6b)>>>0};
+  if(teamCount===3)rng.C=(seed^0xc2b2ae35)>>>0;
   const events=[],records=[],published=[],decisionTrace=[],rejected=[],notices=[];
-  const notification={inning,hunters:[hunter],s:0,T,hard:T+W+V+2,
+  const notification={inning,hunters,s:0,T,hard:T+W+V+2,
     main:{id:'m1',kind:'example',condition:'synthetic',deadline:4},approvedAttributes:['station-zone']};
   const slots=[4,8];
-  let at=0,priorContact=null,localSafety=null;
+  let at=0,priorContacts=new Map(),localSafety=null;
   while(true){
     // Safety and cap prevent new decisions at their boundary.
     if(safetyAt===at){localSafety=at;events.push({at,kind:'safety'});break;}
     if(at===T){events.push({at,kind:'cap'});break;}
-    for(const t of teams){const mode=complete(states[t],at);if(mode)events.push({at,team:t,kind:'complete',mode});}
+    for(const t of activeTeams){const mode=complete(states[t],at);if(mode)events.push({at,team:t,kind:'complete',mode});}
     if(records.some(r=>r.receivedAt===at&&r.payload.classification==='eligible')){
       events.push({at,kind:'capture-receipt'});break;
     }
     // Published locations remain empty in this fixture. Notice records
     // are explicit synthetic evidence, not generated mission results.
-    const a=atStation(states[runner].position),b=atStation(states[hunter].position);
-    const contact=a!==null&&a===b?a:null;
-    if(contact!==null&&contact!==priorContact){
-      const witness={stationId:contact,hunter,runner,at,facility:'permitted',encounter,
-        location:'same',error:'bounded',communication:'available',verified:true};
-      const report=syntheticReport({witness,hunter,runner,at,delay,seq:records.length+1,matchId:'fixture',inningId:inning,reportId:'c'+(records.length+1)});
-      if(report){records.push(report);events.push({at,kind:'synthetic-report',receipt:report.receivedAt,classification:report.payload.classification});}
+    const a=atStation(states[runner].position);
+    for(const h of hunters){
+      const b=atStation(states[h].position),contact=a!==null&&a===b?a:null;
+      if(contact!==null&&contact!==priorContacts.get(h)){
+        const witness={stationId:contact,hunter:h,runner,at,facility:'permitted',encounter,
+          location:'same',error:'bounded',communication:'available',verified:true};
+        const report=syntheticReport({witness,hunter:h,runner,at,delay,seq:records.length+1,matchId:'fixture',inningId:inning,reportId:'c'+(records.length+1)});
+        if(report){records.push(report);events.push({at,kind:'synthetic-report',receipt:report.receivedAt,classification:report.payload.classification});}
+      }
+      priorContacts.set(h,contact);
     }
-    priorContact=contact;
     const receipts=records.filter(r=>r.receivedAt===at);
     if(receipts.some(r=>r.payload.classification==='eligible')){events.push({at,kind:'capture-receipt'});break;}
     if(slots.includes(at)){
       const frame=projectMainNotice(notification,noticeRecords,[],at);
       if(frame)notices.push(frame);
     }
-    for(const t of teams){
+    for(const t of activeTeams){
       const s=states[t];
       if(s.position.mode!=='station'||s.position.readyAt>at)continue;
       const options=available(s,at);
@@ -152,7 +158,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
       if(!accepted)throw new Error('legal hint failed');
       events.push({at,kind:'action',team:t,actionId:choice.actionId,position:{...s.position}});
     }
-    const nexts=teams.map(t=>nextBoundary(states[t].position,at).at);
+    const nexts=activeTeams.map(t=>nextBoundary(states[t].position,at).at);
     nexts.push(T,...slots.filter(slot=>slot>at),...records.filter(r=>r.receivedAt>at).map(r=>r.receivedAt));
     if(safetyAt!==null&&safetyAt>at)nexts.push(safetyAt);
     const next=Math.min(...nexts);
@@ -161,15 +167,16 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
   }
   // Wait through the synthetic closure window. Reports outside the bridge
   // boundary are held, not silently removed; no automatic correction.
-  const config={inning,runner,hunters:[hunter],systemActors:['S'],s:0,T,W,V,
+  const config={inning,runner,hunters,systemActors:['S'],s:0,T,W,V,
     hard:T+W+V+2,now:T+W+V,closedThrough:T+W,mainPlan:[]};
   const result=replayPrepared(scope,config,records,localSafety);
   const d=result.adjudication;
   const outcome=d?.kind==='normal'?{kind:'normal',reason:d.reason,L:d.L,T:d.T,score:d.score}:
     {kind:d?.kind??result.kind,reason:d?.cause??result.reason??'unresolved',score:null};
-  return {inning,runner,hunter,pairId:'pair-1',...outcome,events,records,notices,decisionTrace,rejected};
+  return {inning,runner,hunter,...(teamCount===3?{hunters}:{}),pairId:'pair-1',...outcome,events,records,notices,decisionTrace,rejected};
 }
 export function runMatch(config){
+  if(config.teamCount!==undefined&&config.teamCount!==2)throw new TypeError('use three-team cycle');
   const innings=teams.map((runner,i)=>runInning({...config,runner,inning:'i'+(i+1)}));
   // Relative fixture clock is reset for each mirrored inning. This is not
   // yet a global match clock or production preparation/settlement ledger.
