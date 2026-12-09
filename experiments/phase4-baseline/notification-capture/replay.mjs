@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { adjudicateInning, publicFrame } from '../../../engine/adjudication/adjudicate.mjs';
 
+import { projectMainNotice } from '../../../engine/phase4-baseline/main-notice.mjs';
+
 const settings = {
   match: 'synthetic', inning: 'i1', runner: 'R', hunters: ['H1', 'H2'],
   s: 0, T: 20, W: 3, V: 2, hard: 40, now: 25, closedThrough: 23,
@@ -35,28 +37,6 @@ function classifyCapture(report) {
     : 'hold';
 }
 
-function projectMain(events, publicStops, slot) {
-  if (slot < settings.main.deadline || slot >= boundary) return null;
-  const prefix = events.filter(event => event.receipt <= slot && event.verified === true);
-  if (publicStops.some(stop => stop.tick <= slot && stop.receipt <= slot)) return null;
-  if (!prefix.some(event => event.kind === 'continuity' && event.through === slot && event.through <= event.receipt)) {
-    return null;
-  }
-
-  const known = prefix.filter(event => event.kind === 'result' && event.target === settings.main.id);
-  const verdicts = new Set(known.map(({ status, responsibility }) => JSON.stringify([status, responsibility])));
-  const statuses = new Set(known.map(event => event.status));
-  const status = statuses.size === 1 ? [...statuses][0] : 'pending';
-  const attributes = settings.approvedAttributes.filter(attribute =>
-    verdicts.size === 1 && status === 'failed'
-    && known.every(event => event.responsibility === 'player' && event.attributes.includes(attribute)));
-  return {
-    recipients: settings.hunters,
-    ...publicFrame({ tick: slot, publicMain: settings.main, publicPhase: 'running' }),
-    status,
-    attributes,
-  };
-}
 
 function replay(input, now = settings.now, closedThrough = settings.closedThrough) {
   const events = input.filter(event => event.inning === settings.inning);
@@ -87,7 +67,7 @@ function replay(input, now = settings.now, closedThrough = settings.closedThroug
       kind: decision.kind, terminal: decision.terminal ?? null,
       captureTeams: decision.captureTeams ?? [], score: decision.score ?? null,
     },
-    mission: settings.slots.filter(slot => slot <= now).flatMap(slot => projectMain(events, publicStops, slot) ?? []),
+    mission: settings.slots.filter(slot => slot <= now).flatMap(slot => projectMainNotice(settings, events, publicStops, slot) ?? []),
     localSafetyTicks: localStops.map(event => event.tick),
     safetyNotices: localStops.filter(event => event.receipt <= now).map(event =>
       publicFrame({ tick: event.receipt, publicMain: null, publicPhase: 'safety', safetyNotice: 'stop' })),
