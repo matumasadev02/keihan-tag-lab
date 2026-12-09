@@ -1,4 +1,4 @@
-import {mkdirSync,readFileSync,writeFileSync,linkSync,unlinkSync,existsSync} from 'node:fs';
+import {mkdirSync,realpathSync,readFileSync,writeFileSync,linkSync,unlinkSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {runFixtureIndicesParallel} from './fixture-parallel.mjs';
 import {randomUUID} from 'node:crypto';
@@ -20,13 +20,17 @@ function validate(record,prepared,index){
   return s?.runId===inputHash+':'+index&&s.inputHash===inputHash&&s.seed===config.seeds[index]&&
     digest(s)===record.resultHash&&digest(record.internal)===s.internalHash;
 }
+const activeCheckpoints=new Set();
+
 function openCheckpoint(input,{directory,maxNew=100}){
   if(typeof directory!=='string'||!directory||!Number.isSafeInteger(maxNew)||maxNew<0||maxNew>100)throw new TypeError('checkpoint options');
   const prepared=prepareFixtureBatch(input),{config,inputHash}=prepared;
   const root=join(directory,inputHash);
   mkdirSync(root,{recursive:true,mode:0o700});
-  const manifest=join(root,'config.json');
+  const key=realpathSync(root);
   const hold=(reason,index=null)=>({kind:'hold',reason,index,inputHash});
+  if(activeCheckpoints.has(key))return hold('checkpoint-in-use');
+  const manifest=join(root,'config.json');
   try{
     if(!existsSync(manifest))publish(manifest,config);
     if(digest(read(manifest))!==inputHash)return hold('config-conflict');
@@ -53,11 +57,10 @@ function openCheckpoint(input,{directory,maxNew=100}){
   function save(index,record){
     try{
       if(!validate(record,prepared,index))return hold('generated-record-conflict',index);
-      publish(join(root,'run-'+index+'.json'),record);
-      records.push({index,record});executed++;
-    }catch(error){
-      return recordFailure(index,'execution-failed',error instanceof Error?error.name:'unknown');
-    }
+    }catch{return hold('generated-record-conflict',index);}
+    try{publish(join(root,'run-'+index+'.json'),record);}
+    catch{return hold('checkpoint-unwritable',index);}
+    records.push({index,record});executed++;
   }
   function finish(){
     records.sort((a,b)=>a.index-b.index);
@@ -65,7 +68,7 @@ function openCheckpoint(input,{directory,maxNew=100}){
     return {kind:records.length===config.seeds.length?'complete':'partial',config,inputHash,reused,executed,
       failures,records:records.map(x=>x.record)};
   }
-  return {prepared,indices:missing.slice(0,maxNew),save,recordFailure,finish};
+  return {key,prepared,indices:missing.slice(0,maxNew),save,recordFailure,finish};
 }
 
 export function resumeFixtureBatch(input,options){
@@ -84,13 +87,16 @@ export function resumeFixtureBatch(input,options){
 export async function resumeFixtureBatchParallel(input,{workers=2,...options}){
   const checkpoint=openCheckpoint(input,options);
   if(checkpoint.kind==='hold')return checkpoint;
-  let hold;
-  await runFixtureIndicesParallel(checkpoint.prepared,checkpoint.indices,{workers,onChunk(rows){
-    for(const row of rows){
-      if(hold)return;
-      hold=row.kind==='result'?checkpoint.save(row.index,row.record):
-        checkpoint.recordFailure(row.index,row.kind==='worker-failure'?'worker-failed':'execution-failed',row.errorType);
-    }
-  }});
-  return hold??checkpoint.finish();
+  activeCheckpoints.add(checkpoint.key);
+  try{
+    let hold;
+    await runFixtureIndicesParallel(checkpoint.prepared,checkpoint.indices,{workers,onChunk(rows){
+      for(const row of rows){
+        if(hold)return;
+        hold=row.kind==='result'?checkpoint.save(row.index,row.record):
+          checkpoint.recordFailure(row.index,row.kind==='worker-failure'?'worker-failed':'execution-failed',row.errorType);
+      }
+    }});
+    return hold??checkpoint.finish();
+  }finally{activeCheckpoints.delete(checkpoint.key);}
 }

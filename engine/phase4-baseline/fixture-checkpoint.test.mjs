@@ -50,6 +50,17 @@ try{
  const parallelFailed=await resumeFixtureBatchParallel(bad,{directory:parallelDir});
  assert.deepEqual(parallelFailed.failures,failed.failures);
  assert.equal(parallelFailed.executed,0);
+ const overlapDir=join(directory,'overlap');
+ const overlapInput={...bad,seeds:[9,10,11],options:{encounter:'denied'}};
+ const pending=resumeFixtureBatchParallel(overlapInput,{directory:overlapDir});
+ assert.equal(resumeFixtureBatch(overlapInput,{directory:overlapDir}).reason,'checkpoint-in-use');
+ const overlap=await resumeFixtureBatchParallel(overlapInput,{directory:overlapDir+'/.'});
+ assert.equal(overlap.reason,'checkpoint-in-use');
+ const completed=await pending;
+ assert.equal(completed.kind,'complete');assert.deepEqual(completed.failures,[]);
+ const afterOverlap=await resumeFixtureBatchParallel(overlapInput,{directory:overlapDir});
+ assert.equal(afterOverlap.reused,3);assert.equal(afterOverlap.executed,0);
+ assert.equal(readdirSync(join(overlapDir,completed.inputHash)).filter(f=>f.startsWith('failure-')).length,0);
  // Exit one worker before it can report. The other assignment remains usable.
  const crashDir=join(directory,'worker-exit');
  const crashInput={...bad,seeds:[9,10,11],options:{encounter:'denied'}};
