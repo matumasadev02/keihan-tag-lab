@@ -1,4 +1,6 @@
 import { policyInput, nextBoundary, syntheticReport } from './contract.mjs';
+import {createRailTransitions} from './rail-transitions.mjs';
+import {createP02} from './p02-policy.mjs';
 import {initialSub,subStep} from './sub-admission.mjs';
 import {regionOf,regionFrame,visitEvidence} from './region-evidence.mjs';
 import { projectMainNotice } from './main-notice.mjs';
@@ -18,7 +20,17 @@ const trip = (from,to,t) => ({tripId:`${from}-${to}-${t}`,serviceId:`${from}-${t
 const trips = [0,4,8].flatMap(t=>[trip('a','d',t),trip('d','b',t),trip('b','c',t),trip('c','a',t)]);
 const walks = [['a','b'],['b','c'],['c','d'],['d','a']].flatMap(([a,b])=>
   [[a,b],[b,a]].map(([from,to])=>({linkId:`${from}-${to}`,fromStationId:from,toStationId:to,duration:2})));
-const routing = createRoutingEngine({horizon:T,stations,trips,walks,buffers});
+const throughTrips=[0,4,8].map(t=>({tripId:'through-'+t,serviceId:'through',stops:[
+  {stationId:'a',platformId:'p',arrival:t,departure:t,canBoard:true,canAlight:false},
+  {stationId:'b',platformId:'p',arrival:t+1,departure:t+2,canBoard:false,canAlight:false},
+  {stationId:'c',platformId:'p',arrival:t+3,departure:t+3,canBoard:false,canAlight:true}
+]}));
+function railFixture(extended){
+  const table={horizon:T,stations,trips:extended?[...trips,...throughTrips]:trips,walks,buffers};
+  return {table,routing:createRoutingEngine(table),rail:createRailTransitions(table),
+    p02:createP02(table,{west:['a','b'],east:['c','d']})};
+}
+const simpleRail=railFixture(false),extendedRail=railFixture(true);
 const isTick = x=>Number.isSafeInteger(x)&&x>=0;
 const atStation = p=>['station','waiting','transfer'].includes(p.mode)?p.stationId:null;
 const fresh = stationId=>({position:{mode:'station',stationId,readyAt:0},context:{kind:'initial',arrivedAt:0},walkStreak:0,walkTotal:0});
@@ -30,39 +42,48 @@ export function p01(input, rng) {
   return {rng:next,actionId:input.actionHints[Math.floor(next/4294967296*input.actionHints.length)].actionId};
 }
 
-function available(state,at) {
+function available(state,at,fixture) {
   if (state.position.mode !== 'station'||state.position.readyAt>at) throw new Error('not ready');
   const from=state.position.stationId;
   const options=new Map([['wait',{hint:{actionId:'wait',kind:'wait',destination:null}}]]);
   for(const destination of stations) {
     if(destination===from)continue;
-    const route=routing.earliestArrival({start:{mode:'off',stationId:from,context:state.context,
+    const route=fixture.routing.earliestArrival({start:{mode:'off',stationId:from,context:state.context,
       walkStreak:state.walkStreak,walkTotal:state.walkTotal},destination,startTime:at,deadline:T});
     if(!route)continue;
     const [a,b]=route.actions;
     // Only immediate one-leg paths may be applied in this slice. Other
     // itineraries remain internal candidates, never committed movements.
     const directWalk=route.actions.length===1&&a.kind==='walk'&&a.start===at;
-    const directTrain=route.actions.length===2&&a.kind==='board'&&a.departure===at&&b.kind==='alight'&&b.start===a.end;
+    const last=route.actions.at(-1);
+    const directTrain=a.kind==='board'&&a.departure===at&&last.kind==='alight'&&
+      route.actions.slice(1,-1).every(x=>x.kind==='continue'&&x.tripId===a.tripId)&&last.tripId===a.tripId;
     if(!directWalk&&!directTrain)continue;
     const actionId='route:'+destination;
-    options.set(actionId,{hint:{actionId,kind:'route-query',destination},leg:a,alight:b});
+    options.set(actionId,{hint:{actionId,kind:'route-query',destination},leg:a,railPlan:directTrain?route.actions.slice(1):null});
   }
   return options;
 }
 
 // All action IDs, including invalid fixture requests, enter this boundary.
-function submit(state,at,options,actionId) {
+function submit(state,at,options,actionId,fixture,miss=false) {
   if(typeof actionId!=='string'||!options.has(actionId))return false;
-  return apply(state,at,options.get(actionId));
+  return apply(state,at,options.get(actionId),fixture,miss);
 }
-function apply(state,at,option) {
+function waitUntil(from,at,fixture){
+  const next=fixture.table.trips.flatMap(t=>t.stops.filter(s=>s.stationId===from&&s.canBoard&&s.departure>at).map(s=>s.departure));
+  return Math.min(T,at+2,...next);
+}
+function estimates(state,at,options,fixture){
+  return [...options.values()].map(o=>({actionId:o.hint.actionId,stationId:o.hint.destination??state.position.stationId,
+    readyAt:!o.leg?waitUntil(state.position.stationId,at,fixture):o.leg.kind==='walk'?o.leg.end:Math.min(T,o.railPlan.at(-1).end+1)}));
+}
+function apply(state,at,option,fixture,miss) {
   if(!option)return false;
   const from=state.position.stationId;
   if(!option.leg) {
     // Fixed positive wait quantum, shortened to an upcoming departure/cap.
-    const next=trips.flatMap(t=>t.stops.filter(s=>s.stationId===from&&s.canBoard&&s.departure>at).map(s=>s.departure));
-    state.position={mode:'waiting',stationId:from,until:Math.min(T,at+2,...next)};
+    state.position={mode:'waiting',stationId:from,until:waitUntil(from,at,fixture)};
     return true;
   }
   const a=option.leg;
@@ -71,15 +92,18 @@ function apply(state,at,option) {
     if(!w)return false;
     state.position={mode:'walking',linkId:w.linkId,fromStationId:from,toStationId:w.toStationId,arrivalAt:a.end};
   }else{
-    const tr=trips.find(x=>x.tripId===a.tripId);
-    const start=tr?.stops[a.fromIndex],end=tr?.stops[a.toIndex];
-    if(!start?.canBoard||!end?.canAlight||start.stationId!==from||start.departure!==at||end.arrival!==a.end||end.stationId!==a.to)return false;
-    state.position={mode:'on-train',tripId:tr.tripId,fromStationId:from,toStationId:end.stationId,arrivalAt:end.arrival};
+    const step=fixture.rail.board({stationId:from,at,readyAt:miss?at+1:state.position.readyAt,action:a});
+    if(step.kind==='missed-transfer'){
+      state.position={mode:'transfer',stationId:from,readyAt:step.position.readyAt};
+      return 'missed-transfer';
+    }
+    if(step.kind!=='committed')return false;
+    state.position=step.position;state.railPlan=option.railPlan.slice();
     state.walkStreak=0;
   }
   return true;
 }
-function complete(state,at) {
+function complete(state,at,fixture) {
   const p=state.position;
   if(nextBoundary(p,at).at!==at||p.mode==='station')return null;
   if(p.mode==='walking'){
@@ -88,21 +112,30 @@ function complete(state,at) {
     state.context={kind:'walk',arrivedAt:at};
     state.position={mode:'station',stationId:p.toStationId,readyAt:at};
   }else if(p.mode==='on-train'){
-    state.context={kind:'alight',platformId:'p',arrivedAt:at};
+    const step=fixture.rail.arrive({position:p,at,action:state.railPlan?.[0]});
+    if(step.kind==='committed'){state.position=step.position;state.railPlan.shift();return 'rail-continue';}
+    if(step.kind!=='alighted')throw Error('invalid committed rail plan');
+    state.context=step.context;
     state.position={mode:'transfer',stationId:p.toStationId,readyAt:at+1};
+    delete state.railPlan;
   }else{
     state.position={mode:'station',stationId:p.stationId,readyAt:at};
   }
   return p.mode;
 }
 
-export function runInning({seed,runner,inning,encounter='verified',safetyAt=null,delay=1,hunterStart='b',invalidProbeTeam=null,noticeRecords=[],teamCount=2,secondHunterStart='d',regionOptions=null,visitMission=false,visitVerified=true,subScript=null,subWait=6}) {
+export function runInning({seed,runner,inning,encounter='verified',safetyAt=null,delay=1,hunterStart='b',invalidProbeTeam=null,noticeRecords=[],teamCount=2,secondHunterStart='d',regionOptions=null,visitMission=false,visitVerified=true,subScript=null,subWait=6,extendedRailFixture=false,policyByRole=null,missedTransferTeam=null}) {
   if(!Number.isInteger(seed)||seed<0||seed>0xffffffff||![2,3].includes(teamCount)||!['A','B',...(teamCount===3?['C']:[])].includes(runner)||!['verified','denied','unknown'].includes(encounter)||
       ![0,1,2].includes(delay)||!stations.includes(hunterStart)||!stations.includes(secondHunterStart)||
       (invalidProbeTeam!==null&&!['A','B',...(teamCount===3?['C']:[])].includes(invalidProbeTeam))||!Array.isArray(noticeRecords)||(safetyAt!==null&&(!isTick(safetyAt)||safetyAt>T)))throw new TypeError('fixture');
   if(regionOptions!==null&&(![0,1,2].includes(regionOptions.delay)||!isTick(regionOptions.maxAge)||typeof regionOptions.verified!=='boolean'))throw new TypeError('region options');
   if(typeof visitMission!=='boolean'||typeof visitVerified!=='boolean'||(visitMission&&noticeRecords.length))throw new TypeError('visit fixture');
   if(subScript!==null&&(!Array.isArray(subScript)||!Array.from(subScript).every(c=>c&&isTick(c.at)&&c.at<T)||new Set(subScript.map(c=>c.at)).size!==subScript.length||!isTick(subWait)))throw new TypeError('sub script');
+  if(typeof extendedRailFixture!=='boolean'||(policyByRole!==null&&(!policyByRole||
+    !['P01','P02'].includes(policyByRole.runner)||!['P01','P02'].includes(policyByRole.hunter)))||
+    (missedTransferTeam!==null&&!['A','B',...(teamCount===3?['C']:[])].includes(missedTransferTeam)))throw new TypeError('rail/policy fixture');
+  const fixture=extendedRailFixture?extendedRail:simpleRail;
+  let missed=false;
   let sub=subScript===null?null:initialSub({inning,runner,waitSeconds:subWait});
   const subTrace=[];
   const activeTeams=teamCount===3?['A','B','C']:teams;
@@ -121,7 +154,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
     // Safety and cap prevent new decisions at their boundary.
     if(safetyAt===at){localSafety=at;events.push({at,kind:'safety'});break;}
     if(at===T){events.push({at,kind:'cap'});break;}
-    for(const t of activeTeams){const mode=complete(states[t],at);if(mode)events.push({at,team:t,kind:'complete',mode});}
+    for(const t of activeTeams){const mode=complete(states[t],at,fixture);if(mode)events.push({at,team:t,kind:'complete',mode});}
     if(records.some(r=>r.receivedAt===at&&r.payload.classification==='eligible')){
       events.push({at,kind:'capture-receipt'});break;
     }
@@ -164,22 +197,26 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
     for(const t of activeTeams){
       const s=states[t];
       if(s.position.mode!=='station'||s.position.readyAt>at)continue;
-      const options=available(s,at);
+      const options=available(s,at,fixture);
       const input=policyInput({teamId:t,at,role:t===runner?'runner':'hunter',ownPosition:s.position,
         publishedLocations:published,actionHints:[...options.values()].map(o=>o.hint),
         mainNotices:notices.filter(n=>n.recipients.includes(t)).map(({recipients,...notice})=>notice),
         regionNotices:t===runner?[]:regionNotices.slice(-1)});
       if(t===invalidProbeTeam&&!rejected.length){
         const before=structuredClone({states,rng,records,published,notices,regionSamples,regionNotices,generatedMissionRows,generatedNotices,sub,subTrace});
-        const accepted=submit(s,at,options,'invalid-fixture-action');
+        const accepted=submit(s,at,options,'invalid-fixture-action',fixture);
         const after=structuredClone({states,rng,records,published,notices,regionSamples,regionNotices,generatedMissionRows,generatedNotices,sub,subTrace});
         if(accepted)throw new Error('invalid request accepted');
         rejected.push({at,team:t,accepted,before,after});
       }
       // Internal diagnostic only; never an input to either team.
       decisionTrace.push({team:t,at,input:structuredClone(input),rng:rng[t]});
-      const choice=p01(input,rng[t]);rng[t]=choice.rng;
-      const accepted=submit(s,at,options,choice.actionId);
+      const useP02=policyByRole?.[input.role]==='P02';
+      const choice=useP02?fixture.p02.choose(input,estimates(s,at,options,fixture),rng[t]):p01(input,rng[t]);
+      rng[t]=choice.rng;
+      const probe=!missed&&t===missedTransferTeam&&options.get(choice.actionId)?.leg?.kind==='board';
+      const accepted=submit(s,at,options,choice.actionId,fixture,probe);
+      if(accepted==='missed-transfer'){missed=true;events.push({at,kind:'missed-transfer',team:t,position:{...s.position}});continue;}
       if(!accepted)throw new Error('legal hint failed');
       events.push({at,kind:'action',team:t,actionId:choice.actionId,position:{...s.position}});
     }
