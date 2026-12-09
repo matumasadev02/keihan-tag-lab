@@ -143,7 +143,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
     if(sub){
       const command=subScript.find(c=>c.at===at)??null;
       const checked=subStep(sub,{at,command,position:states[runner].position,feasible:true,
-        blocked:records.some(r=>r.occurredAt<=at&&r.receivedAt>at&&r.payload.classification!=='invalid'),cap:T});
+        blocked:records.some(r=>r.occurredAt<=at&&(r.payload.classification==='hold'||(r.receivedAt>at&&r.payload.classification==='eligible'))),cap:T});
       sub=checked.state;
       if(command)subTrace.push({at,kind:command.kind,generation:command.generation,accepted:checked.accepted,reason:checked.reason});
     }
