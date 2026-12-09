@@ -43,6 +43,7 @@ export function missionSettings(byRunner,teams,runner){
 export function absoluteMissionRows(played,start,settings){
   const shift=x=>{const t=x+start;if(!tick(x)||!tick(t))throw new RangeError('mission clock');return t;};
   const rows=[...(played.generatedMissionRows??[]),...(played.subRows??[])].sort((a,b)=>a.receipt-b.receipt||a.seq-b.seq);
-  return {mainPlan:settings.visitMission?missionPlan().map(m=>({...m,start:shift(m.start),deadline:shift(m.deadline)})):[],
+  const plan=played.mainPlan??(settings.visitMission?missionPlan():[]);
+  return {mainPlan:plan.map(m=>({...m,start:shift(m.start),deadline:shift(m.deadline)})),
     missionRows:rows.map((r,i)=>{const x={...r,seq:i+1};for(const k of ['tick','receipt','resolvedAt','deadline'])if(Object.hasOwn(x,k))x[k]=shift(x[k]);return x;})};
 }

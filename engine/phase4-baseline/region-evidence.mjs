@@ -19,8 +19,10 @@ export function regionFrame({runner,inning,slot,samples,maxAge}){
 }
 // Publicly fixed objective. No inferred visit from an itinerary or in-transit destination.
 export const missionPlan=()=>[{id:'m1',start:0,deadline:4}];
-export function visitEvidence({position,runner,inning,at,verified}){
-  if(at!==2||verified!==true||regionOf(position)!=='west')return null;
+export function visitEvidence({position,runner,inning,at,verified,sampleAt=2,stationId=null}){
+  const present=stationId===null?regionOf(position)==='west':
+    ['station','waiting','transfer'].includes(position?.mode)&&position.stationId===stationId;
+  if(at!==sampleAt||verified!==true||!present)return null;
   return {gate:true,inning,id:'synthetic-main-visit',seq:1,tick:at,receipt:at,verdict:'verified',
     resolvedAt:at,kind:'main-achieve',target:'m1',actor:runner};
 }

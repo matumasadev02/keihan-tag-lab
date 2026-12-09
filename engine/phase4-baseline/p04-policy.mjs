@@ -8,17 +8,21 @@ export function chooseP04({input,estimates,rng,objective,fallback}){
   // Always validate estimates and consume the same single policy draw.
   const base=fallback.choose(view,estimates,rng);
   if(objective===null)return base;
-  if(!objective||Object.keys(objective).length!==3||objective.kind!=='fixed-west-visit'||
-    objective.sampleAt!==2||typeof objective.verified!=='boolean')throw new TypeError('P04 objective');
-  if(!objective.verified||view.at>=objective.sampleAt)return base;
-  const west=s=>['a','b'].includes(s);
+  if(!objective||Object.keys(objective).length!==3)throw new TypeError('P04 objective');
+  const {kind,sampleAt,stationId}=objective;
+  const west=kind==='fixed-west-visit';
+  if(west?sampleAt!==2||typeof objective.verified!=='boolean':
+    kind!=='fixed-station-visit'||typeof stationId!=='string'||!stationId||!Number.isSafeInteger(sampleAt)||sampleAt<=0)
+    throw new TypeError('P04 objective');
+  if((west&&!objective.verified)||view.at>=sampleAt)return base;
+  const target=station=>west?['a','b'].includes(station):station===stationId;
   const hints=new Map(view.actionHints.map(h=>[h.actionId,h]));
-  // Conservative: a west destination ready by the sample boundary,
-  // or a wait at west that covers that boundary. The scheduler still
+  // Prefer a target destination ready by the sample boundary,
+  // or a wait there that covers that boundary. The scheduler still
   // checks actual station presence and generates any evidence.
-  const best=estimates.filter(e=>west(e.stationId)&&
-    (e.readyAt<=objective.sampleAt||
-      (hints.get(e.actionId).kind==='wait'&&view.at<objective.sampleAt&&e.readyAt>=objective.sampleAt)))
+  const best=estimates.filter(e=>target(e.stationId)&&
+    (e.readyAt<=sampleAt||
+      (hints.get(e.actionId).kind==='wait'&&e.readyAt>=sampleAt)))
     .sort((a,b)=>a.readyAt-b.readyAt||(a.actionId<b.actionId?-1:a.actionId>b.actionId?1:0));
   if(!best.length)return base;
   const tied=best.filter(e=>e.readyAt===best[0].readyAt);
