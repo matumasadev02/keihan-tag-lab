@@ -29,4 +29,15 @@ const failed=JSON.parse(child.stdout);
 assert.deepEqual(failed.map(row=>row.kind),['worker-failed','result','worker-failed','result']);
 assert.deepEqual(failed.filter(row=>row.kind==='result').map(row=>row.match),
   [run({teamCount:2,seed:1,encounter:'denied'}),run({teamCount:3,seed:1,encounter:'denied'})]);
+const fromStdin=`
+  import assert from 'node:assert/strict';
+  import {runBoardBatch} from ${JSON.stringify(new URL('./run-batch.mjs',import.meta.url))};
+  const scenarios=[{teamCount:2,seed:0,encounter:'verified'}];
+  const serial=await runBoardBatch(scenarios);
+  assert.equal(serial[0].kind,'result');
+  assert.deepEqual(await runBoardBatch(scenarios,{workers:1}),serial);
+`;
+const inline=spawnSync(process.execPath,['--max-old-space-size=512','--input-type=module','-'],
+  {input:fromStdin,encoding:'utf8',timeout:15000});
+assert.equal(inline.status,0,inline.stderr);
 console.log('59-station batch identity and worker failure checks passed');

@@ -1,8 +1,8 @@
 import {pathToFileURL} from 'node:url';
-import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads';
+import {Worker,isMainThread} from 'node:worker_threads';
 import {createDefaultBoardMatch} from './run.mjs';
 
-function runChunk(entries){
+export function runChunk(entries){
   const run=createDefaultBoardMatch();
   return entries.map(({index,scenario})=>{
     try{return {index,kind:'result',match:run(scenario)};}
@@ -10,10 +10,17 @@ function runChunk(entries){
   });
 }
 
+// A module bootstrap also works when the caller started Node with --input-type.
+const workerEntry=new URL('data:text/javascript,'+encodeURIComponent(`
+  import {parentPort,workerData} from 'node:worker_threads';
+  import {runChunk} from ${JSON.stringify(import.meta.url)};
+  parentPort.postMessage(runChunk(workerData));
+`));
+
 async function runWorker(entries){
   try{
     return await new Promise((resolve,reject)=>{
-      const worker=new Worker(new URL(import.meta.url),{workerData:entries});
+      const worker=new Worker(workerEntry,{workerData:entries});
       let rows=null;
       worker.once('message',message=>{rows=message;});
       worker.once('error',reject);
@@ -45,9 +52,7 @@ export async function runBoardBatch(scenarios,{workers=0}={}){
 }
 
 const isEntry=process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href;
-if(isEntry&&!isMainThread){
-  parentPort.postMessage(runChunk(workerData));
-}else if(isEntry){
+if(isEntry&&isMainThread){
   const [workers='0',seedsPerTeam='5',...extra]=process.argv.slice(2);
   const count=Number(seedsPerTeam);
   if(extra.length||!/^[0-8]$/.test(workers)||!/^\d+$/.test(seedsPerTeam)||count<1||count>50)
