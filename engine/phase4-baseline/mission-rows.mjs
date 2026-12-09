@@ -35,7 +35,7 @@ export function missionSettings(byRunner,teams,runner){
   if(byRunner===null)return {};
   if(!byRunner||Object.getPrototypeOf(byRunner)!==Object.prototype||Object.keys(byRunner).some(t=>!teams.includes(t)))throw new TypeError('mission fixture map');
   const x=byRunner[runner]??{};
-  if(!x||Object.getPrototypeOf(x)!==Object.prototype||Object.keys(x).some(k=>!['subScript','subWait','visitMission','visitVerified','regionOptions'].includes(k)))throw new TypeError('mission fixture settings');
+  if(!x||Object.getPrototypeOf(x)!==Object.prototype||Object.keys(x).some(k=>!['subScript','subWait','autoSub','autoSubVerified','visitMission','visitVerified','regionOptions'].includes(k)))throw new TypeError('mission fixture settings');
   return {...x};
 }
 // Relative synthetic records only. Each clock field is shifted once,
