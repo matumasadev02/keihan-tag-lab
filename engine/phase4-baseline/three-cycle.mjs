@@ -1,4 +1,5 @@
 import {runInning} from './vertical-slice.mjs';
+import {checkStart} from './readiness.mjs';
 import {saveNormal} from './clocked-pair.mjs';
 import {emptyLedger} from '../adjudication/adjudicate.mjs';
 import {nextM1,independentAllocation,rankM1} from '../../experiments/three-team-d021-contract/contract.mjs';
@@ -16,11 +17,14 @@ function choose(candidates,rng){
 // Scores in units of 1/(2*T); coefficients are explicit research inputs.
 export function runThreeCycle({seed,K,Q,matchId='three-fixture',deadline=60,h0=2,
   fixedReserve=0,unusedBuffer=0,encounter='verified',safetyAt=null,
-  hunterStart='b',secondHunterStart='d',readiness=[true,true,true]}){
-  if(!Number.isInteger(seed)||seed<0||seed>0xffffffff||!Number.isSafeInteger(K)||K<=0||
+  hunterStart='b',secondHunterStart='d',maxCycles=1,readiness=undefined,readinessRecords=null}){
+  if(!Number.isInteger(maxCycles)||maxCycles<1||maxCycles>10)throw new RangeError('fixture unit limit');
+  if(readiness===undefined)readiness=Array(3*maxCycles).fill(true);
+  if(
+    (readinessRecords!==null&&!Array.isArray(readinessRecords))||!Number.isInteger(seed)||seed<0||seed>0xffffffff||!Number.isSafeInteger(K)||K<=0||
     !Number.isSafeInteger(Q)||Q<=0||typeof matchId!=='string'||!matchId||
     ![deadline,h0,fixedReserve,unusedBuffer].every(tick)||
-    !Number.isSafeInteger(h0+T+W+V)||!Array.isArray(readiness)||readiness.length!==3||
+    !Number.isSafeInteger(h0+T+W+V)||!Array.isArray(readiness)||readiness.length!==3*maxCycles||
     !Array.from(readiness).every(x=>typeof x==='boolean'))throw new TypeError('three fixture');
   const hard=deadline-fixedReserve-unusedBuffer,worst=BigInt(h0)+BigInt(T+W+V);
   let now=0,rng=(seed^0x27d4eb2f)>>>0,ledger=emptyLedger();
@@ -32,17 +36,20 @@ export function runThreeCycle({seed,K,Q,matchId='three-fixture',deadline=60,h0=2
       scoreUnitDenominator:2*T,runnerTotals:serialize(runnerTotals),hunterTotals:serialize(hunterTotals),
       rankGroups:rank.kind==='candidate-only'?rank.groups:null};
   };
-  for(let index=0;index<3;index++){
+  for(let index=0;index<3*maxCycles;index++){
     const offer=nextM1({teams,history,remaining:BigInt(hard)-BigInt(now),worst});
+    if(offer.kind==='normal-end')return finish('normal','no-additional-cycle-reserve');
     if(offer.kind!=='candidate-only')return finish('blocked','insufficient-cycle-reserve');
     const before=rng,selected=choose(offer.candidates,rng);
     const runner=selected.runner; rng=selected.rng;
     const hunters=teams.filter(t=>t!==runner),inning='i'+(index+1);
     draws.push({inning,candidates:offer.candidates,rngBefore:before,rngAfter:rng,runner});
     const start=now+h0;
-    timeline.push({kind:'prepare',inning,at:now,readyAt:start});now=start;
-    if(!readiness[index]){
-      timeline.push({kind:'readiness-missing',inning,at:now});
+    timeline.push({kind:'prepare',inning,at:now,readyAt:start});
+    const gate=checkStart({teams,matchId,inning,now,start,ready:readiness[index],receipts:readinessRecords});
+    now=gate.at;
+    if(gate.kind!=='start'){
+      timeline.push({kind:'readiness-missing',inning,at:now,stage:gate.stage,reason:gate.reason});
       return finish('blocked','readiness-missing');
     }
     timeline.push({kind:'start',inning,at:now});

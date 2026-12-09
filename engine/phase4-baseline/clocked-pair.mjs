@@ -1,4 +1,5 @@
 import {runInning} from './vertical-slice.mjs';
+import {checkStart} from './readiness.mjs';
 import {prepareStopInput} from '../../experiments/phase4-baseline/stop-input/bridge.mjs';
 import {adjudicateInning,canReservePair,emptyLedger,settleWithBC,comparePairs} from '../adjudication/adjudicate.mjs';
 
@@ -18,9 +19,12 @@ const tick=x=>Number.isSafeInteger(x)&&x>=0;
 // Explicit fixture readiness, not proof of production readiness.
 // No reuse of a first-inning confirmation for a later inning.
 export function runClockedPair({matchId='clock-fixture',seed,encounter='verified',safetyAt=null,
-  deadline=40,h0=2,fixedReserve=0,unusedBuffer=0,readiness=[true,true]}){
-  if(typeof matchId!=='string'||!matchId||![deadline,h0,fixedReserve,unusedBuffer].every(tick)||
-    !Array.isArray(readiness)||readiness.length!==2||!readiness.every(x=>typeof x==='boolean'))
+  deadline=40,h0=2,fixedReserve=0,unusedBuffer=0,maxPairs=1,readiness=undefined,readinessRecords=null}){
+  if(!Number.isInteger(maxPairs)||maxPairs<1||maxPairs>10)throw new RangeError('fixture unit limit');
+  if(readiness===undefined)readiness=Array(2*maxPairs).fill(true);
+  if(
+    (readinessRecords!==null&&!Array.isArray(readinessRecords))||typeof matchId!=='string'||!matchId||![deadline,h0,fixedReserve,unusedBuffer].every(tick)||
+    !Array.isArray(readiness)||readiness.length!==2*maxPairs||!Array.from(readiness).every(x=>typeof x==='boolean'))
     throw new TypeError('fixture clock');
   let now=0,ledger=emptyLedger();
   const timeline=[],innings=[];
@@ -29,13 +33,17 @@ export function runClockedPair({matchId='clock-fixture',seed,encounter='verified
   if(!canReservePair(now,deadline,fixedReserve,unusedBuffer,T,h0,W,V))
     return finish('blocked','insufficient-pair-reserve');
   const hard=deadline-fixedReserve-unusedBuffer;
-  for(const [index,runner] of teams.entries()){
+  for(let index=0;index<2*maxPairs;index++){
+    if(index%2===0&&!canReservePair(now,deadline,fixedReserve,unusedBuffer,T,h0,W,V))
+      return finish('normal','no-additional-pair-reserve');
+    const runner=teams[index%2];
     const hunter=teams.find(t=>t!==runner),inning='i'+(index+1);
     const start=now+h0;
     timeline.push({kind:'prepare',inning,at:now,readyAt:start});
-    now=start;
-    if(!readiness[index]){
-      timeline.push({kind:'readiness-missing',inning,at:now});
+    const gate=checkStart({teams,matchId,inning,now,start,ready:readiness[index],receipts:readinessRecords});
+    now=gate.at;
+    if(gate.kind!=='start'){
+      timeline.push({kind:'readiness-missing',inning,at:now,stage:gate.stage,reason:gate.reason});
       return finish('blocked','readiness-missing');
     }
     timeline.push({kind:'start',inning,at:now});
@@ -57,7 +65,7 @@ export function runClockedPair({matchId='clock-fixture',seed,encounter='verified
     ledger=saved.ledger;
     timeline.push({kind:'settlement',inning,at:now,status:saved.kind});
     if(saved.kind!=='settled')return finish('review-required',saved.reason??saved.why??saved.kind);
-    innings.push({inning,runner,hunter,pairId:'pair-1',...saved.result});
+    innings.push({inning,runner,hunter,pairId:'pair-'+(Math.floor(index/2)+1),...saved.result});
   }
   return finish('normal','completed-pair');
 }
