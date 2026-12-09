@@ -64,14 +64,15 @@ function replay(input, now = settings.now, closedThrough = settings.closedThroug
     event.kind === 'safety' && event.verified === true && event.tick <= now);
   const captures = events.filter(event => event.kind === 'capture' && event.receipt <= now)
     .map(report => ({ report, classification: classifyCapture(report) }));
-  const eligible = captures.filter(({ report, classification }) =>
-    classification === 'eligible' && !localStops.some(stop => stop.tick <= report.receipt));
-  const stops = [
-    ...localStops,
-    ...eligible.map(({ report }) => ({ kind: 'capture', tick: report.receipt, receipt: report.receipt })),
-  ].sort((left, right) => left.tick - right.tick);
-  const stop = stops[0] ?? null;
-  const raw = eligible.map(({ report }) => ({
+  const eligible = captures.filter(({ classification }) => classification === 'eligible');
+  const captureStops = eligible.map(({ report }) =>
+    ({ kind: 'capture', tick: report.receipt, receipt: report.receipt }));
+  const publicStops = [...localStops, ...captureStops];
+  const stop = publicStops.toSorted((left, right) => left.tick - right.tick)[0] ?? null;
+
+  // Local safety wins adjudication without erasing a capture already received by the publisher.
+  const activeCaptures = eligible.filter(({ report }) => !localStops.some(safety => safety.tick <= report.receipt));
+  const raw = activeCaptures.map(({ report }) => ({
     gate: true, inning: report.inning, id: report.id, seq: report.seq,
     tick: report.tick, receipt: report.receipt, resolvedAt: report.receipt,
     verdict: 'verified', kind: 'capture', target: null, actor: report.actor,
@@ -86,7 +87,7 @@ function replay(input, now = settings.now, closedThrough = settings.closedThroug
       kind: decision.kind, terminal: decision.terminal ?? null,
       captureTeams: decision.captureTeams ?? [], score: decision.score ?? null,
     },
-    mission: settings.slots.filter(slot => slot <= now).flatMap(slot => projectMain(events, stops, slot) ?? []),
+    mission: settings.slots.filter(slot => slot <= now).flatMap(slot => projectMain(events, publicStops, slot) ?? []),
     localSafetyTicks: localStops.map(event => event.tick),
     safetyNotices: localStops.filter(event => event.receipt <= now).map(event =>
       publicFrame({ tick: event.receipt, publicMain: null, publicPhase: 'safety', safetyNotice: 'stop' })),
@@ -119,7 +120,7 @@ const cases = [
   ['qualified-capture-received-late', [ongoing(4), ongoing(12), failed, capture({ tick: 7, receipt: 9 })], [
     { tick: 4, status: 'pending', attributes: [] },
   ]],
-  ['simultaneous-safety-and-qualified-capture', [failed, capture(), safety], []],
+  ['simultaneous-safety-and-qualified-capture', [ongoing(8), failed, capture(), safety], []],
   ['local-safety-with-later-notice', [ongoing(4), failed, safety, capture({ communication: 'missing' })], [
     { tick: 4, status: 'pending', attributes: [] },
   ]],
@@ -154,6 +155,10 @@ const simultaneous = find('simultaneous-safety-and-qualified-capture');
 check('simultaneous safety supersedes a qualified capture',
   [simultaneous.captureClassifications, simultaneous.stop?.kind, simultaneous.outcome.score],
   [['eligible'], 'safety', null]);
+const simultaneousInputs = cases.find(([id]) => id === 'simultaneous-safety-and-qualified-capture')[1];
+const receivedBySlot = simultaneousInputs.filter(event => event.receipt <= 8);
+check('a not-yet-received safety stop cannot change the mission stream at the slot',
+  simultaneous.mission.filter(frame => frame.tick <= 8), replay(receivedBySlot).mission.filter(frame => frame.tick <= 8));
 const cut = find('local-safety-with-later-notice');
 check('local safety independent of capture reception', [cut.stop?.kind, cut.outcome.kind, cut.outcome.score,
   cut.localSafetyTicks, cut.safetyNotices.map(frame => [frame.tick, frame.main])],
