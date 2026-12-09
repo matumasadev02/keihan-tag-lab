@@ -6,7 +6,7 @@ import {saveNormal} from './clocked-pair.mjs';
 import {emptyLedger} from '../adjudication/adjudicate.mjs';
 import {nextM1,independentAllocation,rankM1} from '../../experiments/three-team-d021-contract/contract.mjs';
 
-const teams=['A','B','C'],T=12,W=2,V=1;
+const teams=['A','B','C'];
 const tick=x=>Number.isSafeInteger(x)&&x>=0;
 const totals=()=>Object.fromEntries(teams.map(t=>[t,0n]));
 // Separate role selection stream; rejection avoids modulo bias.
@@ -19,7 +19,9 @@ function choose(candidates,rng){
 // Scores in units of 1/(2*T); coefficients are explicit research inputs.
 export function runThreeCycle({seed,K,Q,matchId='three-fixture',deadline=60,h0=2,
   fixedReserve=0,unusedBuffer=0,encounter='verified',safetyAt=null,
-  hunterStart='b',secondHunterStart='d',maxCycles=1,readiness=undefined,readinessRecords=null,missionByRunner=null,policyByRole=null,extendedRailFixture=false,missedTransferTeam=null,subPoint=0}){
+  hunterStart='b',secondHunterStart='d',maxCycles=1,readiness=undefined,readinessRecords=null,missionByRunner=null,policyByRole=null,extendedRailFixture=false,missedTransferTeam=null,subPoint=0},board=null){
+  const {T=12,W=2,V=1}=board??{};
+  const boardInnings=[];
   if(!Number.isInteger(maxCycles)||maxCycles<1||maxCycles>10)throw new RangeError('fixture unit limit');
   if(readiness===undefined)readiness=Array(3*maxCycles).fill(true);
   if(
@@ -41,7 +43,7 @@ export function runThreeCycle({seed,K,Q,matchId='three-fixture',deadline=60,h0=2
     return {kind,reason,now,history,innings,timeline,draws,ledger,
       scoreUnitDenominator:2*T,runnerTotals:serialize(runnerTotals),hunterTotals:serialize(hunterTotals),
       rankGroups:missionRanking?missionRanking.groups:baseRankGroups,
-      ...(missionRanking?{baseRankGroups,missionRanking,resourceLedger}:{})};
+      ...(missionRanking?{baseRankGroups,missionRanking,resourceLedger}:{}),...(board?{boardInnings}:{})};
   };
   for(let index=0;index<3*maxCycles;index++){
     const offer=nextM1({teams,history,remaining:BigInt(hard)-BigInt(now),worst});
@@ -61,21 +63,24 @@ export function runThreeCycle({seed,K,Q,matchId='three-fixture',deadline=60,h0=2
     }
     timeline.push({kind:'start',inning,at:now});
     const settings=missionSettings(missionByRunner,teams,runner);
-    const relative=runInning({seed,runner,inning,encounter,safetyAt,...settings,policyByRole,extendedRailFixture,missedTransferTeam,teamCount:3,hunterStart,secondHunterStart});
-    const {mainPlan,missionRows}=absoluteMissionRows(relative,start,settings);
+    const played=runInning({seed,runner,inning,encounter,safetyAt,...settings,policyByRole,extendedRailFixture,missedTransferTeam,teamCount:3,hunterStart,secondHunterStart},
+      board?{...board,matchId,start}:null);
+    const offset=board?0:start;
+    const {mainPlan,missionRows}=absoluteMissionRows(played,start,settings);
     if(missionByRunner!==null){
-      const moves=recordFreeMoves(resourceLedger,{match:matchId,inning,events:relative.events.map(e=>({...e,at:e.at+start}))});
+      const moves=recordFreeMoves(resourceLedger,{match:matchId,inning,events:played.events.map(e=>({...e,at:e.at+offset}))});
       if(moves.kind!=='recorded')return finish('review-required','move-ledger-conflict');
       resourceLedger=moves.ledger;
     }
-    const records=relative.records.map(r=>({...r,matchId,occurredAt:r.occurredAt+start,receivedAt:r.receivedAt+start}));
-    const safety=relative.events.find(e=>e.kind==='safety');
-    const end=start+relative.events.at(-1).at,close=start+T+W;
+    const records=played.records.map(r=>({...r,matchId,occurredAt:r.occurredAt+offset,receivedAt:r.receivedAt+offset}));
+    const safety=played.events.find(e=>e.kind==='safety');
+    if(board)boardInnings.push({inning,runner,hunters,start,events:played.events,records});
+    const end=played.events.at(-1).at+offset,close=start+T+W;
     timeline.push({kind:'stop',inning,at:end},{kind:'close',inning,at:close});
     now=close+V;
     const scope={matchId,inningId:inning,teamIds:teams,systemIds:['S']};
     const config={inning,runner,hunters,systemActors:['S'],s:start,T,W,V,hard,now,closedThrough:close,mainPlan};
-    const saved=saveNormal({scope,config,records,localSafety:safety?safety.at+start:null,ledger,missionRows});
+    const saved=saveNormal({scope,config,records,localSafety:safety?safety.at+offset:null,ledger,missionRows});
     timeline.push({kind:'settlement',inning,at:now,status:saved.kind});
     if(saved.kind!=='settled')return finish('review-required',saved.reason??saved.why??saved.kind);
     const r=saved.result;
@@ -90,7 +95,7 @@ export function runThreeCycle({seed,K,Q,matchId='three-fixture',deadline=60,h0=2
     history.push(runner);
     rankRows.push({inning,runner,revision:'r1',source:saved});
     innings.push({inning,runner,hunters,...r,allocation:serialize(allocation.pointsTwice),
-      notices:relative.notices,records});
+      notices:played.notices,records});
   }
   return finish('normal','completed-cycle');
 }
