@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 
 // Every policy receives the same actions and clock in each synthetic condition.
 const conditions = [
-  { id: 'A', delay: { stay: 10, local: 8, express: 5, mission: 10 } },
-  { id: 'B', delay: { stay: 7, local: 9, express: 6, mission: 12 } },
-  { id: 'C', delay: { stay: 11, local: 9, express: 3, mission: 10 } },
+  { id: 'A', burden: { stay: 10, local: 8, express: 5, mission: 10 } },
+  { id: 'B', burden: { stay: 7, local: 9, express: 6, mission: 12 } },
+  { id: 'C', burden: { stay: 11, local: 9, express: 3, mission: 10 } },
 ];
 const actions = [
   { id: 'stay', route: ['A'], waiting: 12, mission: false, express: false },
@@ -18,7 +18,7 @@ const policies = ['baseline', 'mission', 'observation', 'price'];
 function evaluate(condition, policy) {
   const scores = actions.map(action => {
     const resource = policy === 'price' && action.express ? settings.expressUnits : 0;
-    const score = condition.delay[action.id]
+    const score = condition.burden[action.id]
       - (policy === 'mission' && action.mission ? settings.missionBenefit : 0)
       + (policy === 'observation' && action.express ? settings.exposureBurden : 0)
       + resource * settings.unitBurden;
