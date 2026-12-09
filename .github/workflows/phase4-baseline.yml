@@ -6,6 +6,7 @@ on:
       - 'experiments/phase4-baseline/**'
       - 'engine/**'
       - '.github/workflows/phase4-baseline.yml'
+      - 'scripts/verify-phase4-local.sh'
   workflow_dispatch:
 
 permissions:
@@ -23,6 +24,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -33,6 +35,13 @@ jobs:
           node --version
           git rev-parse HEAD
           printf 'PR head: %s\n' "${PR_HEAD_SHA:-manual}"
+          # Exercise the actual local verification script when it changes.
+          # Other PRs retain the light Phase 4-only checks.
+          if [[ -n "$PR_BASE_SHA" ]] && ! git diff --quiet "$PR_BASE_SHA" HEAD -- scripts/verify-phase4-local.sh; then
+            bash -n scripts/verify-phase4-local.sh
+            bash scripts/verify-phase4-local.sh "$PR_BASE_SHA"
+            exit 0
+          fi
           mapfile -d '' -t files < <(find experiments/phase4-baseline engine/phase4-baseline -type f \( -name '*.test.mjs' -o -name 'replay.mjs' \) -print0 | sort -z)
           if (( ${#files[@]} == 0 )); then
             echo 'No Phase 4 test or replay files found' >&2
@@ -46,3 +55,4 @@ jobs:
           printf '\nExecuted %s Phase 4 files successfully\n' "${#files[@]}"
         env:
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
