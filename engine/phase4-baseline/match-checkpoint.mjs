@@ -18,11 +18,11 @@ const activeCheckpoints=new Set();
 
 export function openMatchCheckpoint({config,inputHash},{directory,maxNew=100},{count,validate,failureDetails}){
   if(typeof directory!=='string'||!directory||!Number.isSafeInteger(maxNew)||maxNew<0||maxNew>100)throw new TypeError('checkpoint options');
-  const root=join(directory,inputHash);
-  mkdirSync(root,{recursive:true,mode:0o700});
-  const key=realpathSync(root);
+  const path=join(directory,inputHash);
+  mkdirSync(path,{recursive:true,mode:0o700});
+  const root=realpathSync(path);
   const hold=(reason,index=null)=>({kind:'hold',reason,index,inputHash});
-  if(activeCheckpoints.has(key))return hold('checkpoint-in-use');
+  if(activeCheckpoints.has(root))return hold('checkpoint-in-use');
   const manifest=join(root,'config.json');
   try{
     if(!existsSync(manifest))publish(manifest,config);
@@ -62,8 +62,8 @@ export function openMatchCheckpoint({config,inputHash},{directory,maxNew=100},{c
       failures,records:records.map(x=>x.record)};
   }
   function lock(){
-    activeCheckpoints.add(key);
-    return ()=>activeCheckpoints.delete(key);
+    activeCheckpoints.add(root);
+    return ()=>activeCheckpoints.delete(root);
   }
   return {indices:missing.slice(0,maxNew),save,recordFailure,finish,lock};
 }

@@ -34,13 +34,12 @@ JSONの配列は入力順で、各行に試合の通し番号と結果を含む�
 
 ## 途中保存と再開
 
-同じコミットの変更のない作業ツリーで、同じ保存先とシード数を指定する。最後の引数は今回の実行で割り当てる試合数の上限（0〜100）。次の例では最初に3試合を保存し、2回目に残り7試合を実行する。
+Gitで取得した変更のない作業ツリーで実行する。コマンドはその作業ツリーのコミットを取得して記録する。同じコミットで同じ保存先とシード数を指定すると、保存済みの試合を再利用する。最後の引数は今回の実行で割り当てる試合数の上限（0〜100）。次の例では最初に3試合を保存し、2回目に残り7試合を実行する。
 
 ```sh
 out=$(mktemp -d)
-sha=$(git rev-parse HEAD)
-node experiments/phase4-baseline/board-match/run-checkpoint.mjs "$out" "$sha" 2 5 3
-node experiments/phase4-baseline/board-match/run-checkpoint.mjs "$out" "$sha" 3 5
+node experiments/phase4-baseline/board-match/run-checkpoint.mjs "$out" 2 5 3
+node experiments/phase4-baseline/board-match/run-checkpoint.mjs "$out" 3 5
 ```
 
 保存先の下に、コミットと試合条件から求めたハッシュでディレクトリを作る。親プロセスが直列では試合ごとに、並列ではワーカーの完了ごとに結果を照合して保存する。再開時は結果のハッシュを検査し、未保存分だけを割り当てる。既存の結果と衝突した場合は保留とする。ワーカー数や今回の試合数の上限を変更しても同じ結果を再利用できる。

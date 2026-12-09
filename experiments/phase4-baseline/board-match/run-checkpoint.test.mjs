@@ -54,7 +54,7 @@ try{
     +"if(!isMainThread&&workerData.some(entry=>entry.index===0))process.exit(23);";
   const entry=fileURLToPath(new URL('./run-checkpoint.mjs',import.meta.url));
   const child=spawnSync(process.execPath,['--import','data:text/javascript,'+encodeURIComponent(preload),
-    entry,exitDir,codeVersion,'2','2'],{encoding:'utf8',timeout:15000,maxBuffer:8*1024*1024});
+    entry,exitDir,'2','2'],{encoding:'utf8',timeout:15000,maxBuffer:8*1024*1024});
   assert.equal(child.status,1,child.stderr);
   const crashed=JSON.parse(child.stdout);
   assert.equal(crashed.kind,'partial');
@@ -62,7 +62,7 @@ try{
   assert.deepEqual(crashed.failures.map(f=>[f.index,f.status]),[[0,'worker-failed'],[2,'worker-failed']]);
   assert.equal(readdirSync(join(exitDir,crashed.inputHash)).filter(f=>f.startsWith('failure-')).length,2);
   const scenarios=defaultBoardScenarios(2);
-  const recovered=await resumeBoardBatch({codeVersion,scenarios},{directory:exitDir,workers:2});
+  const recovered=await resumeBoardBatch({codeVersion:crashed.config.codeVersion,scenarios},{directory:exitDir,workers:2});
   assert.equal(recovered.reused,2);
   assert.equal(recovered.executed,2);
   assert.equal(JSON.stringify(recovered.rows),JSON.stringify(await runBoardBatch(scenarios)));
