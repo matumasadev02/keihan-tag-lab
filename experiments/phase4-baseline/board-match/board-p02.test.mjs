@@ -31,4 +31,17 @@ assert.deepEqual(before.manifest.policyByRole,mix);
 assert.ok(runnerActions(before).length>1);
 assert.deepEqual(runnerActions(before),runnerActions(after));
 assert.throws(()=>createBoardMatch({...settings,policyByRole:{runner:'P04',hunter:'P02'}}),TypeError);
+// Missing the only departure removes access to two stations. P02 should
+// choose the train even for a seed where random P01 waits.
+const [from,to,walkTo]=[starts.runner,...starts.hunters];
+const branchBoard={...board,input:{...board.input,trips:[{tripId:'only',serviceId:'only',stops:[
+  {stationId:from,platformId:'p',arrival:clock.h0,departure:clock.h0,canBoard:true,canAlight:false},
+  {stationId:to,platformId:'p',arrival:clock.h0+20,departure:clock.h0+20,canBoard:false,canAlight:true}
+]}],walks:[{linkId:'onward',fromStationId:to,toStationId:walkTo,duration:10}]}};
+const branchSettings={...settings,board:branchBoard};
+const branchScenario={teamCount:2,seed:1024,encounter:'denied',safetyAt:1};
+const random=createBoardMatch({...branchSettings,policyByRole:{runner:'P01',hunter:'P01'}})(branchScenario);
+const greedy=createBoardMatch({...branchSettings,policyByRole:mix})(branchScenario);
+assert.equal(runnerActions(random)[0].position.mode,'waiting');
+assert.equal(runnerActions(greedy)[0].position.mode,'on-train');
 console.log('59-station P02 replay, absolute clock and hidden opponent isolation checks passed');
