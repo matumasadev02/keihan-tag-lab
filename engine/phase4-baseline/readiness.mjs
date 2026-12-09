@@ -9,10 +9,11 @@ export function readinessAt({teams,matchId,inning,version,now,receipts}){
     !tick(now)||!Array.isArray(receipts))throw new TypeError('readiness scope');
   const visible=receipts.filter(r=>r?.matchId===matchId&&r.inning===inning&&r.version===version&&
     teams.includes(r.team)&&r.trusted===true);
-  if(visible.some(r=>![r.issuedAt,r.receivedAt,r.validThrough].every(tick)||
+  if(visible.some(r=>!tick(r.receivedAt)))return {kind:'hold',reason:'malformed-readiness'};
+  const known=visible.filter(r=>r.receivedAt<=now);
+  if(known.some(r=>![r.issuedAt,r.receivedAt,r.validThrough].every(tick)||
     r.issuedAt>r.receivedAt||r.validThrough<r.issuedAt||!['ready','withdrawn'].includes(r.status)))
     return {kind:'hold',reason:'malformed-readiness'};
-  const known=visible.filter(r=>r.receivedAt<=now);
   for(const team of teams){
     const own=known.filter(r=>r.team===team);
     // No implicit reauthorization from later ready records in this fixture.
