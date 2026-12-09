@@ -1,0 +1,151 @@
+import { policyInput, nextBoundary, syntheticReport } from './contract.mjs';
+import { createRoutingEngine } from '../routing/earliest-arrival.mjs';
+import { comparePairs } from '../adjudication/adjudicate.mjs';
+import { replayPrepared } from '../../experiments/phase4-baseline/stop-input/bridge.mjs';
+
+// Fixed research fixture, not an actual timetable or new game rule.
+const T = 12, W = 2, V = 1;
+const teams = ['A','B'];
+const stations = ['a','b','c','d'];
+const buffers = {initial:0,walk:1,samePlatform:1,differentPlatform:1};
+const trip = (from,to,t) => ({tripId:`${from}-${to}-${t}`,serviceId:`${from}-${to}`,stops:[
+  {stationId:from,platformId:'p',arrival:t,departure:t,canBoard:true,canAlight:false},
+  {stationId:to,platformId:'p',arrival:t+2,departure:t+2,canBoard:false,canAlight:true}
+]});
+const trips = [0,4,8].flatMap(t=>[trip('a','d',t),trip('d','b',t),trip('b','c',t),trip('c','a',t)]);
+const walks = [['a','b'],['b','c'],['c','d'],['d','a']].flatMap(([a,b])=>
+  [[a,b],[b,a]].map(([from,to])=>({linkId:`${from}-${to}`,fromStationId:from,toStationId:to,duration:2})));
+const routing = createRoutingEngine({horizon:T,stations,trips,walks,buffers});
+const cmp = (a,b)=>a<b?-1:a>b?1:0;
+const isTick = x=>Number.isSafeInteger(x)&&x>=0;
+const atStation = p=>['station','waiting','transfer'].includes(p.mode)?p.stationId:null;
+const fresh = stationId=>({position:{mode:'station',stationId,readyAt:0},context:{kind:'initial',arrivedAt:0},walkStreak:0,walkTotal:0});
+
+// Independent stream per team. P01 accepts only the policy projection.
+export function p01(input, rng) {
+  if (!Number.isInteger(rng)||rng<0||rng>0xffffffff||!input.actionHints.length) throw new TypeError('policy state');
+  const next = (Math.imul(1664525,rng)+1013904223)>>>0;
+  return {rng:next,actionId:input.actionHints[Math.floor(next/4294967296*input.actionHints.length)].actionId};
+}
+
+function available(state,at) {
+  if (state.position.mode !== 'station'||state.position.readyAt>at) throw new Error('not ready');
+  const from=state.position.stationId;
+  const options=new Map([['wait',{hint:{actionId:'wait',kind:'wait',destination:null}}]]);
+  for(const destination of stations) {
+    if(destination===from)continue;
+    const route=routing.earliestArrival({start:{mode:'off',stationId:from,context:state.context,
+      walkStreak:state.walkStreak,walkTotal:state.walkTotal},destination,startTime:at,deadline:T});
+    if(!route)continue;
+    const [a,b]=route.actions;
+    // Only immediate one-leg paths may be applied in this slice. Other
+    // itineraries remain internal candidates, never committed movements.
+    const directWalk=route.actions.length===1&&a.kind==='walk'&&a.start===at;
+    const directTrain=route.actions.length===2&&a.kind==='board'&&a.departure===at&&b.kind==='alight'&&b.start===a.end;
+    if(!directWalk&&!directTrain)continue;
+    const actionId='route:'+destination;
+    options.set(actionId,{hint:{actionId,kind:'route-query',destination},leg:a,alight:b});
+  }
+  return options;
+}
+
+function apply(state,at,option) {
+  if(!option)return false;
+  const from=state.position.stationId;
+  if(!option.leg) {
+    // Fixed positive wait quantum, shortened to an upcoming departure/cap.
+    const next=trips.flatMap(t=>t.stops.filter(s=>s.stationId===from&&s.canBoard&&s.departure>at).map(s=>s.departure));
+    state.position={mode:'waiting',stationId:from,until:Math.min(T,at+2,...next)};
+    return true;
+  }
+  const a=option.leg;
+  if(a.kind==='walk'){
+    const w=walks.find(x=>x.linkId===a.linkId&&x.fromStationId===from&&x.toStationId===a.to&&at+x.duration===a.end);
+    if(!w)return false;
+    state.position={mode:'walking',linkId:w.linkId,fromStationId:from,toStationId:w.toStationId,arrivalAt:a.end};
+  }else{
+    const tr=trips.find(x=>x.tripId===a.tripId);
+    const start=tr?.stops[a.fromIndex],end=tr?.stops[a.toIndex];
+    if(!start?.canBoard||!end?.canAlight||start.stationId!==from||start.departure!==at||end.arrival!==a.end||end.stationId!==a.to)return false;
+    state.position={mode:'on-train',tripId:tr.tripId,fromStationId:from,toStationId:end.stationId,arrivalAt:end.arrival};
+    state.walkStreak=0;
+  }
+  return true;
+}
+function complete(state,at) {
+  const p=state.position;
+  if(nextBoundary(p,at).at!==at||p.mode==='station')return null;
+  if(p.mode==='walking'){
+    const w=walks.find(x=>x.linkId===p.linkId);
+    state.walkStreak++;state.walkTotal+=w.duration;
+    state.context={kind:'walk',arrivedAt:at};
+    state.position={mode:'station',stationId:p.toStationId,readyAt:at};
+  }else if(p.mode==='on-train'){
+    state.context={kind:'alight',platformId:'p',arrivedAt:at};
+    state.position={mode:'transfer',stationId:p.toStationId,readyAt:at+1};
+  }else{
+    state.position={mode:'station',stationId:p.stationId,readyAt:at};
+  }
+  return p.mode;
+}
+
+export function runInning({seed,runner,inning,encounter='verified',safetyAt=null,delay=1}) {
+  if(!Number.isInteger(seed)||seed<0||seed>0xffffffff||!teams.includes(runner)||!['verified','denied','unknown'].includes(encounter)||
+      ![0,1,2].includes(delay)||(safetyAt!==null&&(!isTick(safetyAt)||safetyAt>T)))throw new TypeError('fixture');
+  const hunter=teams.find(t=>t!==runner),scope={matchId:'fixture',inningId:inning,teamIds:teams,systemIds:['S']};
+  const states={[runner]:fresh('a'),[hunter]:fresh('b')};
+  const rng={A:(seed^0x9e3779b9)>>>0,B:(seed^0x85ebca6b)>>>0};
+  const events=[],records=[],published=[];
+  let at=0,priorContact=null,localSafety=null;
+  while(true){
+    // Safety and cap prevent new decisions at their boundary.
+    if(safetyAt===at){localSafety=at;events.push({at,kind:'safety'});break;}
+    if(at===T){events.push({at,kind:'cap'});break;}
+    for(const t of teams){const mode=complete(states[t],at);if(mode)events.push({at,team:t,kind:'complete',mode});}
+    // Published positions are fixed empty in this first slice; no opponent
+    // truth, encounter evidence or private log is provided to P01.
+    const a=atStation(states[runner].position),b=atStation(states[hunter].position);
+    const contact=a!==null&&a===b?a:null;
+    if(contact!==null&&contact!==priorContact){
+      const witness={stationId:contact,hunter,runner,at,facility:'permitted',encounter,
+        location:'same',error:'bounded',communication:'available',verified:true};
+      const report=syntheticReport({witness,hunter,runner,at,delay,seq:records.length+1,matchId:'fixture',inningId:inning,reportId:'c'+(records.length+1)});
+      if(report){records.push(report);events.push({at,kind:'synthetic-report',receipt:report.receivedAt,classification:report.payload.classification});}
+    }
+    priorContact=contact;
+    const receipts=records.filter(r=>r.receivedAt===at);
+    if(receipts.some(r=>r.payload.classification==='eligible')){events.push({at,kind:'capture-receipt'});break;}
+    for(const t of teams){
+      const s=states[t];
+      if(s.position.mode!=='station'||s.position.readyAt>at)continue;
+      const options=available(s,at);
+      const input=policyInput({teamId:t,at,role:t===runner?'runner':'hunter',ownPosition:s.position,
+        publishedLocations:published,actionHints:[...options.values()].map(o=>o.hint)});
+      const choice=p01(input,rng[t]);rng[t]=choice.rng;
+      const accepted=apply(s,at,options.get(choice.actionId));
+      if(!accepted)throw new Error('legal hint failed');
+      events.push({at,kind:'action',team:t,actionId:choice.actionId,position:{...s.position}});
+    }
+    const nexts=teams.map(t=>nextBoundary(states[t].position,at).at);
+    nexts.push(T,...records.filter(r=>r.receivedAt>at).map(r=>r.receivedAt));
+    if(safetyAt!==null&&safetyAt>at)nexts.push(safetyAt);
+    const next=Math.min(...nexts);
+    if(next<=at)throw new Error('nonadvancing clock');
+    at=next;
+  }
+  // Wait through the synthetic closure window. Reports outside the bridge
+  // boundary are held, not silently removed; no automatic correction.
+  const config={inning,runner,hunters:[hunter],systemActors:['S'],s:0,T,W,V,
+    hard:T+W+V+2,now:T+W+V,closedThrough:T+W,mainPlan:[]};
+  const result=replayPrepared(scope,config,records,localSafety);
+  const d=result.adjudication;
+  const outcome=d?.kind==='normal'?{kind:'normal',reason:d.reason,L:d.L,T:d.T,score:d.score}:
+    {kind:d?.kind??result.kind,reason:d?.cause??result.reason??'unresolved',score:null};
+  return {inning,runner,hunter,pairId:'pair-1',...outcome,events,records};
+}
+export function runMatch(config){
+  const innings=teams.map((runner,i)=>runInning({...config,runner,inning:'i'+(i+1)}));
+  // Relative fixture clock is reset for each mirrored inning. This is not
+  // yet a global match clock or production preparation/settlement ledger.
+  return {innings,winner:comparePairs(innings,teams)};
+}
