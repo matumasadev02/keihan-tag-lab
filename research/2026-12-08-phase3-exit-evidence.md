@@ -471,3 +471,31 @@ printf 'PASS: %s experiments; logs: %s\n' "${#experiments[@]}" "$log_dir"
 実際の最終HEADのファイル一覧を確認し、必要なら件数を更新する。日本語表現検査は通常回帰と区別し、最終変更範囲のCIまたは差分検査結果を保存する。全件の結果、環境、SHA、スキップ理由、独立レビュー、CI制限時の代替検証了承を記録する。取得できないからといってG8を充足済みにしない。
 
 G1は最新固定版の差分照合済み。G2〜G7は追加証拠と引継ぎの判断候補を保存したが、最終充足・独立レビュー・全回帰・引継ぎ/終了了承は保留。#20 Closed、#21 Open、Milestone 4登録。Milestoneの直接取得/操作は未確認。#21とMilestone 4を閉じない。
+
+## 第12版 9def19b のローカル回帰と残件
+
+2026-12-09 JST。対象は #300 を取り込んだ main `9def19ba3f4d9e78f2d38debc9fe3407d8bab776`。この版の追記と並行の追加実験は対象コミットに含まれない。Phase 3 終了を申請する際は、実際の最終 main で再実行する。
+
+### G1 固定基準
+
+D001〜D034 の34件に欠番・重複なし。Phase 2 の固定項目は10件すべて、#293 の Phase 3 固定項目は23件中22件が一致した。差分1件は証拠台帳の追記で、blob は `2f2340e45c9ce55b4c3991b91241c729c3acc8fb` から `4bc36da68b656104265a9dc32b9217f41460ad2c` に更新された。第11版に追加で記録した実験と説明の6ファイルは、記載の blob とすべて一致した。
+
+### G7・G8 回帰の実行記録
+
+| 環境 | 通常回帰 | Phase 3 の実験 | 補足 |
+|---|---|---|---|
+| Windows、Node.js 22.23.1、Git 2.55.0 | 67ファイル、406件中405件成功、失敗0、スキップ1 | 49本すべて成功 | アカウントにシンボリックリンク作成権限がなく、CLI のシンボリックリンク検査をスキップ |
+| WSL2 Linux x86_64、Node.js 20.19.5、Git 2.53.0 | 67ファイル、406件すべて成功 | 49本すべて成功 | Windows でスキップした検査も成功 |
+
+通常回帰は `tests/*.test.mjs` の一覧を `node --test` に渡した。実験は `experiments/phase3-*` にある49本の `.mjs` を1本ずつ Node.js で実行した。Linux 側は対象 SHA の Git bundle から新しく取得した作業コピーを使い、実行前後で SHA と未変更の状態を確認した。Linux で `scripts/verify-local.mjs` が扱う8検証セットの通常回帰も成功した。内訳は scoring、three-team、graph、routing、event-adjudication、verify-local、workflows、japanese-terms。日本語の差分検査は #300 前の `89b31b5` から対象 SHA までを別に実行し、禁止語の追加はなかった。
+
+2026-12-09 JST の確認時点で、対象 SHA の push を起点とする GitHub Actions の実行は0件だった。手動起動した [Event adjudication E2](https://github.com/matumasadev02/keihan-tag-lab/actions/runs/48209295328)・[Graph validation](https://github.com/matumasadev02/keihan-tag-lab/actions/runs/48209340169)・[Three-team continuation](https://github.com/matumasadev02/keihan-tag-lab/actions/runs/48209340722)・[Japanese terms check](https://github.com/matumasadev02/keihan-tag-lab/actions/runs/48209340142) は同じ SHA で成功した。ローカルの試験一覧、TAP、実験別ログ、固定基準の照合結果を保存した。上の結果を終了時の CI の代替として使う場合はオーナーの了承が必要。ワークフローの完全再現と実地検証は未実施。
+
+### 残る判断と引継ぎ
+
+- G2・M01 は #296 の4方式比較に加え、待機、異なる移動経路、課題参加、資源消費を別に測る合成例を [#304](https://github.com/matumasadev02/keihan-tag-lab/pull/304) に提出した。M03 の費用・経路単位・丸めは、第11版から対応する H01/H02/H05/H06 の候補で、費用を有効にする前に入力と取り扱いを照合する。
+- G3・O03 は、固定時刻までに発生済みの終了が届かないときの公開条件に採否が残る。#298 の公開比較は、終了境界が事前に分かる合成入力を持つ。[#303](https://github.com/matumasadev02/keihan-tag-lab/pull/303) で終了を事前に知らない例を比較した。
+- G4・C01/C03 は、同駅の改札・ホームの分断、列車識別の誤りを分類する合成例を [#301](https://github.com/matumasadev02/keihan-tag-lab/pull/301) に提出した。最初の暫定停止を受け付ける最低条件の採否が残る。
+- G5・G6 は、現行ルールの古い未決表記と、枠の解放とは別に免責を確定した時刻を扱う G6・S03 の入力欄の同期を [#302](https://github.com/matumasadev02/keihan-tag-lab/pull/302) に提出した。
+- G7 は合成ログと回帰を再現済み。G2〜G6の判断・文書反映後に、設定と入出力を再照合する。
+- G8 は H01〜H07 の受入、必要な場合の代替検証の了承、最終 main の独立レビュー、終了了承が残る。Milestone 4 は未完了の #21 が1件、完了した #20 が1件。#21 を継続する。
