@@ -1,4 +1,5 @@
 import { policyInput, nextBoundary, syntheticReport } from './contract.mjs';
+import { projectMainNotice } from './main-notice.mjs';
 import { createRoutingEngine } from '../routing/earliest-arrival.mjs';
 import { comparePairs } from '../adjudication/adjudicate.mjs';
 import { replayPrepared } from '../../experiments/phase4-baseline/stop-input/bridge.mjs';
@@ -48,6 +49,11 @@ function available(state,at) {
   return options;
 }
 
+// All action IDs, including invalid fixture requests, enter this boundary.
+function submit(state,at,options,actionId) {
+  if(typeof actionId!=='string'||!options.has(actionId))return false;
+  return apply(state,at,options.get(actionId));
+}
 function apply(state,at,option) {
   if(!option)return false;
   const from=state.position.stationId;
@@ -88,13 +94,17 @@ function complete(state,at) {
   return p.mode;
 }
 
-export function runInning({seed,runner,inning,encounter='verified',safetyAt=null,delay=1}) {
+export function runInning({seed,runner,inning,encounter='verified',safetyAt=null,delay=1,hunterStart='b',invalidProbeTeam=null,noticeRecords=[]}) {
   if(!Number.isInteger(seed)||seed<0||seed>0xffffffff||!teams.includes(runner)||!['verified','denied','unknown'].includes(encounter)||
-      ![0,1,2].includes(delay)||(safetyAt!==null&&(!isTick(safetyAt)||safetyAt>T)))throw new TypeError('fixture');
+      ![0,1,2].includes(delay)||!stations.includes(hunterStart)||
+      (invalidProbeTeam!==null&&!teams.includes(invalidProbeTeam))||!Array.isArray(noticeRecords)||(safetyAt!==null&&(!isTick(safetyAt)||safetyAt>T)))throw new TypeError('fixture');
   const hunter=teams.find(t=>t!==runner),scope={matchId:'fixture',inningId:inning,teamIds:teams,systemIds:['S']};
-  const states={[runner]:fresh('a'),[hunter]:fresh('b')};
+  const states={[runner]:fresh('a'),[hunter]:fresh(hunterStart)};
   const rng={A:(seed^0x9e3779b9)>>>0,B:(seed^0x85ebca6b)>>>0};
-  const events=[],records=[],published=[];
+  const events=[],records=[],published=[],decisionTrace=[],rejected=[],notices=[];
+  const notification={inning,hunters:[hunter],s:0,T,hard:T+W+V+2,
+    main:{id:'m1',kind:'example',condition:'synthetic',deadline:4},approvedAttributes:['station-zone']};
+  const slots=[4,8];
   let at=0,priorContact=null,localSafety=null;
   while(true){
     // Safety and cap prevent new decisions at their boundary.
@@ -104,8 +114,8 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
     if(records.some(r=>r.receivedAt===at&&r.payload.classification==='eligible')){
       events.push({at,kind:'capture-receipt'});break;
     }
-    // Published positions are fixed empty in this first slice; no opponent
-    // truth, encounter evidence or private log is provided to P01.
+    // Published locations remain empty in this fixture. Notice records
+    // are explicit synthetic evidence, not generated mission results.
     const a=atStation(states[runner].position),b=atStation(states[hunter].position);
     const contact=a!==null&&a===b?a:null;
     if(contact!==null&&contact!==priorContact){
@@ -117,19 +127,33 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
     priorContact=contact;
     const receipts=records.filter(r=>r.receivedAt===at);
     if(receipts.some(r=>r.payload.classification==='eligible')){events.push({at,kind:'capture-receipt'});break;}
+    if(slots.includes(at)){
+      const frame=projectMainNotice(notification,noticeRecords,[],at);
+      if(frame)notices.push(frame);
+    }
     for(const t of teams){
       const s=states[t];
       if(s.position.mode!=='station'||s.position.readyAt>at)continue;
       const options=available(s,at);
       const input=policyInput({teamId:t,at,role:t===runner?'runner':'hunter',ownPosition:s.position,
-        publishedLocations:published,actionHints:[...options.values()].map(o=>o.hint)});
+        publishedLocations:published,actionHints:[...options.values()].map(o=>o.hint),
+        mainNotices:notices.filter(n=>n.recipients.includes(t)).map(({recipients,...notice})=>notice)});
+      if(t===invalidProbeTeam&&!rejected.length){
+        const before=structuredClone({states,rng,records,published,notices});
+        const accepted=submit(s,at,options,'invalid-fixture-action');
+        const after=structuredClone({states,rng,records,published,notices});
+        if(accepted)throw new Error('invalid request accepted');
+        rejected.push({at,team:t,accepted,before,after});
+      }
+      // Internal diagnostic only; never an input to either team.
+      decisionTrace.push({team:t,at,input:structuredClone(input),rng:rng[t]});
       const choice=p01(input,rng[t]);rng[t]=choice.rng;
-      const accepted=apply(s,at,options.get(choice.actionId));
+      const accepted=submit(s,at,options,choice.actionId);
       if(!accepted)throw new Error('legal hint failed');
       events.push({at,kind:'action',team:t,actionId:choice.actionId,position:{...s.position}});
     }
     const nexts=teams.map(t=>nextBoundary(states[t].position,at).at);
-    nexts.push(T,...records.filter(r=>r.receivedAt>at).map(r=>r.receivedAt));
+    nexts.push(T,...slots.filter(slot=>slot>at),...records.filter(r=>r.receivedAt>at).map(r=>r.receivedAt));
     if(safetyAt!==null&&safetyAt>at)nexts.push(safetyAt);
     const next=Math.min(...nexts);
     if(next<=at)throw new Error('nonadvancing clock');
@@ -143,7 +167,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
   const d=result.adjudication;
   const outcome=d?.kind==='normal'?{kind:'normal',reason:d.reason,L:d.L,T:d.T,score:d.score}:
     {kind:d?.kind??result.kind,reason:d?.cause??result.reason??'unresolved',score:null};
-  return {inning,runner,hunter,pairId:'pair-1',...outcome,events,records};
+  return {inning,runner,hunter,pairId:'pair-1',...outcome,events,records,notices,decisionTrace,rejected};
 }
 export function runMatch(config){
   const innings=teams.map((runner,i)=>runInning({...config,runner,inning:'i'+(i+1)}));
