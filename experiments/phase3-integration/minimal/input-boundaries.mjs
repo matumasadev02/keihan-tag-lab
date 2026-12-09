@@ -10,7 +10,7 @@ function compare(api){
   const out=[];
   for(const t of slots){
    const known=input.events.filter(e=>e.receipt<=t&&e.verified&&e.inning==="i1");
-   const terminal=known.filter(e=>e.kind==="end").map(e=>e.tick);
+   const terminal=known.filter(e=>e.kind==="end"||e.kind==="safety").map(e=>e.tick);
    // In the comparison the upstream end boundary is authoritative and known before release.
    if(t>=input.endBoundary||terminal.some(x=>t>=x))continue;
    const main=known.filter(e=>e.kind==="main-result"&&e.target===plan.id&&e.tick<=plan.deadline);
@@ -49,6 +49,7 @@ function compare(api){
  ck("no-output-at-or-after-end",publicHistory(baseResult).out.map(x=>x.t),[4,8,12,16]);
  ck("same-hunter-output",publicHistory(baseResult).out.every(x=>JSON.stringify(x.recipients)===JSON.stringify(hunters)),true);
  ck("safety-not-slot",publicHistory({...base,endBoundary:7,events:[result,safety]}).safety.map(x=>x.t),[7]);
+ ck("known-safety-suppresses-normal-output",publicHistory({...base,events:[result,safety]}).out.map(x=>x.t),[4]);
  // First-stop candidate comparison. Same-station control is deliberately insufficient.
  // A safety request takes precedence; a missing network never proves a capture.
  function first(input,mode){
