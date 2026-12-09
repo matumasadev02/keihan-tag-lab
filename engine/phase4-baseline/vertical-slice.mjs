@@ -1,5 +1,5 @@
 import { policyInput, nextBoundary, syntheticReport } from './contract.mjs';
-import {regionOf,regionFrame,visitEvidence,missionPlan} from './region-evidence.mjs';
+import {regionOf,regionFrame,visitEvidence} from './region-evidence.mjs';
 import { projectMainNotice } from './main-notice.mjs';
 import { createRoutingEngine } from '../routing/earliest-arrival.mjs';
 import { comparePairs } from '../adjudication/adjudicate.mjs';
@@ -145,7 +145,8 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
     }
     if(slots.includes(at)){
       if(regionOptions)regionNotices.push(regionFrame({runner,inning,slot:at,samples:regionSamples,maxAge:regionOptions.maxAge}));
-      if(visitMission)generatedNotices.push({inning,verified:true,kind:'continuity',through:at,receipt:at});
+      if(visitMission&&!records.some(r=>r.occurredAt<=at&&r.receivedAt>at&&r.payload.classification!=='invalid'))
+        generatedNotices.push({inning,verified:true,kind:'continuity',through:at,receipt:at});
       const frame=projectMainNotice(notification,visitMission?generatedNotices:noticeRecords,[],at);
       if(frame)notices.push(frame);
     }
@@ -183,7 +184,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
   // Wait through the synthetic closure window. Reports outside the bridge
   // boundary are held, not silently removed; no automatic correction.
   const config={inning,runner,hunters,systemActors:['S'],s:0,T,W,V,
-    hard:T+W+V+2,now:T+W+V,closedThrough:T+W,mainPlan:visitMission?missionPlan():[]};
+    hard:T+W+V+2,now:T+W+V,closedThrough:T+W,mainPlan:[]};
   const result=replayPrepared(scope,config,records,localSafety);
   const d=result.adjudication;
   const outcome=d?.kind==='normal'?{kind:'normal',reason:d.reason,L:d.L,T:d.T,score:d.score}:
