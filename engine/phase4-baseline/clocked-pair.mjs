@@ -20,13 +20,13 @@ export function savePreparedNormal({match,revision,config,raw,ledger}){
   return settleWithBC({match,revision,config,raw,ledger});
 }
 const teams=['A','B'];
-const T=12,W=2,V=1;
 const tick=x=>Number.isSafeInteger(x)&&x>=0;
 
 // Explicit fixture readiness, not proof of production readiness.
 // No reuse of a first-inning confirmation for a later inning.
 export function runClockedPair({matchId='clock-fixture',seed,encounter='verified',safetyAt=null,
-  deadline=40,h0=2,fixedReserve=0,unusedBuffer=0,maxPairs=1,readiness=undefined,readinessRecords=null,missionByRunner=null,policyByRole=null,extendedRailFixture=false,missedTransferTeam=null,subPoint=0,K=8}){
+  deadline=40,h0=2,fixedReserve=0,unusedBuffer=0,maxPairs=1,readiness=undefined,readinessRecords=null,missionByRunner=null,policyByRole=null,extendedRailFixture=false,missedTransferTeam=null,subPoint=0,K=8},board=null){
+  const {T=12,W=2,V=1}=board??{};
   if(!Number.isInteger(maxPairs)||maxPairs<1||maxPairs>10)throw new RangeError('fixture unit limit');
   if(readiness===undefined)readiness=Array(2*maxPairs).fill(true);
   if(
@@ -34,11 +34,11 @@ export function runClockedPair({matchId='clock-fixture',seed,encounter='verified
     !Array.isArray(readiness)||readiness.length!==2*maxPairs||!Array.from(readiness).every(x=>typeof x==='boolean'))
     throw new TypeError('fixture clock');
   let now=0,ledger=emptyLedger();
-  const timeline=[],innings=[],rankRows=[];
+  const timeline=[],innings=[],rankRows=[],boardInnings=[];
   let resourceLedger=[];
   const finish=(kind,reason)=>{
     const baseWinner=kind==='normal'?comparePairs(innings,teams):null;
-    if(missionByRunner===null)return {kind,reason,now,timeline,innings,ledger,winner:baseWinner};
+    if(missionByRunner===null)return {kind,reason,now,timeline,innings,ledger,winner:baseWinner,...(board?{boardInnings}:{})};
     const missionRanking=missionRank({match:matchId,teams,T,K,subPoint,normal:kind==='normal',innings:rankRows,ledger});
     const groups=missionRanking.groups;
     return {kind,reason,now,timeline,innings,ledger,baseWinner,missionRanking,resourceLedger,
@@ -62,18 +62,21 @@ export function runClockedPair({matchId='clock-fixture',seed,encounter='verified
     }
     timeline.push({kind:'start',inning,at:now});
     const settings=missionSettings(missionByRunner,teams,runner);
-    const relative=runInning({seed,runner,inning,encounter,safetyAt,...settings,policyByRole,extendedRailFixture,missedTransferTeam});
-    const {mainPlan,missionRows}=absoluteMissionRows(relative,start,settings);
+    const played=runInning({seed,runner,inning,encounter,safetyAt,...settings,policyByRole,extendedRailFixture,missedTransferTeam},
+      board?{...board,matchId,start}:null);
+    const offset=board?0:start;
+    const {mainPlan,missionRows}=absoluteMissionRows(played,start,settings);
     if(missionByRunner!==null){
-      const moves=recordFreeMoves(resourceLedger,{match:matchId,inning,events:relative.events.map(e=>({...e,at:e.at+start}))});
+      const moves=recordFreeMoves(resourceLedger,{match:matchId,inning,events:played.events.map(e=>({...e,at:e.at+offset}))});
       if(moves.kind!=='recorded')return finish('review-required','move-ledger-conflict');
       resourceLedger=moves.ledger;
     }
-    const records=relative.records.map(r=>({...r,matchId,occurredAt:r.occurredAt+start,receivedAt:r.receivedAt+start}));
-    const safety=relative.events.find(e=>e.kind==='safety');
+    const records=played.records.map(r=>({...r,matchId,occurredAt:r.occurredAt+offset,receivedAt:r.receivedAt+offset}));
+    const safety=played.events.find(e=>e.kind==='safety');
+    if(board)boardInnings.push({inning,runner,hunters:[hunter],start,events:played.events,records});
     // Hold the reserved window even after an early stop. No credit for
     // unused time yet; cap/receipt/settlement are distinct timestamps.
-    const end=relative.events.at(-1).at+start;
+    const end=played.events.at(-1).at+offset;
     const close=start+T+W;
     const settle=close+V;
     timeline.push({kind:'stop',inning,at:end});
@@ -82,7 +85,7 @@ export function runClockedPair({matchId='clock-fixture',seed,encounter='verified
     const scope={matchId,inningId:inning,teamIds:teams,systemIds:['S']};
     const config={inning,runner,hunters:[hunter],systemActors:['S'],s:start,T,W,V,
       hard,now,closedThrough:close,mainPlan};
-    const saved=saveNormal({scope,config,records,localSafety:safety?safety.at+start:null,ledger,missionRows});
+    const saved=saveNormal({scope,config,records,localSafety:safety?safety.at+offset:null,ledger,missionRows});
     ledger=saved.ledger;
     timeline.push({kind:'settlement',inning,at:now,status:saved.kind});
     if(saved.kind!=='settled')return finish('review-required',saved.reason??saved.why??saved.kind);

@@ -37,7 +37,7 @@ function railFixture(extended){
 const simpleRail=railFixture(false),extendedRail=railFixture(true);
 const isTick = x=>Number.isSafeInteger(x)&&x>=0;
 const atStation = p=>['station','waiting','transfer'].includes(p.mode)?p.stationId:null;
-const fresh = stationId=>({position:{mode:'station',stationId,readyAt:0},context:{kind:'initial',arrivedAt:0},walkStreak:0,walkTotal:0});
+const fresh = (stationId,start)=>({position:{mode:'station',stationId,readyAt:start},context:{kind:'initial',arrivedAt:start},walkStreak:0,walkTotal:0});
 
 // Independent stream per team. P01 accepts only the policy projection.
 export function p01(input, rng) {
@@ -87,12 +87,12 @@ function apply(state,at,option,fixture,miss) {
   const from=state.position.stationId;
   if(!option.leg) {
     // Fixed positive wait quantum, shortened to an upcoming departure/cap.
-    state.position={mode:'waiting',stationId:from,until:waitUntil(from,at,fixture)};
+    state.position={mode:'waiting',stationId:from,until:option.readyAt??waitUntil(from,at,fixture)};
     return true;
   }
   const a=option.leg;
   if(a.kind==='walk'){
-    const w=walks.find(x=>x.linkId===a.linkId&&x.fromStationId===from&&x.toStationId===a.to&&at+x.duration===a.end);
+    const w=fixture.table.walks.find(x=>x.linkId===a.linkId&&x.fromStationId===from&&x.toStationId===a.to&&at+x.duration===a.end);
     if(!w)return false;
     state.position={mode:'walking',linkId:w.linkId,fromStationId:from,toStationId:w.toStationId,arrivalAt:a.end};
   }else{
@@ -111,7 +111,7 @@ function complete(state,at,fixture) {
   const p=state.position;
   if(nextBoundary(p,at).at!==at||p.mode==='station')return null;
   if(p.mode==='walking'){
-    const w=walks.find(x=>x.linkId===p.linkId);
+    const w=fixture.table.walks.find(x=>x.linkId===p.linkId);
     state.walkStreak++;state.walkTotal+=w.duration;
     state.context={kind:'walk',arrivedAt:at};
     state.position={mode:'station',stationId:p.toStationId,readyAt:at};
@@ -120,7 +120,7 @@ function complete(state,at,fixture) {
     if(step.kind==='committed'){state.position=step.position;state.railPlan.shift();return 'rail-continue';}
     if(step.kind!=='alighted')throw Error('invalid committed rail plan');
     state.context=step.context;
-    state.position={mode:'transfer',stationId:p.toStationId,readyAt:at+1};
+    state.position=fixture.actions?step.position:{mode:'transfer',stationId:p.toStationId,readyAt:at+1};
     delete state.railPlan;
   }else{
     state.position={mode:'station',stationId:p.stationId,readyAt:at};
@@ -128,10 +128,12 @@ function complete(state,at,fixture) {
   return p.mode;
 }
 
-export function runInning({seed,runner,inning,encounter='verified',safetyAt=null,delay=1,hunterStart='b',invalidProbeTeam=null,noticeRecords=[],teamCount=2,secondHunterStart='d',regionOptions=null,visitMission=false,visitVerified=true,subScript=null,subWait=6,extendedRailFixture=false,policyByRole=null,missedTransferTeam=null,autoSub=false,autoSubVerified=true}) {
+// The second argument is supplied by the P01 board runner with validated
+// absolute times and a timetable shared by every inning.
+export function runInning({seed,runner,inning,encounter='verified',safetyAt=null,delay=1,hunterStart='b',invalidProbeTeam=null,noticeRecords=[],teamCount=2,secondHunterStart='d',regionOptions=null,visitMission=false,visitVerified=true,subScript=null,subWait=6,extendedRailFixture=false,policyByRole=null,missedTransferTeam=null,autoSub=false,autoSubVerified=true},board=null) {
   if(!Number.isInteger(seed)||seed<0||seed>0xffffffff||![2,3].includes(teamCount)||!['A','B',...(teamCount===3?['C']:[])].includes(runner)||!['verified','denied','unknown'].includes(encounter)||
       ![0,1,2].includes(delay)||!stations.includes(hunterStart)||!stations.includes(secondHunterStart)||
-      (invalidProbeTeam!==null&&!['A','B',...(teamCount===3?['C']:[])].includes(invalidProbeTeam))||!Array.isArray(noticeRecords)||(safetyAt!==null&&(!isTick(safetyAt)||safetyAt>T)))throw new TypeError('fixture');
+      (invalidProbeTeam!==null&&!['A','B',...(teamCount===3?['C']:[])].includes(invalidProbeTeam))||!Array.isArray(noticeRecords)||(safetyAt!==null&&(!isTick(safetyAt)||safetyAt>(board?.T??T))))throw new TypeError('fixture');
   if(regionOptions!==null&&(![0,1,2].includes(regionOptions.delay)||!isTick(regionOptions.maxAge)||typeof regionOptions.verified!=='boolean'))throw new TypeError('region options');
   if(typeof visitMission!=='boolean'||typeof visitVerified!=='boolean'||(visitMission&&noticeRecords.length))throw new TypeError('visit fixture');
   if(subScript!==null&&(!Array.isArray(subScript)||!Array.from(subScript).every(c=>c&&isTick(c.at)&&c.at<T)||new Set(subScript.map(c=>c.at)).size!==subScript.length||!isTick(subWait)))throw new TypeError('sub script');
@@ -140,27 +142,34 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
     (missedTransferTeam!==null&&!['A','B',...(teamCount===3?['C']:[])].includes(missedTransferTeam)))throw new TypeError('rail/policy fixture');
   if(typeof autoSub!=='boolean'||typeof autoSubVerified!=='boolean'||
     (autoSub&&(subScript!==null||policyByRole?.runner!=='P04'||!isTick(subWait))))throw new TypeError('auto sub fixture');
-  const fixture=extendedRailFixture?extendedRail:simpleRail;
+  const fixture=board?.fixture??(extendedRailFixture?extendedRail:simpleRail);
+  const start=board?.start??0,duration=board?.T??T,cap=start+duration;
+  const safetyTick=safetyAt===null?null:start+safetyAt;
+  const reportDelay=board?.captureDelay??delay;
+  const matchId=board?.matchId??'fixture';
   let missed=false;
   let sub=subScript===null&&!autoSub?null:initialSub({inning,runner,waitSeconds:subWait});
   const subTrace=[];
   const activeTeams=teamCount===3?['A','B','C']:teams;
   const hunters=activeTeams.filter(t=>t!==runner),hunter=hunters[0];
-  const scope={matchId:'fixture',inningId:inning,teamIds:activeTeams,systemIds:['S']};
-  const states={[runner]:fresh('a'),[hunter]:fresh(hunterStart)};
-  if(teamCount===3)states[hunters[1]]=fresh(secondHunterStart);
+  const scope={matchId,inningId:inning,teamIds:activeTeams,systemIds:['S']};
+  const states={[runner]:fresh(board?.starts.runner??'a',start),[hunter]:fresh(board?.starts.hunters[0]??hunterStart,start)};
+  if(teamCount===3)states[hunters[1]]=fresh(board?.starts.hunters[1]??secondHunterStart,start);
   const rng={A:(seed^0x9e3779b9)>>>0,B:(seed^0x85ebca6b)>>>0};
   if(teamCount===3)rng.C=(seed^0xc2b2ae35)>>>0;
   const events=[],records=[],published=[],decisionTrace=[],rejected=[],notices=[],regionSamples=[],regionNotices=[],generatedMissionRows=[],generatedNotices=[];
   const notification={inning,hunters,s:0,T,hard:T+W+V+2,
     main:{id:'m1',kind:'example',condition:visitMission?'west at tick 2':'synthetic',deadline:4},approvedAttributes:['station-zone']};
-  const slots=[4,8];
-  let at=0,priorContacts=new Map(),localSafety=null;
+  const slots=board?[]:[4,8];
+  let at=start,priorContacts=new Map(),localSafety=null;
   while(true){
     // Safety and cap prevent new decisions at their boundary.
-    if(safetyAt===at){localSafety=at;events.push({at,kind:'safety'});break;}
-    if(at===T){events.push({at,kind:'cap'});break;}
-    for(const t of activeTeams){const mode=complete(states[t],at,fixture);if(mode)events.push({at,team:t,kind:'complete',mode});}
+    if(safetyTick===at){localSafety=at;events.push({at,kind:'safety'});break;}
+    if(at===cap){events.push({at,kind:'cap'});break;}
+    for(const t of activeTeams){
+      const mode=complete(states[t],at,fixture);
+      if(mode)events.push({at,team:t,kind:'complete',mode,...(board?{position:{...states[t].position}}:{})});
+    }
     if(records.some(r=>r.receivedAt===at&&r.payload.classification==='eligible')){
       events.push({at,kind:'capture-receipt'});break;
     }
@@ -168,11 +177,13 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
     // are explicit synthetic evidence, not generated mission results.
     const a=atStation(states[runner].position);
     for(const h of hunters){
-      const b=atStation(states[h].position),contact=a!==null&&a===b?a:null;
+      const b=atStation(states[h].position);
+      const contact=a!==null&&a===b&&(!board||
+        (fixture.actions.competitionEligible(states[runner].position)&&board.facilities.has(a)))?a:null;
       if(contact!==null&&contact!==priorContacts.get(h)){
         const witness={stationId:contact,hunter:h,runner,at,facility:'permitted',encounter,
           location:'same',error:'bounded',communication:'available',verified:true};
-        const report=syntheticReport({witness,hunter:h,runner,at,delay,seq:records.length+1,matchId:'fixture',inningId:inning,reportId:'c'+(records.length+1)});
+        const report=syntheticReport({witness,hunter:h,runner,at,delay:reportDelay,seq:records.length+1,matchId,inningId:inning,reportId:'c'+(records.length+1)});
         if(report){records.push(report);events.push({at,kind:'synthetic-report',receipt:report.receivedAt,classification:report.payload.classification});}
       }
       priorContacts.set(h,contact);
@@ -208,7 +219,9 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
     for(const t of activeTeams){
       const s=states[t];
       if(s.position.mode!=='station'||s.position.readyAt>at)continue;
-      const options=available(s,at,fixture);
+      const options=board?new Map(fixture.actions.candidates({
+        position:s.position,context:s.context,at,start,cap,waitSeconds:board.waitSeconds
+      }).map(({hint,readyAt,plan:[leg,...railPlan]})=>[hint.actionId,{hint,readyAt,leg,railPlan}])):available(s,at,fixture);
       const input=policyInput({teamId:t,at,role:t===runner?'runner':'hunter',ownPosition:s.position,
         publishedLocations:published,actionHints:[...options.values()].map(o=>o.hint),
         mainNotices:notices.filter(n=>n.recipients.includes(t)).map(({recipients,...notice})=>notice),
@@ -221,7 +234,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
         rejected.push({at,team:t,accepted,before,after});
       }
       // Internal diagnostic only; never an input to either team.
-      decisionTrace.push({team:t,at,input:structuredClone(input),rng:rng[t]});
+      if(!board)decisionTrace.push({team:t,at,input:structuredClone(input),rng:rng[t]});
       const policy=policyByRole?.[input.role]??'P01';
       const choice=policy==='P04'?chooseP04({input,estimates:estimates(s,at,options,fixture),rng:rng[t],fallback:fixture.p02,
         objective:visitMission?{kind:'fixed-west-visit',sampleAt:2,verified:true}:null}):
@@ -235,15 +248,16 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
       events.push({at,kind:'action',team:t,actionId:choice.actionId,position:{...s.position}});
     }
     const nexts=activeTeams.map(t=>nextBoundary(states[t].position,at).at);
-    nexts.push(T,...slots.filter(slot=>slot>at),...records.filter(r=>r.receivedAt>at).map(r=>r.receivedAt));
+    nexts.push(cap,...slots.filter(slot=>slot>at),...records.filter(r=>r.receivedAt>at).map(r=>r.receivedAt));
     if(regionOptions)nexts.push(...slots.map(slot=>slot-regionOptions.delay).filter(t=>t>at));
     if(visitMission&&at<2)nexts.push(2);
     if(sub){if(autoSub)nexts.push(at+1);else nexts.push(...subScript.filter(c=>c.at>at).map(c=>c.at));if(sub.slot&&sub.slot.deadline>at)nexts.push(sub.slot.deadline);}
-    if(safetyAt!==null&&safetyAt>at)nexts.push(safetyAt);
+    if(safetyTick!==null&&safetyTick>at)nexts.push(safetyTick);
     const next=Math.min(...nexts);
     if(next<=at)throw new Error('nonadvancing clock');
     at=next;
   }
+  if(board)return {events,records,notices}; // The match clock owns settlement.
   // Wait through the synthetic closure window. Reports outside the bridge
   // boundary are held, not silently removed; no automatic correction.
   const config={inning,runner,hunters,systemActors:['S'],s:0,T,W,V,
