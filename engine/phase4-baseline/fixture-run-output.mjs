@@ -17,15 +17,20 @@ export const digest=x=>createHash('sha256').update(canonicalJSON(x)).digest('hex
 const id=x=>typeof x==='string'&&x.length>0;
 const seed=x=>Number.isInteger(x)&&x>=0&&x<=0xffffffff;
 const allowed=['encounter','safetyAt','extendedRailFixture','policyByRole','missionByRunner','subPoint','K','Q'];
-export function runFixtureBatch({codeVersion,teamCount,seeds,options={}}){
+export function prepareFixtureBatch({codeVersion,teamCount,seeds,options={}}){
   if(!/^[a-f0-9]{40}$/.test(codeVersion)||![2,3].includes(teamCount)||!Array.isArray(seeds)||
     !seeds.length||seeds.length>100||!Array.from(seeds).every(seed)||new Set(seeds).size!==seeds.length||
     !options||Object.getPrototypeOf(options)!==Object.prototype||Object.keys(options).some(k=>!allowed.includes(k)))
     throw new TypeError('fixture batch');
   const config={schema:'phase4-fixture-run-v1',codeVersion,boardVersion:'four-station-v1',teamCount,seeds:[...seeds],options:structuredClone(options)};
   const inputHash=digest(config);
-  const records=[];
-  for(const [index,s] of seeds.entries()){
+  return {config,inputHash};
+}
+export function runFixtureIndex(prepared,index){
+    const {config,inputHash}=prepared;
+    const {teamCount,seeds,options}=config;
+    if(digest(config)!==inputHash||!Number.isInteger(index)||index<0||index>=seeds.length)throw new TypeError('fixture index');
+    const s=seeds[index];
     const runId=inputHash+':'+index;
     const args={K:8,Q:8,...options,seed:s,matchId:runId};
     const internal=(teamCount===2?runClockedPair:runThreeCycle)(args);
@@ -40,9 +45,11 @@ export function runFixtureBatch({codeVersion,teamCount,seeds,options={}}){
         subAchieved:{numerator:settled.reduce((n,i)=>n+i.sub.filter(x=>x.result.status==='achieved').length,0),
           denominator:settled.reduce((n,i)=>n+i.sub.length,0)}},
       internalHash:digest(internal)};
-    records.push({summary,resultHash:digest(summary),internal});
-  }
-  return {config,inputHash,records};
+    return {summary,resultHash:digest(summary),internal};
+}
+export function runFixtureBatch(input){
+  const prepared=prepareFixtureBatch(input);
+  return {...prepared,records:prepared.config.seeds.map((_,i)=>runFixtureIndex(prepared,i))};
 }
 // Only aggregate summaries, not internal observations or action logs.
 export function summaryJSONL(batch){
