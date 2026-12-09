@@ -1,0 +1,48 @@
+name: Phase 4 baseline checks
+
+on:
+  pull_request:
+    paths:
+      - 'experiments/phase4-baseline/**'
+      - 'engine/**'
+      - '.github/workflows/phase4-baseline.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase4-baseline-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  phase4-baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run Phase 4 baseline regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          git rev-parse HEAD
+          printf 'PR head: %s\n' "${PR_HEAD_SHA:-manual}"
+          mapfile -d '' -t files < <(find experiments/phase4-baseline -type f \( -name '*.test.mjs' -o -name 'replay.mjs' \) -print0 | sort -z)
+          if (( ${#files[@]} == 0 )); then
+            echo 'No Phase 4 test or replay files found' >&2
+            exit 1
+          fi
+          for file in "${files[@]}"; do
+            printf '\nRunning %s\n' "$file"
+            node --check "$file"
+            node "$file"
+          done
+          printf '\nExecuted %s Phase 4 files successfully\n' "${#files[@]}"
+        env:
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
