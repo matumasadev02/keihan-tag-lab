@@ -1,5 +1,6 @@
 import { policyInput, nextBoundary, syntheticReport } from './contract.mjs';
 import {createRailTransitions} from './rail-transitions.mjs';
+import {chooseP04} from './p04-policy.mjs';
 import {createP02} from './p02-policy.mjs';
 import {initialSub,subStep} from './sub-admission.mjs';
 import {regionOf,regionFrame,visitEvidence} from './region-evidence.mjs';
@@ -132,7 +133,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
   if(typeof visitMission!=='boolean'||typeof visitVerified!=='boolean'||(visitMission&&noticeRecords.length))throw new TypeError('visit fixture');
   if(subScript!==null&&(!Array.isArray(subScript)||!Array.from(subScript).every(c=>c&&isTick(c.at)&&c.at<T)||new Set(subScript.map(c=>c.at)).size!==subScript.length||!isTick(subWait)))throw new TypeError('sub script');
   if(typeof extendedRailFixture!=='boolean'||(policyByRole!==null&&(!policyByRole||
-    !['P01','P02'].includes(policyByRole.runner)||!['P01','P02'].includes(policyByRole.hunter)))||
+    !['P01','P02','P04'].includes(policyByRole.runner)||!['P01','P02'].includes(policyByRole.hunter)))||
     (missedTransferTeam!==null&&!['A','B',...(teamCount===3?['C']:[])].includes(missedTransferTeam)))throw new TypeError('rail/policy fixture');
   const fixture=extendedRailFixture?extendedRail:simpleRail;
   let missed=false;
@@ -211,8 +212,10 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
       }
       // Internal diagnostic only; never an input to either team.
       decisionTrace.push({team:t,at,input:structuredClone(input),rng:rng[t]});
-      const useP02=policyByRole?.[input.role]==='P02';
-      const choice=useP02?fixture.p02.choose(input,estimates(s,at,options,fixture),rng[t]):p01(input,rng[t]);
+      const policy=policyByRole?.[input.role]??'P01';
+      const choice=policy==='P04'?chooseP04({input,estimates:estimates(s,at,options,fixture),rng:rng[t],fallback:fixture.p02,
+        objective:visitMission?{kind:'fixed-west-visit',sampleAt:2,verified:true}:null}):
+        policy==='P02'?fixture.p02.choose(input,estimates(s,at,options,fixture),rng[t]):p01(input,rng[t]);
       rng[t]=choice.rng;
       const probe=!missed&&t===missedTransferTeam&&options.get(choice.actionId)?.leg?.kind==='board';
       const accepted=submit(s,at,options,choice.actionId,fixture,probe);
