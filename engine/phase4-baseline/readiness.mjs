@@ -4,7 +4,7 @@
 const tick=x=>Number.isSafeInteger(x)&&x>=0;
 const id=x=>typeof x==='string'&&x.length>0;
 export function readinessAt({teams,matchId,inning,version,now,receipts}){
-  if(![2,3].includes(teams?.length)||!Array.from(teams).every(id)||
+  if(!Array.isArray(teams)||![2,3].includes(teams.length)||!Array.from(teams).every(id)||
     new Set(teams).size!==teams.length||![matchId,inning,version].every(id)||
     !tick(now)||!Array.isArray(receipts))throw new TypeError('readiness scope');
   const visible=receipts.filter(r=>r?.matchId===matchId&&r.inning===inning&&r.version===version&&
