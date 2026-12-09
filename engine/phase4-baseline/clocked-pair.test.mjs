@@ -27,7 +27,8 @@ const missing=runClockedPair({seed:42,encounter:'denied',readiness:[true,false]}
 assert.equal(missing.kind,'blocked');
 assert.equal(missing.winner,null);
 assert.equal(missing.ledger.settlements.length,1);
-const safety=runClockedPair({seed:42,safetyAt:4});
+// Disable captures in this fixture so the scheduled local safety stop is reached.
+const safety=runClockedPair({seed:42,encounter:'denied',safetyAt:4});
 assert.equal(safety.kind,'review-required');
 assert.equal(safety.winner,null);
 assert.equal(safety.ledger.settlements.length,0);
