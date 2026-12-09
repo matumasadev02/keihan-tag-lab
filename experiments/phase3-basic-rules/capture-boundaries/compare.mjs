@@ -19,7 +19,7 @@ function capture(api){
  // Coarse labels can agree across a barrier or refer to the wrong service.
  const identityCases=[
   ["same-station-separated-by-gate",{reportedStation:"A",reportedArea:"gate 1",actualArea:"gate 2"},{encounter:"denied"},"invalid"],
-  ["same-station-separate-platforms",{reportedStation:"A",reportedArea:"platform 1",actualArea:"platform 2"},{encounter:"unknown",error:"crossing"},"pending"],
+  ["same-station-separate-platforms",{reportedStation:"A",reportedArea:"platform 1",possibleAreas:["platform 1","platform 2"]},{encounter:"unknown",error:"crossing"},"pending"],
   ["wrong-train-identity",{reportedStation:"A",reportedService:"local 1",actualService:"local 2"},{kind:"vehicle",evidence:"conflict"},"invalid"],
  ];
  const separatePlaces=identityCases.map(([id,example,classification,expected])=>{
