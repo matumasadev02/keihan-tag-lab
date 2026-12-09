@@ -16,4 +16,18 @@ node experiments/phase4-baseline/board-match/board-match.test.mjs
 
 標準出力はJSON 1行。ダイヤのシードと位相、入力ファイルのハッシュ、競技駅・施設・開始配置、時計、対戦条件、絶対時刻の移動と申告、確定記録と順位を含む。移動と申告の記録は実験の確認用。方策には各チームに許された情報だけを渡す。比較実験からは `createBoardMatch` を呼び、競技駅の範囲を変えて同じダイヤで対戦できる。
 
-P01の固定シード10試合の再現確認と直列実行の計測は[10試合実行記録](smoke-10.md)を参照。P02/P04/P03の59駅接続、#40の比較結果、59駅の並列保存と複数ワーカーの性能計測は後続。
+P01の固定シード10試合の再現確認と直列実行の計測は[10試合実行記録](smoke-10.md)を参照。P02/P04/P03の59駅接続、#40の比較結果、59駅の途中保存・再開と100試合での計測は後続。
+
+## 複数試合の実行
+
+`run-batch.mjs` の引数はワーカー数（0〜8）とチーム数ごとのシード数（1〜50）。0は親プロセスでの直列実行。1以上では各ワーカーが同じ合成ダイヤを一度準備し、割り当てられた試合に使う。シードは0から順に使い、合成遭遇の分類は10試合実行記録と同じ5試合分の並びを繰り返す。
+
+```sh
+node experiments/phase4-baseline/board-match/run-batch.mjs 0 5 > serial.json
+node experiments/phase4-baseline/board-match/run-batch.mjs 1 5 > worker-1.json
+node experiments/phase4-baseline/board-match/run-batch.mjs 3 5 > worker-3.json
+cmp serial.json worker-1.json
+cmp serial.json worker-3.json
+```
+
+JSONの配列は入力順で、各行に試合の通し番号と結果を含む。試合の実行失敗は `execution-failed`、ワーカーの異常終了で結果を受け取れなかった試合は `worker-failed` として記録する。いずれかがあればコマンドの終了コードは1。試合の保留や例外終了は `result` に含める。
