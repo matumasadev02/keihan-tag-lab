@@ -15,7 +15,9 @@
 | ミッション | sub-admission.mjs、mission-resource.mjs、mission-rows.mjs | 受け付け、通常確定用記録、免責・移動監査 |
 | 試合 | clocked-pair.mjs、three-cycle.mjs、readiness.mjs、mission-rank.mjs | 全体時計、役割、準備、通常確定、研究用順位 |
 | 判定 | engine/adjudication/adjudicate.mjs、experiments/phase4-baseline/stop-input/bridge.mjs | D020/D036、通常確定の保存、保留 |
-| 実験 | fixture-run-output.mjs、fixture-checkpoint.mjs、fixture-parallel.mjs | 4駅の試合単位実行、ハッシュ、再開、並列（保存との統合は後続） |
+| 実験 | fixture-run-output.mjs、fixture-checkpoint.mjs、fixture-parallel.mjs | 4駅の試合単位実行、ハッシュ、並列実行と途中結果の保存・再開 |
+
+4駅の実験は `await resumeFixtureBatchParallel(input, {directory, maxNew, workers})` で再開できる。保存先と入力をそろえると、保存済みの試合を読み込み、残りの試合から最大 `maxNew` 件を割り当てる。親プロセスがワーカーの処理が終わるたびに結果を照合して保存する。試合の実行失敗とワーカーの異常終了は別々に記録し、次回の実行で再試行できる。
 
 表の短いファイル名は engine/phase4-baseline/ 内。依存順はデータ→経路候補→合法行動→状態更新→観測/証拠→判定→保存→得点・順位→実験出力。実験ワーカーは状態と結果を他ワーカーと共有せず、親が結果を照合する。経路候補や方策の予測を移動・確保証拠にしない。内部ログは公開しない。
 

@@ -1,4 +1,5 @@
 import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads';
+import {fileURLToPath} from 'node:url';
 import {digest,prepareFixtureBatch,runFixtureIndex} from './fixture-run-output.mjs';
 
 function runIndices(prepared,indices){
@@ -8,7 +9,7 @@ function runIndices(prepared,indices){
   });
 }
 // This file is also the worker entrypoint. Workers never write a checkpoint.
-if(!isMainThread){
+if(!isMainThread&&process.argv[1]===fileURLToPath(import.meta.url)){
   parentPort.postMessage(runIndices(workerData.prepared,workerData.indices));
 }
 function validateRows(prepared,indices,rows){
@@ -28,9 +29,10 @@ function validateRows(prepared,indices,rows){
 }
 // Bounded worker pool for the existing 4-station adapter. A single
 // parent validates identities and restores index order. No wall-clock
-// values are included in the result or its hashes.
-export async function runFixtureIndicesParallel(prepared,indices,{workers=2}={}){
-  if(!Number.isInteger(workers)||workers<1||workers>8||!Array.isArray(indices)||
+// values are included in the result or its hashes. An onChunk consumer
+// receives validated chunks as they finish, including failed worker assignments.
+export async function runFixtureIndicesParallel(prepared,indices,{workers=2,onChunk}={}){
+  if(!Number.isInteger(workers)||workers<1||workers>8||(onChunk!==undefined&&typeof onChunk!=='function')||!Array.isArray(indices)||
     !Array.from(indices).every(i=>Number.isInteger(i)&&i>=0&&i<prepared.config.seeds.length)||
     new Set(indices).size!==indices.length||digest(prepared.config)!==prepared.inputHash)throw TypeError('parallel fixture inputs');
   if(!indices.length)return [];
@@ -38,18 +40,23 @@ export async function runFixtureIndicesParallel(prepared,indices,{workers=2}={})
   indices.forEach((i,j)=>chunks[j%chunks.length].push(i));
   const active=[];
   try{
-    const promises=chunks.map(chunk=>{
-      const worker=new Worker(new URL(import.meta.url),{workerData:{prepared,indices:chunk}});
-      active.push(worker);
-      return new Promise((resolve,reject)=>{
-        let rows=null;
-        worker.once('message',value=>{rows=value;});
+    const promises=chunks.map(async chunk=>{
+      const rows=await new Promise((resolve,reject)=>{
+        const worker=new Worker(new URL(import.meta.url),{workerData:{prepared,indices:chunk}});
+        active.push(worker);
+        let output=null;
+        worker.once('message',value=>{output=value;});
         worker.once('error',reject);
         worker.once('exit',code=>{
-          if(code!==0||rows===null){reject(Error('worker did not complete'));return;}
-          try{validateRows(prepared,chunk,rows);resolve(rows);}catch(error){reject(error);}
+          if(code!==0||output===null){reject(Error('worker did not complete'));return;}
+          try{validateRows(prepared,chunk,output);resolve(output);}catch(error){reject(error);}
         });
+      }).catch(error=>{
+        if(!onChunk)throw error;
+        return chunk.map(index=>({index,kind:'worker-failure',errorType:error instanceof Error?error.name:'unknown'}));
       });
+      onChunk?.(rows);
+      return rows;
     });
     return (await Promise.all(promises)).flat().sort((a,b)=>a.index-b.index);
   }finally{await Promise.allSettled(active.map(w=>w.terminate()));}

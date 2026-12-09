@@ -1,5 +1,6 @@
 import {mkdirSync,readFileSync,writeFileSync,linkSync,unlinkSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
+import {runFixtureIndicesParallel} from './fixture-parallel.mjs';
 import {randomUUID} from 'node:crypto';
 import {canonicalJSON,digest,prepareFixtureBatch,runFixtureIndex} from './fixture-run-output.mjs';
 
@@ -19,7 +20,7 @@ function validate(record,prepared,index){
   return s?.runId===inputHash+':'+index&&s.inputHash===inputHash&&s.seed===config.seeds[index]&&
     digest(s)===record.resultHash&&digest(record.internal)===s.internalHash;
 }
-export function resumeFixtureBatch(input,{directory,maxNew=100}){
+function openCheckpoint(input,{directory,maxNew=100}){
   if(typeof directory!=='string'||!directory||!Number.isSafeInteger(maxNew)||maxNew<0||maxNew>100)throw new TypeError('checkpoint options');
   const prepared=prepareFixtureBatch(input),{config,inputHash}=prepared;
   const root=join(directory,inputHash);
@@ -43,21 +44,53 @@ export function resumeFixtureBatch(input,{directory,maxNew=100}){
   }
   let executed=0;
   const reused=records.length,failures=[];
-  for(const i of missing.slice(0,maxNew)){
+  function recordFailure(index,status,errorType){
+    const failure={inputHash,index,seed:config.seeds[index],status,errorType};
+    try{publish(join(root,'failure-'+index+'-'+randomUUID()+'.json'),failure);}
+    catch{return hold('failure-record-unwritable',index);}
+    failures.push(failure);
+  }
+  function save(index,record){
     try{
-      const record=runFixtureIndex(prepared,i);
-      if(!validate(record,prepared,i))return hold('generated-record-conflict',i);
-      publish(join(root,'run-'+i+'.json'),record);
-      records.push({index:i,record});executed++;
+      if(!validate(record,prepared,index))return hold('generated-record-conflict',index);
+      publish(join(root,'run-'+index+'.json'),record);
+      records.push({index,record});executed++;
     }catch(error){
-      // A failed attempt is separate from a settled result, and remains
-      // retryable. Store type only; raw exception text may expose data.
-      const failure={inputHash,index:i,seed:config.seeds[i],status:'execution-failed',errorType:error instanceof Error?error.name:'unknown'};
-      try{publish(join(root,'failure-'+i+'-'+randomUUID()+'.json'),failure);}catch{return hold('failure-record-unwritable',i);}
-      failures.push(failure);
+      return recordFailure(index,'execution-failed',error instanceof Error?error.name:'unknown');
     }
   }
-  records.sort((a,b)=>a.index-b.index);
-  return {kind:records.length===config.seeds.length?'complete':'partial',config,inputHash,reused,executed,
-    failures,records:records.map(x=>x.record)};
+  function finish(){
+    records.sort((a,b)=>a.index-b.index);
+    failures.sort((a,b)=>a.index-b.index);
+    return {kind:records.length===config.seeds.length?'complete':'partial',config,inputHash,reused,executed,
+      failures,records:records.map(x=>x.record)};
+  }
+  return {prepared,indices:missing.slice(0,maxNew),save,recordFailure,finish};
+}
+
+export function resumeFixtureBatch(input,options){
+  const checkpoint=openCheckpoint(input,options);
+  if(checkpoint.kind==='hold')return checkpoint;
+  for(const index of checkpoint.indices){
+    let hold;
+    try{hold=checkpoint.save(index,runFixtureIndex(checkpoint.prepared,index));}
+    catch(error){hold=checkpoint.recordFailure(index,'execution-failed',error instanceof Error?error.name:'unknown');}
+    if(hold)return hold;
+  }
+  return checkpoint.finish();
+}
+
+// Each completed worker chunk is saved by the parent before the pool finishes.
+export async function resumeFixtureBatchParallel(input,{workers=2,...options}){
+  const checkpoint=openCheckpoint(input,options);
+  if(checkpoint.kind==='hold')return checkpoint;
+  let hold;
+  await runFixtureIndicesParallel(checkpoint.prepared,checkpoint.indices,{workers,onChunk(rows){
+    for(const row of rows){
+      if(hold)return;
+      hold=row.kind==='result'?checkpoint.save(row.index,row.record):
+        checkpoint.recordFailure(row.index,row.kind==='worker-failure'?'worker-failed':'execution-failed',row.errorType);
+    }
+  }});
+  return hold??checkpoint.finish();
 }
