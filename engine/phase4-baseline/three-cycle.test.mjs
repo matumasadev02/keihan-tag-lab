@@ -16,6 +16,57 @@ assert.deepEqual(runThreeCycle({...base,encounter:'denied'}),cap);
 assert.ok(cap.draws.every((d,i)=>d.candidates.length===3-i&&d.candidates.includes(d.runner)));
 assert.deepEqual(cap.timeline.filter(x=>x.kind==='start').map(x=>x.at),[2,19,36]);
 
+// D034 readiness on the actual three-team cycle. The receipt timestamps are
+// fixture inputs, not evidence of real-world authentication or safety.
+const cycleTeams=['A','B','C'];
+const cycleReceipts=(patches={})=>[0,17,34].flatMap((prepared,index)=>{
+  const n=index+1,inning=`i${n}`,start=[2,19,36][index];
+  return cycleTeams.map(team=>({team,matchId:'three-fixture',inning,version:'plan-1',trusted:true,
+    status:'ready',issuedAt:prepared,receivedAt:prepared,validThrough:start,...(patches[inning]?.[team]??{})}));
+});
+const explicitReady=runThreeCycle({...base,encounter:'denied',readinessRecords:cycleReceipts()});
+assert.equal(explicitReady.kind,'normal');
+assert.deepEqual(explicitReady.timeline.filter(x=>x.kind==='start').map(x=>x.at),[2,19,36]);
+assert.deepEqual(explicitReady.history,['B','C','A']);
+assert.equal(explicitReady.ledger.settlements.length,3);
+assert.deepEqual(explicitReady.runnerTotals,cap.runnerTotals);
+
+const blockedAtSecondStart=(patches)=>runThreeCycle({...base,encounter:'denied',readinessRecords:cycleReceipts(patches)});
+const assertSecondStartBlocked=(result,reason,stage='start',at=19)=>{
+  assert.equal(result.kind,'blocked');
+  assert.equal(result.reason,'readiness-missing');
+  assert.equal(result.rankGroups,null);
+  assert.deepEqual(result.history,['B']); // first role actually completed
+  assert.equal(result.ledger.settlements.length,1);
+  assert.deepEqual(result.ledger.settlements[0],explicitReady.ledger.settlements[0]);
+  assert.deepEqual(result.runnerTotals,{A:'0',B:'192',C:'0'});
+  assert.deepEqual(result.hunterTotals,explicitReady.hunterTotals);
+  assert.deepEqual(result.timeline.at(-1),{kind:'readiness-missing',inning:'i2',at,stage,reason});
+};
+assertSecondStartBlocked(blockedAtSecondStart({i2:{B:{validThrough:18}}}),'missing-or-expired');
+const withdrawal=(receivedAt)=>({team:'B',matchId:'three-fixture',inning:'i2',version:'plan-1',trusted:true,
+  status:'withdrawn',issuedAt:18,receivedAt,validThrough:19});
+const withWithdrawal=[...cycleReceipts(),withdrawal(19)];
+assertSecondStartBlocked(runThreeCycle({...base,encounter:'denied',readinessRecords:withWithdrawal}),'withdrawn');
+// A ready receipt visible at start does not undo a received withdrawal.
+withWithdrawal.push({...withdrawal(19),status:'ready',issuedAt:19,receivedAt:19,validThrough:36});
+assertSecondStartBlocked(runThreeCycle({...base,encounter:'denied',readinessRecords:withWithdrawal}),'withdrawn');
+
+const withdrawalAfterStart=runThreeCycle({...base,encounter:'denied',readinessRecords:[...cycleReceipts(),withdrawal(20)]});
+assert.equal(withdrawalAfterStart.kind,'normal');
+assert.deepEqual(withdrawalAfterStart.history,['B','C','A']);
+assert.equal(withdrawalAfterStart.ledger.settlements.length,3);
+assert.deepEqual(withdrawalAfterStart,explicitReady);
+
+// Old inning, version, and match records cannot fill a missing current B receipt.
+const scopeRecords=cycleReceipts().filter(r=>r.inning!=='i2'||r.team!=='B');
+scopeRecords.push(
+  {team:'B',matchId:'three-fixture',inning:'i1',version:'plan-1',trusted:true,status:'ready',issuedAt:0,receivedAt:0,validThrough:60},
+  {team:'B',matchId:'three-fixture',inning:'i2',version:'old-plan',trusted:true,status:'ready',issuedAt:17,receivedAt:17,validThrough:60},
+  {team:'B',matchId:'other-match',inning:'i2',version:'plan-1',trusted:true,status:'ready',issuedAt:17,receivedAt:17,validThrough:60});
+assertSecondStartBlocked(runThreeCycle({...base,encounter:'denied',readinessRecords:scopeRecords}),
+  'missing-or-expired','candidate',17);
+
 const dual=runThreeCycle({...base,hunterStart:'a',secondHunterStart:'a'});
 assert.equal(dual.kind,'normal');
 assert.ok(dual.innings.every(i=>i.reason==='capture'&&i.captureTeams.length===2&&i.L===0));
