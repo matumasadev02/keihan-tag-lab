@@ -1,0 +1,99 @@
+name: Phase 5 experiment checks
+
+on:
+  pull_request:
+    paths:
+      - 'experiments/phase5-*/**'
+      - 'engine/**'
+      - 'experiments/phase4-baseline/**'
+      - 'data/**'
+      - 'scripts/**'
+      - '.github/workflows/phase5-experiments.yml'
+  workflow_dispatch:
+    inputs:
+      fixed_control:
+        description: 'Also rerun the existing 40-match fixed mission control'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase5-experiments-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run Phase 5 short regressions
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          node --version
+          git rev-parse HEAD
+          [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]]
+          mapfile -d '' -t files < <(find experiments -type f -path 'experiments/phase5-*/*' -name '*.test.mjs' -print0 | sort -z)
+          if (( ${#files[@]} == 0 )); then
+            echo 'No Phase 5 tests found' >&2
+            exit 1
+          fi
+          for file in "${files[@]}"; do
+            printf '\nRunning %s\n' "$file"
+            node --check "$file"
+            node "$file"
+          done
+          printf '\nExecuted %s Phase 5 files successfully\n' "${#files[@]}"
+          [[ -z "$(git status --porcelain)" ]]
+  fixed-control:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.fixed_control }}
+    needs: regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce fixed control
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          node --version
+          [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]]
+          node experiments/phase4-baseline/mission-metrics/run.mjs --self-test
+          node experiments/phase4-baseline/mission-metrics/run.mjs > "$RUNNER_TEMP/phase5-m0.json"
+          node --input-type=module -e '
+            import {readFileSync} from "node:fs";
+            const report=JSON.parse(readFileSync(process.argv[1],"utf8"));
+            if(report.head!==process.env.EXPECTED_SHA || report.rows.length!==20 ||
+               report.rows.some(r=>r.sides.length!==2 || r.sides.some(s=>s.status==="failure")))
+              throw Error("fixed control incomplete");
+            console.log(JSON.stringify(report.summaries,null,2));
+          ' "$RUNNER_TEMP/phase5-m0.json"
+          sha256sum "$RUNNER_TEMP/phase5-m0.json"
+          [[ -z "$(git status --porcelain)" ]]
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase5-m0-${{ github.sha }}
+          path: ${{ runner.temp }}/phase5-m0.json
+          retention-days: 7
+          if-no-files-found: error
