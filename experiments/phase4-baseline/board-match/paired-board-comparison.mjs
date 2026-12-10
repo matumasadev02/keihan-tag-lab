@@ -1,9 +1,10 @@
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import groups from '../../board-station-access/groups-rhk.json' with {type:'json'};
-import {createDefaultBoardMatch,competitionStations,starts,facilities,syntheticRegionConfig} from './run.mjs';
+import {createDefaultBoardMatch,competitionStations,starts,facilities,syntheticRegionConfig,scheduleOptions,clock} from './run.mjs';
 import {defaultBoardScenarios} from './run-batch.mjs';
-import {loadBoardInput} from '../../../engine/phase4-baseline/board-input.mjs';
 
 // Descriptive plumbing pilot: G9 removes nine competition OD endpoints while
 // retaining all 59 physical stops, scheduled calls, boarding, and walking.
@@ -30,11 +31,23 @@ const treatmentCounts=Object.fromEntries(['completed','pending','exception','fai
 const comparable=rows.filter(r=>!['failure'].includes(r.sides.baseline.status)&&!['failure'].includes(r.sides.treatment.status));
 const sameResult=comparable.filter(r=>JSON.stringify(r.sides.baseline.run.result)===JSON.stringify(r.sides.treatment.run.result)).length;
 const summarize=(items,side)=>Object.fromEntries(['normal','review-required','blocked'].map(k=>[k,items.reduce((n,r)=>n+Number(r.sides[side].run?.result?.kind===k),0)]));
-const board=loadBoardInput({scheduleOptions:(await import('./run.mjs')).scheduleOptions,competitionStations});
+const baseManifest=rows.find(r=>r.sides.baseline.run)?.sides.baseline.run.manifest;
+const treatmentManifest=rows.find(r=>r.sides.treatment.run)?.sides.treatment.run.manifest;
+if(!baseManifest||!treatmentManifest||baseManifest.stationCount!==59||treatmentManifest.stationCount!==59||
+  baseManifest.competitionStations.length!==59||treatmentManifest.competitionStations.length!==50||
+  JSON.stringify(baseManifest.competitionStations.filter(s=>!treatmentManifest.competitionStations.includes(s)))!==JSON.stringify(g9.stations.slice().sort()))
+  throw new Error('paired comparison scope mismatch');
+const withoutCompetition=manifest=>{const copy=structuredClone(manifest);delete copy.competitionStations;return copy;};
+if(JSON.stringify(withoutCompetition(baseManifest))!==JSON.stringify(withoutCompetition(treatmentManifest)))
+  throw new Error('paired comparison manifests differ outside competition scope');
+const repository=fileURLToPath(new URL('../../..',import.meta.url));
+const executingSha=execFileSync('git',['rev-parse','HEAD'],{cwd:repository,encoding:'utf8'}).trim();
+const dirtyStatus=execFileSync('git',['status','--porcelain'],{cwd:repository,encoding:'utf8'}).trim();
+if(dirtyStatus)throw new Error('paired comparison requires a clean worktree');
 const output={experiment:'phase4-g9-endpoint-plumbing-v1',status:'descriptive pilot; not a gameplay-effect estimate',
-  provenance:{base:'b049321019d5f87c40a001852d0858a207258c6b',groupsFile:'experiments/board-station-access/groups-rhk.json',g9Stations:g9.stations,
+  provenance:{base:'b049321019d5f87c40a001852d0858a207258c6b',executingSha,dirtyStatus:'clean',groupsFile:'experiments/board-station-access/groups-rhk.json',g9Stations:g9.stations,
     g9FileSha256:createHash('sha256').update(readFileSync(new URL('../../board-station-access/groups-rhk.json',import.meta.url))).digest('hex')},
-  invariants:{physicalStations:board.input.stations.length,scheduleOptions:board.manifest,walks:board.input.walks,starts,facilities,clock:(await import('./run.mjs')).clock,K:8,Q:16,
+  invariants:{physicalStations:59,scheduleOptions,walks:'all existing scheduled stops and physical walking links',starts,facilities,clock,K:8,Q:16,movementPoints:0,
     regions:syntheticRegionConfig,baselineCompetitionStations:competitionStations,treatmentCompetitionStations:eligibleStations,
     competitionEndpointsRemoved:g9.stations.length,physicalStopsBoardableAndObservable:true},
   design:{teams:[2,3],scenarioSource:'defaultBoardScenarios(5)',pairs:rows.length,axis:'P03 vs P03, G9 endpoint eligibility excluded only in treatment',

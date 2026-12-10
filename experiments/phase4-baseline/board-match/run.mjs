@@ -20,9 +20,9 @@ export const syntheticRegionConfig={
   missingOffsets:[],unverifiedOffsets:[]
 };
 
-export function createDefaultBoardMatch({policyByRole,mainMission,regionConfig,eligibleStations=competitionStations,matchStarts=starts,matchFacilities=facilities}={}){
+export function createDefaultBoardMatch({policyByRole,mainMission,regionConfig,eligibleStations=competitionStations}={}){
   const board=loadBoardInput({scheduleOptions,competitionStations:eligibleStations});
-  return createBoardMatch({board,clock,starts:matchStarts,facilities:matchFacilities,K:8,Q:16,policyByRole,mainMission,regionConfig});
+  return createBoardMatch({board,clock,starts,facilities,K:8,Q:16,policyByRole,mainMission,regionConfig});
 }
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
