@@ -43,7 +43,7 @@ export function runThreeCycle({seed,K,Q,matchId='three-fixture',deadline=60,h0=2
     return {kind,reason,now,history,innings,timeline,draws,ledger,
       scoreUnitDenominator:2*T,runnerTotals:serialize(runnerTotals),hunterTotals:serialize(hunterTotals),
       rankGroups:missionRanking?missionRanking.groups:baseRankGroups,
-      ...(missionRanking?{baseRankGroups,missionRanking,resourceLedger}:{}),...(board?{boardInnings}:{})};
+      ...(missionRanking?{baseRankGroups,missionRanking,resourceLedger}:{}),...(board?{boardInnings,resourceLedger}:{})};
   };
   for(let index=0;index<3*maxCycles;index++){
     const offer=nextM1({teams,history,remaining:BigInt(hard)-BigInt(now),worst});
@@ -67,7 +67,7 @@ export function runThreeCycle({seed,K,Q,matchId='three-fixture',deadline=60,h0=2
       board?{...board,matchId,start}:null);
     const offset=board?0:start;
     const {mainPlan,missionRows}=absoluteMissionRows(played,start,settings);
-    if(missionByRunner!==null){
+    if(board||missionByRunner!==null){
       const moves=recordFreeMoves(resourceLedger,{match:matchId,inning,events:played.events.map(e=>({...e,at:e.at+offset}))});
       if(moves.kind!=='recorded')return finish('review-required','move-ledger-conflict');
       resourceLedger=moves.ledger;
