@@ -2,7 +2,7 @@
 
 #392/#394/#396。実行main `0d9b5c4a588fbc4068d8e547e743bdd7e14789b8`、Node.js v22.23.5。実行は [run 48643267353](https://github.com/matumasadev02/keihan-tag-lab/actions/runs/48643267353)、一時Draft #407。接続機能に手動起動がないため一時ワークフローをPRのopenedに限定し、固定mainのclean worktreeで既存のrun.mjsを使用した。通常CIへの常設追加ではない。
 
-自己点検4/4、20対応組・40試合すべて通常完了、実行失敗・保留・例外0。入力4 blobの確認も既存スクリプトを通過。集計は同ディレクトリの m0-replay-summary-0d9b5c4.json に保存。
+自己点検4/4、20対応組・40試合すべて通常完了、実行失敗・保留・例外0。入力4 blobの確認も既存スクリプトを通過。集計は [m0-replay-summary-0d9b5c4.json](../experiments/phase5-design/m0-replay-summary-0d9b5c4.json)（`experiments/phase5-design/`）に保存。
 
 | 固定課題 | チーム数 | P02 達成/確定 | P04 達成/確定 |
 |---|---:|---:|---:|
