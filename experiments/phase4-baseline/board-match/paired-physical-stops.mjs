@@ -1,5 +1,3 @@
-import {createHash} from 'node:crypto';
-import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {loadGraph} from '../../../scripts/validate-graph.mjs';
@@ -18,11 +16,15 @@ const provenance=base.input.trips.map(t=>({tripId:t.tripId,originalTripId:t.trip
 const refined=refineKnownStops({manifest:base.manifest},{input:base.input,provenance},hankyu,false);
 const treatment={...base,input:refined.input};
 const stripped=trip=>trip.stops.filter(s=>!refined.hiddenIds.includes(s.stationId));
-const originalTripsPreserved=base.input.trips.every((t,i)=>JSON.stringify(stripped(refined.input.trips[i]))===JSON.stringify(t.stops));
+const originalTripsPreserved=base.input.trips.every((t,i)=>JSON.stringify({...refined.input.trips[i],stops:stripped(refined.input.trips[i])})===JSON.stringify(t));
 const addedStops=refined.input.trips.flatMap(t=>t.stops.filter(s=>refined.hiddenIds.includes(s.stationId)));
 const inaccessible=addedStops.every(s=>!s.canBoard&&!s.canAlight);
 const sameWalks=JSON.stringify(base.input.walks)===JSON.stringify(treatment.input.walks);
-if(!originalTripsPreserved||!inaccessible||!sameWalks||JSON.stringify(base.input.stations)!==JSON.stringify(competitionStations))throw Error('physical-stop scope invariant failed');
+const sameBuffers=JSON.stringify(base.input.buffers)===JSON.stringify(treatment.input.buffers);
+const competitionStationsUnchanged=base.input.stations.length===competitionStations.length&&competitionStations.every(s=>base.input.stations.includes(s))&&
+ refined.input.stations.filter(s=>!refined.hiddenIds.includes(s)).length===base.input.stations.length&&base.input.stations.every(s=>refined.input.stations.includes(s));
+const zeroDwell=addedStops.every(s=>s.arrival===s.departure);
+if(!originalTripsPreserved||!inaccessible||!sameWalks||!sameBuffers||!competitionStationsUnchanged||!zeroDwell)throw Error('physical-stop scope invariant failed');
 const configs={baseline:createBoardMatch({board:base,clock,starts,facilities,K:8,Q:16,policyByRole:{runner:'P01',hunter:'P03'},regionConfig:syntheticRegionConfig}),
  treatment:createBoardMatch({board:treatment,clock,starts,facilities,K:8,Q:16,policyByRole:{runner:'P01',hunter:'P03'},regionConfig:syntheticRegionConfig})};
 const status=x=>x.error?'failure':x.run?.result?.timeline?.some(e=>e.kind==='settlement'&&e.status==='exception')?'exception':
@@ -45,6 +47,9 @@ const detailedChanges=rows.flatMap(r=>{
 });
 const traversals=side=>rows.flatMap(r=>r.sides[side].run?.result?.boardInnings??[]).flatMap(i=>i.events)
  .filter(e=>e.kind==='action'&&e.position?.mode==='on-train').length;
+const hiddenSet=new Set(refined.hiddenIds);
+const hiddenContinuations=side=>rows.flatMap(r=>r.sides[side].run?.result?.boardInnings??[]).flatMap(i=>i.events)
+ .filter(e=>e.mode==='rail-continue'&&hiddenSet.has(e.position?.fromStationId)).length;
 const exposed=side=>rows.flatMap(r=>r.sides[side].run?.result?.boardInnings??[]).flatMap(i=>i.events)
  .filter(e=>e.position?.mode==='on-train').length;
 const counts=side=>Object.fromEntries(['completed','pending','exception','failure'].map(k=>[k,rows.filter(r=>r.sides[side].status===k).length]));
@@ -52,12 +57,13 @@ const addedCountByTrip=Object.fromEntries(refined.input.trips.filter(t=>stripped
 const output={experiment:'phase4-b59-plus-closed-physical-stops-v1',status:'unadopted paired research; fixed cases only',provenance:{base:sha,executingSha:sha,clean:true,
  refinement:'refineKnownStops(...,false)',helper:'experiments/physical-stop-refinement/refine.mjs'},invariants:{competitionStations:59,allPhysicalStations:refined.input.stations.length,
  hiddenStationIds:refined.hiddenIds,insertedEvents:refined.insertedEvents,refinedTrips:refined.refinedTrips,originalStopCallsAndTimesUnchanged:originalTripsPreserved,
- addedStopsBoardable:false,addedStopsAlightable:false,walksUnchanged:sameWalks,competitionStationsUnchanged:true,starts,facilities,clock,scheduleOptions,K:8,Q:16,movementPoints:0,
- regions:syntheticRegionConfig,zeroDwellAtAddedStops:true,addedEventsPerTrip:addedCountByTrip},design:{teams:[2,3],scenarioSource:'defaultBoardScenarios(5)',pairs:rows.length,
+ addedStopsBoardable:false,addedStopsAlightable:false,walksUnchanged:sameWalks,buffersUnchanged:sameBuffers,competitionStationsUnchanged,starts,facilities,clock,scheduleOptions,K:8,Q:16,movementPoints:0,
+ regions:syntheticRegionConfig,zeroDwellAtAddedStops:zeroDwell,addedEventsPerTrip:addedCountByTrip},design:{teams:[2,3],scenarioSource:'defaultBoardScenarios(5)',pairs:rows.length,
  axis:'B59 base vs identical input with only mapped inaccessible Hankyu intermediate physical stops',samePolicy:{runner:'P01',hunter:'P03'},counts:{baseline:counts('baseline'),physicalStops:counts('treatment')},
  pairedOutcomeChanges:outcomeChanges,competitiveOutcomeProjectionChanges:detailedChanges.length,detailedChanges,
  onTrainPositionEvents:{baseline:exposed('baseline'),physicalStops:exposed('treatment')},onTrainActionEvents:{baseline:traversals('baseline'),physicalStops:traversals('treatment')},
+ addedStopContinuations:{baseline:hiddenContinuations('baseline'),physicalStops:hiddenContinuations('treatment')},
  caveat:'Train actionIds encode stop indexes. Inserted calls can change lexical action ordering and fixed-seed tie choices; equal outcomes do not establish general invariance. Raw traces and indexes can differ without a competitive outcome change.'},pairs:rows};
 console.log(JSON.stringify(output));
-if(rows.some(r=>r.sides.baseline.status==='failure'||r.sides.treatment.status==='failure')||!originalTripsPreserved||!inaccessible||!sameWalks||
+if(rows.some(r=>r.sides.baseline.status==='failure'||r.sides.treatment.status==='failure')||!originalTripsPreserved||!inaccessible||!sameWalks||!sameBuffers||!competitionStationsUnchanged||!zeroDwell||
  execFileSync('git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim()!==sha||execFileSync('git',['status','--porcelain'],{cwd:repo,encoding:'utf8'}).trim())process.exitCode=1;
