@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import {policyInput} from '../../../engine/phase4-baseline/contract.mjs';
-import {p01} from '../../../engine/phase4-baseline/vertical-slice.mjs';
-import {createP02} from '../../../engine/phase4-baseline/p02-policy.mjs';
-import {createP03} from '../../../engine/phase4-baseline/p03-policy.mjs';
-import {chooseP04} from '../../../engine/phase4-baseline/p04-policy.mjs';
+import {policyInput} from '../../engine/phase4-baseline/contract.mjs';
+import {p01} from '../../engine/phase4-baseline/vertical-slice.mjs';
+import {createP02} from '../../engine/phase4-baseline/p02-policy.mjs';
+import {createP03} from '../../engine/phase4-baseline/p03-policy.mjs';
+import {chooseP04} from '../../engine/phase4-baseline/p04-policy.mjs';
 const stop=(stationId,arrival,departure,canBoard,canAlight)=>({stationId,arrival,departure,canBoard,canAlight,platformId:'p'});
 const table={horizon:20,stations:['a','b','c','d'],trips:[
  {tripId:'t',serviceId:'s',stops:[stop('a',3,3,true,false),stop('b',5,5,false,true)]},
