@@ -376,5 +376,58 @@
     "Aggregated results and source hashes do not establish durable storage of all raw bytes.",
     "Unadopted cost scheme, disclosure burden and alighting task match comparison remain open.",
     "Owner acceptance and independent verification of this record pending."
-  ]
+  ],
+  "latestMainRegression": {
+    "head": "abb4bd16b3966269805bd62d4bf707273eee8d9b",
+    "tree": "e571364b9d1c867ed861172e45aed14d62cd3a7c",
+    "trackedFiles": 855,
+    "node": "v22.16.0",
+    "exit": 0,
+    "normalTests": 407,
+    "normalPassed": 407,
+    "normalFailed": 0,
+    "phase4Files": 46,
+    "newRunnerCheckGroups": 121,
+    "worktreeClean": true,
+    "termsComparisonBase": "8b1b23e053fe7df64a539514ed96dbfc3cd73a78",
+    "termsChangedMarkdownFiles": 3,
+    "termsViolations": 0,
+    "logSha256": "d2bd7109ad54457bd1bc5c6eefc27439e4c0d76fc07c97decd9acb81631c834c",
+    "termsSha256": "670c2c680c8657a7a8e0beda7aafd170e61d060ae1c6d2bab93a205d745c777e",
+    "archiveVerificationSha256": "29be18ff5aa4f03ae81cd37aacdd3dde33fb159dc82aa5e0dd4b62bbf020a14f",
+    "scope": "Author-side exact commit restored from prior verified ZIP and 4 GitHub diff files; prior experiment code and inputs unchanged; shallow history requires separate direct diff terms check. No new full rerun of benchmark or 286 comparative matches on this SHA."
+  },
+  "latestMainRegressionArchive": {
+    "name": "keihan-phase4-final-regression-abb4bd1.zip",
+    "bytes": 22237,
+    "sha256": "7abcb87140936520e2b08b6f1909d290afdbfe1e391b508b3c5b045e71af0dc9"
+  },
+  "archiveIntegrity": {
+    "verifiedManifestEntries": [
+      {
+        "archive": "verification",
+        "checks": 29
+      },
+      {
+        "archive": "research-rerun",
+        "checks": 53
+      },
+      {
+        "archive": "hankyu-rerun",
+        "checks": 23
+      },
+      {
+        "archive": "benchmark",
+        "checks": 3142
+      }
+    ],
+    "mismatches": 0,
+    "benchmarkUnlistedFiles": [
+      "benchmark-SHA256SUMS",
+      "source-verification.txt",
+      "benchmark-exit.txt",
+      "benchmark-stderr.txt"
+    ],
+    "storageLocation": "Current chat artifacts; durable external location not verified."
+  }
 }
