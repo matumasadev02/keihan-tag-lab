@@ -4,7 +4,8 @@ import {join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {arch,platform,release,cpus,availableParallelism} from 'node:os';
 import {performance} from 'node:perf_hooks';
-import {digest} from '../../../engine/phase4-baseline/fixture-run-output.mjs';
+import {createHash} from 'node:crypto';
+const digest=value=>createHash('sha256').update(JSON.stringify(value),'utf8').digest('hex');
 import {defaultBoardScenarios} from './run-batch.mjs';
 import {resumeBoardBatch} from './run-checkpoint.mjs';
 
@@ -66,10 +67,11 @@ if(args.length!==1)throw Error('usage: node benchmark-1000.mjs <new-output-direc
 const output=resolve(args[0]);mkdirSync(output);
 const invoke=(label,workers,shards,reused,maxNew,directory=join(output,label+'-checkpoints'))=>{
  const start=performance.now(),child=spawnSync(process.execPath,[fileURLToPath(import.meta.url),'--child',directory,String(workers),String(shards),String(reused),String(maxNew),head],{cwd,encoding:'utf8',maxBuffer:4*1024*1024});
+ const processWallSeconds=(performance.now()-start)/1000;
  writeFileSync(join(output,label+'.stdout.json'),child.stdout??'',{flag:'wx'});
  writeFileSync(join(output,label+'.stderr.txt'),child.stderr??'',{flag:'wx'});
  if(child.status!==0||child.error)throw Error(label+' failed: '+(child.error?.message??child.status));
- return {...JSON.parse(child.stdout),processWallSeconds:(performance.now()-start)/1000};
+ return {...JSON.parse(child.stdout),processWallSeconds};
 };
 const serial=invoke('serial',0,10,0,100),one=invoke('worker-1',1,10,0,100),three=invoke('worker-3',3,10,0,100);
 const identity=r=>r.summaries.map(s=>[s.shard,s.inputHash,s.rowsHash,s.count]);
