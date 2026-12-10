@@ -22,4 +22,13 @@ assert.equal(finiteDepthVisit({...base,root:{stationId:'a',context:{kind:'alight
 assert.throws(()=>finiteDepthVisit({...base,fallbackActionId:'illegal'}),TypeError);
 const reverse={candidates:x=>[...actions.candidates(x)].reverse()};
 assert.deepEqual(finiteDepthVisit({...base,actions:reverse}),found);
+// The search must select a different legal first action from the fallback.
+const different=finiteDepthVisit({...base,at:3});
+assert.equal(different.reason,'bounded-visit');
+assert.equal(different.actionId,'["rail","t",0,1]');
+assert.notEqual(different.actionId,base.fallbackActionId);
+assert.equal(different.estimatedArrival,8);
+const walkFallback=finiteDepthVisit({...base,fallbackActionId:'["walk","ad"]'});
+assert.equal(walkFallback.reason,'bounded-visit');
+assert.equal(walkFallback.actionId,'wait');
 console.log('4-station finite-depth visit comparator checks passed');
