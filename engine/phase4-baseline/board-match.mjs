@@ -3,21 +3,24 @@ import {createRailTransitions} from './rail-transitions.mjs';
 import {runClockedPair} from './clocked-pair.mjs';
 import {runThreeCycle} from './three-cycle.mjs';
 import {createP02} from './p02-policy.mjs';
+import {createP03} from './p03-policy.mjs';
 
 /** @typedef {{deadline:number,h0:number,T:number,W:number,V:number,waitSeconds:number}} BoardClock Integer seconds. */
 /** @typedef {{runner:string,hunters:string[]}} StartStations Role-based synthetic placement. */
+/** @typedef {{regions:Record<string,string[]>,publicationOffsets:number[],observationDelaySeconds:number,maxAgeSeconds:number,missingOffsets?:number[],unverifiedOffsets?:number[]}} BoardRegionConfig Synthetic region evidence settings; offsets are relative to inning start. */
 /**
  * Prepare one fixed synthetic timetable for repeated baseline matches.
  * @param {{board:ReturnType<import('./board-input.mjs').loadBoardInput>,
  * starts:StartStations, facilities:string[], clock:BoardClock, K:number, Q:number,
- * policyByRole?:{runner:"P01"|"P02"|"P04",hunter:"P01"|"P02"},
+ * policyByRole?:{runner:"P01"|"P02"|"P04",hunter:"P01"|"P02"|"P03"},
+ * regionConfig?:BoardRegionConfig,
  * mainMission?:{stationId:string,sampleOffset:number,deadlineOffset:number}}} settings
  */
-export function createBoardMatch({board,starts,facilities,clock,K,Q,policyByRole={runner:'P01',hunter:'P01'},mainMission=null}){
-  if(!policyByRole||!['P01','P02','P04'].includes(policyByRole.runner)||!['P01','P02'].includes(policyByRole.hunter))
+export function createBoardMatch({board,starts,facilities,clock,K,Q,policyByRole={runner:'P01',hunter:'P01'},mainMission=null,regionConfig=null}){
+  if(!policyByRole||!['P01','P02','P04'].includes(policyByRole.runner)||!['P01','P02','P03'].includes(policyByRole.hunter))
     throw new TypeError('board policies');
   const policies={runner:policyByRole.runner,hunter:policyByRole.hunter};
-  const policy=policies.runner==='P04'?'P04':policies.runner==='P02'||policies.hunter==='P02'?'P02':'P01';
+  const policy=policies.runner==='P04'?'P04':policies.hunter==='P03'?'P03':policies.runner==='P02'||policies.hunter==='P02'?'P02':'P01';
   const {deadline,h0,T,W,V,waitSeconds}=clock;
   if(![deadline,h0,T,W,V,waitSeconds].every(n=>Number.isSafeInteger(n)&&n>0)||
     deadline>board.input.horizon||!Number.isSafeInteger(h0+T+W+V)||
@@ -35,14 +38,31 @@ export function createBoardMatch({board,starts,facilities,clock,K,Q,policyByRole
     mainMission.sampleOffset>=mainMission.deadlineOffset||mainMission.deadlineOffset>T))
     throw new TypeError('board main mission');
   const mission=structuredClone(mainMission);
-  const fixture={table,actions,rail:createRailTransitions(table)};
-  if(policy!=='P01')fixture.p02=createP02(table,{});
+  if(regionConfig!==null){
+    const regions=regionConfig.regions,mapped=regions&&Object.values(regions).flat();
+    if(Object.keys(regionConfig).some(k=>!['regions','publicationOffsets','observationDelaySeconds','maxAgeSeconds','missingOffsets','unverifiedOffsets'].includes(k))||
+      !regions||!Object.keys(regions).length||Object.keys(regions).some(k=>!k.trim()||k==='null')||
+      Object.values(regions).some(xs=>!Array.isArray(xs)||!xs.length||!Array.from(xs).every(Boolean))||
+      new Set(mapped).size!==mapped.length||mapped.some(s=>!competition.has(s))||mapped.length!==competition.size||
+      board.competitionStations.some(s=>!mapped.includes(s))||!Array.isArray(regionConfig.publicationOffsets)||!regionConfig.publicationOffsets.length||
+      !Array.from(regionConfig.publicationOffsets).every((x,i,a)=>Number.isSafeInteger(x)&&x>0&&x<T&&(i===0||x>a[i-1]))||
+      !Number.isSafeInteger(regionConfig.observationDelaySeconds)||regionConfig.observationDelaySeconds<0||
+      regionConfig.publicationOffsets.some(x=>x<=regionConfig.observationDelaySeconds)||
+      !Number.isSafeInteger(regionConfig.maxAgeSeconds)||regionConfig.maxAgeSeconds<0||
+      ['missingOffsets','unverifiedOffsets'].some(k=>regionConfig[k]!==undefined&&(!Array.isArray(regionConfig[k])||!Array.from(regionConfig[k]).every(x=>regionConfig.publicationOffsets.includes(x)))))
+      throw new TypeError('board region config');
+  }
+  if(policyByRole.hunter==='P03'&&!regionConfig)throw new TypeError('P03 requires explicit board regions');
+  const fixture={table,actions,rail:createRailTransitions(table),...(regionConfig?{p03:createP03(table,regionConfig.regions)}:{})};
+  if(policy!=='P01'||regionConfig)fixture.p02=createP02(table,regionConfig?.regions??{});
   const captureDelay=1;
-  const runtime={fixture,starts:structuredClone(starts),facilities:new Set(facilities),T,W,V,waitSeconds,captureDelay,mainMission:mission};
+  const runtime={fixture,starts:structuredClone(starts),facilities:new Set(facilities),T,W,V,waitSeconds,captureDelay,mainMission:mission,
+    ...(regionConfig?{regionConfig:structuredClone(regionConfig)}:{})};
   const manifest=structuredClone({
     version:mission?'phase4-board-main-visit-v1':`phase4-board-${policy.toLowerCase()}-v1`,
     policy,...(policy==='P01'?{}:{policyByRole:policies}),...(mission?{mainMission:mission}:{}),clock:{deadline,h0,T,W,V,waitSeconds},K,Q,
     starts,facilities,competitionStations:board.competitionStations,stationCount:table.stations.length,
+    ...(regionConfig?{regionConfig:structuredClone(regionConfig)}:{}),
     schedule:board.manifest,buffers:table.buffers,captureDelay,
     sourceHashes:board.sourceHashes,physicalScope:board.physicalScope,
     realTimetableVerified:board.realTimetableVerified

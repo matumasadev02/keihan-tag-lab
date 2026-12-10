@@ -33,7 +33,7 @@ export function nextBoundary(position, at) {
 }
 // The scheduler supplies pre-authorized public/own views, never raw world
 // state. This deliberately small v1 omits mission payloads and opponent truth.
-export function policyInput({teamId, at, role, ownPosition, publishedLocations, actionHints, mainNotices=[],regionNotices=[]}) {
+export function policyInput({teamId, at, role, ownPosition, publishedLocations, actionHints, mainNotices=[],regionNotices=[]},allowedRegions=['west','east']) {
   if (!id(teamId) || !tick(at) || !oneOf(role,['runner','hunter']) || !validatePosition(ownPosition) ||
       !Array.isArray(publishedLocations) || !Array.isArray(actionHints) || !Array.isArray(mainNotices)||!Array.isArray(regionNotices)) throw new TypeError('policy input');
   const locations = Array.from(publishedLocations, x => {
@@ -62,7 +62,7 @@ export function policyInput({teamId, at, role, ownPosition, publishedLocations, 
   });
   const regions=Array.from(regionNotices,n=>{
     if(role!=='hunter'||!exact(n,['slot','teamId','region','observedAt'])||!tick(n.slot)||n.slot>at||!id(n.teamId)||n.teamId===teamId||
-      (n.region===null?n.observedAt!==null:(!oneOf(n.region,['west','east'])||!tick(n.observedAt)||n.observedAt>n.slot)))throw new TypeError('region notice');
+      (n.region===null?n.observedAt!==null:(!oneOf(n.region,allowedRegions)||!tick(n.observedAt)||n.observedAt>n.slot)))throw new TypeError('region notice');
     return {...n};
   });
   if(regions.length>1)throw new TypeError('latest region only');
