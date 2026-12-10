@@ -1,0 +1,380 @@
+{
+  "schema": "phase4-node22-replay-summary-v1",
+  "executionHead": "8b1b23e053fe7df64a539514ed96dbfc3cd73a78",
+  "executionTree": "7bcde72fc566629002aed78988b3b1a5312dac2d",
+  "node": "v22.16.0",
+  "authorSide": true,
+  "regression": {
+    "exit": 0,
+    "tests": 407,
+    "passed": 407,
+    "failed": 0,
+    "phase4Files": 45,
+    "markdownChangedFiles": 15,
+    "termsViolations": 0
+  },
+  "benchmark": {
+    "exit": 0,
+    "matchesPerMode": 1000,
+    "executions": 3100,
+    "failures": 0,
+    "normalMatchesPerMode": 1000,
+    "capInningsPerMode": 2500,
+    "moveAuditCountPerMode": 15641,
+    "reused": 30,
+    "newOnResume": 70,
+    "allShardHashesMatch": true,
+    "reportSha256": "206f2a8b23817e3070a908206e3b27295d2283c3ebc74a3487fd1b2636773d6a",
+    "measurements": [
+      {
+        "workers": 0,
+        "wallSeconds": 21.200280177,
+        "userCpuSeconds": 19.408877,
+        "systemCpuSeconds": 6.116201,
+        "peakRssKiB": 846040
+      },
+      {
+        "workers": 1,
+        "wallSeconds": 30.548730363,
+        "userCpuSeconds": 29.919003,
+        "systemCpuSeconds": 9.049738,
+        "peakRssKiB": 871136
+      },
+      {
+        "workers": 3,
+        "wallSeconds": 27.152405337999998,
+        "userCpuSeconds": 39.974354,
+        "systemCpuSeconds": 10.110594,
+        "peakRssKiB": 883628
+      }
+    ]
+  },
+  "replay": {
+    "selfTestGroups": 6,
+    "selfTests": 29,
+    "matches": 286,
+    "experiments": [
+      {
+        "pr": 355,
+        "name": "board-comparison",
+        "matches": 20,
+        "paired": 10
+      },
+      {
+        "pr": 357,
+        "name": "physical-stops",
+        "matches": 20,
+        "paired": 10
+      },
+      {
+        "pr": 356,
+        "name": "walk-standard",
+        "matches": 20,
+        "paired": 10
+      },
+      {
+        "pr": 359,
+        "name": "walk-near",
+        "matches": 20,
+        "paired": 10
+      },
+      {
+        "pr": 373,
+        "name": "mission-confirmed",
+        "matches": 40,
+        "paired": 20
+      },
+      {
+        "pr": 377,
+        "name": "region-late",
+        "matches": 40,
+        "paired": 20
+      },
+      {
+        "pr": 379,
+        "name": "region-early",
+        "matches": 40,
+        "paired": 20
+      },
+      {
+        "pr": 381,
+        "name": "safety-facility",
+        "matches": 6
+      },
+      {
+        "pr": 371,
+        "name": "hankyu-match",
+        "matches": 80,
+        "pairedDesignGroups": 20
+      }
+    ],
+    "missions": [
+      {
+        "objective": "stay",
+        "teamCount": 2,
+        "denominator": 10,
+        "p02": 6,
+        "p04": 10
+      },
+      {
+        "objective": "stay",
+        "teamCount": 3,
+        "denominator": 15,
+        "p02": 7,
+        "p04": 15
+      },
+      {
+        "objective": "visit",
+        "teamCount": 2,
+        "denominator": 10,
+        "p02": 0,
+        "p04": 1
+      },
+      {
+        "objective": "visit",
+        "teamCount": 3,
+        "denominator": 15,
+        "p02": 0,
+        "p04": 0
+      }
+    ],
+    "regions": [
+      {
+        "window": "late",
+        "known": 41,
+        "expected": 96,
+        "missingKnown": 0,
+        "pairedNormal": 20
+      },
+      {
+        "window": "early",
+        "known": 7,
+        "expected": 98,
+        "missingKnown": 0,
+        "pairedNormal": 20
+      }
+    ],
+    "resourceRoute": {
+      "queries": 1044,
+      "common": 203,
+      "unreachableBoth": 703,
+      "withoutLocalComparator": 138,
+      "localNoLoss": 156,
+      "strictlyFaster": 47,
+      "penaltySeconds": [
+        0,
+        120,
+        300,
+        600,
+        900
+      ],
+      "fasterSelected": [
+        47,
+        38,
+        28,
+        8,
+        1
+      ],
+      "localSelected": [
+        0,
+        9,
+        19,
+        39,
+        46
+      ]
+    },
+    "hankyu": {
+      "normal": 76,
+      "pending": 4,
+      "executionFailures": 0,
+      "normalCaptureInnings": 0,
+      "normalCapInnings": 190,
+      "observedTeamInnings": 514,
+      "normalTeamInnings": 494,
+      "conditions": [
+        {
+          "addedMinutes": 0,
+          "normal": 18,
+          "pending": 2,
+          "capInnings": 45
+        },
+        {
+          "addedMinutes": 6,
+          "normal": 20,
+          "pending": 0,
+          "capInnings": 50
+        },
+        {
+          "addedMinutes": 12,
+          "normal": 20,
+          "pending": 0,
+          "capInnings": 50
+        },
+        {
+          "addedMinutes": 18,
+          "normal": 18,
+          "pending": 2,
+          "capInnings": 45
+        }
+      ],
+      "allObservedSeconds": {
+        "duration": 925200,
+        "stationWaitingTransfer": 219320,
+        "walking": 630900,
+        "onTrain": 74980
+      },
+      "normalSeconds": {
+        "duration": 889200,
+        "stationWaitingTransfer": 210040,
+        "walking": 609060,
+        "onTrain": 70100
+      },
+      "targetBoardings": 11,
+      "targetLegStarts": 19,
+      "targetRideSeconds": 8560,
+      "fairnessSpreadValues": [
+        0
+      ],
+      "crossCheckGroups": 16
+    },
+    "walkNear": {
+      "teamCount2": {
+        "baselineCaptures": 1,
+        "treatmentCaptures": 1,
+        "inningsPerSide": 10
+      },
+      "teamCount3": {
+        "baselineCaptures": 1,
+        "treatmentCaptures": 3,
+        "inningsPerSide": 15,
+        "leaveOnePairOutDeltaNumerators": [
+          1,
+          2
+        ],
+        "leaveOnePairOutDenominator": 12
+      }
+    },
+    "g6Probe": {
+      "stationCount": 59,
+      "legalCandidates": 6,
+      "cases": 15,
+      "rejections": 2,
+      "sha256": "76d83c33be22de5d5421d88e6ca1082028de384fb7cb9da30dd8a804e1478cbe"
+    }
+  },
+  "archives": [
+    {
+      "name": "keihan-phase4-verification-8b1b23e.zip",
+      "bytes": 171198,
+      "sha256": "6e7b38b3250db66dc1b84239e021872b9ca816749f7ac1a0f94c000567271240"
+    },
+    {
+      "name": "keihan-phase4-benchmark-8b1b23e.tar.gz",
+      "bytes": 76475997,
+      "sha256": "a550a60cd4114a1cac4f314177f3f1c677a7bf4fc7280227f5d34f882ca726ab"
+    },
+    {
+      "name": "keihan-phase4-research-rerun-8b1b23e.zip",
+      "bytes": 3349212,
+      "sha256": "7c72015f7eade90cfe244b06faeb32cfdea2534b90d4cf3bae1a510d717d904d"
+    },
+    {
+      "name": "keihan-phase4-hankyu-rerun-8b1b23e.zip",
+      "bytes": 263073,
+      "sha256": "ae837607e00562106d8e22970dd984285313d9ffb0e65b1a42149fba31b7aece"
+    }
+  ],
+  "rawOutputs": [
+    {
+      "name": "board-comparison",
+      "bytes": 8317749,
+      "sha256": "bc14346cae2bb7784178852723795c9737153074dd0871cafc4cec58c89fb5b8",
+      "exit": 0
+    },
+    {
+      "name": "mission-candidates",
+      "bytes": 3192,
+      "sha256": "52f3262a2a5e12b8b9de8ca4f3613d85f2e1469cd813f71c338b7c61f75bc296",
+      "exit": 0
+    },
+    {
+      "name": "mission-confirmed",
+      "bytes": 2658686,
+      "sha256": "544a8101fec14f773add8442bd9ab99fe172c8fdc375d95d4581b60dd5fb6d5b",
+      "exit": 0
+    },
+    {
+      "name": "periodic-time",
+      "bytes": 4909,
+      "sha256": "1f4bf5bbf8e8ce312dd5348b1a4c3f49d9e7238af38513d54340db986f10da2f",
+      "exit": 0
+    },
+    {
+      "name": "physical-stops",
+      "bytes": 8345314,
+      "sha256": "a989ecc9740ddd822263e2559ae354828a0c29e34ef83ef0591f9d725fb8c734",
+      "exit": 0
+    },
+    {
+      "name": "region-early",
+      "bytes": 28649438,
+      "sha256": "317b96470f8d5f83b770ab6881b24b0d3375422d55aeb9451bf2a5c3e9890821",
+      "exit": 0
+    },
+    {
+      "name": "region-late",
+      "bytes": 28591245,
+      "sha256": "a4ec62d943b2a3068385ef16f900c2f7f9addbde39eed14531adbb14cd2ee285",
+      "exit": 0
+    },
+    {
+      "name": "resource-route",
+      "bytes": 307523,
+      "sha256": "e2a078a9bf3e9759e005e5dce64ae9975309d66bbeeac2fb74ddf63f01a157b0",
+      "exit": 0
+    },
+    {
+      "name": "safety-facility",
+      "bytes": 3725400,
+      "sha256": "2808742e0c7363e3ca7a31d92a0e9200f008ea3f1b673934d0ba704bfa3c9390",
+      "exit": 0
+    },
+    {
+      "name": "walk-near",
+      "bytes": 8449086,
+      "sha256": "d987a178001291f941980e874d349515e0f2e83ff2484177b199caae360f1e05",
+      "exit": 0
+    },
+    {
+      "name": "walk-standard",
+      "bytes": 8321749,
+      "sha256": "3ad1ac14419368befd84dc4348b9f4b0f1c8759d0f35ebab1d61ffd18154b579",
+      "exit": 0
+    },
+    {
+      "name": "hankyu-match",
+      "bytes": 5489823,
+      "sha256": "9000b162ae4c2e29e292cd736a2371ff6b1e3bb71e24f400cf30c633cc1143f8",
+      "exit": 0
+    },
+    {
+      "name": "movement",
+      "bytes": 371093,
+      "sha256": "8d70871493dd0a25862c8179ece23dd4a8bb5bb897c6bad68c9021e19d731e4e",
+      "exit": 0
+    },
+    {
+      "name": "stagnation",
+      "bytes": 657264,
+      "sha256": "2657383b1765bb7a34934159ea9376c748e84273fb7ea1e301b59a23105d1349",
+      "exit": 0
+    }
+  ],
+  "limits": [
+    "Synthetic timetable and fixed sample; no generalizable strategic effect or field safety claim.",
+    "Original interrupted attempts retained in supplied evidence; completed reruns only in rawOutputs.",
+    "Aggregated results and source hashes do not establish durable storage of all raw bytes.",
+    "Unadopted cost scheme, disclosure burden and alighting task match comparison remain open.",
+    "Owner acceptance and independent verification of this record pending."
+  ]
+}
