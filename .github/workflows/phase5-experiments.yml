@@ -9,6 +9,15 @@ on:
       - 'data/**'
       - 'scripts/**'
       - '.github/workflows/phase5-experiments.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/phase5-*/**'
+      - 'engine/**'
+      - 'experiments/phase4-baseline/**'
+      - 'data/**'
+      - 'scripts/**'
+      - '.github/workflows/phase5-experiments.yml'
   workflow_dispatch:
     inputs:
       fixed_control:
@@ -20,7 +29,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: phase5-experiments-${{ github.event.pull_request.number || github.ref }}
+  group: phase5-experiments-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
