@@ -49,7 +49,7 @@ function aggregate(rows){
     return {role,control:A,treatment:B,delta:Object.fromEntries(["meanMaxStay","rate300","rate600"].map(k=>[k,B[k]-A[k]]))};
    })};
   });
-  groups.push({layout,teamCount,pairs:ps.length,pairedNormal:common.length,excluded:ps.length-common.length,conditions:[0,1].map(i=>({condition:["observed","all-missing"][i],all:stats(ps.map(p=>p.sides[i].metrics)),normal:stats(ps.map(p=>p.sides[i].metrics).filter(s=>s.status==="completed")),paired:stats(common.map(p=>p.sides[i].metrics))})),paired,meanCaptureRateDelta:paired.length?sum(paired,"captureRateDelta")/paired.length:null,meanCapRateDelta:paired.length?sum(paired,"capRateDelta")/paired.length:null,meanSpreadDelta:paired.length?sum(paired,"spreadDelta")/paired.length:null});
+  groups.push({layout,teamCount,pairs:ps.length,pairedNormal:common.length,excluded:ps.length-common.length,conditions:[0,1].map(i=>({condition:["observed","all-missing"][i],all:stats(ps.map(p=>p.sides[i].metrics)),normal:stats(ps.map(p=>p.sides[i].metrics).filter(s=>s.status==="completed")),paired:stats(common.map(p=>p.sides[i].metrics))})),paired,meanCaptureRateDelta:paired.length?sum(paired,"captureRateDelta")/paired.length:null,meanCapRateDelta:paired.length?sum(paired,"capRateDelta")/paired.length:null,meanSpreadDelta:paired.length?sum(paired,"spreadDelta")/paired.length:null,meanPairedRoleDelta:["runner","hunter"].map(role=>({role,...Object.fromEntries(["meanMaxStay","rate300","rate600"].map(k=>[k,paired.length?paired.reduce((n,p)=>n+p.roles.find(r=>r.role===role).delta[k],0)/paired.length:null]))}))});
  }
  return groups;
 }
@@ -58,7 +58,7 @@ function selfTest(){
  const make=(status,captures=0)=>({status,expected:2,known:status==="completed"?1:0,unknown:status==="completed"?1:2,settled:2,captures,caps:2-captures,observed:[{role:"runner",duration:10,stationSeconds:5,maxStay:5,ge300:false,ge600:false},{role:"hunter",duration:10,stationSeconds:2,maxStay:2,ge300:false,ge600:false}],fairness:status==="completed"?{spread:0,rank:"tie"}:null});
  const rows=["standard","near-y"].flatMap(layout=>[2,3].flatMap(teamCount=>[0,42,1024,65535,20261210].map(seed=>({layout,scenario:{teamCount,seed},sides:[{metrics:make("completed")},{metrics:make(seed===0?"pending":"completed",1)}]}))));
  const groups=aggregate(rows);
- if(groups.length!==4||groups.some(g=>g.pairedNormal!==4||g.excluded!==1||g.meanCaptureRateDelta!==0.5||g.conditions[1].all.counts.pending!==1||g.conditions[1].normal.matches!==4||g.conditions[1].all.roles[0].role!=="runner"))throw Error("aggregate test");
+ if(groups.length!==4||groups.some(g=>g.pairedNormal!==4||g.excluded!==1||g.meanCaptureRateDelta!==0.5||g.conditions[1].all.counts.pending!==1||g.conditions[1].normal.matches!==4||g.conditions[1].all.roles[0].role!=="runner"||g.meanPairedRoleDelta.length!==2||g.meanPairedRoleDelta.some(r=>r.meanMaxStay!==0||r.rate300!==0||r.rate600!==0)))throw Error("aggregate test");
  const sample={manifest:{starts:{runner:"a",hunters:["b","c"]},clock:{T:1800},regionConfig:{publicationOffsets:[100,200],observationDelaySeconds:30,regions:{g:["a"]},missingOffsets:[200]}},scenario:{teamCount:2},result:{kind:"review-required",timeline:[{kind:"stop",inning:"i",at:300}],innings:[],boardInnings:[{inning:"i",runner:"A",start:0,regionNotices:[{slot:100,teamId:"A",region:"g",observedAt:70},{slot:200,teamId:"A",region:null,observedAt:null}]}]}};
  const stub=()=>({status:"pending",observed:[],fairness:null});
  const m=measure(sample,stub);
@@ -68,7 +68,7 @@ function selfTest(){
 }
 
 const args=process.argv.slice(2);
-if(args.length>1||args.some(x=>x!=='--self-test'))throw Error('usage: node paired-region-missing.mjs [--self-test]');
+if(args.length>1||args.some(x=>!['--self-test','--early'].includes(x)))throw Error('usage: node paired-region-missing.mjs [--self-test|--early]');
 if(args[0]==='--self-test'){console.log(JSON.stringify(selfTest()));process.exit(0);}
 const cwd=fileURLToPath(new URL('../../..',import.meta.url));
 const git=args=>execFileSync('git',args,{cwd,encoding:'utf8'}).trim();
@@ -77,7 +77,8 @@ if(git(['status','--porcelain']))throw Error('clean worktree required');
 const board=loadBoardInput({scheduleOptions,competitionStations});
 const layouts=[{id:'standard',starts,facilities},{id:'near-y',starts:{runner:'kh_yodoyabashi',hunters:['kh_temmabashi','hk_osaka_umeda']},facilities:['kh_yodoyabashi','kh_temmabashi','hk_osaka_umeda','kh_kitahama']}];
 const seeds=[0,42,1024,65535,20261210],encounters=['verified','denied','verified','unknown','verified'];
-const configs=[syntheticRegionConfig,{...syntheticRegionConfig,missingOffsets:[...syntheticRegionConfig.publicationOffsets]}];
+const observed=args[0]==='--early'?{...syntheticRegionConfig,publicationOffsets:[300,600]}:syntheticRegionConfig;
+const configs=[observed,{...observed,missingOffsets:[...observed.publicationOffsets]}];
 const policies={runner:'P01',hunter:'P03'};
 const rows=[];
 for(const l of layouts){
@@ -94,5 +95,5 @@ for(const l of layouts){
 }
 const groups=aggregate(rows);
 if(git(['rev-parse','HEAD'])!==head||git(['status','--porcelain']))throw Error('worktree changed');
-console.log(JSON.stringify({version:1,status:'unadopted synthetic region missing comparison',head,sourceHashes:board.sourceHashes,clock,scheduleOptions,policies,layouts,seeds,encounters,configs,groups,rows},null,2));
+console.log(JSON.stringify({version:1,status:'unadopted synthetic region missing comparison',head,publicationWindow:args[0]==='--early'?'early':'late',sourceHashes:board.sourceHashes,clock,scheduleOptions,policies,layouts,seeds,encounters,configs,groups,rows},null,2));
 if(rows.some(p=>p.sides.some(s=>s.metrics.status==='failure')))process.exitCode=1;
