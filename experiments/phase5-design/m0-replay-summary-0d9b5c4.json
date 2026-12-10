@@ -1,0 +1,804 @@
+{
+  "head": "0d9b5c4a588fbc4068d8e547e743bdd7e14789b8",
+  "expected": {
+    "data/keihan-3way/stations.json": "3ea50316c987e6c33746fc77c18bd094747fb7d9",
+    "data/keihan-3way/rail-edges.json": "efb6d6465d26d7877e9524a57683ff75072cc0c2",
+    "data/keihan-3way/walk-edges.json": "8eb32b9a39f2e6f812efb4a2afefd2d4987bb393",
+    "data/keihan-3way/hankyu-service-patterns.json": "7fe17fbc05a1968a7877ef71472e71c02483640f"
+  },
+  "candidates": [
+    {
+      "start": 300,
+      "offset": 30,
+      "count": 1,
+      "includingOrigin": [
+        "jr_takatsuki"
+      ],
+      "excludingOrigin": 0
+    },
+    {
+      "start": 300,
+      "offset": 300,
+      "count": 1,
+      "includingOrigin": [
+        "jr_takatsuki"
+      ],
+      "excludingOrigin": 0
+    },
+    {
+      "start": 300,
+      "offset": 600,
+      "count": 3,
+      "includingOrigin": [
+        "hk_takatsukishi",
+        "jr_ibaraki",
+        "jr_takatsuki"
+      ],
+      "excludingOrigin": 2
+    },
+    {
+      "start": 2450,
+      "offset": 30,
+      "count": 1,
+      "includingOrigin": [
+        "jr_takatsuki"
+      ],
+      "excludingOrigin": 0
+    },
+    {
+      "start": 2450,
+      "offset": 300,
+      "count": 1,
+      "includingOrigin": [
+        "jr_takatsuki"
+      ],
+      "excludingOrigin": 0
+    },
+    {
+      "start": 2450,
+      "offset": 600,
+      "count": 3,
+      "includingOrigin": [
+        "hk_takatsukishi",
+        "jr_ibaraki",
+        "jr_takatsuki"
+      ],
+      "excludingOrigin": 2
+    },
+    {
+      "start": 4600,
+      "offset": 30,
+      "count": 1,
+      "includingOrigin": [
+        "jr_takatsuki"
+      ],
+      "excludingOrigin": 0
+    },
+    {
+      "start": 4600,
+      "offset": 300,
+      "count": 1,
+      "includingOrigin": [
+        "jr_takatsuki"
+      ],
+      "excludingOrigin": 0
+    },
+    {
+      "start": 4600,
+      "offset": 600,
+      "count": 4,
+      "includingOrigin": [
+        "hk_takatsukishi",
+        "jr_ibaraki",
+        "jr_shimamoto",
+        "jr_takatsuki"
+      ],
+      "excludingOrigin": 3
+    }
+  ],
+  "counts": {
+    "completed": 40
+  },
+  "summaries": [
+    {
+      "objective": "stay",
+      "teamCount": 2,
+      "pairs": 5,
+      "pairedNormalMatches": 5,
+      "excludedPairs": 0,
+      "conditions": [
+        {
+          "policy": "P02",
+          "matchCounts": {
+            "completed": 5,
+            "pending": 0,
+            "exception": 0,
+            "failure": 0
+          },
+          "allObserved": {
+            "achieved": 6,
+            "failed": 4,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "normalMatchesOnly": {
+            "achieved": 6,
+            "failed": 4,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "pairedNormalOnly": {
+            "achieved": 6,
+            "failed": 4,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          }
+        },
+        {
+          "policy": "P04",
+          "matchCounts": {
+            "completed": 5,
+            "pending": 0,
+            "exception": 0,
+            "failure": 0
+          },
+          "allObserved": {
+            "achieved": 10,
+            "failed": 0,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "normalMatchesOnly": {
+            "achieved": 10,
+            "failed": 0,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "pairedNormalOnly": {
+            "achieved": 10,
+            "failed": 0,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          }
+        }
+      ],
+      "paired": [
+        {
+          "seed": 0,
+          "control": {
+            "achieved": 1,
+            "failed": 1,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "treatment": {
+            "achieved": 2,
+            "failed": 0,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          }
+        },
+        {
+          "seed": 42,
+          "control": {
+            "achieved": 1,
+            "failed": 1,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "treatment": {
+            "achieved": 2,
+            "failed": 0,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          }
+        },
+        {
+          "seed": 1024,
+          "control": {
+            "achieved": 1,
+            "failed": 1,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "treatment": {
+            "achieved": 2,
+            "failed": 0,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          }
+        },
+        {
+          "seed": 65535,
+          "control": {
+            "achieved": 2,
+            "failed": 0,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "treatment": {
+            "achieved": 2,
+            "failed": 0,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          }
+        },
+        {
+          "seed": 20261210,
+          "control": {
+            "achieved": 1,
+            "failed": 1,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "treatment": {
+            "achieved": 2,
+            "failed": 0,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          }
+        }
+      ]
+    },
+    {
+      "objective": "stay",
+      "teamCount": 3,
+      "pairs": 5,
+      "pairedNormalMatches": 5,
+      "excludedPairs": 0,
+      "conditions": [
+        {
+          "policy": "P02",
+          "matchCounts": {
+            "completed": 5,
+            "pending": 0,
+            "exception": 0,
+            "failure": 0
+          },
+          "allObserved": {
+            "achieved": 7,
+            "failed": 8,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "normalMatchesOnly": {
+            "achieved": 7,
+            "failed": 8,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "pairedNormalOnly": {
+            "achieved": 7,
+            "failed": 8,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          }
+        },
+        {
+          "policy": "P04",
+          "matchCounts": {
+            "completed": 5,
+            "pending": 0,
+            "exception": 0,
+            "failure": 0
+          },
+          "allObserved": {
+            "achieved": 15,
+            "failed": 0,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "normalMatchesOnly": {
+            "achieved": 15,
+            "failed": 0,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "pairedNormalOnly": {
+            "achieved": 15,
+            "failed": 0,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          }
+        }
+      ],
+      "paired": [
+        {
+          "seed": 0,
+          "control": {
+            "achieved": 1,
+            "failed": 2,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "treatment": {
+            "achieved": 3,
+            "failed": 0,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          }
+        },
+        {
+          "seed": 42,
+          "control": {
+            "achieved": 1,
+            "failed": 2,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "treatment": {
+            "achieved": 3,
+            "failed": 0,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          }
+        },
+        {
+          "seed": 1024,
+          "control": {
+            "achieved": 2,
+            "failed": 1,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "treatment": {
+            "achieved": 3,
+            "failed": 0,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          }
+        },
+        {
+          "seed": 65535,
+          "control": {
+            "achieved": 2,
+            "failed": 1,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "treatment": {
+            "achieved": 3,
+            "failed": 0,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          }
+        },
+        {
+          "seed": 20261210,
+          "control": {
+            "achieved": 1,
+            "failed": 2,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "treatment": {
+            "achieved": 3,
+            "failed": 0,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          }
+        }
+      ]
+    },
+    {
+      "objective": "visit",
+      "teamCount": 2,
+      "pairs": 5,
+      "pairedNormalMatches": 5,
+      "excludedPairs": 0,
+      "conditions": [
+        {
+          "policy": "P02",
+          "matchCounts": {
+            "completed": 5,
+            "pending": 0,
+            "exception": 0,
+            "failure": 0
+          },
+          "allObserved": {
+            "achieved": 0,
+            "failed": 10,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "normalMatchesOnly": {
+            "achieved": 0,
+            "failed": 10,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "pairedNormalOnly": {
+            "achieved": 0,
+            "failed": 10,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          }
+        },
+        {
+          "policy": "P04",
+          "matchCounts": {
+            "completed": 5,
+            "pending": 0,
+            "exception": 0,
+            "failure": 0
+          },
+          "allObserved": {
+            "achieved": 1,
+            "failed": 9,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "normalMatchesOnly": {
+            "achieved": 1,
+            "failed": 9,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "pairedNormalOnly": {
+            "achieved": 1,
+            "failed": 9,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          }
+        }
+      ],
+      "paired": [
+        {
+          "seed": 0,
+          "control": {
+            "achieved": 0,
+            "failed": 2,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "treatment": {
+            "achieved": 0,
+            "failed": 2,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          }
+        },
+        {
+          "seed": 42,
+          "control": {
+            "achieved": 0,
+            "failed": 2,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "treatment": {
+            "achieved": 1,
+            "failed": 1,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          }
+        },
+        {
+          "seed": 1024,
+          "control": {
+            "achieved": 0,
+            "failed": 2,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "treatment": {
+            "achieved": 0,
+            "failed": 2,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          }
+        },
+        {
+          "seed": 65535,
+          "control": {
+            "achieved": 0,
+            "failed": 2,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "treatment": {
+            "achieved": 0,
+            "failed": 2,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          }
+        },
+        {
+          "seed": 20261210,
+          "control": {
+            "achieved": 0,
+            "failed": 2,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "treatment": {
+            "achieved": 0,
+            "failed": 2,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          }
+        }
+      ]
+    },
+    {
+      "objective": "visit",
+      "teamCount": 3,
+      "pairs": 5,
+      "pairedNormalMatches": 5,
+      "excludedPairs": 0,
+      "conditions": [
+        {
+          "policy": "P02",
+          "matchCounts": {
+            "completed": 5,
+            "pending": 0,
+            "exception": 0,
+            "failure": 0
+          },
+          "allObserved": {
+            "achieved": 0,
+            "failed": 15,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "normalMatchesOnly": {
+            "achieved": 0,
+            "failed": 15,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "pairedNormalOnly": {
+            "achieved": 0,
+            "failed": 15,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          }
+        },
+        {
+          "policy": "P04",
+          "matchCounts": {
+            "completed": 5,
+            "pending": 0,
+            "exception": 0,
+            "failure": 0
+          },
+          "allObserved": {
+            "achieved": 0,
+            "failed": 15,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "normalMatchesOnly": {
+            "achieved": 0,
+            "failed": 15,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "pairedNormalOnly": {
+            "achieved": 0,
+            "failed": 15,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          }
+        }
+      ],
+      "paired": [
+        {
+          "seed": 0,
+          "control": {
+            "achieved": 0,
+            "failed": 3,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "treatment": {
+            "achieved": 0,
+            "failed": 3,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          }
+        },
+        {
+          "seed": 42,
+          "control": {
+            "achieved": 0,
+            "failed": 3,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "treatment": {
+            "achieved": 0,
+            "failed": 3,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          }
+        },
+        {
+          "seed": 1024,
+          "control": {
+            "achieved": 0,
+            "failed": 3,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "treatment": {
+            "achieved": 0,
+            "failed": 3,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          }
+        },
+        {
+          "seed": 65535,
+          "control": {
+            "achieved": 0,
+            "failed": 3,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "treatment": {
+            "achieved": 0,
+            "failed": 3,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          }
+        },
+        {
+          "seed": 20261210,
+          "control": {
+            "achieved": 0,
+            "failed": 3,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          },
+          "treatment": {
+            "achieved": 0,
+            "failed": 3,
+            "expired": 0,
+            "interrupted": 0,
+            "not-issued": 0,
+            "unsettled": 0
+          }
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "run": 48643267353,
+    "job": 149498345837,
+    "artifact": 16453049502,
+    "node": "v22.23.5",
+    "jsonSha256": "7a66bc69eb7ff7bacad66ab6b98d65420e4d46021c2ce2ed94b66052c963d291",
+    "zipSha256": "2f259ed723079eeec7dbf630422f59d49d6c921eda854d9698609f4e33529d19",
+    "artifactBytes": 123099,
+    "artifactExpiresAt": "2026-12-17T20:44:22Z",
+    "downloadedAndHashChecked": true,
+    "driveUpload": "failed; raw archive available in Actions and conversation; long-term archive pending"
+  }
+}
