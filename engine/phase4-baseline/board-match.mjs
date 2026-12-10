@@ -60,7 +60,7 @@ export function createBoardMatch({board,starts,facilities,clock,K,Q,policyByRole
     ...(regionConfig?{regionConfig:structuredClone(regionConfig)}:{})};
   const manifest=structuredClone({
     version:mission?'phase4-board-main-visit-v1':`phase4-board-${policy.toLowerCase()}-v1`,
-    policy,...(policy==='P01'?{}:{policyByRole:policies}),...(mission?{mainMission:mission}:{}),clock:{deadline,h0,T,W,V,waitSeconds},K,Q,
+    movementAuditVersion:1,policy,...(policy==='P01'?{}:{policyByRole:policies}),...(mission?{mainMission:mission}:{}),clock:{deadline,h0,T,W,V,waitSeconds},K,Q,
     starts,facilities,competitionStations:board.competitionStations,stationCount:table.stations.length,
     ...(regionConfig?{regionConfig:structuredClone(regionConfig)}:{}),
     schedule:board.manifest,buffers:table.buffers,captureDelay,
