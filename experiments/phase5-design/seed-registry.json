@@ -1,0 +1,74 @@
+{
+  "version": "phase5-seed-registry-v1",
+  "status": "unadopted-research-configuration",
+  "legacy": {
+    "phase4Benchmark": {
+      "min": 0,
+      "max": 499
+    },
+    "fixedMission": [
+      0,
+      42,
+      1024,
+      65535,
+      20261210
+    ]
+  },
+  "ranges": {
+    "development": {
+      "min": 100000,
+      "max": 199999
+    },
+    "training": {
+      "min": 200000,
+      "max": 299999
+    },
+    "evaluation": {
+      "min": 300000,
+      "max": 399999
+    },
+    "robustness": {
+      "min": 400000,
+      "max": 499999
+    }
+  },
+  "fixedControl": {
+    "script": "experiments/phase4-baseline/mission-metrics/run.mjs",
+    "expectedMatches": 40,
+    "teamCounts": [
+      2,
+      3
+    ],
+    "runnerPolicies": [
+      "P02",
+      "P04"
+    ],
+    "hunterPolicy": "P01",
+    "objectives": [
+      {
+        "stationId": "jr_takatsuki",
+        "sampleOffset": 30,
+        "deadlineOffset": 60
+      },
+      {
+        "stationId": "jr_ibaraki",
+        "sampleOffset": 600,
+        "deadlineOffset": 660
+      }
+    ],
+    "seeds": [
+      0,
+      42,
+      1024,
+      65535,
+      20261210
+    ],
+    "encounters": [
+      "verified",
+      "denied",
+      "unknown",
+      "verified",
+      "denied"
+    ]
+  }
+}
