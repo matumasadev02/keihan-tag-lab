@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {createBoardActions} from '../../../engine/phase4-baseline/board-actions.mjs';
+import {createBoardActions} from '../../engine/phase4-baseline/board-actions.mjs';
 import {commonVisits} from './common-visits.mjs';
 const stop=(stationId,arrival,departure,canBoard,canAlight,platformId='p')=>({stationId,arrival,departure,canBoard,canAlight,platformId});
 const stations=['a','b','c','d'];
