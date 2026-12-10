@@ -1,0 +1,243 @@
+{
+  "settings": {
+    "H": 23400,
+    "seed": 20261202,
+    "D": 20,
+    "starts": [
+      3600,
+      3900,
+      4200,
+      4500,
+      4800
+    ],
+    "buffers": {
+      "initial": 0,
+      "walk": 120,
+      "samePlatform": 60,
+      "differentPlatform": 180
+    },
+    "stations": 59,
+    "directions": 42,
+    "queriesPerCondition": 17110
+  },
+  "out": [
+    {
+      "mode": "all+walk",
+      "extra": 0,
+      "common": 17110,
+      "unreachableBoth": 0,
+      "lost": 0,
+      "gained": 0,
+      "increased": 0,
+      "decreased": 0,
+      "same": 17110,
+      "sum": 0,
+      "max": 0,
+      "min": 0,
+      "p90": 4129,
+      "examples": {}
+    },
+    {
+      "mode": "all+walk",
+      "extra": 2,
+      "common": 17110,
+      "unreachableBoth": 0,
+      "lost": 0,
+      "gained": 0,
+      "increased": 390,
+      "decreased": 149,
+      "same": 16571,
+      "sum": 26349,
+      "max": 900,
+      "min": -1377,
+      "p90": 4131,
+      "examples": {
+        "max": {
+          "from": "hk_awaji",
+          "to": "jr_kyoto",
+          "start": 4500,
+          "before": 7120,
+          "after": 8020
+        },
+        "min": {
+          "from": "hk_juso",
+          "to": "kh_yodo",
+          "start": 3600,
+          "before": 8527,
+          "after": 7150
+        }
+      }
+    },
+    {
+      "mode": "all+walk",
+      "extra": 4,
+      "common": 17110,
+      "unreachableBoth": 0,
+      "lost": 0,
+      "gained": 0,
+      "increased": 412,
+      "decreased": 87,
+      "same": 16611,
+      "sum": 45019,
+      "max": 900,
+      "min": -535,
+      "p90": 4132,
+      "examples": {
+        "min": {
+          "from": "hk_awaji",
+          "to": "kh_temmabashi",
+          "start": 4500,
+          "before": 7202,
+          "after": 6667
+        },
+        "max": {
+          "from": "hk_awaji",
+          "to": "jr_kyoto",
+          "start": 4500,
+          "before": 7120,
+          "after": 8020
+        }
+      }
+    },
+    {
+      "mode": "all+walk",
+      "extra": 6,
+      "common": 17110,
+      "unreachableBoth": 0,
+      "lost": 0,
+      "gained": 0,
+      "increased": 382,
+      "decreased": 100,
+      "same": 16628,
+      "sum": 48875,
+      "max": 1080,
+      "min": -720,
+      "p90": 4138,
+      "examples": {
+        "min": {
+          "from": "hk_juso",
+          "to": "kh_chushojima",
+          "start": 4200,
+          "before": 8481,
+          "after": 7761
+        },
+        "max": {
+          "from": "hk_minami_ibaraki",
+          "to": "hk_tenjinbashisuji6",
+          "start": 4500,
+          "before": 5501,
+          "after": 6581
+        }
+      }
+    },
+    {
+      "mode": "local+walk",
+      "extra": 0,
+      "common": 12780,
+      "unreachableBoth": 4330,
+      "lost": 0,
+      "gained": 0,
+      "increased": 0,
+      "decreased": 0,
+      "same": 12780,
+      "sum": 0,
+      "max": 0,
+      "min": 0,
+      "p90": 7722,
+      "examples": {}
+    },
+    {
+      "mode": "local+walk",
+      "extra": 2,
+      "common": 12780,
+      "unreachableBoth": 4330,
+      "lost": 0,
+      "gained": 0,
+      "increased": 829,
+      "decreased": 191,
+      "same": 11760,
+      "sum": 19322,
+      "max": 1200,
+      "min": -2160,
+      "p90": 7698,
+      "examples": {
+        "max": {
+          "from": "hk_takatsukishi",
+          "to": "hk_kita_senri",
+          "start": 4200,
+          "before": 6872,
+          "after": 8072
+        },
+        "min": {
+          "from": "hk_ibarakishi",
+          "to": "hk_arashiyama",
+          "start": 4800,
+          "before": 16369,
+          "after": 14209
+        }
+      }
+    },
+    {
+      "mode": "local+walk",
+      "extra": 4,
+      "common": 12780,
+      "unreachableBoth": 4330,
+      "lost": 0,
+      "gained": 0,
+      "increased": 897,
+      "decreased": 250,
+      "same": 11633,
+      "sum": 265588,
+      "max": 2160,
+      "min": -1469,
+      "p90": 7738,
+      "examples": {
+        "max": {
+          "from": "hk_takatsukishi",
+          "to": "hk_arashiyama",
+          "start": 4200,
+          "before": 14209,
+          "after": 16369
+        },
+        "min": {
+          "from": "hk_ibarakishi",
+          "to": "jr_uji",
+          "start": 3600,
+          "before": 12101,
+          "after": 10632
+        }
+      }
+    },
+    {
+      "mode": "local+walk",
+      "extra": 6,
+      "common": 12780,
+      "unreachableBoth": 4330,
+      "lost": 0,
+      "gained": 0,
+      "increased": 999,
+      "decreased": 138,
+      "same": 11643,
+      "sum": 602346,
+      "max": 2160,
+      "min": -1469,
+      "p90": 7805,
+      "examples": {
+        "max": {
+          "from": "hk_ibarakishi",
+          "to": "hk_arashiyama",
+          "start": 4200,
+          "before": 14209,
+          "after": 16369
+        },
+        "min": {
+          "from": "hk_minami_ibaraki",
+          "to": "jr_uji",
+          "start": 3900,
+          "before": 12101,
+          "after": 10632
+        }
+      }
+    }
+  ]
+}
