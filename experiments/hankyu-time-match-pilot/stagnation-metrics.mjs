@@ -1,4 +1,5 @@
 import {readFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 function stayMetrics(inn,stop,starts){
  const check=(v,m)=>{if(!v)throw Error(m)};
@@ -28,7 +29,7 @@ function stayMetrics(inn,stop,starts){
  });
 }
 
-function summarizeMatch(side,starts,teamCount,T){
+export function summarizeMatch(side,starts,teamCount,T){
  const check=(v,m)=>{if(!v)throw Error(m)};
  if(!side.result){check(side.status==="failure","missing result");return {status:side.status,observed:[],fairness:null};}
  const r=side.result,observed=[];
@@ -89,7 +90,7 @@ function analyze(data){
  });
  const stats=(obs,role)=>{
   const a=obs.filter(x=>x.role===role),n=a.length,total=k=>a.reduce((s,x)=>s+x[k],0);
-  return {teamInnings:n,duration:total("duration"),stationSeconds:total("stationSeconds"),maxStaySum:total("maxStay"),ge300:a.filter(x=>x.ge300).length,ge600:a.filter(x=>x.ge600).length,meanMaxStay:n?total("maxStay")/n:null,rate300:n?a.filter(x=>x.ge300).length/n:null,rate600:n?a.filter(x=>x.ge600).length/n:null};
+  return {role,teamInnings:n,duration:total("duration"),stationSeconds:total("stationSeconds"),maxStaySum:total("maxStay"),ge300:a.filter(x=>x.ge300).length,ge600:a.filter(x=>x.ge600).length,meanMaxStay:n?total("maxStay")/n:null,rate300:n?a.filter(x=>x.ge300).length/n:null,rate600:n?a.filter(x=>x.ge600).length/n:null};
  };
  const groups=layouts.flatMap(layout=>[2,3].map(teamCount=>{
   const ps=rows.filter(r=>r.layout===layout&&r.scenario.teamCount===teamCount);check(ps.length===5,"group count");
@@ -120,7 +121,9 @@ function selfTest(){
  return {tests:5,passed:5};
 }
 
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
 const args=process.argv.slice(2);
 if(args.length!==1)throw Error('usage: node stagnation-metrics.mjs <pilot.json|--self-test>');
 if(args[0]==='--self-test')console.log(JSON.stringify(selfTest()));
 else {const bytes=readFileSync(args[0]);console.log(JSON.stringify({...analyze(JSON.parse(bytes)),sourceSha256:createHash('sha256').update(bytes).digest('hex')},null,2));}
+}
