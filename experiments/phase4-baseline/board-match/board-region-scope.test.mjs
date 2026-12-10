@@ -3,7 +3,7 @@ import groups from '../../board-station-access/groups-rhk.json' with {type:'json
 import {loadGraph} from '../../../scripts/validate-graph.mjs';
 import {loadBoardInput} from '../../../engine/phase4-baseline/board-input.mjs';
 import {createBoardMatch} from '../../../engine/phase4-baseline/board-match.mjs';
-import {clock,competitionStations,scheduleOptions,starts,facilities,syntheticRegionConfig} from './run.mjs';
+import {clock,competitionStations,scheduleOptions,starts,syntheticRegionConfig} from './run.mjs';
 
 const g9=new Set(groups.groups.find(g=>g.name==='G9').stations);
 const eligible=competitionStations.filter(s=>!g9.has(s));
@@ -13,7 +13,7 @@ const probeStarts={runner:'kh_yodoyabashi',hunters:starts.hunters};
 const settings=scope=>({board:boardFor(scope),clock,starts:probeStarts,facilities:[],K:8,Q:16,
   policyByRole:{runner:'P01',hunter:'P03'},regionConfig:probeConfig});
 const scenario={teamCount:2,seed:19,encounter:'denied',safetyAt:1666};
-const full=createBoardMatch(settings(competitionStations)) (scenario);
+const full=createBoardMatch(settings(competitionStations))(scenario);
 const restricted=createBoardMatch(settings(eligible))(scenario);
 const notices=run=>run.result.boardInnings[0].regionNotices;
 assert.deepEqual(notices(full),notices(restricted));
