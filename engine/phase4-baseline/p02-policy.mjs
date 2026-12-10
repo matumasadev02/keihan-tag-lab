@@ -12,7 +12,7 @@ export function createP02(timetable,regionStations){
     return [k,[...v].sort(cmp)];
   }));
   function choose(input,estimates,rng){
-    const view=policyInput(input);
+    const view=policyInput(input,['west','east',...Object.keys(regions)]);
     if(!Number.isInteger(rng)||rng<0||rng>0xffffffff||view.ownPosition.mode!=='station'||view.at>horizon||
       !Array.isArray(estimates)||estimates.length!==view.actionHints.length||!estimates.length)throw new TypeError('policy estimates');
     const hints=new Map(view.actionHints.map(h=>[h.actionId,h])),seen=new Set(),candidates=[];

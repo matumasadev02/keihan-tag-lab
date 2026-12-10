@@ -168,7 +168,8 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
   const events=[],records=[],published=[],decisionTrace=[],rejected=[],notices=[],regionSamples=[],regionNotices=[],generatedMissionRows=[],generatedNotices=[];
   const notification={inning,hunters,s:0,T,hard:T+W+V+2,
     main:{id:'m1',kind:'example',condition:visitMission?'west at tick 2':'synthetic',deadline:4},approvedAttributes:['station-zone']};
-  const slots=board?[]:[4,8];
+  const regionConfig=board?.regionConfig??null;
+  const slots=board?(regionConfig?.publicationOffsets??[]).map(offset=>start+offset):[4,8];
   let at=start,priorContacts=new Map(),localSafety=null;
   while(true){
     // Safety and cap prevent new decisions at their boundary.
@@ -219,15 +220,26 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
         if(!board)generatedNotices.push({inning,verified:true,kind:'result',target:'m1',receipt:at,status:'achieved',responsibility:'undetermined',attributes:[]});
       }
     }
-    if(regionOptions&&slots.some(slot=>slot-regionOptions.delay===at)){
-      regionSamples.push({inning,team:runner,observedAt:at,receivedAt:at+regionOptions.delay,region:regionOf(states[runner].position),verified:regionOptions.verified});
+    const activeRegion=regionConfig??regionOptions;
+    const regionDelay=regionConfig?.observationDelaySeconds??regionOptions?.delay;
+    const regionMaxAge=regionConfig?.maxAgeSeconds??regionOptions?.maxAge;
+    if(activeRegion&&slots.some(slot=>slot-regionDelay===at)){
+      const offset=at-start+regionDelay;
+      const missing=regionConfig?.missingOffsets?.includes(offset)??false;
+      const unverified=regionConfig?.unverifiedOffsets?.includes(offset)??false;
+      regionSamples.push({inning,team:runner,observedAt:at,receivedAt:at+regionDelay,
+        region:missing?null:regionOf(states[runner].position,regionConfig?.regions),
+        verified:regionConfig?!unverified:regionOptions.verified});
     }
     if(slots.includes(at)){
-      if(regionOptions)regionNotices.push(regionFrame({runner,inning,slot:at,samples:regionSamples,maxAge:regionOptions.maxAge}));
-      if(visitMission&&!records.some(r=>r.occurredAt<=at&&r.receivedAt>at&&r.payload.classification!=='invalid'))
+      if(activeRegion)regionNotices.push(regionFrame({runner,inning,slot:at,samples:regionSamples,maxAge:regionMaxAge,
+        ...(regionConfig?{regionStations:regionConfig.regions}:{})}));
+      if(!board&&visitMission&&!records.some(r=>r.occurredAt<=at&&r.receivedAt>at&&r.payload.classification!=='invalid'))
         generatedNotices.push({inning,verified:true,kind:'continuity',through:at,receipt:at});
-      const frame=projectMainNotice(notification,visitMission?generatedNotices:noticeRecords,[],at);
-      if(frame)notices.push(frame);
+      if(!board){
+        const frame=projectMainNotice(notification,visitMission?generatedNotices:noticeRecords,[],at);
+        if(frame)notices.push(frame);
+      }
     }
     for(const t of activeTeams){
       const s=states[t];
@@ -238,7 +250,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
       const input=policyInput({teamId:t,at,role:t===runner?'runner':'hunter',ownPosition:s.position,
         publishedLocations:published,actionHints:[...options.values()].map(o=>o.hint),
         mainNotices:notices.filter(n=>n.recipients.includes(t)).map(({recipients,...notice})=>notice),
-        regionNotices:t===runner?[]:regionNotices.slice(-1)});
+        regionNotices:t===runner?[]:regionNotices.slice(-1)},regionConfig?Object.keys(regionConfig.regions):['west','east']);
       if(t===invalidProbeTeam&&!rejected.length){
         const before=structuredClone({states,rng,records,published,notices,regionSamples,regionNotices,generatedMissionRows,generatedNotices,sub,subTrace});
         const accepted=submit(s,at,options,'invalid-fixture-action',fixture);
@@ -262,7 +274,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
     }
     const nexts=activeTeams.map(t=>nextBoundary(states[t].position,at).at);
     nexts.push(cap,...slots.filter(slot=>slot>at),...records.filter(r=>r.receivedAt>at).map(r=>r.receivedAt));
-    if(regionOptions)nexts.push(...slots.map(slot=>slot-regionOptions.delay).filter(t=>t>at));
+    if(activeRegion)nexts.push(...slots.map(slot=>slot-regionDelay).filter(t=>t>at));
     if(sampleAt!==null&&at<sampleAt)nexts.push(sampleAt);
     if(sub){if(autoSub)nexts.push(at+1);else nexts.push(...subScript.filter(c=>c.at>at).map(c=>c.at));if(sub.slot&&sub.slot.deadline>at)nexts.push(sub.slot.deadline);}
     if(safetyTick!==null&&safetyTick>at)nexts.push(safetyTick);
@@ -271,7 +283,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
     at=next;
   }
   // The match clock shifts relative mission rows and owns settlement.
-  if(board)return {events,records,notices,...(mainMission?{
+  if(board)return {events,records,notices,...(regionConfig?{regionNotices}:{}),...(mainMission?{
     mainPlan:[{id:'m1',start:0,deadline:mainMission.deadlineOffset}],generatedMissionRows
   }:{})};
   // Wait through the synthetic closure window. Reports outside the bridge
