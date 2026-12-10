@@ -32,12 +32,21 @@ for(const scenario of defaultBoardScenarios(5)){
 }
 const count=side=>Object.fromEntries(['completed','pending','exception','failure'].map(k=>[k,rows.filter(r=>r.sides[side].status===k).length]));
 const comparable=rows.filter(r=>!['failure'].includes(r.sides.baseline.status)&&!['failure'].includes(r.sides.treatment.status));
+const countYCompletions=run=>run.result.boardInnings.reduce((total,inning)=>{
+ const ev=inning.events;let n=0;
+ for(const action of ev.filter(e=>e.kind==='action'&&e.position?.mode==='walking'&&yWalks.some(w=>w.linkId===e.position.linkId)))
+  if(ev.some(e=>e.team===action.team&&e.kind==='complete'&&e.mode==='walking'&&e.position?.stationId===action.position.toStationId&&e.at===action.position.arrivalAt))n++;
+ return total+n;
+},0);
 const paired= comparable.map(r=>({teamCount:r.teamCount,seed:r.seed,encounter:r.encounter,baseline:r.sides.baseline.run.result.kind,treatment:r.sides.treatment.run.result.kind,
  baselineWinner:r.sides.baseline.run.result.winner,treatmentWinner:r.sides.treatment.run.result.winner,
  baselineCaptureInnings:r.sides.baseline.run.result.innings.filter(i=>i.reason==='capture').length,treatmentCaptureInnings:r.sides.treatment.run.result.innings.filter(i=>i.reason==='capture').length,
  baselineTimeoutInnings:r.sides.baseline.run.result.innings.filter(i=>i.reason==='cap').length,treatmentTimeoutInnings:r.sides.treatment.run.result.innings.filter(i=>i.reason==='cap').length,
+ baselineYCompletions:countYCompletions(r.sides.baseline.run),treatmentYCompletions:countYCompletions(r.sides.treatment.run),
  baselineRankGroups:r.sides.baseline.run.result.rankGroups??null,treatmentRankGroups:r.sides.treatment.run.result.rankGroups??null}));
 const traversalStats=side=>{const events=rows.flatMap(r=>r.sides[side].run?.result?.boardInnings??[]).flatMap(i=>i.events);const starts=events.filter(e=>e.kind==='action'&&e.position?.mode==='walking');return {walkingStarts:starts.length,walkingCompletions:events.filter(e=>e.kind==='complete'&&e.mode==='walking').length,yStarts:starts.filter(e=>e.position.linkId&&yWalks.some(w=>w.linkId===e.position.linkId)).length};};
+const settledInnings=side=>rows.flatMap(r=>r.sides[side].run?.result?.timeline??[]).filter(e=>e.kind==='settlement'&&e.status==='settled').length;
+const identicalInternalResults=comparable.filter(r=>JSON.stringify(r.sides.baseline.run.result)===JSON.stringify(r.sides.treatment.run.result)).length;
 // Explicit coverage probe (separate from the fixed main seed matrix): identical layout and controls;
 // only the candidate link is enabled on treatment. Seed 1024 selects and completes Y in inning one.
 const probeStarts={runner:'kh_yodoyabashi',hunters:starts.hunters},probeFacilities=[];
@@ -49,11 +58,12 @@ const offered=events.some(e=>e.team==='A'&&e.at===300&&e.position?.mode==='walki
 const completed=events.some(e=>e.team==='A'&&e.at===900&&e.kind==='complete'&&e.mode==='walking'&&e.position?.mode==='station'&&e.position.stationId===candidate.toStationId);
 const probeDiff={baseKind:probeBase.result.kind,treatmentKind:probeY.result.kind,offered,completed,baseWalkEvents:probeBase.result.boardInnings[0].events.filter(e=>e.position?.mode==='walking').length,
  treatmentWalkEvents:events.filter(e=>e.position?.mode==='walking').length};
+const controlHasY=probeBase.result.boardInnings[0].events.some(e=>e.position?.linkId&&yWalks.some(w=>w.linkId===e.position.linkId));
 const sourceBytes=readFileSync(new URL('../../base-mobility-candidates.json',import.meta.url));
 const afterSha=execFileSync('git',['rev-parse','HEAD'],{cwd:repository,encoding:'utf8'}).trim(),afterDirty=execFileSync('git',['status','--porcelain'],{cwd:repository,encoding:'utf8'}).trim();
 const output={experiment:'phase4-b59-plus-y-walk-v1',status:'unadopted descriptive comparison; no effect inference',provenance:{base:'5aa40e8523be5c14ef088a3f257fab89caed2b54',executingSha,dirty:'clean',candidateFile:'experiments/base-mobility-candidates.json',candidateSha256:createHash('sha256').update(sourceBytes).digest('hex'),candidate,walkDiff:yWalks},
  invariants:{physicalStations:59,competitionStations:59,railTripsAndCallsEqual:JSON.stringify(baseBoard.input.trips)===JSON.stringify(plusBoard.input.trips),boardingEqual:JSON.stringify(baseBoard.input.trips.map(t=>t.stops.map(s=>[s.stationId,s.canBoard,s.canAlight])))===JSON.stringify(plusBoard.input.trips.map(t=>t.stops.map(s=>[s.stationId,s.canBoard,s.canAlight]))),
  inputEqualOutsideWalks:true,clock:{deadline:6460,h0:300,T:1800,W:30,V:20,waitSeconds:60},scheduleOptions,starts,facilities,K:8,Q:16,movementPoints:0,missions:null,regions:syntheticRegionConfig},
- design:{teams:[2,3],scenarioSource:'defaultBoardScenarios(5)',pairs:rows.length,axis:'B59 existing walks vs B59 plus only Y, bidirectional, 600 seconds',walkTraversals:{baseline:traversalStats('baseline'),treatment:traversalStats('treatment')},counts:{baseline:count('baseline'),treatment:count('treatment')},comparablePairs:comparable.length,pairedOutcomes:paired,nearLinkCoverageProbe:{seed:1024,scenario:probeScenario,starts:probeStarts,facilities:probeFacilities,...probeDiff}},pairs:rows};
+ design:{teams:[2,3],scenarioSource:'defaultBoardScenarios(5)',pairs:rows.length,axis:'B59 existing walks vs B59 plus only Y, bidirectional, 600 seconds',walkTraversals:{baseline:traversalStats('baseline'),treatment:traversalStats('treatment')},counts:{baseline:count('baseline'),treatment:count('treatment')},settledInnings:{baseline:settledInnings('baseline'),treatment:settledInnings('treatment')},comparablePairs:comparable.length,identicalInternalResults,pairedOutcomes:paired,nearLinkCoverageProbe:{seed:1024,scenario:probeScenario,starts:probeStarts,facilities:probeFacilities,controlHasY,...probeDiff}},pairs:rows};
 console.log(JSON.stringify(output));
-if(rows.some(r=>r.sides.baseline.status==='failure'||r.sides.treatment.status==='failure')||!offered||!completed||!output.invariants.railTripsAndCallsEqual||afterSha!==executingSha||afterDirty)process.exitCode=1;
+if(rows.some(r=>r.sides.baseline.status==='failure'||r.sides.treatment.status==='failure')||!offered||!completed||controlHasY||!output.invariants.railTripsAndCallsEqual||afterSha!==executingSha||afterDirty)process.exitCode=1;

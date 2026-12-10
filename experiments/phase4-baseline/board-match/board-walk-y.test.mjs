@@ -15,6 +15,11 @@ const walks=[
 const baseBoard=loadBoardInput({scheduleOptions,competitionStations});
 const {board,walks:compiledWalks}=addWalkYCandidate(baseBoard,candidate);
 assert.deepEqual(compiledWalks,walks);
+const baselineActions=createBoardActions(baseBoard);
+for(const [from,to] of [[candidate.fromStationId,candidate.toStationId],[candidate.toStationId,candidate.fromStationId]]){
+ const options=baselineActions.candidates({position:{mode:'station',stationId:from,readyAt:300},context:{kind:'initial',arrivedAt:300},at:300,start:300,cap:2100,waitSeconds:60});
+ assert.ok(!options.some(o=>o.stationId===to&&o.plan[0]?.kind==='walk'));
+}
 const actions=createBoardActions(board);
 for(const [from,to,link] of [[candidate.fromStationId,candidate.toStationId,walks[0]],[candidate.toStationId,candidate.fromStationId,walks[1]]]){
  const options=actions.candidates({position:{mode:'station',stationId:from,readyAt:300},context:{kind:'initial',arrivedAt:300},at:300,start:300,cap:2100,waitSeconds:60});
