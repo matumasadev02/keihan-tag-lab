@@ -1,0 +1,46 @@
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import groups from '../../board-station-access/groups-rhk.json' with {type:'json'};
+import {createDefaultBoardMatch,competitionStations,starts,facilities,syntheticRegionConfig} from './run.mjs';
+import {defaultBoardScenarios} from './run-batch.mjs';
+import {loadBoardInput} from '../../../engine/phase4-baseline/board-input.mjs';
+
+// Descriptive plumbing pilot: G9 removes nine competition OD endpoints while
+// retaining all 59 physical stops, scheduled calls, boarding, and walking.
+const g9=groups.groups.find(g=>g.name==='G9');
+if(!g9)throw new Error('G9 candidate missing');
+const g9Restricted=new Set(g9.stations);
+const eligibleStations=competitionStations.filter(s=>!g9Restricted.has(s));
+const configs={baseline:createDefaultBoardMatch({policyByRole:{runner:'P01',hunter:'P03'},regionConfig:syntheticRegionConfig}),
+  treatment:createDefaultBoardMatch({policyByRole:{runner:'P01',hunter:'P03'},regionConfig:syntheticRegionConfig,eligibleStations})};
+const status=x=>x.error?'failure':x.run?.result?.timeline?.some(e=>e.kind==='settlement'&&e.status==='exception')?'exception':
+  x.run?.result?.kind==='normal'?'completed':x.run?.result?.kind==='review-required'||x.run?.result?.kind==='blocked'?'pending':'failure';
+const rows=[];
+for(const scenario of defaultBoardScenarios(5)){
+  const pair=scenario;
+  const sides={};
+  for(const side of ['baseline','treatment']){
+    try{sides[side]={status:'',run:configs[side](pair)};sides[side].status=status(sides[side]);}
+    catch(error){sides[side]={status:'failure',error:{name:error.name,message:error.message}};}
+  }
+  rows.push({...pair,sides});
+}
+const counts=Object.fromEntries(['completed','pending','exception','failure'].map(k=>[k,rows.reduce((n,r)=>n+Number(r.sides.baseline.status===k),0)]));
+const treatmentCounts=Object.fromEntries(['completed','pending','exception','failure'].map(k=>[k,rows.reduce((n,r)=>n+Number(r.sides.treatment.status===k),0)]));
+const comparable=rows.filter(r=>!['failure'].includes(r.sides.baseline.status)&&!['failure'].includes(r.sides.treatment.status));
+const sameResult=comparable.filter(r=>JSON.stringify(r.sides.baseline.run.result)===JSON.stringify(r.sides.treatment.run.result)).length;
+const summarize=(items,side)=>Object.fromEntries(['normal','review-required','blocked'].map(k=>[k,items.reduce((n,r)=>n+Number(r.sides[side].run?.result?.kind===k),0)]));
+const board=loadBoardInput({scheduleOptions:(await import('./run.mjs')).scheduleOptions,competitionStations});
+const output={experiment:'phase4-g9-endpoint-plumbing-v1',status:'descriptive pilot; not a gameplay-effect estimate',
+  provenance:{base:'b049321019d5f87c40a001852d0858a207258c6b',groupsFile:'experiments/board-station-access/groups-rhk.json',g9Stations:g9.stations,
+    g9FileSha256:createHash('sha256').update(readFileSync(new URL('../../board-station-access/groups-rhk.json',import.meta.url))).digest('hex')},
+  invariants:{physicalStations:board.input.stations.length,scheduleOptions:board.manifest,walks:board.input.walks,starts,facilities,clock:(await import('./run.mjs')).clock,K:8,Q:16,
+    regions:syntheticRegionConfig,baselineCompetitionStations:competitionStations,treatmentCompetitionStations:eligibleStations,
+    competitionEndpointsRemoved:g9.stations.length,physicalStopsBoardableAndObservable:true},
+  design:{teams:[2,3],scenarioSource:'defaultBoardScenarios(5)',pairs:rows.length,axis:'P03 vs P03, G9 endpoint eligibility excluded only in treatment',
+    knownInertness:'With fixed starts and facilities all in both competition sets, eligibility is only consulted for capture contact; excluded G9 stops remain physically boardable and observable. This plumbing pilot is structurally inert for outcomes under these encounters. It does not establish a gameplay effect.'},
+  pairedSummary:{denominator:rows.length,baseline:counts,treatment:treatmentCounts,comparableNonFailurePairs:comparable.length,
+    identicalSettledOrPendingResults:sameResult,baselineOutcomeKinds:summarize(rows,'baseline'),treatmentOutcomeKinds:summarize(rows,'treatment')},
+  pairs:rows};
+console.log(JSON.stringify(output));
+if(rows.some(r=>r.sides.baseline.status==='failure'||r.sides.treatment.status==='failure')||sameResult!==comparable.length)process.exitCode=1;

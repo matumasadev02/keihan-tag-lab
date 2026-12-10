@@ -43,7 +43,7 @@ export function createBoardMatch({board,starts,facilities,clock,K,Q,policyByRole
     if(Object.keys(regionConfig).some(k=>!['regions','publicationOffsets','observationDelaySeconds','maxAgeSeconds','missingOffsets','unverifiedOffsets'].includes(k))||
       !regions||!Object.keys(regions).length||Object.keys(regions).some(k=>!k.trim()||k==='null')||
       Object.values(regions).some(xs=>!Array.isArray(xs)||!xs.length||!Array.from(xs).every(Boolean))||
-      new Set(mapped).size!==mapped.length||mapped.some(s=>!competition.has(s))||mapped.length!==competition.size||
+      new Set(mapped).size!==mapped.length||mapped.some(s=>!table.stations.includes(s))||
       board.competitionStations.some(s=>!mapped.includes(s))||!Array.isArray(regionConfig.publicationOffsets)||!regionConfig.publicationOffsets.length||
       !Array.from(regionConfig.publicationOffsets).every((x,i,a)=>Number.isSafeInteger(x)&&x>0&&x<T&&(i===0||x>a[i-1]))||
       !Number.isSafeInteger(regionConfig.observationDelaySeconds)||regionConfig.observationDelaySeconds<0||
