@@ -168,6 +168,9 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
   const events=[],records=[],published=[],decisionTrace=[],rejected=[],notices=[],regionSamples=[],regionNotices=[],generatedMissionRows=[],generatedNotices=[];
   const notification={inning,hunters,s:0,T,hard:T+W+V+2,
     main:{id:'m1',kind:'example',condition:visitMission?'west at tick 2':'synthetic',deadline:4},approvedAttributes:['station-zone']};
+  const boardNoticeSlots=(board?.mainNoticeOffsets??[]).map(offset=>start+offset);
+  const boardNotification=boardNoticeSlots.length?{inning,hunters,s:start,T:duration,hard:cap,
+    main:{id:'m1',kind:'fixed-station-visit',condition:`station ${mainMission.stationId} at ${sampleAt}`,deadline:start+mainMission.deadlineOffset},approvedAttributes:[]}:null;
   const regionConfig=board?.regionConfig??null;
   const slots=board?(regionConfig?.publicationOffsets??[]).map(offset=>start+offset):[4,8];
   let at=start,priorContacts=new Map(),localSafety=null;
@@ -217,7 +220,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
         sampleAt:sampleAt-start,stationId:mainMission?.stationId,verified:board?.visitVerified??visitVerified});
       if(evidence){
         generatedMissionRows.push(evidence);
-        if(!board)generatedNotices.push({inning,verified:true,kind:'result',target:'m1',receipt:at,status:'achieved',responsibility:'undetermined',attributes:[]});
+        if(!board||boardNotification)generatedNotices.push({inning,verified:true,kind:'result',target:'m1',receipt:at,status:'achieved',responsibility:'undetermined',attributes:[]});
       }
     }
     const activeRegion=regionConfig??regionOptions;
@@ -238,6 +241,16 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
         generatedNotices.push({inning,verified:true,kind:'continuity',through:at,receipt:at});
       if(!board){
         const frame=projectMainNotice(notification,visitMission?generatedNotices:noticeRecords,[],at);
+        if(frame)notices.push(frame);
+      }
+    }
+    if(boardNotification&&boardNoticeSlots.includes(at)){
+      // No result from missing visit evidence, and no continuation claim
+      // while capture evidence remains unresolved. Never infer failure.
+      const blocked=records.some(r=>r.occurredAt<=at&&(r.payload.classification==='hold'||(r.receivedAt>at&&r.payload.classification==='eligible')));
+      if(!blocked){
+        generatedNotices.push({inning,verified:true,kind:'continuity',through:at,receipt:at});
+        const frame=projectMainNotice(boardNotification,generatedNotices,[],at);
         if(frame)notices.push(frame);
       }
     }
@@ -273,7 +286,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
       events.push({at,kind:'action',team:t,actionId:choice.actionId,position:{...s.position}});
     }
     const nexts=activeTeams.map(t=>nextBoundary(states[t].position,at).at);
-    nexts.push(cap,...slots.filter(slot=>slot>at),...records.filter(r=>r.receivedAt>at).map(r=>r.receivedAt));
+    nexts.push(cap,...boardNoticeSlots.filter(slot=>slot>at),...slots.filter(slot=>slot>at),...records.filter(r=>r.receivedAt>at).map(r=>r.receivedAt));
     if(activeRegion)nexts.push(...slots.map(slot=>slot-regionDelay).filter(t=>t>at));
     if(sampleAt!==null&&at<sampleAt)nexts.push(sampleAt);
     if(sub){if(autoSub)nexts.push(at+1);else nexts.push(...subScript.filter(c=>c.at>at).map(c=>c.at));if(sub.slot&&sub.slot.deadline>at)nexts.push(sub.slot.deadline);}

@@ -74,7 +74,7 @@ export function runThreeCycle({seed,K,Q,matchId='three-fixture',deadline=60,h0=2
     }
     const records=played.records.map(r=>({...r,matchId,occurredAt:r.occurredAt+offset,receivedAt:r.receivedAt+offset}));
     const safety=played.events.find(e=>e.kind==='safety');
-    if(board)boardInnings.push({inning,runner,hunters,start,events:played.events,records,...(played.regionNotices?{regionNotices:played.regionNotices}:{})});
+    if(board)boardInnings.push({inning,runner,hunters,start,events:played.events,records,...(board.mainNoticeOffsets?{mainNotices:played.notices}:{}),...(played.regionNotices?{regionNotices:played.regionNotices}:{})});
     const end=played.events.at(-1).at+offset,close=start+T+W;
     timeline.push({kind:'stop',inning,at:end},{kind:'close',inning,at:close});
     now=close+V;

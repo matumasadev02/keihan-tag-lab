@@ -16,7 +16,7 @@ import {createP03} from './p03-policy.mjs';
  * regionConfig?:BoardRegionConfig,
  * mainMission?:{stationId:string,sampleOffset:number,deadlineOffset:number}}} settings
  */
-export function createBoardMatch({board,starts,facilities,clock,K,Q,policyByRole={runner:'P01',hunter:'P01'},mainMission=null,regionConfig=null}){
+export function createBoardMatch({board,starts,facilities,clock,K,Q,policyByRole={runner:'P01',hunter:'P01'},mainMission=null,regionConfig=null,mainNoticeOffsets=null}){
   if(!policyByRole||!['P01','P02','P04'].includes(policyByRole.runner)||!['P01','P02','P03'].includes(policyByRole.hunter))
     throw new TypeError('board policies');
   const policies={runner:policyByRole.runner,hunter:policyByRole.hunter};
@@ -38,6 +38,10 @@ export function createBoardMatch({board,starts,facilities,clock,K,Q,policyByRole
     mainMission.sampleOffset>=mainMission.deadlineOffset||mainMission.deadlineOffset>T))
     throw new TypeError('board main mission');
   const mission=structuredClone(mainMission);
+  if(mainNoticeOffsets!==null&&(!mission||!Array.isArray(mainNoticeOffsets)||!mainNoticeOffsets.length||
+    !Array.from(mainNoticeOffsets).every((x,i,arr)=>Number.isSafeInteger(x)&&x>=mission.deadlineOffset&&x<T&&(i===0||x>arr[i-1]))))
+    throw new TypeError('board main notice offsets');
+  const noticeOffsets=structuredClone(mainNoticeOffsets);
   if(regionConfig!==null){
     const regions=regionConfig.regions,mapped=regions&&Object.values(regions).flat();
     if(Object.keys(regionConfig).some(k=>!['regions','publicationOffsets','observationDelaySeconds','maxAgeSeconds','missingOffsets','unverifiedOffsets'].includes(k))||
@@ -56,11 +60,11 @@ export function createBoardMatch({board,starts,facilities,clock,K,Q,policyByRole
   const fixture={table,actions,rail:createRailTransitions(table),...(regionConfig?{p03:createP03(table,regionConfig.regions)}:{})};
   if(policy!=='P01'||regionConfig)fixture.p02=createP02(table,regionConfig?.regions??{});
   const captureDelay=1;
-  const runtime={fixture,starts:structuredClone(starts),facilities:new Set(facilities),T,W,V,waitSeconds,captureDelay,mainMission:mission,
+  const runtime={fixture,starts:structuredClone(starts),facilities:new Set(facilities),T,W,V,waitSeconds,captureDelay,mainMission:mission,...(noticeOffsets?{mainNoticeOffsets:noticeOffsets}:{}),
     ...(regionConfig?{regionConfig:structuredClone(regionConfig)}:{})};
   const manifest=structuredClone({
     version:mission?'phase4-board-main-visit-v1':`phase4-board-${policy.toLowerCase()}-v1`,
-    movementAuditVersion:1,policy,...(policy==='P01'?{}:{policyByRole:policies}),...(mission?{mainMission:mission}:{}),clock:{deadline,h0,T,W,V,waitSeconds},K,Q,
+    movementAuditVersion:1,policy,...(policy==='P01'?{}:{policyByRole:policies}),...(mission?{mainMission:mission}:{}),...(noticeOffsets?{mainNoticeOffsets:noticeOffsets,mainNoticeVersion:1}:{}),clock:{deadline,h0,T,W,V,waitSeconds},K,Q,
     starts,facilities,competitionStations:board.competitionStations,stationCount:table.stations.length,
     ...(regionConfig?{regionConfig:structuredClone(regionConfig)}:{}),
     schedule:board.manifest,buffers:table.buffers,captureDelay,
