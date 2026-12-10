@@ -42,6 +42,27 @@ function validateSide(side,label,pair){
 function outcome(result){return {kind:result.kind,reason:result.reason??null,winner:result.winner??null,rankGroups:result.rankGroups??null,
   innings:result.innings?.map(i=>({reason:i.reason,captureTeams:i.captureTeams??[],score:i.score??null,allocation:i.allocation??null}))??null};}
 
+function rateDifference(totals, omitted, event){
+  const numerator=Object.fromEntries(sides.map(side=>[side,totals[side][event]-omitted[side][event]]));
+  const denominator=Object.fromEntries(sides.map(side=>[side,totals[side].innings-omitted[side].innings]));
+  if(!denominator.baseline||!denominator.treatment)return null;
+  const n=BigInt(numerator.treatment)*BigInt(denominator.baseline)-BigInt(numerator.baseline)*BigInt(denominator.treatment);
+  const d=BigInt(denominator.treatment)*BigInt(denominator.baseline);
+  return {n,d,value:Number(n)/Number(d),denominatorBySide:denominator};
+}
+
+function sensitivity(stats,event){
+  if(stats.length<2)return {eligiblePairs:stats.length,validDeletions:0,min:null,max:null};
+  const totals=Object.fromEntries(sides.map(side=>[side,{innings:0,capture:0,cap:0}]));
+  for(const row of stats)for(const side of sides)for(const key of ['innings','capture','cap'])totals[side][key]+=row[side][key];
+  const deletions=stats.map(row=>({row,difference:rateDifference(totals,row,event)})).filter(x=>x.difference!==null);
+  if(!deletions.length)return {eligiblePairs:stats.length,validDeletions:0,min:null,max:null};
+  deletions.sort((a,b)=>{const x=a.difference,y=b.difference,delta=x.n*y.d-x.d*y.n;return delta<0n?-1:delta>0n?1:0;});
+  const endpoint=x=>({value:x.difference.value,exactFraction:`${x.difference.n}/${x.difference.d}`,
+    denominatorBySide:x.difference.denominatorBySide,excludedScenario:{teamCount:x.row.teamCount,seed:x.row.seed,encounter:x.row.encounter}});
+  return {eligiblePairs:stats.length,validDeletions:deletions.length,min:endpoint(deletions[0]),max:endpoint(deletions.at(-1))};
+}
+
 function aggregate(input){
   if(!isRecord(input)||typeof input.experiment!=='string'||!Array.isArray(input.pairs)||input.pairs.length===0)reject('expected one comparison object with a nonempty pairs array');
   const seen=new Set(), groups=new Map();
@@ -54,7 +75,7 @@ function aggregate(input){
     if(!isRecord(pair.sides))reject(`missing sides at index ${index}`);
     const left=validateSide(pair.sides.baseline,`baseline at index ${index}`,pair),right=validateSide(pair.sides.treatment,`treatment at index ${index}`,pair);
     let group=groups.get(pair.teamCount);
-    if(!group){group={pairCount:0,sides:Object.fromEntries(sides.map(side=>[side,{statusCounts:Object.fromEntries(statuses.map(s=>[s,0])),outcomeCounts:new Map()}])),bothNormal:{matches:0,settledInnings:{baseline:0,treatment:0},baseline:{captureInnings:0,timeoutInnings:0},treatment:{captureInnings:0,timeoutInnings:0}}};groups.set(pair.teamCount,group);}
+    if(!group){group={pairCount:0,sides:Object.fromEntries(sides.map(side=>[side,{statusCounts:Object.fromEntries(statuses.map(s=>[s,0])),outcomeCounts:new Map()}])),bothNormalRows:[],bothNormal:{matches:0,settledInnings:{baseline:0,treatment:0},baseline:{captureInnings:0,timeoutInnings:0},treatment:{captureInnings:0,timeoutInnings:0}}};groups.set(pair.teamCount,group);}
     group.pairCount++;
     for(const [name,value] of [['baseline',left],['treatment',right]]){
       const stats=group.sides[name];stats.statusCounts[value.status]++;
@@ -65,11 +86,14 @@ function aggregate(input){
       const a=outcome(left.result),b=outcome(right.result);
       if(stable(a)!==stable(b))mismatchedOutcomes.push({teamCount:pair.teamCount,seed:pair.seed,encounter:pair.encounter,baseline:a,treatment:b});
       const matched=group.bothNormal;matched.matches++;
+      const row={teamCount:pair.teamCount,seed:pair.seed,encounter:pair.encounter};
       for(const [name,value] of [['baseline',left.result],['treatment',right.result]]){
         const capture=value.innings.filter(i=>i.reason==='capture').length,timeout=value.innings.filter(i=>i.reason==='cap').length;
         matched[name].captureInnings+=capture;matched[name].timeoutInnings+=timeout;
         matched.settledInnings[name]+=value.innings.length;
+        row[name]={innings:value.innings.length,capture,cap:timeout};
       }
+      group.bothNormalRows.push(row);
     }else if(left.status!=='completed'||right.status!=='completed'){
       excluded.push({teamCount:pair.teamCount,seed:pair.seed,encounter:pair.encounter,baselineStatus:left.status,treatmentStatus:right.status,reason:'both sides must have normal adjudicated results'});
     }
@@ -89,7 +113,8 @@ function aggregate(input){
         captureInningsPerMatch:{numerator:captureDelta,denominator:m.matches,value:m.matches?captureDelta/m.matches:null},
         timeoutInningsPerMatch:{numerator:timeoutDelta,denominator:m.matches,value:m.matches?timeoutDelta/m.matches:null},
         captureRate:{value:captureRateDelta,baselineDenominator:sideRates.baseline.capture.denominator,treatmentDenominator:sideRates.treatment.capture.denominator},
-        timeoutRate:{value:timeoutRateDelta,baselineDenominator:sideRates.baseline.timeout.denominator,treatmentDenominator:sideRates.treatment.timeout.denominator}}}}];
+      timeoutRate:{value:timeoutRateDelta,baselineDenominator:sideRates.baseline.timeout.denominator,treatmentDenominator:sideRates.treatment.timeout.denominator}},
+      leaveOnePairOut:{captureRateDifference:sensitivity(g.bothNormalRows,'capture'),capRateDifference:sensitivity(g.bothNormalRows,'cap')}}}];
   }));
   return {format:'phase4-paired-metrics-v1',experiment:input.experiment,sourcePairCount:input.pairs.length,byTeamCount,mismatchedOutcomes,excludedPairs:excluded,
     limitations:['固定された合成シナリオの集計であり、一般的な効果や実地での安全性を示さない。','チーム数・シード・遭遇条件が一致するペアだけを一組として扱い、保留・例外・実行失敗を両側通常終了の差分から除く。','0件は対象条件で観測されなかったことを示すだけで、発生可能性がないことを示さない。']};
