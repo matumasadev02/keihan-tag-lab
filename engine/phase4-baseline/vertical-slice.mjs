@@ -132,7 +132,7 @@ function complete(state,at,fixture) {
   return p.mode;
 }
 
-// The second argument is supplied by the P01 board runner with validated
+// The second argument is supplied by the board runner with validated
 // absolute times and a timetable shared by every inning.
 export function runInning({seed,runner,inning,encounter='verified',safetyAt=null,delay=1,hunterStart='b',invalidProbeTeam=null,noticeRecords=[],teamCount=2,secondHunterStart='d',regionOptions=null,visitMission=false,visitVerified=true,subScript=null,subWait=6,extendedRailFixture=false,policyByRole=null,missedTransferTeam=null,autoSub=false,autoSubVerified=true},board=null) {
   if(!Number.isInteger(seed)||seed<0||seed>0xffffffff||![2,3].includes(teamCount)||!['A','B',...(teamCount===3?['C']:[])].includes(runner)||!['verified','denied','unknown'].includes(encounter)||
@@ -148,6 +148,10 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
     (autoSub&&(subScript!==null||policyByRole?.runner!=='P04'||!isTick(subWait))))throw new TypeError('auto sub fixture');
   const fixture=board?.fixture??(extendedRailFixture?extendedRail:simpleRail);
   const start=board?.start??0,duration=board?.T??T,cap=start+duration;
+  const mainMission=board?.mainMission;
+  const sampleAt=mainMission?start+mainMission.sampleOffset:visitMission?2:null;
+  const objective=mainMission?{kind:'fixed-station-visit',stationId:mainMission.stationId,sampleAt}:
+    visitMission?{kind:'fixed-west-visit',sampleAt:2,verified:true}:null;
   const safetyTick=safetyAt===null?null:start+safetyAt;
   const reportDelay=board?.captureDelay??delay;
   const matchId=board?.matchId??'fixture';
@@ -206,9 +210,14 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
       sub=checked.state;
       if(command)subTrace.push({at,kind:command.kind,generation:command.generation,accepted:checked.accepted,reason:checked.reason});
     }
-    if(visitMission&&at===2){
-      const evidence=visitEvidence({position:states[runner].position,runner,inning,at,verified:visitVerified});
-      if(evidence){generatedMissionRows.push(evidence);generatedNotices.push({inning,verified:true,kind:'result',target:'m1',receipt:at,status:'achieved',responsibility:'undetermined',attributes:[]});}
+    if(at===sampleAt){
+      // Evidence sees actual station presence, with ticks relative to the inning.
+      const evidence=visitEvidence({position:states[runner].position,runner,inning,at:at-start,
+        sampleAt:sampleAt-start,stationId:mainMission?.stationId,verified:board?.visitVerified??visitVerified});
+      if(evidence){
+        generatedMissionRows.push(evidence);
+        if(!board)generatedNotices.push({inning,verified:true,kind:'result',target:'m1',receipt:at,status:'achieved',responsibility:'undetermined',attributes:[]});
+      }
     }
     if(regionOptions&&slots.some(slot=>slot-regionOptions.delay===at)){
       regionSamples.push({inning,team:runner,observedAt:at,receivedAt:at+regionOptions.delay,region:regionOf(states[runner].position),verified:regionOptions.verified});
@@ -241,7 +250,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
       if(!board)decisionTrace.push({team:t,at,input:structuredClone(input),rng:rng[t]});
       const policy=policyByRole?.[input.role]??'P01';
       const choice=policy==='P04'?chooseP04({input,estimates:estimates(s,at,options,fixture),rng:rng[t],fallback:fixture.p02,
-        objective:visitMission?{kind:'fixed-west-visit',sampleAt:2,verified:true}:null}):
+        objective}):
         policy==='P03'?fixture.p03.choose(input,estimates(s,at,options,fixture),rng[t]):
         policy==='P02'?fixture.p02.choose(input,estimates(s,at,options,fixture),rng[t]):p01(input,rng[t]);
       rng[t]=choice.rng;
@@ -254,14 +263,17 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
     const nexts=activeTeams.map(t=>nextBoundary(states[t].position,at).at);
     nexts.push(cap,...slots.filter(slot=>slot>at),...records.filter(r=>r.receivedAt>at).map(r=>r.receivedAt));
     if(regionOptions)nexts.push(...slots.map(slot=>slot-regionOptions.delay).filter(t=>t>at));
-    if(visitMission&&at<2)nexts.push(2);
+    if(sampleAt!==null&&at<sampleAt)nexts.push(sampleAt);
     if(sub){if(autoSub)nexts.push(at+1);else nexts.push(...subScript.filter(c=>c.at>at).map(c=>c.at));if(sub.slot&&sub.slot.deadline>at)nexts.push(sub.slot.deadline);}
     if(safetyTick!==null&&safetyTick>at)nexts.push(safetyTick);
     const next=Math.min(...nexts);
     if(next<=at)throw new Error('nonadvancing clock');
     at=next;
   }
-  if(board)return {events,records,notices}; // The match clock owns settlement.
+  // The match clock shifts relative mission rows and owns settlement.
+  if(board)return {events,records,notices,...(mainMission?{
+    mainPlan:[{id:'m1',start:0,deadline:mainMission.deadlineOffset}],generatedMissionRows
+  }:{})};
   // Wait through the synthetic closure window. Reports outside the bridge
   // boundary are held, not silently removed; no automatic correction.
   const config={inning,runner,hunters,systemActors:['S'],s:0,T,W,V,

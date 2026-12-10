@@ -30,7 +30,7 @@ assert.equal(before.result.winner,null);
 assert.deepEqual(before.manifest.policyByRole,mix);
 assert.ok(runnerActions(before).length>1);
 assert.deepEqual(runnerActions(before),runnerActions(after));
-assert.throws(()=>createBoardMatch({...settings,policyByRole:{runner:'P04',hunter:'P02'}}),TypeError);
+assert.throws(()=>createBoardMatch({...settings,policyByRole:{runner:'P02',hunter:'P04'}}),TypeError);
 // Missing the only departure removes access to two stations. P02 should
 // choose the train even for a seed where random P01 waits.
 const [from,to,walkTo]=[starts.runner,...starts.hunters];
