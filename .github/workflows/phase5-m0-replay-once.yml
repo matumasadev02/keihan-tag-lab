@@ -1,0 +1,51 @@
+name: Phase 5 one-time M0 replay
+on:
+  pull_request:
+    types: [opened]
+    paths:
+      - '.github/workflows/phase5-m0-replay-once.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: ${{ github.head_ref == 'experiment/phase5-m0-replay-once' && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      EXPECTED_SHA: 0d9b5c4a588fbc4068d8e547e743bdd7e14789b8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0d9b5c4a588fbc4068d8e547e743bdd7e14789b8
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay frozen main
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]]
+          [[ -z "$(git status --porcelain)" ]]
+          node experiments/phase4-baseline/mission-metrics/run.mjs --self-test
+          node experiments/phase4-baseline/mission-metrics/run.mjs > "$RUNNER_TEMP/phase5-m0.json"
+          node --input-type=module -e '
+            import {readFileSync} from "node:fs";
+            const report=JSON.parse(readFileSync(process.argv[1],"utf8"));
+            if(report.head!==process.env.EXPECTED_SHA || report.rows.length!==20 ||
+               report.rows.some(r=>r.sides.length!==2 || r.sides.some(s=>s.status==="failure")))
+              throw Error("fixed control incomplete");
+            const counts={};
+            for(const row of report.rows)for(const s of row.sides)counts[s.status]=(counts[s.status]??0)+1;
+            console.log("M0_SUMMARY "+JSON.stringify({head:report.head,expected:report.expected,candidates:report.candidates,counts,summaries:report.summaries}));
+          ' "$RUNNER_TEMP/phase5-m0.json"
+          sha256sum "$RUNNER_TEMP/phase5-m0.json"
+          [[ -z "$(git status --porcelain)" ]]
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase5-m0-0d9b5c4a588fbc4068d8e547e743bdd7e14789b8
+          path: ${{ runner.temp }}/phase5-m0.json
+          retention-days: 7
+          if-no-files-found: error
