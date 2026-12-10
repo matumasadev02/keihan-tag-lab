@@ -19,8 +19,7 @@ for(const teams of [['A','B'],['A','B','C']]){
   assert.deepEqual(first.source.result.sub.map(x=>[x.id,x.result.status]),[['g','achieved']]);
 
   const subEffect='["mission-fixture","i1","sub","g","end"]';
-  const persisted=first.ledger.appliedEffects.find(id=>id===subEffect);
-  assert.equal(persisted,subEffect);
+  assert.deepEqual(first.ledger.appliedEffects.filter(id=>id===subEffect),[subEffect]);
   const emitted=first.source.emitted.filter(x=>x.id===subEffect);
   assert.equal(emitted.length,1);
   assert.deepEqual(first.ledger.settlements[0].payload.result.sub,first.source.result.sub);
@@ -63,7 +62,10 @@ for(const teams of [['A','B'],['A','B','C']]){
   assert.equal(ranked.denominator,'24');
   assert.equal(ranked.runnerTotals.A,'216');
   assert.ok(teams.slice(1).every(team=>ranked.runnerTotals[team]==='192'));
+  assert.equal(ranked.groups[0][0],'A');
   assert.deepEqual(missionRank({...args,innings:[...innings,{...innings[0],source:replay.source}]}),ranked);
-  assert.equal(missionRank({...args,ledger:pending}).kind,'hold');
+  const pendingComplete=correct(ledger,{match,inning:'i1',revision:'r2',supersedes:'r1',
+    reason:'review',evidenceRef:'fixture',proposedResult:first.source.result});
+  assert.equal(missionRank({...args,ledger:pendingComplete}).kind,'hold');
 }
 console.log('Mission end-effect replay, free-move audit and role-rotation projection checks passed');
