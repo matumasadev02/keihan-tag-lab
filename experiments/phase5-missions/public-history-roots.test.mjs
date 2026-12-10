@@ -23,7 +23,7 @@ assert.deepEqual(enumeratePublicRoots({...base,history:[{observedAt:1,publishedA
 assert.deepEqual(enumeratePublicRoots({...base,history:[{...observation,stations:['c']}]}),{kind:'inconsistent-public-history',roots:[]});
 assert.deepEqual(enumeratePublicRoots({...base,maxStates:1}),{kind:'budget-exhausted',roots:[]});
 assert.throws(()=>enumeratePublicRoots({...base,history:[{...observation,publishedAt:3}]}),TypeError);
-const wait=enumeratePublicRoots({...base,at:1,waitSeconds:3});
+const wait=enumeratePublicRoots({...base,at:2,waitSeconds:3});
 assert.ok(wait.roots.some(s=>s.mode==='waiting'&&s.context.arrivedAt===0));
 const end=enumeratePublicRoots({...base,at:4,history:[{observedAt:4,publishedAt:4,stations:['b']}]});
 assert.deepEqual(end.roots,[{mode:'station',stationId:'b',context:{kind:'alight',arrivedAt:4,platformId:'p'}}]);
