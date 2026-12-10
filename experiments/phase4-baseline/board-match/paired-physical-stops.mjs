@@ -54,6 +54,21 @@ const exposed=side=>rows.flatMap(r=>r.sides[side].run?.result?.boardInnings??[])
  .filter(e=>e.position?.mode==='on-train').length;
 const counts=side=>Object.fromEntries(['completed','pending','exception','failure'].map(k=>[k,rows.filter(r=>r.sides[side].status===k).length]));
 const addedCountByTrip=Object.fromEntries(refined.input.trips.filter(t=>stripped(t).length<t.stops.length).map(t=>[t.tripId,t.stops.length-stripped(t).length]));
+const probeClock={...clock,T:1200};
+const probeStarts={runner:'hk_takatsukishi',hunters:starts.hunters};
+const probeRegions={...syntheticRegionConfig,publicationOffsets:[113],observationDelaySeconds:0};
+const probeScenario={teamCount:2,seed:0,encounter:'denied',safetyAt:521};
+const probeRuns={baseline:createBoardMatch({board:base,clock:probeClock,starts:probeStarts,facilities:[],K:8,Q:16,policyByRole:{runner:'P01',hunter:'P03'},regionConfig:probeRegions})(probeScenario),
+ physicalStops:createBoardMatch({board:treatment,clock:probeClock,starts:probeStarts,facilities:[],K:8,Q:16,policyByRole:{runner:'P01',hunter:'P03'},regionConfig:probeRegions})(probeScenario)};
+const probeInning=x=>x.result.boardInnings[0];
+const probeEvents=Object.fromEntries(Object.entries(probeRuns).map(([side,run])=>[side,probeInning(run).events]));
+const probeNotice=side=>probeInning(probeRuns[side]).regionNotices?.map(n=>({slot:n.slot,region:n.region,stationId:n.stationId??null,verified:n.verified??null}))??[];
+const probeStopEvents=side=>probeEvents[side].filter(e=>e.kind==='action'&&e.at===574).map(e=>({team:e.team,mode:e.position?.mode,from:e.position?.fromStationId??null,to:e.position?.toStationId??null,arrivalAt:e.position?.arrivalAt??null}));
+const probeAlights=side=>probeEvents[side].filter(e=>e.kind==='complete'&&e.at===981).map(e=>({team:e.team,mode:e.mode,stationId:e.position?.stationId??null}));
+const probeSummary={scenario:probeScenario,clock:probeClock,starts:probeStarts,facilities:[],policyByRole:{runner:'P01',hunter:'P03'},publicationOffsets:probeRegions.publicationOffsets,
+ outcomes:Object.fromEntries(Object.entries(probeRuns).map(([side,run])=>[side,{kind:run.result.kind,winner:run.result.winner,rankGroups:run.result.rankGroups??null}])),
+ addedStationPassage:probeStopEvents('physicalStops'),regionNotices:{baseline:probeNotice('baseline'),physicalStops:probeNotice('physicalStops')},
+ alightBoundary:{baseline:probeAlights('baseline'),physicalStops:probeAlights('physicalStops')},rawEventsEqual:JSON.stringify(probeEvents.baseline)===JSON.stringify(probeEvents.physicalStops)};
 const output={experiment:'phase4-b59-plus-closed-physical-stops-v1',status:'unadopted paired research; fixed cases only',provenance:{base:sha,executingSha:sha,clean:true,
  refinement:'refineKnownStops(...,false)',helper:'experiments/physical-stop-refinement/refine.mjs'},invariants:{competitionStations:59,allPhysicalStations:refined.input.stations.length,
  hiddenStationIds:refined.hiddenIds,insertedEvents:refined.insertedEvents,refinedTrips:refined.refinedTrips,originalStopCallsAndTimesUnchanged:originalTripsPreserved,
@@ -62,8 +77,9 @@ const output={experiment:'phase4-b59-plus-closed-physical-stops-v1',status:'unad
  axis:'B59 base vs identical input with only mapped inaccessible Hankyu intermediate physical stops',samePolicy:{runner:'P01',hunter:'P03'},counts:{baseline:counts('baseline'),physicalStops:counts('treatment')},
  pairedOutcomeChanges:outcomeChanges,competitiveOutcomeProjectionChanges:detailedChanges.length,detailedChanges,
  onTrainPositionEvents:{baseline:exposed('baseline'),physicalStops:exposed('treatment')},onTrainActionEvents:{baseline:traversals('baseline'),physicalStops:traversals('treatment')},
- addedStopContinuations:{baseline:hiddenContinuations('baseline'),physicalStops:hiddenContinuations('treatment')},
+ addedStopContinuations:{standard:{baseline:hiddenContinuations('baseline'),physicalStops:hiddenContinuations('treatment')},probe:{baseline:probeEvents.baseline.filter(e=>e.mode==='rail-continue'&&hiddenSet.has(e.position?.fromStationId)).length,physicalStops:probeEvents.physicalStops.filter(e=>e.mode==='rail-continue'&&hiddenSet.has(e.position?.fromStationId)).length}},nearStopProbe:probeSummary,
  caveat:'Train actionIds encode stop indexes. Inserted calls can change lexical action ordering and fixed-seed tie choices; equal outcomes do not establish general invariance. Raw traces and indexes can differ without a competitive outcome change.'},pairs:rows};
 console.log(JSON.stringify(output));
 if(rows.some(r=>r.sides.baseline.status==='failure'||r.sides.treatment.status==='failure')||!originalTripsPreserved||!inaccessible||!sameWalks||!sameBuffers||!competitionStationsUnchanged||!zeroDwell||
+ probeRuns.baseline.result.kind!=='normal'||probeRuns.physicalStops.result.kind!=='normal'||probeSummary.addedStationPassage.length===0||
  execFileSync('git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim()!==sha||execFileSync('git',['status','--porcelain'],{cwd:repo,encoding:'utf8'}).trim())process.exitCode=1;
