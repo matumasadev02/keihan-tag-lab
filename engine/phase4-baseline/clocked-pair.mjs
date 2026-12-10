@@ -38,7 +38,7 @@ export function runClockedPair({matchId='clock-fixture',seed,encounter='verified
   let resourceLedger=[];
   const finish=(kind,reason)=>{
     const baseWinner=kind==='normal'?comparePairs(innings,teams):null;
-    if(missionByRunner===null)return {kind,reason,now,timeline,innings,ledger,winner:baseWinner,...(board?{boardInnings}:{})};
+    if(missionByRunner===null)return {kind,reason,now,timeline,innings,ledger,winner:baseWinner,...(board?{boardInnings,resourceLedger}:{})};
     const missionRanking=missionRank({match:matchId,teams,T,K,subPoint,normal:kind==='normal',innings:rankRows,ledger});
     const groups=missionRanking.groups;
     return {kind,reason,now,timeline,innings,ledger,baseWinner,missionRanking,resourceLedger,
@@ -66,7 +66,7 @@ export function runClockedPair({matchId='clock-fixture',seed,encounter='verified
       board?{...board,matchId,start}:null);
     const offset=board?0:start;
     const {mainPlan,missionRows}=absoluteMissionRows(played,start,settings);
-    if(missionByRunner!==null){
+    if(board||missionByRunner!==null){
       const moves=recordFreeMoves(resourceLedger,{match:matchId,inning,events:played.events.map(e=>({...e,at:e.at+offset}))});
       if(moves.kind!=='recorded')return finish('review-required','move-ledger-conflict');
       resourceLedger=moves.ledger;
