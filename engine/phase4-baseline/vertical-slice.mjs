@@ -249,7 +249,10 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
       }
     }
     if(research&&at===start+research.config.issueOffset){
-      const draw=researchProposal({research,inning,runner,start,at,frames:regionNotices,seed});
+      // Same continuity gate as result notifications: no issuance while a
+      // capture claim is unresolved. Do not expose private claim details.
+      const blocked=records.some(r=>r.occurredAt<=at&&(r.payload.classification==='hold'||(r.receivedAt>at&&r.payload.classification==='eligible')));
+      const draw=blocked?{proposal:null,internalStatus:'continuity-unconfirmed',at:at-start}:researchProposal({research,inning,runner,start,at,frames:regionNotices,seed});
       researchProposalTrace=draw;
       if(draw.proposal){
         const stationId=draw.proposal.stationIds[0];
