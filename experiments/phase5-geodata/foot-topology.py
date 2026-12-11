@@ -24,8 +24,8 @@ def has_conditions(tags):
     return any(":conditional" in k or k in ("opening_hours","access:lanes","foot:lanes","foot:forward","foot:backward","oneway:foot","direction") for k in tags)
 
 
-def way_class(tags):
-    if tags.get("highway") not in TRIAL:
+def way_class(tags,trial=TRIAL):
+    if tags.get("highway") not in trial:
         return "highway-outside-trial"
     if tags.get("foot") not in (None,*FOOT_OK) or tags.get("access") not in (None,*ACCESS_OK):
         return "access-unknown-or-restricted"
@@ -92,16 +92,16 @@ class Components:
             self.size[a]+=self.size.pop(b)
 
 
-def build(src,dst):
+def build(src,dst,*,classifier=way_class,components=None):
     init(dst)
     ways=Counter()
     edges=Counter()
-    components=Components()
+    components=Components() if components is None else components
     # Only shared OSM node IDs create connectivity; never intersect lines spatially.
     for oid,raw,refs_raw in src.execute("""SELECT w.id,w.tags_json,w.node_refs_json
         FROM search_tag t JOIN way w ON t.kind='w' AND t.object_id=w.id
         WHERE t.key='highway' ORDER BY w.id"""):
-        status=way_class(json.loads(raw))
+        status=classifier(json.loads(raw))
         ways[status]+=1
         dst.execute("INSERT INTO way_classification VALUES (?,?)",(oid,status))
         if status not in ("explicit-foot-trial","default-foot-trial"):
