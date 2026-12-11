@@ -11,6 +11,7 @@ for(const shards of [1,3,8,17]){
 }
 assert.throws(()=>buildGroups({shards:4,index:4}),TypeError);
 assert.throws(()=>runShard({split:'final'}),/final split locked/);
+assert.deepEqual(protocol.predictionOptions,{aggregatePredictionContext:true,maxPredictionStates:20000});
 assert.equal(protocol.final.locked,true);assert.equal(protocolHash.length,64);
 console.log('BALANCE_BATCH_PLAN '+JSON.stringify({protocolHash,developmentGroups:dev.length,developmentTrials:dev.length*4,reservedFinalGroups:final.length,reservedFinalTrials:final.length*4,finalLocked:true}));
 
