@@ -35,7 +35,8 @@ concurrency:
 jobs:
   regression:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    # Long-clock research regressions now include the 59-station balance tests.
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
