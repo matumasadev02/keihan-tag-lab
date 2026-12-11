@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {runVisitMatrix} from './visit-matrix-report.mjs';
+const r=runVisitMatrix();
+assert.equal(r.summary.pairs,16);
+assert.equal(r.summary.completePairs,16);
+assert.equal(r.results.length,16);
+assert.equal(r.summary.meanDifference,(r.achieved.C1-r.achieved.P02)/16);
+assert.deepEqual(runVisitMatrix(),r);
+assert.equal(r.unit,'solo-visit-fixture');
+for(const x of r.results)assert.equal(x.control.trace[0].rng,x.treatment.trace[0].rng);
+console.log('VISIT_MATRIX_SUMMARY '+JSON.stringify({pairs:r.summary.pairs,achieved:r.achieved,meanDifference:r.summary.meanDifference,statusCounts:r.summary.statusCounts}));
