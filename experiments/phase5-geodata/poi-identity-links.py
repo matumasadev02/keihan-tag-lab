@@ -45,20 +45,54 @@ def init(db):
     """)
 
 
-def build(src,dst,states):
+LEGACY_QID_SQL = """
+        SELECT t.kind,t.object_id,t.value,CASE WHEN p.object_id IS NULL THEN 0 ELSE 1 END,
+               CASE WHEN t.kind='n' THEN n.inside_boundary ELSE NULL END
+        FROM search_tag t LEFT JOIN poi_candidate p ON p.kind=t.kind AND p.object_id=t.object_id
+        LEFT JOIN node n ON t.kind='n' AND n.id=t.object_id
+        WHERE t.key='wikidata' ORDER BY t.kind,t.object_id
+        """
+LEGACY_MEMBER_SQL = """
+        SELECT m.relation_id,m.ordinal,m.member_kind,m.member_id,m.role,rq.value,mq.value
+        FROM relation_member m
+        JOIN poi_candidate rp ON rp.kind='r' AND rp.object_id=m.relation_id
+        JOIN poi_candidate mp ON mp.kind=m.member_kind AND mp.object_id=m.member_id
+        LEFT JOIN search_tag rq ON rq.kind='r' AND rq.object_id=m.relation_id AND rq.key='wikidata'
+        LEFT JOIN search_tag mq ON mq.kind=m.member_kind AND mq.object_id=m.member_id AND mq.key='wikidata'
+        ORDER BY m.relation_id,m.ordinal
+        """
+INDEXED_QID_SQL = """
+        SELECT t.kind,t.object_id,t.value,EXISTS (SELECT 1 FROM search_tag x WHERE x.kind=t.kind AND x.object_id=t.object_id AND x.key IN ('tourism','historic','amenity','leisure','artwork_type')),
+               CASE WHEN t.kind='n' THEN n.inside_boundary ELSE NULL END
+        FROM search_tag t
+        LEFT JOIN node n ON t.kind='n' AND n.id=t.object_id
+        WHERE t.key='wikidata' ORDER BY t.kind,t.object_id
+        """
+INDEXED_MEMBER_SQL = """
+        SELECT m.relation_id,m.ordinal,m.member_kind,m.member_id,m.role,rq.value,mq.value
+        FROM relation_member m
+        LEFT JOIN search_tag rq ON rq.kind='r' AND rq.object_id=m.relation_id AND rq.key='wikidata'
+        LEFT JOIN search_tag mq ON mq.kind=m.member_kind AND mq.object_id=m.member_id AND mq.key='wikidata'
+        WHERE EXISTS (SELECT 1 FROM search_tag x WHERE x.kind='r' AND x.object_id=m.relation_id AND x.key IN ('tourism','historic','amenity','leisure','artwork_type'))
+          AND EXISTS (SELECT 1 FROM search_tag x WHERE x.kind=m.member_kind AND x.object_id=m.member_id AND x.key IN ('tourism','historic','amenity','leisure','artwork_type'))
+        ORDER BY m.relation_id,m.ordinal
+        """
+
+
+def build(src,dst,states,*,legacy=False,profile=None):
+    qid_sql,member_sql=(LEGACY_QID_SQL,LEGACY_MEMBER_SQL) if legacy else (INDEXED_QID_SQL,INDEXED_MEMBER_SQL)
+    if profile is not None:
+        profile["queryVariant"]="legacy-view-join" if legacy else "indexed-exists"
+        profile["queryPlans"]={name:[row[3] for row in src.execute("EXPLAIN QUERY PLAN "+sql)]
+                               for name,sql in (("qid",qid_sql),("member",member_sql))}
+    t0=time.monotonic()
     init(dst)
     groups=defaultdict(list)
     source_counts=Counter()
     poi_counts=Counter()
     invalid=0
     # All staged wikidata tags, with typed IDs and candidate membership.
-    for k,oid,qid,poi,inside in src.execute("""
-        SELECT t.kind,t.object_id,t.value,CASE WHEN p.object_id IS NULL THEN 0 ELSE 1 END,
-               CASE WHEN t.kind='n' THEN n.inside_boundary ELSE NULL END
-        FROM search_tag t LEFT JOIN poi_candidate p ON p.kind=t.kind AND p.object_id=t.object_id
-        LEFT JOIN node n ON t.kind='n' AND n.id=t.object_id
-        WHERE t.key='wikidata' ORDER BY t.kind,t.object_id
-        """):
+    for k,oid,qid,poi,inside in src.execute(qid_sql):
         if not search.QID.fullmatch(qid):
             invalid+=1
             continue
@@ -70,6 +104,9 @@ def build(src,dst,states):
             poi_counts[status]+=1
         groups[qid].append((k,oid,poi))
         dst.execute("INSERT INTO osm_qid_link VALUES (?,?,?,?,?,?,0)",(k,oid,qid,poi,inside,status))
+    if profile is not None:
+        profile['qidRowsAndInsertSeconds']=round(time.monotonic()-t0,6)
+    t0=time.monotonic()
     if set(groups)!=set(states):
         raise ValueError("QID catalogue coverage mismatch")
     group_counts=Counter()
@@ -83,17 +120,12 @@ def build(src,dst,states):
         if kinds>1:
             group_counts["multiple-osm-kinds"]+=1
         dst.execute("INSERT INTO qid_group VALUES (?,?,?,?,?,0)",(qid,n,p,kinds,states[qid]))
+    if profile is not None:
+        profile['groupSeconds']=round(time.monotonic()-t0,6)
+    t0=time.monotonic()
     # Direct candidate relation/member overlap is another hint, not equivalence.
     overlaps=Counter()
-    for rid,ordinal,k,oid,role,rq,mq in src.execute("""
-        SELECT m.relation_id,m.ordinal,m.member_kind,m.member_id,m.role,rq.value,mq.value
-        FROM relation_member m
-        JOIN poi_candidate rp ON rp.kind='r' AND rp.object_id=m.relation_id
-        JOIN poi_candidate mp ON mp.kind=m.member_kind AND mp.object_id=m.member_id
-        LEFT JOIN search_tag rq ON rq.kind='r' AND rq.object_id=m.relation_id AND rq.key='wikidata'
-        LEFT JOIN search_tag mq ON mq.kind=m.member_kind AND mq.object_id=m.member_id AND mq.key='wikidata'
-        ORDER BY m.relation_id,m.ordinal
-        """):
+    for rid,ordinal,k,oid,role,rq,mq in src.execute(member_sql):
         if not (rq and mq and search.QID.fullmatch(rq) and search.QID.fullmatch(mq)):
             hint="qid-evidence-incomplete"
         elif rq==mq:
@@ -102,6 +134,8 @@ def build(src,dst,states):
             hint="different-tagged-qids"
         overlaps[hint]+=1
         dst.execute("INSERT INTO poi_member_link VALUES (?,?,?,?,?,?,0)",(rid,ordinal,k,oid,role,hint))
+    if profile is not None:
+        profile['memberRowsAndInsertSeconds']=round(time.monotonic()-t0,6)
     return dict(uniqueQids=len(groups),validQidObjects=sum(source_counts.values()),invalidQidObjects=invalid,
         sourceObjectStatusCounts=dict(source_counts),poiObjectStatusCounts=dict(poi_counts),
         groupCounts=dict(group_counts),directPoiMemberOverlapCounts=dict(overlaps))
@@ -170,7 +204,8 @@ def main():
         status="identity-hints-only",missionEligible=False)
     try:
         db.execute("PRAGMA query_only=ON")
-        result=build(db,dst,states)
+        profile={}
+        result=build(db,dst,states,profile=profile)
         if result["uniqueQids"]!=se["uniqueQids"] or result["validQidObjects"]!=se["qidSourceObjects"] or result["invalidQidObjects"]!=se["invalidQidObjects"]:
             raise ValueError("fixed QID counts mismatch")
         dst.executemany("INSERT INTO metadata VALUES (?,?)",[(k,stage.compact(v)) for k,v in meta.items()])
@@ -182,7 +217,7 @@ def main():
         dst.close()
     if verify()!=report_sha:
         raise ValueError("input changed")
-    result={**meta,**result,"sqliteSha256":stage.file_hash(output),"sqliteBytes":output.stat().st_size,
+    result={**meta,**result,"queryProfile":profile,"sqliteSha256":stage.file_hash(output),"sqliteBytes":output.stat().st_size,
         "elapsedSeconds":round(time.monotonic()-start,3),"peakRssKiB":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
         "limitations":["same tagged QID or relation membership is not proof of identical physical entities",
                      "all staged candidates including outside boundary; no area DB join or proximity matching",
