@@ -1,0 +1,26 @@
+{
+  "schema": "phase5-wikidata-direct-target-report-v1",
+  "head": "93f9667725e8cab043a67d5e3498fb60abc1897f",
+  "manifestSha256": "0c3161c1655440508b3f6bc98b6d98093e7a12fffe6a96a6482adb90d19cf5ed",
+  "planSha256": "3726f2b947f67b6dbb2296c045df444b893faae527ca43a99c1861de4ca1bdb1",
+  "planReportSha256": "1911ff49b14a3587cfdd73eb761ce53e42e518f828fad57e0519d87955e200eb",
+  "license": "CC0-1.0",
+  "completedBatches": 18,
+  "plannedBatches": 18,
+  "requestedQids": 857,
+  "totalQids": 857,
+  "rawResponseBytes": 12027842,
+  "entityStatusCounts": {
+    "response-present-unverified": 857
+  },
+  "status": "target-responses-complete",
+  "missionEligible": false,
+  "elapsedThisRunSeconds": 138.522,
+  "limitations": [
+    "direct target requests only; no recursive expansion or redirect resolution",
+    "complete means all requests classified, not verified entities or semantics",
+    "responses retrieved at different times; no OSM matching or mission eligibility"
+  ],
+  "reportFile": "target-fetch-report-5rnsussm.json",
+  "evidenceBasis": "owner terminal report; duplicate display counted once; raw responses, manifest and report bytes not independently retrieved"
+}
