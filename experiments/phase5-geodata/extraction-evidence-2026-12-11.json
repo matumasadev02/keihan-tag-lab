@@ -1,0 +1,136 @@
+{
+  "schema": "phase5-geodata-extraction-evidence-v1",
+  "basis": "owner terminal report; selected fields transcribed, not a copy of raw report bytes",
+  "head": "d133f4601ad225c0b07f4fed7cdb5d0eeff7c429",
+  "acquisitionHead": "a1df28af4dc6461b3b6f564464d4d616fa1367b3",
+  "sourceSha256": "69b01dd2eb9caf2fdfb7776a4049fcb8cc478e051f2d22c0abac68fed33d1fc8",
+  "boundarySha256": "561d654c657970c43dbe46677aad50fcc59226afb8e008ee0d3e47734ecfeb8c",
+  "stationSha256": "9e3a2724b2e7bf1abc5d4c4c9e270d2608cc432f4b1814a1baf0563f015a219d",
+  "osmiumVersion": "osmium version 1.19.1",
+  "startedAt": "2026-12-11T07:22:07Z",
+  "finishedAt": "2026-12-11T07:23:37Z",
+  "boundaryStatus": "provisional-extraction-only",
+  "backupStatus": "not-verified",
+  "filters": {
+    "core": [
+      "nwr/highway",
+      "nwr/railway",
+      "nwr/entrance",
+      "nwr/tourism",
+      "nwr/historic",
+      "nwr/amenity",
+      "nwr/leisure",
+      "nwr/artwork_type",
+      "nwr/wikidata",
+      "r/type=restriction"
+    ],
+    "broadExtra": "r/type=multipolygon"
+  },
+  "measurement": {
+    "extract": {
+      "seconds": 27.85,
+      "peakRssKiB": 4058844
+    },
+    "broad": {
+      "seconds": 7.07,
+      "peakRssKiB": 2285008
+    },
+    "narrow": {
+      "seconds": 6.28,
+      "peakRssKiB": 2288572
+    }
+  },
+  "results": {
+    "regional": {
+      "file": "regional.osm.pbf",
+      "bytes": 103926575,
+      "sha256": "641d01e4d96e498cc4069872462e2e72b2db22e0379b107860777bd50d636f49",
+      "providerMd5": "7acf363cbd063847620404b53c492d0d",
+      "counts": {
+        "nodes": 14529328,
+        "ways": 2701921,
+        "relations": 11798
+      },
+      "refs": {
+        "wayExitCode": 0,
+        "relationExitCode": 1,
+        "nodesInWaysMissing": 0,
+        "nodesInRelationsMissing": 3272,
+        "waysInRelationsMissing": 50803,
+        "relationsInRelationsMissing": 930
+      },
+      "matching": {
+        "sha256": "75079960c61613bfbe03b0d19bd39a629b20c4a82c317e287da2e63568f3cc86",
+        "objects": 618896
+      }
+    },
+    "broad": {
+      "file": "all-multipolygon.osm.pbf",
+      "bytes": 30086879,
+      "sha256": "bd4b095843a5359c92851e77c741e274554a25bbdac70d3d3835245be12fcc89",
+      "providerMd5": "765228685ad164e4f1e7236e937864fa",
+      "counts": {
+        "nodes": 2355377,
+        "ways": 452935,
+        "relations": 6423
+      },
+      "refs": {
+        "wayExitCode": 0,
+        "relationExitCode": 1,
+        "nodesInWaysMissing": 0,
+        "nodesInRelationsMissing": 1640,
+        "waysInRelationsMissing": 43279,
+        "relationsInRelationsMissing": 661
+      },
+      "matching": {
+        "sha256": "75079960c61613bfbe03b0d19bd39a629b20c4a82c317e287da2e63568f3cc86",
+        "objects": 618896
+      }
+    },
+    "narrow": {
+      "file": "tag-only.osm.pbf",
+      "bytes": 29055888,
+      "sha256": "a56b9f09ba09d44df93afc70d245b40534b39dc31a4b7671ccf337997cf4d259",
+      "providerMd5": "6a67e2c3b4e7fe21377c71b93cc9109f",
+      "counts": {
+        "nodes": 2208912,
+        "ways": 447303,
+        "relations": 4113
+      },
+      "refs": {
+        "wayExitCode": 0,
+        "relationExitCode": 1,
+        "nodesInWaysMissing": 0,
+        "nodesInRelationsMissing": 1640,
+        "waysInRelationsMissing": 43279,
+        "relationsInRelationsMissing": 661
+      },
+      "matching": {
+        "sha256": "75079960c61613bfbe03b0d19bd39a629b20c4a82c317e287da2e63568f3cc86",
+        "objects": 618896
+      }
+    }
+  },
+  "matchingPreserved": {
+    "broad": true,
+    "narrow": true
+  },
+  "status": "diagnostics-only",
+  "recommendation": {
+    "initialStagingInput": "narrow",
+    "retain": [
+      "regional",
+      "broad",
+      "source"
+    ],
+    "relationGeometry": "unverified; audit by type and member; do not activate incomplete geometry or restriction",
+    "roadRouting": "not verified",
+    "coverage": "only the existing core tags within the regional extract; shop, artwork and other attributes may require expanded filter"
+  },
+  "verification": {
+    "reportedInputRecheckedBeforeAndAfter": true,
+    "independentPbfReacquisition": false,
+    "externalBackupVerified": false,
+    "rawReportHashKnown": false
+  }
+}
