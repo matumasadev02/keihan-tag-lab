@@ -1,5 +1,6 @@
 import {proposeVerifiedVisit} from '../../experiments/phase5-missions/verified-m2-pipeline.mjs';
 import {convertRegionHistory} from '../../experiments/phase5-missions/public-region-history.mjs';
+import {chooseRunnerVisit} from '../../experiments/phase5-policy/runner-visit-lookahead.mjs';
 import {chooseBeliefAction} from '../../experiments/phase5-policy/belief-action.mjs';
 // Explicit opt-in research setting. Rail fixtures use absolute clocks;
 // preserve the existing relative walking-only experiment.
@@ -7,8 +8,8 @@ const tick=x=>Number.isSafeInteger(x)&&x>=0;
 const exact=(x,keys)=>x&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
 export function validateResearchLoop({board,starts,clock,policyByRole,mainMission,mainNoticeOffsets,regionConfig,researchLoop:r}){
  const stations=board.input.stations;
- const {allowThreeTeams=false,...required}=r??{};
- if(typeof allowThreeTeams!=='boolean'||!exact(required,['missionMode','hunterMode','issueOffset','deadlineOffset','noticeOffset','fixedStation','initialStations','templates','weights','targetDifficulty','maxStates','maxSets'])||
+ const {allowThreeTeams=false,runnerMode='baseline',...required}=r??{};
+ if(!['baseline','lookahead'].includes(runnerMode)||typeof allowThreeTeams!=='boolean'||!exact(required,['missionMode','hunterMode','issueOffset','deadlineOffset','noticeOffset','fixedStation','initialStations','templates','weights','targetDifficulty','maxStates','maxSets'])||
  !['fixed','M1','M2a','M2b','M2c'].includes(r.missionMode)||!['baseline','belief'].includes(r.hunterMode)||
  stations.length!==4||board.competitionStations.length!==4||
  clock.T>30||clock.waitSeconds!==1||policyByRole.runner!=='P04'||policyByRole.hunter!=='P02'||mainMission!==null||mainNoticeOffsets!==null||
@@ -24,7 +25,7 @@ export function validateResearchLoop({board,starts,clock,policyByRole,mainMissio
  const relativeBoard=structuredClone(board);
  const absolute=relativeBoard.input.trips.length>0;
  if(!absolute)relativeBoard.input.horizon=clock.T;
- return {config:structuredClone(r),board:relativeBoard,regions:structuredClone(regionConfig.regions),cap:clock.T,absolute,allowThreeTeams};
+ return {config:structuredClone(r),board:relativeBoard,regions:structuredClone(regionConfig.regions),cap:clock.T,absolute,allowThreeTeams,runnerMode};
 }
 const generationSeed=(seed,inning)=>{
  // A separate generation draw; do not use either team's movement stream.
@@ -57,4 +58,11 @@ export function researchHunterChoice({research,inning,runner,start,at,frames,tea
    context:{...context,arrivedAt:context.arrivedAt-start+offset},teamId,initialStations:c.initialStations,history,seed,maxStates:c.maxStates});
  if(!legalIds.includes(chosen.actionId)||chosen.rng!==baseline.rng)throw new Error('research legal action or RNG mismatch');
  return chosen.reason==='belief-station-presence'?chosen:{...baseline,reason:chosen.reason};
+}
+
+export function researchRunnerChoice({research,start,at,ownStation,context,objective,baseline,legalIds}){
+ const offset=research.absolute?start:0;
+ return chooseRunnerVisit({board:research.board,start:offset,at:at-start+offset,cap:research.cap+offset,deadline:objective.sampleAt-start+offset,
+   ownStation,context:{...context,arrivedAt:context.arrivedAt-start+offset},targets:objective.stationIds??[objective.stationId],
+   baseline,legalIds,maxNodes:research.config.maxStates});
 }

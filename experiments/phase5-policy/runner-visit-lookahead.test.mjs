@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {chooseRunnerVisit} from './runner-visit-lookahead.mjs';
+import {createBoardActions} from '../../engine/phase4-baseline/board-actions.mjs';
+const stations=['a','b','c','d'],board={kind:'synthetic-board-input',input:{horizon:20,stations,trips:[],walks:[['a','b'],['b','c']].map(([fromStationId,toStationId])=>({linkId:fromStationId+toStationId,fromStationId,toStationId,duration:2})),buffers:{initial:0,walk:1,samePlatform:1,differentPlatform:1}},competitionStations:stations};
+const context={kind:'initial',arrivedAt:0},baseline={actionId:'wait',rng:123};
+const legalIds=createBoardActions(board).candidates({position:{mode:'station',stationId:'a',readyAt:0},at:0,start:0,cap:12,context,waitSeconds:1}).map(r=>r.hint.actionId);
+const base={board,at:0,cap:12,deadline:4,ownStation:'a',context,targets:['c'],baseline,legalIds};
+assert.equal(chooseRunnerVisit(base).actionId,JSON.stringify(['walk','ab']));
+assert.equal(chooseRunnerVisit({...base,deadline:3}).actionId,'wait');
+assert.equal(chooseRunnerVisit({...base,targets:['a','c']}).reason,'stay-for-visit');
+assert.equal(chooseRunnerVisit({...base,maxNodes:1}).reason,'budget-exhausted');
+assert.deepEqual(chooseRunnerVisit({...base,opponentStation:'b'}),chooseRunnerVisit(base));
+assert.equal(chooseRunnerVisit(base).rng,123);
+console.log('Runner multi-step visit policy checks passed');

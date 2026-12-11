@@ -6,7 +6,7 @@ import {createP03} from './p03-policy.mjs';
 import {createP02} from './p02-policy.mjs';
 import {initialSub,subStep} from './sub-admission.mjs';
 import {regionOf,regionFrame,visitEvidence} from './region-evidence.mjs';
-import {researchProposal,researchHunterChoice} from './research-loop.mjs';
+import {researchProposal,researchHunterChoice,researchRunnerChoice} from './research-loop.mjs';
 import { projectMainNotice } from './main-notice.mjs';
 import { createRoutingEngine } from '../routing/earliest-arrival.mjs';
 import { comparePairs } from '../adjudication/adjudicate.mjs';
@@ -313,6 +313,9 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
           ownStation:s.position.stationId,context:s.context,seed:rng[t],baseline:choice,legalIds:[...options.keys()]});
         choice=chosen;
         researchActions.push({at,team:t,actionId:chosen.actionId,rng:chosen.rng,reason:chosen.reason});
+      }
+      if(research?.runnerMode==='lookahead'&&input.role==='runner'&&researchPlan&&objective&&at<objective.sampleAt&&!generatedMissionRows.length){
+        choice=researchRunnerChoice({research,start,at,ownStation:s.position.stationId,context:s.context,objective,baseline:choice,legalIds:[...options.keys()]});
       }
       rng[t]=choice.rng;
       const probe=!missed&&t===missedTransferTeam&&options.get(choice.actionId)?.leg?.kind==='board';
