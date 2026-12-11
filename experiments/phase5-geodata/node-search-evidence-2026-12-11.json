@@ -1,0 +1,177 @@
+{
+  "schema": "phase5-geodata-node-search-evidence-v1",
+  "basis": "owner uploaded node-search-report.json; selected aggregates and restriction IDs transcribed; original report SHA256 computed",
+  "reportSha256": "c5060761f1b4f6012e4c29df8b0fbe078ea5e7c056443064609ec84b271cd7fd",
+  "reportBytes": 20874,
+  "head": "ba0ee8f815455b320bc1ec03e3ac0527ae8a0364",
+  "stagingHead": "4304929e0441455dd5a3fb6c96dfcaca4c832a83",
+  "stagingSha256": "6ee2ae65ba05276b40b3569946697ec6bc38b52e06ff3c3948cdc41b6bbd0516",
+  "stagingReportSha256": "b0ebb25e8735a5b6d64baef2efd78132db66365a021f221190b91593dbbb8ec9",
+  "sourceSha256": "69b01dd2eb9caf2fdfb7776a4049fcb8cc478e051f2d22c0abac68fed33d1fc8",
+  "boundarySha256": "561d654c657970c43dbe46677aad50fcc59226afb8e008ee0d3e47734ecfeb8c",
+  "license": "ODbL-1.0",
+  "missionEligible": false,
+  "status": "research-only",
+  "sqliteSha256": "176c6d0804960d9c6f4257f730ec00dd4d2b92e8934cc12c149d906ac846eb82",
+  "sqliteBytes": 22425600,
+  "elapsedSeconds": 5.233,
+  "peakRssKiB": 34208,
+  "insideNodeCandidates": 94064,
+  "uniqueQids": 5426,
+  "invalidQidObjects": 0,
+  "qidSourceObjects": 14178,
+  "stationCount": 59,
+  "stationCountsMonotonic": true,
+  "stationStats": [
+    {
+      "radiusM": 500,
+      "min": 26,
+      "minStation": "kh_kuzuha",
+      "median": 251,
+      "max": 1213,
+      "maxStation": "jr_osaka"
+    },
+    {
+      "radiusM": 1000,
+      "min": 83,
+      "minStation": "kh_kuzuha",
+      "median": 688,
+      "max": 3167,
+      "maxStation": "jr_osaka"
+    },
+    {
+      "radiusM": 2000,
+      "min": 347,
+      "minStation": "jr_shimamoto",
+      "median": 1816,
+      "max": 8719,
+      "maxStation": "kh_kitahama"
+    }
+  ],
+  "selectedTagCounts": [
+    {
+      "key": "artwork_type",
+      "value": "statue",
+      "objects": 1590
+    },
+    {
+      "key": "artwork_type",
+      "value": "sculpture",
+      "objects": 228
+    },
+    {
+      "key": "historic",
+      "value": "memorial",
+      "objects": 5010
+    },
+    {
+      "key": "historic",
+      "value": "monument",
+      "objects": 163
+    },
+    {
+      "key": "tourism",
+      "value": "artwork",
+      "objects": 2379
+    },
+    {
+      "key": "tourism",
+      "value": "museum",
+      "objects": 291
+    },
+    {
+      "key": "leisure",
+      "value": "park",
+      "objects": 5820
+    },
+    {
+      "key": "amenity",
+      "value": "vending_machine",
+      "objects": 11470
+    },
+    {
+      "key": "amenity",
+      "value": "bench",
+      "objects": 7968
+    },
+    {
+      "key": "railway",
+      "value": "subway_entrance",
+      "objects": 963
+    },
+    {
+      "key": "railway",
+      "value": "train_station_entrance",
+      "objects": 585
+    }
+  ],
+  "incompleteRestrictions": [
+    {
+      "id": 8107956,
+      "restriction": "only_straight_on",
+      "missing": [
+        {
+          "kind": "w",
+          "id": 124877300,
+          "role": "from"
+        }
+      ],
+      "walkingApplicability": "unverified"
+    },
+    {
+      "id": 8298801,
+      "restriction": "no_left_turn",
+      "missing": [
+        {
+          "kind": "w",
+          "id": 91712841,
+          "role": "to"
+        }
+      ],
+      "walkingApplicability": "unverified"
+    },
+    {
+      "id": 14728716,
+      "restriction": "no_u_turn",
+      "missing": [
+        {
+          "kind": "w",
+          "id": 151051705,
+          "role": "via"
+        }
+      ],
+      "walkingApplicability": "unverified"
+    },
+    {
+      "id": 14728780,
+      "restriction": "no_u_turn",
+      "missing": [
+        {
+          "kind": "w",
+          "id": 473316693,
+          "role": "via"
+        }
+      ],
+      "walkingApplicability": "unverified"
+    },
+    {
+      "id": 20979586,
+      "restriction": "no_u_turn",
+      "missing": [
+        {
+          "kind": "w",
+          "id": 1529397395,
+          "role": "from"
+        }
+      ],
+      "walkingApplicability": "unverified"
+    }
+  ],
+  "verification": {
+    "rawSearchReportRetrieved": true,
+    "sourceDatabaseIndependentlyRetrieved": false,
+    "searchDatabaseIndependentlyRetrieved": false,
+    "externalBackupVerified": false,
+    "apiExecuted": false
+  }
+}
