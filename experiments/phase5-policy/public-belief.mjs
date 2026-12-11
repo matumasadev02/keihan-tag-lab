@@ -4,12 +4,13 @@ import {validatePublicRootInputs,validatePublicObservation} from '../phase5-miss
 const tick=x=>Number.isSafeInteger(x)&&x>=0;
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
 const stationary=s=>['station','waiting','transfer'].includes(s.mode);
-export function estimatePublicBelief({board,at,cap,initialStations,history,waitSeconds=1,maxStates=10000}){
- if(!tick(at)||at>=cap||!Array.isArray(history))throw new TypeError('belief clock');
- const {stations,actions}=validatePublicRootInputs({board,cap,initialStations,waitSeconds,maxStates});
+export function estimatePublicBelief({board,at,start=0,cap,initialStations,history,waitSeconds=1,maxStates=10000}){
+ if(!tick(at)||at<start||at>=cap||!Array.isArray(history))throw new TypeError('belief clock');
+ const {stations,actions}=validatePublicRootInputs({board,start,cap,initialStations,waitSeconds,maxStates});
  const obs=new Map();
  for(const o of history){
    validatePublicObservation(o,stations,at);
+   if(o.observedAt<start)throw new TypeError('observation before inning');
    if(o.stations!==null){const a=obs.get(o.observedAt)??[];a.push(new Set(o.stations));obs.set(o.observedAt,a);}
  }
  let states=new Map(),expanded=0;
@@ -18,8 +19,8 @@ export function estimatePublicBelief({board,at,cap,initialStations,history,waitS
    map.set(key,{state,mass:(old?.mass??0)+mass});
  };
  const fail=kind=>({kind,distribution:[],expanded});
- for(const stationId of [...initialStations].sort())add(states,{mode:'station',stationId,context:{kind:'initial',arrivedAt:0}},1/initialStations.length);
- for(let t=0;t<=at;t++){
+ for(const stationId of [...initialStations].sort())add(states,{mode:'station',stationId,context:{kind:'initial',arrivedAt:start}},1/initialStations.length);
+ for(let t=start;t<=at;t++){
    if(states.size>maxStates)return fail('budget-exhausted');
    const constraints=obs.get(t)??[];
    for(const [k,r] of states)if(!constraints.every(set=>stationary(r.state)&&set.has(r.state.stationId)))states.delete(k);
@@ -32,7 +33,7 @@ export function estimatePublicBelief({board,at,cap,initialStations,history,waitS
      if(++expanded>maxStates){expanded=maxStates;return fail('budget-exhausted');}
      let successors;
      if(s.mode==='station'){
-       const rows=actions.candidates({position:{mode:'station',stationId:s.stationId,readyAt:t},context:s.context,at:t,start:0,cap,waitSeconds});
+       const rows=actions.candidates({position:{mode:'station',stationId:s.stationId,readyAt:t},context:s.context,at:t,start,cap,waitSeconds});
        successors=rows.map(r=>{
          const last=r.plan.at(-1);
          if(!last)return {mode:'waiting',stationId:s.stationId,readyAt:r.readyAt,context:{...s.context}};
