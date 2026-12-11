@@ -6,13 +6,16 @@ const cmp=(a,b)=>a<b?-1:a>b?1:0;
 const key=s=>JSON.stringify(s);
 // Separate research estimator. Uniform legal-action assumption, exact scheduled
 // commitments, no observed truth. Count decision-state expansions, not seconds.
-export function createEventBelief({board,start=0,cap,initialStations,waitSeconds=1,maxStations=4,maxStates=10000}){
+export function createEventBelief({board,start=0,cap,initialStations,waitSeconds=1,maxStations=4,maxStates=10000,aggregateContext=false}){
  const fixed=structuredClone(board),stations=fixed.input.stations;
- if(![4,16,32,59].includes(maxStations)||stations.length<4||stations.length>maxStations||new Set(stations).size!==stations.length||
+ if(typeof aggregateContext!=='boolean'||![4,16,32,59].includes(maxStations)||stations.length<4||stations.length>maxStations||new Set(stations).size!==stations.length||
    ![start,cap,waitSeconds,maxStates].every(tick)||cap<=start||cap-start>1800||cap>fixed.input.horizon||!waitSeconds||!maxStates||
    !Array.isArray(initialStations)||!initialStations.length||new Set(initialStations).size!==initialStations.length||initialStations.some(s=>!stations.includes(s)))throw new TypeError('event belief scope');
  const initial=[...initialStations].sort(),actions=createBoardActions(fixed);
  let checkpoint=null;
+ const maxBuffer=Math.max(...Object.values(fixed.input.buffers));
+ // Only for probability forecasts, never for the exhaustive M2 root set.
+ const normalize=(s,t)=>aggregateContext&&s.context&&t-s.context.arrivedAt>=maxBuffer?{...s,context:{kind:'initial',arrivedAt:start}}:s;
  function add(map,state,mass){
    const k=key(state),old=map.get(k);
    map.set(k,{state,mass:(old?.mass??0)+mass});
@@ -79,7 +82,7 @@ export function createEventBelief({board,start=0,cap,initialStations,waitSeconds
      for(const observedAt of obs.keys())if(observedAt>t)boundary=Math.min(boundary,observedAt);
      if(!tick(boundary)||boundary<=t)throw new Error('nonadvancing event clock');
      states=new Map();
-     for(const {state,mass:p} of next.values())add(states,advance(state,boundary),p);
+     for(const {state,mass:p} of next.values())add(states,normalize(advance(state,boundary),boundary),p);
      t=boundary;
    }
  }
