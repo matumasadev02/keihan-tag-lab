@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {runPublicSlots} from './fixed-public-slots.mjs';
+const stations=['a','b','c','d'];
+const board={kind:'synthetic-board-input',input:{horizon:20,stations,trips:[],walks:[],buffers:{initial:0,walk:2,samePlatform:1,differentPlatform:4}},competitionStations:stations};
+const base={board,cap:12,firstAt:2,period:4,window:2,seed:42,initialStations:['a','b'],history:[],pois:[],templates:[{id:'any',kind:'visit-any',stationIds:['a','b']}]};
+const result=runPublicSlots(base);
+assert.deepEqual(result.outputs.map(x=>x.at),[2,6]);
+assert.deepEqual(result.outputs.map(x=>x.proposal.deadline),[4,8]);
+const none=runPublicSlots({...base,templates:[]});
+assert.deepEqual(none.outputs.map(x=>x.proposal),[null,null]);
+assert.equal(none.nextSeed,result.nextSeed);
+assert.deepEqual(runPublicSlots({...base,privateActualStation:'a'}),runPublicSlots({...base,privateActualStation:'b'}));
+const later=runPublicSlots({...base,history:[{observedAt:5,publishedAt:6,stations:['d']}]});
+assert.deepEqual(later.outputs[0],result.outputs[0]);
+assert.equal(later.outputs[1].proposal,null);
+assert.throws(()=>runPublicSlots({...base,window:5}),TypeError);
+assert.throws(()=>runPublicSlots({...base,period:0}),TypeError);
+console.log('Fixed public proposal slots checked');
