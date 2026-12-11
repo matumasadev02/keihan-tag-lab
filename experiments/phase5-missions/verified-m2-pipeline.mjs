@@ -1,0 +1,50 @@
+import {convertRegionHistory} from './public-region-history.mjs';
+import {enumeratePublicRoots} from './public-history-roots.mjs';
+import {validateFixtureCatalogue} from './m1-public-pipeline.mjs';
+import {checkBoardVisit} from './board-observation-policy.mjs';
+import {commonCommittedVisits} from './committed-visits.mjs';
+import {createBoardActions} from '../../engine/phase4-baseline/board-actions.mjs';
+import {scoreFixtureCandidates} from './m2-score-sensitivity.mjs';
+import {selectScoredFixture} from './m2-selector.mjs';
+// Relative-time synthetic board only. Frames must already be authorized.
+// Individual earliest visit times are proxies, not a common-policy duration.
+export function proposeVerifiedVisit({board,at,deadline,cap,slot,seed,method,weights,targetDifficulty,initialStations,
+ inningId,runner,regions,frames,pois,templates,waitSeconds=1,maxStates=10000,maxSets=10000}){
+ const tick=x=>Number.isSafeInteger(x)&&x>=0;
+ if(![at,deadline,cap,slot,maxStates,maxSets,targetDifficulty].every(tick)||at>=deadline||deadline>=cap||deadline-at>30||!maxStates||!maxSets||targetDifficulty>1000||!Array.isArray(weights)||weights.length!==3)throw new TypeError('verified slot');
+ const stations=validateFixtureCatalogue({board,pois,templates});
+ if(templates.length>64)throw new RangeError('template limit');
+ const empty=selectScoredFixture({candidates:[],weights,seed,method});
+ const none=internalStatus=>({nextSeed:empty.nextSeed,internalStatus,publicOutput:{slot,at,proposal:null}});
+ const history=convertRegionHistory({inningId,runner,at,stations,regions,frames});
+ const common={board,at,deadline,cap,initialStations,history,waitSeconds,maxStates,maxSets};
+ const roots=enumeratePublicRoots(common);
+ if(roots.kind!=='enumerated')return none(roots.kind);
+ const actions=createBoardActions(board),stateIds=roots.roots.map(s=>JSON.stringify(s)),metrics=[];
+ for(const t of [...templates].sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0)){
+   const targets=[...new Set(t.kind==='visit-any'?t.stationIds:pois.filter(p=>p.confirmed&&p.attribute===t.attribute).map(p=>p.stationId))].sort();
+   if(!targets.length)continue;
+   const checked=checkBoardVisit({...common,targets});
+   if(checked.kind==='budget-exhausted')return none(checked.kind);
+   if(checked.kind!=='feasible')continue;
+   const times=[];
+   for(const root of roots.roots){
+     let seconds=['station','waiting','transfer'].includes(root.mode)&&targets.includes(root.stationId)?0:null;
+     if(seconds===null){
+       for(let d=at+1;d<=deadline;d++){
+         if(commonCommittedVisits({at,deadline:d,cap,stations,roots:[root],targets,actions,waitSeconds}).candidates.length){seconds=d-at;break;}
+       }
+     }
+     if(seconds===null)return none('metric-unavailable');
+     times.push({stateId:JSON.stringify(root),seconds,requiresMove:seconds>0});
+   }
+   metrics.push({id:t.id,times});
+ }
+ const scored=scoreFixtureCandidates({stateIds,candidates:metrics,window:deadline-at,targetDifficulty});
+ const draw=selectScoredFixture({candidates:scored,weights,seed,method});
+ const selected=templates.find(t=>t.id===draw.selectedId);
+ if(!selected)return none('no-verified-candidate');
+ const proposal={templateId:selected.id,kind:selected.kind,deadline,
+   ...(selected.kind==='attribute'?{attribute:selected.attribute}:{stationIds:[...selected.stationIds].sort()})};
+ return {nextSeed:draw.nextSeed,internalStatus:'proposed',publicOutput:{slot,at,proposal}};
+}
