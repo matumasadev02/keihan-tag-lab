@@ -48,3 +48,12 @@ for(const limit of [10000,50000]){
 }
 assert.ok(rows.some(r=>r.aggregateContext&&r.values.some(v=>v.result.kind==='estimated-belief')));
 console.log('PREDICTION_CONTEXT_BUDGET '+JSON.stringify(rows.map(({values,...row})=>({...row,values:values.map(({result,...v})=>({...v,kind:result.kind,states:result.distribution.length,expanded:result.expanded,work:result.work}))}))));
+
+import {validateResearchLoop,createResearchInning} from '../../engine/phase4-baseline/research-loop.mjs';
+import {profiles,settingsFor} from '../phase5-design/long-balance.mjs';
+const settings=settingsFor(profiles[0],'avoidance',2);
+const setup=budget=>validateResearchLoop({...settings,mainMission:null,mainNoticeOffsets:null,researchLoop:{...settings.researchLoop,maxStates:1,...(budget===undefined?{}:{maxPredictionStates:budget})}});
+const q={at:settings.clock.h0+60,history:[]};
+assert.equal(createResearchInning(setup(),settings.clock.h0,['B']).hunterEstimators.get('B').estimate(q).kind,'budget-exhausted');
+assert.equal(createResearchInning(setup(10000),settings.clock.h0,['B']).hunterEstimators.get('B').estimate(q).kind,'estimated-belief');
+console.log('Prediction explicit 10000 does not inherit mission budget 1');
