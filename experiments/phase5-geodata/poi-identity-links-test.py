@@ -16,7 +16,7 @@ class IdentityTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             m.attr_states([{**row,"missionEligible":True}])
     def test_links(self):
-        src,dst=sqlite3.connect(":memory:"),sqlite3.connect(":memory:")
+        src,dst,legacy=sqlite3.connect(":memory:"),sqlite3.connect(":memory:"),sqlite3.connect(":memory:")
         try:
             m.stage.init_db(src)
             m.stage.ingest(src,[
@@ -28,7 +28,15 @@ class IdentityTest(unittest.TestCase):
                 "r1 Ttype=multipolygon,leisure=park,wikidata=Q1 Mw1@outer,w4@outer,n3@",
                 "r2 Ttype=site,tourism=attraction Mn1@"
             ],(135,34,136,36))
-            result=m.build(src,dst,{"Q1":"response-present-unverified","Q2":"missing","Q3":"identity-mismatch"})
+            states={"Q1":"response-present-unverified","Q2":"missing","Q3":"identity-mismatch"}
+            profile={}
+            result=m.build(src,dst,states,profile=profile)
+            self.assertEqual(result,m.build(src,legacy,states,legacy=True))
+            for table,order in (("osm_qid_link","kind,osm_id"),("qid_group","qid"),("poi_member_link","relation_id,ordinal")):
+                sql=f"SELECT * FROM {table} ORDER BY {order}"
+                self.assertEqual(dst.execute(sql).fetchall(),legacy.execute(sql).fetchall())
+            self.assertEqual(profile["queryVariant"],"indexed-exists")
+            self.assertEqual(set(profile["queryPlans"]),{"qid","member"})
             self.assertEqual(result["uniqueQids"],3)
             self.assertEqual(result["validQidObjects"],5)
             self.assertEqual(result["invalidQidObjects"],1)
@@ -43,5 +51,6 @@ class IdentityTest(unittest.TestCase):
         finally:
             src.close()
             dst.close()
+            legacy.close()
 if __name__=="__main__":
     unittest.main()
