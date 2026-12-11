@@ -35,4 +35,27 @@ node experiments/phase5-geodata/acquire-local.mjs \
 
 ## 4. 次の段階
 
-原本の固定・境界の確認後、Osmiumによる広域抽出とタグ比較をローカルで実行する。#415のP3に対応し、全multipolygon保持と必要タグ保持の2条件を同一原本・同一境界で比較し、出力容量、参照の欠落、必要POI、処理時間、ピークメモリを記録する。現在のPRでは実抽出やDB構築を行わない。M1/C1の小規模研究は並行可能。
+原本の固定・境界の確認後、Osmiumによる広域抽出とタグ比較をローカルで実行する。#415のP3に対応し、全multipolygon保持と必要タグ保持の2条件を同一原本・同一境界で比較し、出力容量、参照の欠落、必要POI、処理時間、ピークメモリを記録する。初回の取得結果は [取得記録](acquisition-evidence-2026-12-11.json) を参照。オーナーの出力を記録し、駅データと暫定境界のSHA-256、59駅の包含を別に再計算して一致確認。原本そのものの別環境での照合と外部保管は未実施。M1/C1の小規模研究は並行可能。
+
+## 5. 固定原本からの抽出比較
+
+実データ取得済みのディレクトリを再利用する。独立レビューとマージ後、以下を実行する。新しい取得を行わない。原本・境界・駅データのハッシュと提供元MD5を再確認し、出力は原本と別の新規ディレクトリに保存する。空き容量4GiBを最低条件とするが、実際の必要量は処理内容で増える。メモリ容量を先に確認する。比較は直列1回ずつで、キャッシュや実行順の影響がある。
+
+```bash
+git switch main
+git pull --ff-only
+git status --short
+export KEIHAN_GEODATA_DIR="$HOME/keihan-tag-geodata"
+SOURCE="$KEIHAN_GEODATA_DIR/20261211T070729Z"
+RESULT="$KEIHAN_GEODATA_DIR/extract-$(date -u +%Y%m%dT%H%M%SZ)"
+df -h "$KEIHAN_GEODATA_DIR"
+free -h
+node experiments/phase5-geodata/compare-local.mjs "$SOURCE" "$RESULT"
+cat "$RESULT/report.json"
+```
+
+比較は共通の広域抽出（smart）を作った後、A: 全multipolygon保持、B: 必要タグと参照対象を保持、の2条件を実行する。タグは比較用の初期集合であり、全POIの網羅性は主張しない。[Osmium extract](https://docs.osmcode.org/osmium/latest/osmium-extract.html)、[tags-filter](https://docs.osmcode.org/osmium/latest/osmium-tags-filter.html)、[check-refs](https://docs.osmcode.org/osmium/latest/osmium-check-refs.html)、[fileinfo](https://docs.osmcode.org/osmium/latest/osmium-fileinfo.html) を参照。
+
+各出力のSHA-256・容量・node/way/relation件数、GNU timeの秒数と最大RSS、way/rel参照確認の診断、共通タグに合うオブジェクトのOPL出力の件数・順序込みSHA-256を記録する。比較は広域抽出内に限定する。参照確認の終了値1には処理エラーも含まれるため欠落数と断定しない。参照確認が通っても形状や経路・施設許可は保証されない。report.jsonは比較記録であり自動採用の判断ではない。途中失敗では新しい出力先で再実行する。原本を再取得・変更しない。共有はreport.json（個人のローカルパスが含まれていないことを確認）と必要な診断ログに限定し、原本・抽出PBFはGitHubに追加しない。
+
+バックアップでは元の取得ディレクトリの4ファイルを別の非公開保管先にコピーし、別の場所へ取り出したPBFと境界のSHA-256を取得記録と照合する。原本が一つしかない状態でF2を完了扱いにしない。
