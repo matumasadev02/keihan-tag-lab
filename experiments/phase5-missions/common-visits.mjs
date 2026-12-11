@@ -1,10 +1,10 @@
 // Research-only finite four-station station-ready fixture. Not a live state estimator.
 // Public roots must be externally fixed and exhaustive for this fixture; no secret state input.
 // Targets and traversable actions are synthetic, pre-permitted by the fixture; not real safety evidence.
-export function commonVisits({at,deadline,cap,stations,roots,observation=null,targets,actions,waitSeconds=1}){
+export function commonVisits({at,start=0,deadline,cap,stations,roots,observation=null,targets,actions,waitSeconds=1}){
   const tick=x=>Number.isSafeInteger(x)&&x>=0;
   const stationSet=new Set(stations);
-  if(![at,deadline,cap,waitSeconds].every(tick)||at>=deadline||deadline>=cap||!waitSeconds||
+  if(![at,start,deadline,cap,waitSeconds].every(tick)||start>at||at>=deadline||deadline>=cap||!waitSeconds||
      stationSet.size!==stations.length||stations.length!==4||!Array.isArray(roots)||!Array.isArray(targets)||
      new Set(targets).size!==targets.length||targets.some(x=>!stationSet.has(x))||
      typeof actions?.candidates!=='function')throw new TypeError('fixture scope');
@@ -33,7 +33,7 @@ export function commonVisits({at,deadline,cap,stations,roots,observation=null,ta
       seen.add(key);reached.add(s.stationId);
       if(s.at===deadline)continue;
       const rows=actions.candidates({position:{mode:'station',stationId:s.stationId,readyAt:s.at},
-        context:{...s.context},at:s.at,start:0,cap:deadline,waitSeconds});
+        context:{...s.context},at:s.at,start,cap:deadline,waitSeconds});
       for(const row of rows){
         if(!stationSet.has(row.stationId)||!tick(row.readyAt)||row.readyAt<=s.at||row.readyAt>deadline||
           !Array.isArray(row.plan))throw new TypeError('invalid fixture action');
