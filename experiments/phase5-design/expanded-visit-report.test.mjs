@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {runExpandedVisit,matchMetricRow} from './expanded-visit-report.mjs';
+import {pairedSummary} from './paired-summary.mjs';
+const r=runExpandedVisit();
+assert.equal(r.summary.pairs,64);assert.equal(r.summary.completePairs,64);
+assert.equal(r.strata.length,2);assert.ok(r.strata.every(s=>s.summary.pairs===32));
+assert.equal(r.summary.meanDifference,(r.achieved.C1-r.achieved.P02)/64);
+assert.deepEqual(runExpandedVisit(),r);
+const normal=matchMetricRow({key:'x',result:{kind:'normal',timeline:[]},value:2});
+const pending=matchMetricRow({key:'x',result:{kind:'blocked',timeline:[]},value:null});
+assert.equal(pairedSummary([normal],[pending]).completePairs,0);
+assert.equal(matchMetricRow({key:'x',result:{kind:'normal',timeline:[{kind:'settlement',status:'exception'}]},value:null}).state,'exception');
+assert.throws(()=>matchMetricRow({key:'x',result:{kind:'blocked',timeline:[]},value:0}),TypeError);
+assert.throws(()=>matchMetricRow({key:'x',result:{kind:'normal',timeline:[]},value:null}),TypeError);
+console.log('EXPANDED_VISIT_SUMMARY '+JSON.stringify({pairs:r.summary.pairs,achieved:r.achieved,meanDifference:r.summary.meanDifference,strata:r.strata.map(s=>({maxNodes:s.maxNodes,pairs:s.summary.pairs,meanDifference:s.summary.meanDifference}))}));
