@@ -11,10 +11,10 @@ function canonical(rows){
  const map=new Map(rows.map(s=>[key(s),s]));
  return [...map.entries()].sort((a,b)=>cmp(a[0],b[0])).map(x=>x[1]);
 }
-export function validatePublicRootInputs({board,cap,initialStations,waitSeconds=1,maxStates=10000}){
+export function validatePublicRootInputs({board,start=0,cap,initialStations,waitSeconds=1,maxStates=10000}){
  const stations=board?.input?.stations;
  if(!Array.isArray(stations)||stations.length!==4||new Set(stations).size!==4||
-    ![cap,waitSeconds,maxStates].every(tick)||!cap||cap>120||!waitSeconds||!maxStates||
+    ![start,cap,waitSeconds,maxStates].every(tick)||cap<=start||cap-start>120||cap>board.input.horizon||!waitSeconds||!maxStates||
     !Array.isArray(initialStations)||!initialStations.length||new Set(initialStations).size!==initialStations.length||
     initialStations.some(s=>!stations.includes(s)))throw new TypeError('public fixture scope');
  return {stations,actions:createBoardActions(board)};
@@ -26,19 +26,20 @@ export function validatePublicObservation(row,stations,at=Infinity){
        new Set(row.stations).size!==row.stations.length||row.stations.some(s=>!stations.includes(s)))))
      throw new TypeError('invalid public observation');
 }
-export function enumeratePublicRoots({board,at,cap,initialStations,history,waitSeconds=1,maxStates=10000}){
- if(!tick(at)||at>=cap||!Array.isArray(history))throw new TypeError('public fixture clock/history');
- const {stations,actions}=validatePublicRootInputs({board,cap,initialStations,waitSeconds,maxStates}),observed=new Map();
+export function enumeratePublicRoots({board,at,start=0,cap,initialStations,history,waitSeconds=1,maxStates=10000}){
+ if(!tick(at)||at<start||at>=cap||!Array.isArray(history))throw new TypeError('public fixture clock/history');
+ const {stations,actions}=validatePublicRootInputs({board,start,cap,initialStations,waitSeconds,maxStates}),observed=new Map();
  for(const row of history){
    validatePublicObservation(row,stations,at);
+   if(row.observedAt<start)throw new TypeError('observation before inning');
    if(row.stations!==null){
      const list=observed.get(row.observedAt)??[];
      list.push(new Set(row.stations));observed.set(row.observedAt,list);
    }
  }
- let roots=canonical(initialStations.map(stationId=>({mode:'station',stationId,context:{kind:'initial',arrivedAt:0}})));
+ let roots=canonical(initialStations.map(stationId=>({mode:'station',stationId,context:{kind:'initial',arrivedAt:start}})));
  let expanded=0;
- for(let t=0;t<=at;t++){
+ for(let t=start;t<=at;t++){
    const constraints=observed.get(t)??[];
    roots=roots.filter(s=>constraints.every(set=>['station','waiting','transfer'].includes(s.mode)&&set.has(s.stationId)));
    if(!roots.length)return {kind:'inconsistent-public-history',roots:[]};
@@ -47,7 +48,7 @@ export function enumeratePublicRoots({board,at,cap,initialStations,history,waitS
    for(const s of roots){
      if(++expanded>maxStates)return {kind:'budget-exhausted',roots:[]};
      if(s.mode==='station'){
-       const rows=actions.candidates({position:{mode:'station',stationId:s.stationId,readyAt:t},context:s.context,at:t,start:0,cap,waitSeconds});
+       const rows=actions.candidates({position:{mode:'station',stationId:s.stationId,readyAt:t},context:s.context,at:t,start,cap,waitSeconds});
        for(const row of rows){
          const last=row.plan.at(-1);
          if(!last)next.push({mode:'waiting',stationId:s.stationId,readyAt:row.readyAt,context:{...s.context}});
