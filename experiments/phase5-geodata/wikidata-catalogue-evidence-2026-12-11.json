@@ -1,0 +1,60 @@
+{
+  "schema": "phase5-wikidata-catalogue-evidence-v1",
+  "basis": "three owner-uploaded original report files; SHA256 computed on received bytes; manifest and raw responses not independently retrieved",
+  "head": "0dd8c4682b6602be88c1568fc103745b6c819bf2",
+  "manifestSha256": "5c81e4e226cd381306a1aaa3d998873e2a086e13b62032e8cd0c13c659307cbb",
+  "plannedBatches": 109,
+  "totalQids": 5426,
+  "missionEligible": false,
+  "license": "CC0-1.0",
+  "reports": [
+    {
+      "file": "catalogue-report-pbdnyg6y.json",
+      "bytes": 706,
+      "sha256": "64fcca22bf695ae51693e457eb24a8923ed3b88b81a7d8bffecaf0f195b619aa",
+      "completedBatches": 2,
+      "requestedQids": 100,
+      "rawResponseBytes": 3883508,
+      "entityStatusCounts": {
+        "response-present-unverified": 100
+      },
+      "status": "partial",
+      "elapsedThisRunSeconds": 0.102
+    },
+    {
+      "file": "catalogue-report-l4sj_uli.json",
+      "bytes": 712,
+      "sha256": "ea58f150b85b4ad90449b24e48bd51677ba8b1a9b5ccd51aa45e86785085d21d",
+      "completedBatches": 22,
+      "requestedQids": 1100,
+      "rawResponseBytes": 24390695,
+      "entityStatusCounts": {
+        "response-present-unverified": 1100
+      },
+      "status": "partial",
+      "elapsedThisRunSeconds": 163.841
+    },
+    {
+      "file": "catalogue-report-li8leo99.json",
+      "bytes": 781,
+      "sha256": "03bc0fef74c806bbaef5517495c3ac4b0d6979f03960e835cc7f0ae113737641",
+      "completedBatches": 109,
+      "requestedQids": 5426,
+      "rawResponseBytes": 60007160,
+      "entityStatusCounts": {
+        "response-present-unverified": 5414,
+        "identity-mismatch": 11,
+        "missing": 1
+      },
+      "status": "catalogue-responses-complete",
+      "elapsedThisRunSeconds": 651.631
+    }
+  ],
+  "verification": {
+    "reportBytesRetrieved": true,
+    "manifestIndependentlyRetrieved": false,
+    "rawResponsesIndependentlyRetrieved": false,
+    "externalBackupVerified": false,
+    "semanticVerified": false
+  }
+}
