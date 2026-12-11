@@ -1,0 +1,70 @@
+{
+  "schema": "phase5-wikidata-attributes-v1",
+  "head": "1617c1f4b2b4588196a946f947a382ec76f2db99",
+  "manifestSha256": "5c81e4e226cd381306a1aaa3d998873e2a086e13b62032e8cd0c13c659307cbb",
+  "catalogueReportSha256": "03bc0fef74c806bbaef5517495c3ac4b0d6979f03960e835cc7f0ae113737641",
+  "searchSha256": "176c6d0804960d9c6f4257f730ec00dd4d2b92e8934cc12c149d906ac846eb82",
+  "license": "CC0-1.0",
+  "properties": [
+    "P31",
+    "P279",
+    "P180",
+    "P547"
+  ],
+  "languages": [
+    "ja",
+    "en"
+  ],
+  "status": "direct-attributes-unverified",
+  "missionEligible": false,
+  "entityStatusCounts": {
+    "response-present-unverified": 5414,
+    "identity-mismatch": 11,
+    "missing": 1
+  },
+  "propertyStatementCounts": {
+    "P31": {
+      "direct-item-unverified": 6855
+    },
+    "P279": {
+      "direct-item-unverified": 14
+    },
+    "P180": {
+      "direct-item-unverified": 2
+    },
+    "P547": {
+      "direct-item-unverified": 24
+    }
+  },
+  "propertyEntityCoverage": {
+    "P31": {
+      "entities-with-statements": 5398,
+      "entities-without-statements": 16
+    },
+    "P279": {
+      "entities-without-statements": 5402,
+      "entities-with-statements": 12
+    },
+    "P180": {
+      "entities-without-statements": 5412,
+      "entities-with-statements": 2
+    },
+    "P547": {
+      "entities-without-statements": 5390,
+      "entities-with-statements": 24
+    }
+  },
+  "directTargetOccurrences": {
+    "not-present": 6892,
+    "present": 3
+  },
+  "outputSha256": "008dde958c314dc26dc8a514f5114e7d354c6806270759e56beaed032541b8f6",
+  "outputBytes": 4364358,
+  "elapsedSeconds": 6.863,
+  "limitations": [
+    "direct statements only; ranks preserved, no truth or temporal validity inference",
+    "qualifier presence and reference count only; consult fixed raw response for full context",
+    "no redirects or target fetching; no hierarchy closure, OSM matching or mission eligibility"
+  ],
+  "evidenceBasis": "owner terminal output, repeated report counted once; raw attribute JSONL and report bytes not independently obtained"
+}
