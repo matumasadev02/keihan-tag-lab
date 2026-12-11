@@ -33,9 +33,16 @@ export function validateSourceUrl(url){
  if(typeof url!=='string'||!/^https:\/\/download\.geofabrik\.de\/asia\/japan\/(?:kansai\/)?kansai-(?:latest|\d{6})\.osm\.pbf$/.test(url))throw TypeError('explicit public Geofabrik Kansai PBF URL required');
  return url;
 }
+export function outsideCheckoutOutput(repo,outArg){
+ if(typeof outArg!=='string'||!isAbsolute(outArg))throw Error('absolute output path required');
+ const parent=realpathSync(dirname(resolve(outArg))),out=join(parent,basename(resolve(outArg)));
+ const rel=relative(realpathSync(repo),out);
+ if(rel===''||(!rel.startsWith('../')&&rel!=='..'))throw Error('output must be outside checkout');
+ return out;
+}
 function run(cmd,args,cwd){return execFileSync(cmd,args,{cwd,encoding:'utf8',maxBuffer:1024*1024}).trim();}
 function fetch(url,path,cwd){
- execFileSync('curl',['--fail','--silent','--show-error','--proto','=https','--location','--proto-redir','=https','--retry','2','--connect-timeout','20','--max-time','1800','--output',path,url],{cwd,stdio:'inherit'});
+ execFileSync('curl',['--fail','--progress-bar','--show-error','--proto','=https','--location','--proto-redir','=https','--retry','2','--connect-timeout','20','--max-time','1800','--output',path,url],{cwd,stdio:'inherit'});
 }
 async function main(){
  const [sourceUrl,outArg,...extra]=process.argv.slice(2);
@@ -44,10 +51,7 @@ async function main(){
  const repo=realpathSync(fileURLToPath(new URL('../../',import.meta.url)));
  if(run('git',['status','--porcelain'],repo))throw Error('clean committed checkout required');
  const head=run('git',['rev-parse','HEAD'],repo);
- if(!isAbsolute(outArg))throw Error('absolute output path required');
- const parent=realpathSync(dirname(resolve(outArg))),out=join(parent,basename(resolve(outArg)));
- const rel=relative(repo,out);
- if(rel===''||(!rel.startsWith('../')&&rel!=='..'))throw Error('output must be outside checkout');
+ const out=outsideCheckoutOutput(repo,outArg),parent=dirname(out);
  const free=statfsSync(parent);if(free.bavail*free.bsize<2*1024**3)throw Error('less than 2 GiB free; acquisition only');
  const osmiumVersion=run('osmium',['--version'],repo).split('\n')[0];
  const stationBytes=readFileSync(join(repo,'data/keihan-3way/stations.json'));
@@ -57,11 +61,15 @@ async function main(){
  const name=new URL(sourceUrl).pathname.split('/').at(-1),pbf=join(out,name),check=join(out,name+'.md5');
  writeFileSync(join(out,'boundary.geojson'),boundary,{flag:'wx'});
  const started=utc();
+ console.error('[1/4] Download provider checksum');
  fetch(sourceUrl+'.md5',check,out);
  const expected=providerChecksum(readFileSync(check,'utf8'),name);
+ console.error('[2/4] Download PBF');
  fetch(sourceUrl,pbf,out);
+ console.error('[3/4] Verify MD5 and SHA-256');
  const actual=await fileHashes(pbf);
  if(actual.providerMd5!==expected||actual.bytes!==statSync(pbf).size)throw Error('PBF checksum mismatch; do not reuse this directory');
+ console.error('[4/4] Read PBF timestamp and write manifest');
  const info=run('osmium',['fileinfo','-g','header.option.osmosis_replication_timestamp',pbf],out);
  if(!info)throw Error('missing source timestamp; no manifest emitted');
  const dataAt=new Date(info).toISOString().replace(/\.\d{3}Z$/,'Z');
