@@ -11,9 +11,9 @@ function canonical(rows){
  const map=new Map(rows.map(s=>[key(s),s]));
  return [...map.entries()].sort((a,b)=>cmp(a[0],b[0])).map(x=>x[1]);
 }
-export function validatePublicRootInputs({board,start=0,cap,initialStations,waitSeconds=1,maxStates=10000}){
+export function validatePublicRootInputs({board,start=0,cap,initialStations,waitSeconds=1,maxStates=10000,maxStations=4}){
  const stations=board?.input?.stations;
- if(!Array.isArray(stations)||stations.length!==4||new Set(stations).size!==4||
+ if(!Array.isArray(stations)||![4,16,32,59].includes(maxStations)||stations.length<4||stations.length>maxStations||new Set(stations).size!==stations.length||
     ![start,cap,waitSeconds,maxStates].every(tick)||cap<=start||cap-start>120||cap>board.input.horizon||!waitSeconds||!maxStates||
     !Array.isArray(initialStations)||!initialStations.length||new Set(initialStations).size!==initialStations.length||
     initialStations.some(s=>!stations.includes(s)))throw new TypeError('public fixture scope');
@@ -26,9 +26,9 @@ export function validatePublicObservation(row,stations,at=Infinity){
        new Set(row.stations).size!==row.stations.length||row.stations.some(s=>!stations.includes(s)))))
      throw new TypeError('invalid public observation');
 }
-export function enumeratePublicRoots({board,at,start=0,cap,initialStations,history,waitSeconds=1,maxStates=10000}){
+export function enumeratePublicRoots({board,at,start=0,cap,initialStations,history,waitSeconds=1,maxStates=10000,maxStations=4}){
  if(!tick(at)||at<start||at>=cap||!Array.isArray(history))throw new TypeError('public fixture clock/history');
- const {stations,actions}=validatePublicRootInputs({board,start,cap,initialStations,waitSeconds,maxStates}),observed=new Map();
+ const {stations,actions}=validatePublicRootInputs({board,start,cap,initialStations,waitSeconds,maxStates,maxStations}),observed=new Map();
  for(const row of history){
    validatePublicObservation(row,stations,at);
    if(row.observedAt<start)throw new TypeError('observation before inning');

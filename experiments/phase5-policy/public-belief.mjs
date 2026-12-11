@@ -4,9 +4,14 @@ import {validatePublicRootInputs,validatePublicObservation} from '../phase5-miss
 const tick=x=>Number.isSafeInteger(x)&&x>=0;
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
 const stationary=s=>['station','waiting','transfer'].includes(s.mode);
-export function estimatePublicBelief({board,at,start=0,cap,initialStations,history,waitSeconds=1,maxStates=10000}){
+export function estimatePublicBelief(options){return estimatePublicBeliefBatch({...options,forecastTimes:[options.at]}).results[0].result;}
+// Replay once over only the information published by at. Each snapshot retains
+// the same cumulative expansion budget as an independent replay.
+export function estimatePublicBeliefBatch({board,at,start=0,cap,initialStations,history,waitSeconds=1,maxStates=10000,maxStations=4,forecastTimes}){
  if(!tick(at)||at<start||at>=cap||!Array.isArray(history))throw new TypeError('belief clock');
- const {stations,actions}=validatePublicRootInputs({board,start,cap,initialStations,waitSeconds,maxStates});
+ if(!Array.isArray(forecastTimes)||!forecastTimes.length||forecastTimes.some(t=>!tick(t)||t<at||t>=cap))throw new TypeError('forecast clock');
+ const times=[...new Set(forecastTimes)].sort((a,b)=>a-b),last=times.at(-1),results=[];
+ const {stations,actions}=validatePublicRootInputs({board,start,cap,initialStations,waitSeconds,maxStates,maxStations});
  const obs=new Map();
  for(const o of history){
    validatePublicObservation(o,stations,at);
@@ -18,16 +23,18 @@ export function estimatePublicBelief({board,at,start=0,cap,initialStations,histo
    const key=JSON.stringify(state),old=map.get(key);
    map.set(key,{state,mass:(old?.mass??0)+mass});
  };
- const fail=kind=>({kind,distribution:[],expanded});
+ const finish=()=>({results,expanded});
+ const fail=kind=>{for(const t of times.slice(results.length))results.push({at:t,result:{kind,distribution:[],expanded}});return finish();};
  for(const stationId of [...initialStations].sort())add(states,{mode:'station',stationId,context:{kind:'initial',arrivedAt:start}},1/initialStations.length);
- for(let t=start;t<=at;t++){
+ for(let t=start;t<=last;t++){
    if(states.size>maxStates)return fail('budget-exhausted');
    const constraints=obs.get(t)??[];
    for(const [k,r] of states)if(!constraints.every(set=>stationary(r.state)&&set.has(r.state.stationId)))states.delete(k);
    const mass=[...states.values()].reduce((sum,r)=>sum+r.mass,0);
    if(!(mass>0)||!Number.isFinite(mass))return fail('zero-likelihood');
    for(const r of states.values())r.mass/=mass;
-   if(t===at)return {kind:'estimated-belief',distribution:[...states.entries()].sort((a,b)=>cmp(a[0],b[0])).map(x=>x[1]),expanded};
+   if(times.includes(t))results.push({at:t,result:{kind:'estimated-belief',distribution:[...states.entries()].sort((a,b)=>cmp(a[0],b[0])).map(x=>({...x[1]})),expanded}});
+   if(t===last)return finish();
    const next=new Map();
    for(const {state:s,mass:p} of states.values()){
      if(++expanded>maxStates){expanded=maxStates;return fail('budget-exhausted');}
