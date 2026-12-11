@@ -1,0 +1,41 @@
+{
+  "schema": "phase5-poi-position-audit-v1",
+  "head": "4f8d7369cbc640839601041a17d1120a11f1e7a2",
+  "stagingSha256": "6ee2ae65ba05276b40b3569946697ec6bc38b52e06ff3c3948cdc41b6bbd0516",
+  "license": "ODbL-1.0",
+  "attribution": "OpenStreetMap contributors; https://www.openstreetmap.org/copyright",
+  "missionEligible": false,
+  "areaSha256": "abdb72dd53634d154335777dfb0410aaa0a3bdce34cdb2990e734c1a3060895f",
+  "areaReportSha256": "f141a97666fb8d76b06d5feec90c6d66d60c9419b269c2d6d8a9a6dd4331fb09",
+  "identitySha256": "0a01a4ed943cff132fc998c120b60b643766491c2ced2d285559a52d2dfcc99d",
+  "identityReportSha256": "d4fb67de51b91f2edea8d9a21de06286508f985966053be7c8fe433d30f95a12",
+  "status": "position-hints-only",
+  "multiplePoiQids": 34,
+  "directMemberRows": 119,
+  "pairs": 177,
+  "statusCounts": {
+    "shared-qid": {
+      "position-unavailable": 35,
+      "point-separated": 20,
+      "point-inside-area": 1,
+      "point-outside-area": 2
+    },
+    "direct-member": {
+      "position-unavailable": 117,
+      "area-bbox-overlap": 2
+    }
+  },
+  "outputSha256": "952b84094bbb637dbb24875af530fff0d441c19f333c45d47036198f525822c5",
+  "outputBytes": 36092,
+  "elapsedSeconds": 1.691,
+  "peakRssKiB": 30852,
+  "limitations": [
+    "only shared-QID POI pairs and direct candidate member rows; no general proximity matching",
+    "outside or unsupported geometry unavailable; area-area bbox only",
+    "point-in-area planar test includes holes, not physical identity or accessibility",
+    "no automatic merge, route, permission or mission eligibility"
+  ],
+  "reportSha256": "5b1515fc2b62209a2d3b03c5a2e4d230a0c9212a0fe6b481842d26f9c9af8d5a",
+  "reportBytes": 1564,
+  "evidenceBasis": "owner-uploaded report bytes hashed; output JSONL and SQLite DBs not independently acquired"
+}
