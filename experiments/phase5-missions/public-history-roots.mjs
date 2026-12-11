@@ -11,19 +11,26 @@ function canonical(rows){
  const map=new Map(rows.map(s=>[key(s),s]));
  return [...map.entries()].sort((a,b)=>cmp(a[0],b[0])).map(x=>x[1]);
 }
-export function enumeratePublicRoots({board,at,cap,initialStations,history,waitSeconds=1,maxStates=10000}){
+export function validatePublicRootInputs({board,cap,initialStations,waitSeconds=1,maxStates=10000}){
  const stations=board?.input?.stations;
  if(!Array.isArray(stations)||stations.length!==4||new Set(stations).size!==4||
-    ![at,cap,waitSeconds,maxStates].every(tick)||at>=cap||cap>120||!waitSeconds||!maxStates||
+    ![cap,waitSeconds,maxStates].every(tick)||!cap||cap>120||!waitSeconds||!maxStates||
     !Array.isArray(initialStations)||!initialStations.length||new Set(initialStations).size!==initialStations.length||
-    initialStations.some(s=>!stations.includes(s))||!Array.isArray(history))throw new TypeError('public fixture scope');
- const actions=createBoardActions(board),observed=new Map();
- for(const row of history){
+    initialStations.some(s=>!stations.includes(s)))throw new TypeError('public fixture scope');
+ return {stations,actions:createBoardActions(board)};
+}
+export function validatePublicObservation(row,stations,at=Infinity){
    if(!keys(row,['observedAt','publishedAt','stations'])||!tick(row.observedAt)||!tick(row.publishedAt)||
       row.observedAt>row.publishedAt||row.publishedAt>at||
       (row.stations!==null&&(!Array.isArray(row.stations)||!row.stations.length||
        new Set(row.stations).size!==row.stations.length||row.stations.some(s=>!stations.includes(s)))))
      throw new TypeError('invalid public observation');
+}
+export function enumeratePublicRoots({board,at,cap,initialStations,history,waitSeconds=1,maxStates=10000}){
+ if(!tick(at)||at>=cap||!Array.isArray(history))throw new TypeError('public fixture clock/history');
+ const {stations,actions}=validatePublicRootInputs({board,cap,initialStations,waitSeconds,maxStates}),observed=new Map();
+ for(const row of history){
+   validatePublicObservation(row,stations,at);
    if(row.stations!==null){
      const list=observed.get(row.observedAt)??[];
      list.push(new Set(row.stations));observed.set(row.observedAt,list);
