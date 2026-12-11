@@ -51,6 +51,13 @@ for(const attribution of ['non-player','undetermined','player']){
  assert.equal(step(5,'request','g2','A').accepted,attribution==='non-player');
 }
 const diagnostics=r.rows.flatMap(row=>row.trials.filter(t=>t.achieved.state!=='normal').map(t=>({condition:row.id,seed:t.match.scenario.seed,kind:t.match.result.kind,reason:t.match.result.reason,timeline:t.match.result.timeline,innings:t.match.result.boardInnings.map(i=>({inning:i.inning,start:i.start,terminal:i.events.at(-1),proposal:i.researchProposalTrace,records:i.records}))})));
+assert.equal(diagnostics.length,1);
+assert.equal(diagnostics[0].condition,'fixed-baseline');
+assert.equal(diagnostics[0].seed,100024);
+assert.equal(diagnostics[0].reason,'timing-outside-bridge');
+assert.equal(diagnostics[0].innings[0].records[0].occurredAt,13);
+assert.equal(diagnostics[0].innings[0].records[0].receivedAt,14);
+assert.deepEqual(diagnostics[0].innings[0].terminal,{at:14,kind:'cap'});
 console.log('FOUR_CONDITION_NONNORMAL '+JSON.stringify(diagnostics));
 for(const row of r.rows)for(const t of row.trials)for(const i of t.match.result.boardInnings){
  const issue=i.start+3;
