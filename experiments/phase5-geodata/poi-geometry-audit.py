@@ -14,6 +14,7 @@ import time
 
 spec=importlib.util.spec_from_file_location("stage",Path(__file__).with_name("stage-osm.py"))
 stage=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(stage)
 MAX_REFS=100000
 
 
