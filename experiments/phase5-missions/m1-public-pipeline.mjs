@@ -6,7 +6,7 @@ import {commonCommittedVisits} from './committed-visits.mjs';
 import {selectPublicVisit} from './m1-selection.mjs';
 const text=x=>typeof x==='string'&&x.length>0;
 const exact=(x,ks)=>x&&Object.keys(x).length===ks.length&&ks.every(k=>Object.hasOwn(x,k));
-export function generateFixtureMission({board,at,deadline,cap,slot,seed,initialStations,history,pois,templates,waitSeconds=1,maxStates=10000}){
+export function validateFixtureCatalogue({board,pois,templates}){
  const stations=board?.input?.stations;
  if(!Array.isArray(stations)||stations.length!==4||!Array.isArray(pois)||!Array.isArray(templates)||
     new Set(pois.map(p=>p?.id)).size!==pois.length||new Set(templates.map(t=>t?.id)).size!==templates.length)
@@ -18,6 +18,10 @@ export function generateFixtureMission({board,at,deadline,cap,slot,seed,initialS
       t.stationIds.length&&new Set(t.stationIds).size===t.stationIds.length&&t.stationIds.every(s=>stations.includes(s))||
       t.kind==='attribute'&&exact(t,['id','kind','attribute'])&&text(t.attribute)))throw new TypeError('fixture template');
  }
+ return stations;
+}
+export function generateFixtureMission({board,at,deadline,cap,slot,seed,initialStations,history,pois,templates,waitSeconds=1,maxStates=10000}){
+ const stations=validateFixtureCatalogue({board,pois,templates});
  // Validate clock and generation seed even when enumeration cannot complete.
  selectPublicVisit({at,deadline,cap,slot,seed,candidateResult:{kind:'unknown',candidates:[]}});
  const enumeration=enumeratePublicRoots({board,at,cap,initialStations,history,waitSeconds,maxStates});
