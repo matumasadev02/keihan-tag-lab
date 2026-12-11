@@ -1,0 +1,50 @@
+{
+  "schema": "phase5-geodata-poi-identity-links-v1",
+  "head": "22b70a66cdd87416b084a99c01d1a302eb42af03",
+  "stagingSha256": "6ee2ae65ba05276b40b3569946697ec6bc38b52e06ff3c3948cdc41b6bbd0516",
+  "stagingReportSha256": "b0ebb25e8735a5b6d64baef2efd78132db66365a021f221190b91593dbbb8ec9",
+  "sourceSha256": "69b01dd2eb9caf2fdfb7776a4049fcb8cc478e051f2d22c0abac68fed33d1fc8",
+  "boundarySha256": "561d654c657970c43dbe46677aad50fcc59226afb8e008ee0d3e47734ecfeb8c",
+  "license": "ODbL-1.0",
+  "attribution": "OpenStreetMap contributors; https://www.openstreetmap.org/copyright",
+  "missionEligible": false,
+  "attributeSha256": "008dde958c314dc26dc8a514f5114e7d354c6806270759e56beaed032541b8f6",
+  "attributeReportSha256": "0a4de31580156d1a3afa67be9a1b61234fd4485fe09c9f23fae445d5fca317ac",
+  "attributeSourceLicense": "CC0-1.0",
+  "status": "identity-hints-only",
+  "uniqueQids": 5426,
+  "validQidObjects": 14178,
+  "invalidQidObjects": 0,
+  "sourceObjectStatusCounts": {
+    "response-present-unverified": 14165,
+    "identity-mismatch": 12,
+    "missing": 1
+  },
+  "poiObjectStatusCounts": {
+    "response-present-unverified": 3439,
+    "identity-mismatch": 8,
+    "missing": 1
+  },
+  "groupCounts": {
+    "multiple-source-objects": 951,
+    "multiple-osm-kinds": 544,
+    "single-source-object": 4475,
+    "multiple-poi-candidates": 34
+  },
+  "directPoiMemberOverlapCounts": {
+    "qid-evidence-incomplete": 98,
+    "same-tagged-qid": 3,
+    "different-tagged-qids": 18
+  },
+  "sqliteSha256": "270e001e148fae169f9aefec3cfe4684f967b07c843084d8006ba9c856d2cbf3",
+  "sqliteBytes": 1699840,
+  "elapsedSeconds": 285.387,
+  "peakRssKiB": 39332,
+  "limitations": [
+    "same tagged QID or relation membership is not proof of identical physical entities",
+    "all staged candidates including outside boundary; no area DB join or proximity matching",
+    "no names or claims copied from CC0 attribute file, only response status",
+    "no automatic merge, redirect, access, walking or mission eligibility"
+  ],
+  "evidenceBasis": "owner terminal report; duplicate display counted once; report bytes and SQLite DB not independently retrieved"
+}
