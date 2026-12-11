@@ -73,7 +73,7 @@ export function runClockedPair({matchId='clock-fixture',seed,encounter='verified
     }
     const records=played.records.map(r=>({...r,matchId,occurredAt:r.occurredAt+offset,receivedAt:r.receivedAt+offset}));
     const safety=played.events.find(e=>e.kind==='safety');
-    if(board)boardInnings.push({inning,runner,hunters:[hunter],start,events:played.events,records,...(board.mainNoticeOffsets?{mainNotices:played.notices}:{}),...(played.regionNotices?{regionNotices:played.regionNotices}:{})});
+    if(board)boardInnings.push({inning,runner,hunters:[hunter],start,events:played.events,records,...(board.mainNoticeOffsets||board.research?{mainNotices:played.notices}:{}),...(board.research?{researchProposalTrace:played.researchProposalTrace,researchActions:played.researchActions}:{}),...(played.regionNotices?{regionNotices:played.regionNotices}:{})});
     // Hold the reserved window even after an early stop. No credit for
     // unused time yet; cap/receipt/settlement are distinct timestamps.
     const end=played.events.at(-1).at+offset;
