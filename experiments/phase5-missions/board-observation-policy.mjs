@@ -14,13 +14,15 @@ export function checkBoardVisit({board,at,start=0,deadline,cap,initialStations,h
 // One authorized history, one exhaustive support; no external root injection.
 export function createPublicVisitVerifier({board,at,start=0,cap,initialStations,history,waitSeconds=1,maxStates=10000,maxStations=4,eventMode=false}){
  if(typeof eventMode!=='boolean')throw new TypeError('event mode');
+ let rootDiagnostics=null;
  const enumeration=eventMode?eventRoots():enumeratePublicRoots({board,at,start,cap,initialStations,history,waitSeconds,maxStates,maxStations});
  function eventRoots(){
    const r=createEventBelief({board,start,cap,initialStations,waitSeconds,maxStates,maxStations}).estimate({at,history});
+   rootDiagnostics={kind:r.kind,expanded:r.expanded,boundaries:r.boundaries,rootCount:r.distribution.length};
    return r.kind==='estimated-belief'?{kind:'enumerated',roots:r.distribution.map(x=>x.state)}:{kind:r.kind,roots:[]};
  }
  const actions=createBoardActions(board);
- return {enumeration,check:({deadline,targets,earliestVisitAt=at,maxStates:nodeBudget=maxStates,maxSets=10000})=>check({deadline,targets,earliestVisitAt,maxStates:nodeBudget,maxSets})};
+ return {enumeration:structuredClone(enumeration),rootDiagnostics,check:({deadline,targets,earliestVisitAt=at,maxStates:nodeBudget=maxStates,maxSets=10000})=>check({deadline,targets,earliestVisitAt,maxStates:nodeBudget,maxSets})};
  function check({deadline,targets,earliestVisitAt,maxStates,maxSets}){
  const tick=x=>Number.isSafeInteger(x)&&x>=0;
  if(![deadline,earliestVisitAt,maxStates,maxSets].every(tick)||at>=deadline||deadline>=cap||deadline-at>30||earliestVisitAt<at||earliestVisitAt>deadline||!maxStates||!maxSets||!Array.isArray(targets)||!targets.length||new Set(targets).size!==targets.length||targets.some(x=>!board.input.stations.includes(x)))throw new TypeError('visit fixture');
