@@ -16,4 +16,14 @@ const impossible=estimatePublicSupport({...base,history:[{observedAt:1,published
 assert.deepEqual(impossible,{kind:'inconsistent-public-history',stationIds:[],commitments:[],rootCount:null});
 assert.equal(estimatePublicSupport({...base,maxStates:1}).kind,'budget-exhausted');
 assert.throws(()=>estimatePublicSupport({...base,history:[{observedAt:1,publishedAt:2,stations:['b']}]}),TypeError);
+const trainBoard={...board,input:{...board.input,trips:[{tripId:'t',serviceId:'t',stops:[
+ {stationId:'a',arrival:0,departure:0,canBoard:true,canAlight:false,platformId:'p1'},
+ {stationId:'c',arrival:4,departure:4,canBoard:false,canAlight:true,platformId:'p2'}
+]}]}};
+const trainBase={...base,board:trainBoard,initialStations:['a']};
+const train=estimatePublicSupport(trainBase);
+assert.ok(train.commitments.some(x=>x.mode==='on-train'&&x.fromStationId==='a'&&x.toStationId==='c'&&x.arrivalAt===4&&x.platformId==='p2'));
+assert.deepEqual(estimatePublicSupport({...trainBase,history:[{observedAt:1,publishedAt:1,stations:null}]}),train);
+assert.equal(estimatePublicSupport({...trainBase,history:[{observedAt:1,publishedAt:1,stations:['a']}]}).commitments.some(x=>x.mode==='on-train'),false);
+assert.ok(estimatePublicSupport({...trainBase,at:4}).stationIds.includes('c'));
 console.log('Public state support checks passed; no probability or full match');
