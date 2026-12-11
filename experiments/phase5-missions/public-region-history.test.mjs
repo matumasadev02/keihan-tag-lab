@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {regionFrame} from '../../engine/phase4-baseline/region-evidence.mjs';
+import {convertRegionHistory as convert} from './public-region-history.mjs';
+import {enumeratePublicRoots} from './public-history-roots.mjs';
+const stations=['a','b','c','d'],regions={west:['a','b'],east:['c','d']};
+const frame=regionFrame({runner:'A',inning:'i1',slot:102,maxAge:5,regionStations:regions,samples:[{inning:'i1',team:'A',observedAt:101,receivedAt:102,verified:true,region:'west'}]});
+const unknown=regionFrame({runner:'A',inning:'i1',slot:103,maxAge:5,regionStations:regions,samples:[]});
+const wrap=frame=>({inningId:'i1',frame});
+const base={inningId:'i1',runner:'A',start:100,at:104,stations,regions,frames:[wrap(frame),wrap(unknown)]};
+const result=convert(base);
+assert.deepEqual(result,[{observedAt:1,publishedAt:2,stations:['a','b']},{observedAt:3,publishedAt:3,stations:null}]);
+assert.deepEqual(convert({...base,frames:[wrap(unknown),wrap(frame),wrap(frame)]}),result);
+assert.deepEqual(convert({...base,frames:[]}),[]);
+assert.throws(()=>convert({...base,at:101}),TypeError);
+assert.throws(()=>convert({...base,frames:[wrap(frame),wrap({...frame,region:'east'})]}),TypeError);
+assert.throws(()=>convert({...base,frames:[{inningId:'old',frame}]}),TypeError);
+assert.throws(()=>convert({...base,frames:[wrap({...frame,stationId:'a'})]}),TypeError);
+assert.throws(()=>convert({...base,regions:{west:['a','b'],east:['b','c','d']}}),TypeError);
+const board={kind:'synthetic-board-input',input:{horizon:20,stations,trips:[],walks:[],buffers:{initial:0,walk:2,samePlatform:1,differentPlatform:4}},competitionStations:stations};
+// Relative time fixture only; production absolute timetable needs its own adapter.
+const roots=enumeratePublicRoots({board,at:4,cap:12,initialStations:stations,history:result});
+assert.equal(roots.kind,'enumerated');assert.ok(roots.roots.every(x=>['a','b'].includes(x.stationId)));
+console.log('Authorized region frame conversion checks passed');
