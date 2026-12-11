@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import {mkdtempSync,mkdirSync,symlinkSync,rmSync,realpathSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {comparisonCommands,parseMeasurement,disjointDirectories} from './compare-local.mjs';
+import {outsideCheckoutOutput} from './acquire-local.mjs';
+const m={schema:'phase5-geodata-source-v1',region:'kansai',license:'ODbL-1.0',sourceUrl:'https://download.geofabrik.de/asia/japan/kansai-latest.osm.pbf',checksumUrl:'https://download.geofabrik.de/asia/japan/kansai-latest.osm.pbf.md5',sha256:'a'.repeat(64),providerMd5:'b'.repeat(32),bytes:1,retrievedAt:'2026-12-11T07:11:01Z',dataAt:'2026-12-10T21:21:06Z',boundarySha256:'c'.repeat(64),osmiumVersion:'fixture'};
+const paths={source:'source.pbf',boundary:'boundary.geojson',regional:'regional.pbf',broad:'broad.pbf',narrow:'narrow.pbf'};
+const c=comparisonCommands(m,paths);
+assert.deepEqual(c.extract,['extract','--strategy=smart','--polygon','boundary.geojson','--output','regional.pbf','source.pbf']);
+assert.deepEqual(c.broad.slice(4),[...c.core,'r/type=multipolygon']);
+assert.deepEqual(c.narrow.slice(4),c.core);
+assert.ok(c.core.includes('nwr/historic'));
+assert.ok(c.core.includes('r/type=restriction'));
+assert.ok(!c.narrow.includes('--omit-referenced'));
+assert.throws(()=>comparisonCommands(m,{...paths,narrow:paths.broad}));
+assert.deepEqual(parseMeasurement('12.34 4567\n'),{seconds:12.34,peakRssKiB:4567});
+assert.throws(()=>parseMeasurement('failed'));
+const root=realpathSync(mkdtempSync(join(tmpdir(),'phase5-local-')));
+try{
+ const repo=join(root,'repo'),source=join(root,'source'),alias=join(root,'alias');
+ mkdirSync(repo);mkdirSync(source);symlinkSync(repo,alias);
+ assert.equal(outsideCheckoutOutput(repo,join(root,'new')),join(root,'new'));
+ assert.throws(()=>outsideCheckoutOutput(repo,'relative'));
+ assert.throws(()=>outsideCheckoutOutput(repo,join(repo,'new')));
+ assert.throws(()=>outsideCheckoutOutput(repo,join(alias,'new')));
+ assert.throws(()=>outsideCheckoutOutput(repo,repo));
+ assert.throws(()=>disjointDirectories(source,join(source,'new')));
+ assert.throws(()=>disjointDirectories(source,root));
+ assert.equal(disjointDirectories(source,join(root,'new')),true);
+}finally{rmSync(root,{recursive:true,force:true});}
+console.log('Extraction command, measurement and local path guards passed; no real PBF or network used');
