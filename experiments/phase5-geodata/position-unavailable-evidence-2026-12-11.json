@@ -1,0 +1,50 @@
+{
+  "schema": "phase5-position-unavailable-v1",
+  "head": "13a65110e20f0fc10e979a2ae40066cebf551b98",
+  "stagingSha256": "6ee2ae65ba05276b40b3569946697ec6bc38b52e06ff3c3948cdc41b6bbd0516",
+  "license": "ODbL-1.0",
+  "attribution": "OpenStreetMap contributors; https://www.openstreetmap.org/copyright",
+  "status": "diagnostics-only",
+  "missionEligible": false,
+  "areaSha256": "abdb72dd53634d154335777dfb0410aaa0a3bdce34cdb2990e734c1a3060895f",
+  "positionSha256": "952b84094bbb637dbb24875af530fff0d441c19f333c45d47036198f525822c5",
+  "positionReportSha256": "5b1515fc2b62209a2d3b03c5a2e4d230a0c9212a0fe6b481842d26f9c9af8d5a",
+  "unavailablePairs": 152,
+  "pairStatusCounts": {
+    "both-unavailable": 67,
+    "one-unavailable": 85
+  },
+  "endpointOccurrenceCounts": {
+    "semantics-not-supported": 114,
+    "position-present": 85,
+    "geometry-not-supported": 103,
+    "area-bbox-overlap": 2
+  },
+  "kindEndpointOccurrenceCounts": {
+    "w:semantics-not-supported": 114,
+    "r:position-present": 29,
+    "n:position-present": 50,
+    "r:geometry-not-supported": 96,
+    "w:geometry-not-supported": 7,
+    "w:position-present": 6,
+    "r:area-bbox-overlap": 2
+  },
+  "distinctTypedEndpointCounts": {
+    "semantics-not-supported": 102,
+    "position-present": 73,
+    "geometry-not-supported": 33,
+    "area-bbox-overlap": 2
+  },
+  "outputSha256": "c0d511640becacc7e4d37c87ddd56339becfa5bee1db6cff327aacb8e823f043",
+  "outputBytes": 92266,
+  "elapsedSeconds": 1.036,
+  "limitations": [
+    "classifies the existing unavailable pairs only; no new geometry or general proximity search",
+    "endpoint occurrences include repeated typed IDs; distinct counts reported separately",
+    "classification reason is not proof of invalid real-world geometry or identity",
+    "no deduplication, traversal, permission or mission eligibility"
+  ],
+  "reportSha256": "6379cb3fa9125e5689af540b15270562cb37b763b2d6d10cbd1ab3309945343c",
+  "reportBytes": 1841,
+  "evidenceBasis": "owner-uploaded report bytes hashed; output JSONL and underlying DBs not independently obtained"
+}

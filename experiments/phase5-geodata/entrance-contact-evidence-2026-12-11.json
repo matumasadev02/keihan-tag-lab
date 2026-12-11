@@ -1,0 +1,49 @@
+{
+  "schema": "phase5-entrance-way-contacts-v1",
+  "head": "13a65110e20f0fc10e979a2ae40066cebf551b98",
+  "stagingSha256": "6ee2ae65ba05276b40b3569946697ec6bc38b52e06ff3c3948cdc41b6bbd0516",
+  "license": "ODbL-1.0",
+  "attribution": "OpenStreetMap contributors; https://www.openstreetmap.org/copyright",
+  "status": "diagnostics-only",
+  "missionEligible": false,
+  "roadReportSha256": "98566ca48061210558dcaef1addc4f0738df851c183d469af984a917b82966d3",
+  "variantSha256": {
+    "B2": "b145b220085da9d537234b223834b13b6b0c4ba31c7d3757cdee36b57eb9f3d8",
+    "B3": "893ac68b5f1325d6add4b66a2293091f24b2f7fbeab61b233f5eda77d85d761d"
+  },
+  "variants": {
+    "B2": {
+      "statusCounts": {
+        "adjacent-graph-contact-hint": 326,
+        "no-accepted-way": 80,
+        "no-adjacent-graph-node": 20,
+        "other-node-exclusion": 37,
+        "no-highway-way": 6
+      },
+      "stationCandidatesWithContactHint": 51
+    },
+    "B3": {
+      "statusCounts": {
+        "adjacent-graph-contact-hint": 326,
+        "no-accepted-way": 80,
+        "no-adjacent-graph-node": 20,
+        "other-node-exclusion": 37,
+        "no-highway-way": 6
+      },
+      "stationCandidatesWithContactHint": 51
+    }
+  },
+  "outputRows": 938,
+  "outputSha256": "1ab76c7a18f3eb2fa781de5b1a9c1def42a31e97a0c8af7b92c8045337db895c",
+  "outputBytes": 387460,
+  "elapsedSeconds": 15.169,
+  "limitations": [
+    "station candidates are proximity only, not entrance ownership",
+    "adjacent graph contacts do not establish a traversable connection",
+    "railway tag is ignored for a diagnostic predicate only; no graph modification",
+    "restrictions, direction, level, fare gates, permission and mission eligibility unverified"
+  ],
+  "reportSha256": "a76793b09ab7049e24dcc185c47c8334e1e8a88feb93e039182316dda0399e0c",
+  "reportBytes": 1710,
+  "evidenceBasis": "owner-uploaded report bytes hashed; underlying DBs and output JSONL not independently obtained"
+}
