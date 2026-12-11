@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+const script=fileURLToPath(new URL('./colab-balance-preflight.sh',import.meta.url));
+const syntax=spawnSync('bash',['-n',script],{encoding:'utf8'});
+assert.equal(syntax.status,0,syntax.stderr);
+const missing=spawnSync('bash',[script],{encoding:'utf8',env:{...process.env,EXPECTED_COMMIT:'',OUT:''}});
+assert.notEqual(missing.status,0);assert.match(missing.stderr,/EXPECTED_COMMIT/);
+const mismatch=spawnSync('bash',[script],{encoding:'utf8',env:{...process.env,EXPECTED_COMMIT:'0'.repeat(40),OUT:'/content/drive/MyDrive/test'}});
+assert.notEqual(mismatch.status,0);
+console.log('COLAB_PREFLIGHT_STATIC syntax and fail-closed prechecks passed');
