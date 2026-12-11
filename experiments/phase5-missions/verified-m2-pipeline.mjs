@@ -18,9 +18,10 @@ export function proposeVerifiedVisit({board,at,start=0,deadline,cap,slot,seed,me
  const history=convertRegionHistory({inningId,runner,at,start,absolute:true,stations,regions,frames,maxStations});
  const common={board,at,start,deadline,cap,initialStations,history,waitSeconds,maxStates,maxSets,maxStations,eventMode};
  const verifier=createPublicVisitVerifier(common),roots=verifier.enumeration;
- if(roots.kind!=='enumerated')return none(roots.kind);
+ if(roots.kind!=='enumerated')return none(roots.kind,eventMode?{stage:'public-roots',rootDiagnostics:verifier.rootDiagnostics}:null);
  const actions=createBoardActions(board),stateIds=roots.roots.map(s=>JSON.stringify(s)),metrics=[];
  const reachCache=new Map();let metricQueries=0,totalNodes=0,totalSets=0;
+ const failedAt=stage=>eventMode?{stage,rootDiagnostics:verifier.rootDiagnostics,rootCount:stateIds.length,metricQueries,totalNodes,totalSets}:null;
  function reaches(root,d,targets){
    const key=JSON.stringify([root,d]);
    if(reuseMetrics&&reachCache.has(key))return targets.some(t=>reachCache.get(key).has(t));
@@ -35,10 +36,10 @@ export function proposeVerifiedVisit({board,at,start=0,deadline,cap,slot,seed,me
    const targets=[...new Set(t.kind==='visit-any'?t.stationIds:pois.filter(p=>p.confirmed&&p.attribute===t.attribute).map(p=>p.stationId))].sort();
    if(!targets.length)continue;
    const nodeBudget=Math.min(maxStates,maxTotalNodes-totalNodes),setBudget=Math.min(maxSets,maxTotalSets-totalSets);
-   if(nodeBudget<=0||setBudget<=0)return none('budget-exhausted');
+   if(nodeBudget<=0||setBudget<=0)return none('budget-exhausted',failedAt('total-verification-budget'));
    const checked=verifier.check({deadline,targets,maxStates:nodeBudget,maxSets:setBudget,...(strictInterior?{earliestVisitAt:at+1,deadline:deadline-1}:{})});
    totalNodes+=checked.nodes;totalSets+=checked.expanded;
-   if(checked.kind==='budget-exhausted')return none(checked.kind);
+   if(checked.kind==='budget-exhausted')return none(checked.kind,failedAt('candidate-verification'));
    if(checked.kind!=='feasible')continue;
    const times=[];
    for(const root of roots.roots){
@@ -48,17 +49,17 @@ export function proposeVerifiedVisit({board,at,start=0,deadline,cap,slot,seed,me
      if(seconds===null){
        for(let d=at+1;d<=deadline-(strictInterior?1:0);d++){
          const reached=reaches(root,d,targets);
-         if(reached===null)return none('budget-exhausted');
+         if(reached===null)return none('budget-exhausted',failedAt('metric-query-budget'));
          if(reached){seconds=d-at;break;}
        }
      }
-     if(seconds===null)return none('metric-unavailable');
+     if(seconds===null)return none('metric-unavailable',failedAt('metric-unavailable'));
      times.push({stateId:JSON.stringify(root),seconds,requiresMove:!alreadyThere});
    }
    metrics.push({id:t.id,times});
  }
  const scored=scoreFixtureCandidates({stateIds,candidates:metrics,window:deadline-at,targetDifficulty});
- const diagnostics={rootCount:stateIds.length,scored,metricQueries,...(eventMode?{totalNodes,totalSets}:{})};
+ const diagnostics={rootCount:stateIds.length,scored,metricQueries,...(eventMode?{totalNodes,totalSets,rootDiagnostics:verifier.rootDiagnostics}:{})};
  const draw=selectScoredFixture({candidates:scored,weights,seed,method});
  const selected=templates.find(t=>t.id===draw.selectedId);
  if(!selected)return none('no-verified-candidate',diagnostics);
