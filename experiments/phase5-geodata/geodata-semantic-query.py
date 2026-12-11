@@ -98,7 +98,7 @@ def evaluate(tags, attrs, states, adj, filters):
     return status, results, evidence, incomplete
 
 
-def search(candidates, attrs, states, adj, query):
+def search(candidates, attrs, states, adj, query, *, sort_key=None):
     filters = validate(query)
     counts = Counter()
     output = []
@@ -122,7 +122,7 @@ def search(candidates, attrs, states, adj, query):
                            routeStatus="not-requested", distanceM=None,
                            sourceLicense="ODbL-1.0", attributeSourceLicense="CC0-1.0",
                            attribution=geo.ATTRIBUTION, missionEligible=False))
-    output.sort(key=lambda x: (x["osmType"], x["osmId"]))
+    output.sort(key=sort_key or (lambda x: (x["osmType"], x["osmId"])))
     matched = len(output)
     return dict(query=query, scanned=len(seen), totalMatches=matched, returned=min(matched, query["limit"]),
                 resultTruncated=matched > query["limit"], classificationIncompleteCount=incomplete,
