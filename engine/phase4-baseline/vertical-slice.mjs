@@ -325,7 +325,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
       }
       if(hunterPublication&&input.role==='runner'){
         choice=researchAvoidanceChoice({research,inning,runner,hunterIds:hunters,start,at,ownStation:s.position.stationId,context:s.context,notices:hunterNotices,baseline:choice,legalIds:[...options.keys()],missionActive});
-        runnerAvoidanceActions.push({at,team:t,actionId:choice.actionId,rng:choice.rng,reason:choice.reason,allowedIds:choice.allowedIds,missionActive});
+        runnerAvoidanceActions.push({at,team:t,actionId:choice.actionId,rng:choice.rng,reason:choice.reason,allowedIds:choice.allowedIds,missionActive,...(research.eventMode?{diagnostics:choice.diagnostics??null}:{})});
       }
       rng[t]=choice.rng;
       const probe=!missed&&t===missedTransferTeam&&options.get(choice.actionId)?.leg?.kind==='board';
