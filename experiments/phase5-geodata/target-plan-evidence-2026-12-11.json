@@ -1,0 +1,68 @@
+{
+  "schema": "phase5-wikidata-target-plan-v1",
+  "head": "1dc65d21a28c8ddbafdd2b04eab2d62b24ac59f0",
+  "attributeSha256": "008dde958c314dc26dc8a514f5114e7d354c6806270759e56beaed032541b8f6",
+  "attributeReportSha256": "0a4de31580156d1a3afa67be9a1b61234fd4485fe09c9f23fae445d5fca317ac",
+  "manifestSha256": "5c81e4e226cd381306a1aaa3d998873e2a086e13b62032e8cd0c13c659307cbb",
+  "license": "CC0-1.0",
+  "status": "plan-only",
+  "missionEligible": false,
+  "entityStatusCounts": {
+    "response-present-unverified": 5414,
+    "identity-mismatch": 11,
+    "missing": 1
+  },
+  "propertyStatementCounts": {
+    "P31": {
+      "direct-item-unverified": 6855
+    },
+    "P279": {
+      "direct-item-unverified": 14
+    },
+    "P180": {
+      "direct-item-unverified": 2
+    },
+    "P547": {
+      "direct-item-unverified": 24
+    }
+  },
+  "propertyEntityCoverage": {
+    "P31": {
+      "entities-with-statements": 5398,
+      "entities-without-statements": 16
+    },
+    "P279": {
+      "entities-without-statements": 5402,
+      "entities-with-statements": 12
+    },
+    "P180": {
+      "entities-without-statements": 5412,
+      "entities-with-statements": 2
+    },
+    "P547": {
+      "entities-without-statements": 5390,
+      "entities-with-statements": 24
+    }
+  },
+  "directTargetOccurrences": {
+    "not-present": 6892,
+    "present": 3
+  },
+  "distinctTargets": 862,
+  "targetActionCounts": {
+    "new-request-candidate": 857,
+    "deprecated-only-hold": 2,
+    "reuse-existing": 3
+  },
+  "newRequestQids": 857,
+  "newRequestBatches": 18,
+  "planSha256": "3726f2b947f67b6dbb2296c045df444b893faae527ca43a99c1861de4ca1bdb1",
+  "planBytes": 1049254,
+  "elapsedSeconds": 0.218,
+  "limitations": [
+    "rank and occurrence metadata are not truth or applicability checks",
+    "new requests are candidates only; no network or automatic redirect resolution",
+    "no recursive expansion, OSM matching, or mission eligibility"
+  ],
+  "evidenceBasis": "owner terminal report; duplicate display counted once; plan and report bytes not independently retrieved"
+}
