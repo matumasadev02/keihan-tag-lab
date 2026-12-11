@@ -1,0 +1,126 @@
+{
+  "schema": "phase5-wikidata-hierarchy-v1",
+  "head": "d2d3f2da113b4472abe87e60e36cf768d2aad80e",
+  "initialAttributeSha256": "008dde958c314dc26dc8a514f5114e7d354c6806270759e56beaed032541b8f6",
+  "additionalAttributeSha256": "e664d96ca7076645eb08efc96a602357f6de383a6064c5c0f38f768682e5198d",
+  "additionalReportSha256": "a871eb6a38434ab60d20ce6637a54493026bf0bbbec39f8baba4eb1fb09740b4",
+  "license": "CC0-1.0",
+  "status": "bounded-classification-hints-only",
+  "missionEligible": false,
+  "combinedEntityStatusCounts": {
+    "response-present-unverified": 6271,
+    "identity-mismatch": 11,
+    "missing": 1
+  },
+  "combinedTargetCoverage": {
+    "initial": {
+      "occurrencesByProperty": {
+        "P31": {
+          "response-present-unverified": 6853,
+          "not-requested": 2
+        },
+        "P279": {
+          "response-present-unverified": 14
+        },
+        "P180": {
+          "response-present-unverified": 2
+        },
+        "P547": {
+          "response-present-unverified": 24
+        }
+      },
+      "unresolvedNondeprecatedDistinctByProperty": {
+        "P31": 0,
+        "P279": 0,
+        "P180": 0,
+        "P547": 0
+      },
+      "unresolvedNondeprecatedDistinctOverall": 0
+    },
+    "additional": {
+      "occurrencesByProperty": {
+        "P31": {
+          "not-requested": 450,
+          "response-present-unverified": 38
+        },
+        "P279": {
+          "not-requested": 963,
+          "response-present-unverified": 699
+        },
+        "P180": {},
+        "P547": {
+          "not-requested": 14
+        }
+      },
+      "unresolvedNondeprecatedDistinctByProperty": {
+        "P31": 158,
+        "P279": 639,
+        "P180": 0,
+        "P547": 11
+      },
+      "unresolvedNondeprecatedDistinctOverall": 789
+    }
+  },
+  "retainedStatementCounts": {
+    "retained": 8919,
+    "deprecated": 100
+  },
+  "distinctEdgesByProperty": {
+    "P31": 7320,
+    "P279": 1599
+  },
+  "cyclicP279Components": 0,
+  "cyclicP279Vertices": 0,
+  "cycleExamples": [],
+  "rootCounts": {
+    "searched": 5398,
+    "unresolved-frontier": 5396,
+    "no-retained-P31": 16,
+    "response-exception": 12
+  },
+  "depthOccurrenceCounts": {
+    "0": 6840,
+    "1": 16909,
+    "2": 12393,
+    "3": 13718,
+    "4": 2791,
+    "5": 833,
+    "6": 96,
+    "7": 24
+  },
+  "distinctFrontierQids": 634,
+  "frontierStatusCounts": {
+    "not-requested": 634
+  },
+  "maxP279Depth": 8,
+  "maxVisitsPerRoot": 10000,
+  "files": {
+    "classification-edges.jsonl": {
+      "sha256": "e2729aa475e33cccf566af1adaf9ca14ae0eabb9cb8f8cc6a3cd2dbb1fb3610a",
+      "bytes": 2077403,
+      "rows": 8919
+    },
+    "root-coverage.jsonl": {
+      "sha256": "450ac8383beb568f5b81f70eac09119fc4db14e5e4f2aa5ec65acd2a71f67ec2",
+      "bytes": 823836,
+      "rows": 5398
+    },
+    "frontier.jsonl": {
+      "sha256": "0895e1434db850c421a7994bee39f367b6322d54d6a30b428c55495c4fcef47a",
+      "bytes": 63111,
+      "rows": 634
+    }
+  },
+  "elapsedSeconds": 0.629,
+  "limitations": [
+    "roots are initial OSM-linked QIDs, not verified POIs",
+    "one P31 then bounded P279 only; P180 and P547 not classification edges",
+    "normal and preferred ranks retained, qualified claims retained as unverified hints",
+    "cycle detection limited to response-present P279 graph",
+    "frontier root counts are diagnostic priorities, not approval to fetch",
+    "no network, semantic validation, full hierarchy closure or mission eligibility"
+  ],
+  "reportSha256": "a8893c830cf3ff861d159665c9a44d61d5eae6c41a4f5fa118c1139ccf495e04",
+  "reportBytes": 3436,
+  "evidenceBasis": "owner-uploaded report bytes hashed; source attribute JSONL and three derived JSONL files not independently obtained"
+}
