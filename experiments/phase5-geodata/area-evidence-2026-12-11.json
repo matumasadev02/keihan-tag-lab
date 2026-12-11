@@ -1,0 +1,102 @@
+{
+  "schema": "phase5-geodata-poi-area-v1",
+  "head": "6ee6fd4354ff266b745fcaee271744cdf31dadd6",
+  "stagingSha256": "6ee2ae65ba05276b40b3569946697ec6bc38b52e06ff3c3948cdc41b6bbd0516",
+  "stagingReportSha256": "b0ebb25e8735a5b6d64baef2efd78132db66365a021f221190b91593dbbb8ec9",
+  "sourceSha256": "69b01dd2eb9caf2fdfb7776a4049fcb8cc478e051f2d22c0abac68fed33d1fc8",
+  "boundarySha256": "561d654c657970c43dbe46677aad50fcc59226afb8e008ee0d3e47734ecfeb8c",
+  "coordinateAuditHead": "cb6c95ec29c59d1a7f2bc8bc88b8d38a14c50bc1",
+  "license": "ODbL-1.0",
+  "attribution": "OpenStreetMap contributors; https://www.openstreetmap.org/copyright",
+  "coordinateUnits": "1e-7 degree lon,lat",
+  "status": "research-area-candidates-only",
+  "missionEligible": false,
+  "implicitAreaTrial": {
+    "leisure": [
+      "garden",
+      "park",
+      "playground"
+    ],
+    "amenity": [
+      "grave_yard",
+      "parking"
+    ],
+    "tourism": [
+      "camp_site",
+      "caravan_site",
+      "picnic_site"
+    ]
+  },
+  "linearConflictKeys": [
+    "highway",
+    "railway",
+    "waterway",
+    "barrier",
+    "route",
+    "power"
+  ],
+  "geometryStatusCounts": {
+    "w": {
+      "simple-planar-area-candidate": 80912,
+      "structural:open": 323
+    },
+    "r": {
+      "structural:unsupported-relation-type": 38,
+      "simple-planar-area-candidate": 355,
+      "structural:inner-degenerate-or-shared-node": 2,
+      "structural:unsupported-member-or-role": 3,
+      "nested-same-role-unsupported": 1,
+      "structural:outer-degenerate-or-shared-node": 5
+    }
+  },
+  "semanticStatusCounts": {
+    "w": {
+      "implicit-area-trial": 45057,
+      "unknown-area-semantics": 35888,
+      "mixed-linear-tags-unsupported": 215,
+      "explicit-yes": 70,
+      "unsupported-area-tag": 1,
+      "explicit-no": 4
+    },
+    "r": {
+      "mixed-linear-tags-unsupported": 16,
+      "multipolygon-trial": 364,
+      "unknown-area-semantics": 19,
+      "implicit-area-trial": 3,
+      "explicit-yes": 2
+    }
+  },
+  "exportStatusCounts": {
+    "w": {
+      "candidate-stored": 45126,
+      "semantics-not-supported": 35786,
+      "geometry-not-supported": 323
+    },
+    "r": {
+      "geometry-not-supported": 49,
+      "candidate-stored": 355
+    }
+  },
+  "simpleWayAreaFlags": {
+    "unspecified-or-other": 80835,
+    "explicit-yes": 73,
+    "explicit-no": 4
+  },
+  "bboxBoundaryCounts": {
+    "bbox-contained": 45381,
+    "bbox-overlap": 99,
+    "bbox-disjoint": 1
+  },
+  "storedAreas": 45481,
+  "sqliteSha256": "abdb72dd53634d154335777dfb0410aaa0a3bdce34cdb2990e734c1a3060895f",
+  "sqliteBytes": 26701824,
+  "elapsedSeconds": 18.425,
+  "peakRssKiB": 36136,
+  "limitations": [
+    "conservative experimental tag subset, not full OSM area semantics",
+    "local planar ring validation, no independent geometry library comparison",
+    "bbox candidates only; no precise boundary clip, metric distance, access or centroid",
+    "no deduplication, walking route, real-world permission or mission eligibility"
+  ],
+  "evidenceBasis": "owner terminal report; duplicate display counted once; report bytes and SQLite DB not independently retrieved"
+}
