@@ -320,7 +320,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
         researchActions.push({at,team:t,actionId:chosen.actionId,rng:chosen.rng,reason:chosen.reason});
       }
       const missionActive=!!(researchPlan&&objective&&at<objective.sampleAt&&!generatedMissionRows.length);
-      if(['lookahead','avoidance'].includes(research?.runnerMode)&&input.role==='runner'&&missionActive){
+      if(['lookahead','avoidance','public-greedy','public-control'].includes(research?.runnerMode)&&input.role==='runner'&&missionActive){
         choice=researchRunnerChoice({research,start,at,ownStation:s.position.stationId,context:s.context,objective,baseline:choice,legalIds:[...options.keys()]});
       }
       if(hunterPublication&&input.role==='runner'){
