@@ -93,7 +93,6 @@ def reach(root,adjacency,states,depth=DEPTH,limit=MAX_VISITS):
     queue=deque((q,0) for q in sorted(adjacency["P31"].get(root,())))
     seen={}
     pending={}
-    cutoff=False
     exhausted=False
     while queue:
         q,d=queue.popleft()
@@ -108,10 +107,9 @@ def reach(root,adjacency,states,depth=DEPTH,limit=MAX_VISITS):
             pending[q]=(d,state)
             continue
         neighbours=adjacency["P279"].get(q,())
-        if d==depth:
-            cutoff|=any(v not in seen for v in neighbours)
-        else:
+        if d<depth:
             queue.extend((v,d+1) for v in sorted(neighbours) if v not in seen)
+    cutoff=any(d==depth and states.get(q)==PRESENT and any(v not in seen for v in adjacency["P279"].get(q,())) for q,d in seen.items())
     return seen,pending,cutoff,exhausted
 
 
