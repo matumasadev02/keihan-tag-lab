@@ -1,5 +1,7 @@
 import {proposeVerifiedVisit} from '../../experiments/phase5-missions/verified-m2-pipeline.mjs';
 import {convertRegionHistory} from '../../experiments/phase5-missions/public-region-history.mjs';
+import {hunterPublicHistory} from '../../experiments/phase5-policy/hunter-public-history.mjs';
+import {choosePublicAvoidance} from '../../experiments/phase5-policy/public-hunter-avoidance.mjs';
 import {chooseRunnerVisit} from '../../experiments/phase5-policy/runner-visit-lookahead.mjs';
 import {createEventBelief} from '../../experiments/phase5-policy/event-belief.mjs';
 import {chooseEventBeliefAction} from '../../experiments/phase5-policy/event-belief-action.mjs';
@@ -11,8 +13,8 @@ const tick=x=>Number.isSafeInteger(x)&&x>=0;
 const exact=(x,keys)=>x&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
 export function validateResearchLoop({board,starts,clock,policyByRole,mainMission,mainNoticeOffsets,regionConfig,researchLoop:r}){
  const stations=board.input.stations;
- const {allowThreeTeams=false,runnerMode='baseline',eventMode=false,maxStations=4,maxMetricQueries=10000,maxTotalNodes=10000,maxTotalSets=10000,...required}=r??{};
- if(typeof eventMode!=='boolean'||![4,16,32,59].includes(maxStations)||![maxMetricQueries,maxTotalNodes,maxTotalSets].every(n=>tick(n)&&n>0&&n<=640000)||(!eventMode&&maxStations!==4)||eventMode&&allowThreeTeams||!['baseline','lookahead'].includes(runnerMode)||typeof allowThreeTeams!=='boolean'||!exact(required,['missionMode','hunterMode','issueOffset','deadlineOffset','noticeOffset','fixedStation','initialStations','templates','weights','targetDifficulty','maxStates','maxSets'])||
+ const {allowThreeTeams=false,runnerMode='baseline',hunterPublicMode='off',eventMode=false,maxStations=4,maxMetricQueries=10000,maxTotalNodes=10000,maxTotalSets=10000,...required}=r??{};
+ if(!['off','synthetic-regions-v1'].includes(hunterPublicMode)||(runnerMode==='avoidance')!==(hunterPublicMode==='synthetic-regions-v1')||hunterPublicMode!=='off'&&(eventMode||allowThreeTeams)||typeof eventMode!=='boolean'||![4,16,32,59].includes(maxStations)||![maxMetricQueries,maxTotalNodes,maxTotalSets].every(n=>tick(n)&&n>0&&n<=640000)||(!eventMode&&maxStations!==4)||eventMode&&allowThreeTeams||!['baseline','lookahead','avoidance'].includes(runnerMode)||typeof allowThreeTeams!=='boolean'||!exact(required,['missionMode','hunterMode','issueOffset','deadlineOffset','noticeOffset','fixedStation','initialStations','templates','weights','targetDifficulty','maxStates','maxSets'])||
  !['fixed','M1','M2a','M2b','M2c'].includes(r.missionMode)||!['baseline','belief'].includes(r.hunterMode)||
  stations.length<4||stations.length>maxStations||board.competitionStations.length!==stations.length||
  (eventMode?clock.T>1800||!board.input.trips.length:clock.T>30||clock.waitSeconds!==1)||policyByRole.runner!=='P04'||policyByRole.hunter!=='P02'||mainMission!==null||mainNoticeOffsets!==null||
@@ -28,7 +30,7 @@ export function validateResearchLoop({board,starts,clock,policyByRole,mainMissio
  const relativeBoard=structuredClone(board);
  const absolute=relativeBoard.input.trips.length>0;
  if(!absolute)relativeBoard.input.horizon=clock.T;
- return {config:structuredClone(r),board:relativeBoard,regions:structuredClone(regionConfig.regions),cap:clock.T,absolute,allowThreeTeams,runnerMode,eventMode,maxStations,maxMetricQueries,maxTotalNodes,maxTotalSets,waitSeconds:clock.waitSeconds};
+ return {config:structuredClone(r),board:relativeBoard,regions:structuredClone(regionConfig.regions),cap:clock.T,absolute,allowThreeTeams,runnerMode,hunterPublicMode,eventMode,maxStations,maxMetricQueries,maxTotalNodes,maxTotalSets,waitSeconds:clock.waitSeconds};
 }
 const generationSeed=(seed,inning)=>{
  // A separate generation draw; do not use either team's movement stream.
@@ -74,5 +76,17 @@ export function researchRunnerChoice({research,start,at,ownStation,context,objec
  const offset=research.absolute?start:0;
  return chooseRunnerVisit({board:research.board,start:offset,at:at-start+offset,cap:research.cap+offset,deadline:objective.sampleAt-start+offset,
    ownStation,context:{...context,arrivedAt:context.arrivedAt-start+offset},targets:objective.stationIds??[objective.stationId],
-   baseline,legalIds,waitSeconds:research.waitSeconds,maxNodes:research.config.maxStates});
+   baseline,legalIds,waitSeconds:research.waitSeconds,maxNodes:research.config.maxStates,includeAllowedIds:research.runnerMode==='avoidance'});
+}
+
+export function researchAvoidanceChoice({research,inning,runner,hunterIds,start,at,ownStation,context,notices,baseline,legalIds,missionActive}){
+ const hunters=hunterPublicHistory({inning,runner,hunterIds,start,at,absolute:research.absolute,stations:research.board.input.stations,regions:research.regions,notices});
+ const {allowedIds:compatible,...clean}=baseline;
+ const allowedIds=missionActive?(compatible??[clean.actionId]):legalIds;
+ const offset=research.absolute?start:0;
+ if(!hunters.some(h=>h.history.some(o=>o.stations!==null)))return {...clean,reason:'no-verified-hunter-publication',allowedIds};
+ const chosen=choosePublicAvoidance({board:research.board,start:offset,at:at-start+offset,cap:research.cap+offset,ownStation,
+   context:{...context,arrivedAt:context.arrivedAt-start+offset},hunters,baseline:clean,allowedIds,waitSeconds:research.waitSeconds,maxStates:research.config.maxStates});
+ if(!allowedIds.includes(chosen.actionId)||chosen.rng!==clean.rng)throw new Error('avoidance legal or RNG mismatch');
+ return {...chosen,allowedIds};
 }
