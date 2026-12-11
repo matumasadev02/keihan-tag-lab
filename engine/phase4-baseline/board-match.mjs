@@ -65,7 +65,7 @@ export function createBoardMatch({board,starts,facilities,clock,K,Q,policyByRole
   const runtime={fixture,starts:structuredClone(starts),facilities:new Set(facilities),T,W,V,waitSeconds,captureDelay,mainMission:mission,...(noticeOffsets?{mainNoticeOffsets:noticeOffsets}:{}),
     ...(regionConfig?{regionConfig:structuredClone(regionConfig)}:{}),...(research?{research}: {})};
   const manifest=structuredClone({
-    version:research?'phase5-four-station-research-v1':mission?'phase4-board-main-visit-v1':`phase4-board-${policy.toLowerCase()}-v1`,
+    version:research?(research.eventMode?'phase5-event-research-v1':'phase5-four-station-research-v1'):mission?'phase4-board-main-visit-v1':`phase4-board-${policy.toLowerCase()}-v1`,
     movementAuditVersion:1,policy,...(policy==='P01'?{}:{policyByRole:policies}),...(mission?{mainMission:mission}:{}),...(noticeOffsets?{mainNoticeOffsets:noticeOffsets,mainNoticeVersion:1}:{}),clock:{deadline,h0,T,W,V,waitSeconds},K,Q,
     starts,facilities,competitionStations:board.competitionStations,stationCount:table.stations.length,
     ...(regionConfig?{regionConfig:structuredClone(regionConfig)}:{}),
