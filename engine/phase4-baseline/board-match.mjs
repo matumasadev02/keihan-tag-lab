@@ -79,7 +79,7 @@ export function createBoardMatch({board,starts,facilities,clock,K,Q,policyByRole
    * readiness?:boolean[],safetyAt?:number|null,visitVerified?:boolean}} options safetyAt is relative to each inning start.
    */
   return function run({teamCount,seed,encounter,readiness,safetyAt=null,visitVerified=true}){
-    if(![2,3].includes(teamCount)||research&&teamCount!==2||!Number.isInteger(seed)||seed<0||seed>0xffffffff||
+    if(![2,3].includes(teamCount)||research&&teamCount===3&&!research.allowThreeTeams||!Number.isInteger(seed)||seed<0||seed>0xffffffff||
       !['verified','denied','unknown'].includes(encounter)||typeof visitVerified!=='boolean'||
       (safetyAt!==null&&(!Number.isSafeInteger(safetyAt)||safetyAt<0||safetyAt>T)))
       throw new TypeError('board match scenario');
