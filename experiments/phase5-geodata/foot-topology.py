@@ -92,7 +92,9 @@ class Components:
             self.size[a]+=self.size.pop(b)
 
 
-def build(src,dst,*,classifier=way_class,components=None):
+def build(src,dst,*,classifier=way_class,components=None,node_classifier=None):
+    if node_classifier is None:
+        node_classifier=lambda oid,tags:node_allowed(tags)
     init(dst)
     ways=Counter()
     edges=Counter()
@@ -120,7 +122,7 @@ def build(src,dst,*,classifier=way_class,components=None):
             if not inside or not other:
                 edges["boundary-endpoint-outside"]+=1
                 continue
-            if not node_allowed(a) or not node_allowed(b):
+            if not node_classifier(u,a) or not node_classifier(v,b):
                 edges["node-restriction-or-structure"]+=1
                 continue
             dist=search.distance_m(x,y,z,w)
