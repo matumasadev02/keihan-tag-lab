@@ -1,6 +1,7 @@
 import {proposeVerifiedVisit} from '../../experiments/phase5-missions/verified-m2-pipeline.mjs';
 import {convertRegionHistory} from '../../experiments/phase5-missions/public-region-history.mjs';
 import {hunterPublicHistory} from '../../experiments/phase5-policy/hunter-public-history.mjs';
+import {chooseEventAvoidance} from '../../experiments/phase5-policy/event-hunter-avoidance.mjs';
 import {choosePublicAvoidance} from '../../experiments/phase5-policy/public-hunter-avoidance.mjs';
 import {chooseRunnerVisit} from '../../experiments/phase5-policy/runner-visit-lookahead.mjs';
 import {createEventBelief} from '../../experiments/phase5-policy/event-belief.mjs';
@@ -14,7 +15,7 @@ const exact=(x,keys)=>x&&Object.keys(x).length===keys.length&&keys.every(k=>Obje
 export function validateResearchLoop({board,starts,clock,policyByRole,mainMission,mainNoticeOffsets,regionConfig,researchLoop:r}){
  const stations=board.input.stations;
  const {allowThreeTeams=false,runnerMode='baseline',hunterPublicMode='off',eventMode=false,optimizeVisits=false,maxStations=4,maxMetricQueries=10000,maxTotalNodes=10000,maxTotalSets=10000,...required}=r??{};
- if(typeof optimizeVisits!=='boolean'||!['off','synthetic-regions-v1'].includes(hunterPublicMode)||(runnerMode==='avoidance')!==(hunterPublicMode==='synthetic-regions-v1')||hunterPublicMode!=='off'&&(eventMode||allowThreeTeams)||typeof eventMode!=='boolean'||![4,16,32,59].includes(maxStations)||![maxMetricQueries,maxTotalNodes,maxTotalSets].every(n=>tick(n)&&n>0&&n<=640000)||(!eventMode&&maxStations!==4)||eventMode&&allowThreeTeams||!['baseline','lookahead','avoidance'].includes(runnerMode)||typeof allowThreeTeams!=='boolean'||!exact(required,['missionMode','hunterMode','issueOffset','deadlineOffset','noticeOffset','fixedStation','initialStations','templates','weights','targetDifficulty','maxStates','maxSets'])||
+ if(typeof optimizeVisits!=='boolean'||!['off','synthetic-regions-v1','synthetic-event-regions-v1'].includes(hunterPublicMode)||(runnerMode==='avoidance')!==(hunterPublicMode!=='off')||hunterPublicMode==='synthetic-regions-v1'&&(eventMode||allowThreeTeams)||hunterPublicMode==='synthetic-event-regions-v1'&&!eventMode||typeof eventMode!=='boolean'||![4,16,32,59].includes(maxStations)||![maxMetricQueries,maxTotalNodes,maxTotalSets].every(n=>tick(n)&&n>0&&n<=640000)||(!eventMode&&maxStations!==4)||!['baseline','lookahead','avoidance'].includes(runnerMode)||typeof allowThreeTeams!=='boolean'||!exact(required,['missionMode','hunterMode','issueOffset','deadlineOffset','noticeOffset','fixedStation','initialStations','templates','weights','targetDifficulty','maxStates','maxSets'])||
  !['fixed','M1','M2a','M2b','M2c'].includes(r.missionMode)||!['baseline','belief'].includes(r.hunterMode)||
  stations.length<4||stations.length>maxStations||board.competitionStations.length!==stations.length||
  (eventMode?clock.T>1800||!board.input.trips.length:clock.T>30||clock.waitSeconds!==1)||policyByRole.runner!=='P04'||policyByRole.hunter!=='P02'||mainMission!==null||mainNoticeOffsets!==null||
@@ -55,10 +56,12 @@ export function researchProposal({research,inning,runner,start,at,frames,seed,co
  const proposal=result.publicOutput.proposal;
  return {proposal:proposal?{...proposal,deadline:proposal.deadline-offset}:null,internalStatus:result.internalStatus,nextSeed:result.nextSeed,at:at-start,...(research.eventMode?{diagnostics:result.diagnostics}:{})};
 }
-export function createResearchInning(research,start){
- if(!research?.eventMode||research.config.hunterMode!=='belief')return research;
+export function createResearchInning(research,start,hunterIds=[]){
+ if(!research?.eventMode)return research;
  const {board,cap,waitSeconds,maxStations,config}=research;
- return {...research,eventEstimator:createEventBelief({board,start,cap:start+cap,initialStations:config.initialStations,waitSeconds,maxStations,maxStates:config.maxStates}),eventActions:createBoardActions(board)};
+ const create=initialStations=>createEventBelief({board,start,cap:start+cap,initialStations,waitSeconds,maxStations,maxStates:config.maxStates});
+ return {...research,eventEstimator:config.hunterMode==='belief'?create(config.initialStations):null,eventActions:createBoardActions(board),
+   hunterEstimators:new Map(research.hunterPublicMode==='synthetic-event-regions-v1'?hunterIds.map(id=>[id,create(board.input.stations)]):[])};
 }
 export function researchHunterChoice({research,inning,runner,start,at,frames,teamId,ownStation,context,seed,baseline,legalIds}){
  const c=research.config;
@@ -80,12 +83,12 @@ export function researchRunnerChoice({research,start,at,ownStation,context,objec
 }
 
 export function researchAvoidanceChoice({research,inning,runner,hunterIds,start,at,ownStation,context,notices,baseline,legalIds,missionActive}){
- const hunters=hunterPublicHistory({inning,runner,hunterIds,start,at,absolute:research.absolute,stations:research.board.input.stations,regions:research.regions,notices});
+ const hunters=hunterPublicHistory({inning,runner,hunterIds,start,at,absolute:research.absolute,stations:research.board.input.stations,regions:research.regions,notices,maxStations:research.maxStations??4});
  const {allowedIds:compatible,...clean}=baseline;
  const allowedIds=missionActive?(compatible??[clean.actionId]):legalIds;
  const offset=research.absolute?start:0;
  if(!hunters.some(h=>h.history.some(o=>o.stations!==null)))return {...clean,reason:'no-verified-hunter-publication',allowedIds};
- const chosen=choosePublicAvoidance({board:research.board,start:offset,at:at-start+offset,cap:research.cap+offset,ownStation,
+ const chosen=research.eventMode?chooseEventAvoidance({estimators:research.hunterEstimators,hunters,actions:research.eventActions,at,start,cap:start+research.cap,waitSeconds:research.waitSeconds,ownStation,context,baseline:clean,allowedIds}):choosePublicAvoidance({board:research.board,start:offset,at:at-start+offset,cap:research.cap+offset,ownStation,
    context:{...context,arrivedAt:context.arrivedAt-start+offset},hunters,baseline:clean,allowedIds,waitSeconds:research.waitSeconds,maxStates:research.config.maxStates});
  if(!allowedIds.includes(chosen.actionId)||chosen.rng!==clean.rng)throw new Error('avoidance legal or RNG mismatch');
  return {...chosen,allowedIds};
