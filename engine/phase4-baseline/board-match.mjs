@@ -4,6 +4,7 @@ import {runClockedPair} from './clocked-pair.mjs';
 import {runThreeCycle} from './three-cycle.mjs';
 import {createP02} from './p02-policy.mjs';
 import {createP03} from './p03-policy.mjs';
+import {validateResearchLoop} from './research-loop.mjs';
 
 /** @typedef {{deadline:number,h0:number,T:number,W:number,V:number,waitSeconds:number}} BoardClock Integer seconds. */
 /** @typedef {{runner:string,hunters:string[]}} StartStations Role-based synthetic placement. */
@@ -16,7 +17,7 @@ import {createP03} from './p03-policy.mjs';
  * regionConfig?:BoardRegionConfig,
  * mainMission?:{stationId:string,sampleOffset:number,deadlineOffset:number}}} settings
  */
-export function createBoardMatch({board,starts,facilities,clock,K,Q,policyByRole={runner:'P01',hunter:'P01'},mainMission=null,regionConfig=null,mainNoticeOffsets=null}){
+export function createBoardMatch({board,starts,facilities,clock,K,Q,policyByRole={runner:'P01',hunter:'P01'},mainMission=null,regionConfig=null,mainNoticeOffsets=null,researchLoop=null}){
   if(!policyByRole||!['P01','P02','P04'].includes(policyByRole.runner)||!['P01','P02','P03'].includes(policyByRole.hunter))
     throw new TypeError('board policies');
   const policies={runner:policyByRole.runner,hunter:policyByRole.hunter};
@@ -59,14 +60,16 @@ export function createBoardMatch({board,starts,facilities,clock,K,Q,policyByRole
   if(policyByRole.hunter==='P03'&&!regionConfig)throw new TypeError('P03 requires explicit board regions');
   const fixture={table,actions,rail:createRailTransitions(table),...(regionConfig?{p03:createP03(table,regionConfig.regions)}:{})};
   if(policy!=='P01'||regionConfig)fixture.p02=createP02(table,regionConfig?.regions??{});
+  const research=researchLoop===null?null:validateResearchLoop({board,starts,clock,policyByRole,mainMission,mainNoticeOffsets,regionConfig,researchLoop});
   const captureDelay=1;
   const runtime={fixture,starts:structuredClone(starts),facilities:new Set(facilities),T,W,V,waitSeconds,captureDelay,mainMission:mission,...(noticeOffsets?{mainNoticeOffsets:noticeOffsets}:{}),
-    ...(regionConfig?{regionConfig:structuredClone(regionConfig)}:{})};
+    ...(regionConfig?{regionConfig:structuredClone(regionConfig)}:{}),...(research?{research}: {})};
   const manifest=structuredClone({
-    version:mission?'phase4-board-main-visit-v1':`phase4-board-${policy.toLowerCase()}-v1`,
+    version:research?'phase5-four-station-research-v1':mission?'phase4-board-main-visit-v1':`phase4-board-${policy.toLowerCase()}-v1`,
     movementAuditVersion:1,policy,...(policy==='P01'?{}:{policyByRole:policies}),...(mission?{mainMission:mission}:{}),...(noticeOffsets?{mainNoticeOffsets:noticeOffsets,mainNoticeVersion:1}:{}),clock:{deadline,h0,T,W,V,waitSeconds},K,Q,
     starts,facilities,competitionStations:board.competitionStations,stationCount:table.stations.length,
     ...(regionConfig?{regionConfig:structuredClone(regionConfig)}:{}),
+    ...(research?{researchLoop:research.config}:{}),
     schedule:board.manifest,buffers:table.buffers,captureDelay,
     sourceHashes:board.sourceHashes,physicalScope:board.physicalScope,
     realTimetableVerified:board.realTimetableVerified
@@ -76,7 +79,7 @@ export function createBoardMatch({board,starts,facilities,clock,K,Q,policyByRole
    * readiness?:boolean[],safetyAt?:number|null,visitVerified?:boolean}} options safetyAt is relative to each inning start.
    */
   return function run({teamCount,seed,encounter,readiness,safetyAt=null,visitVerified=true}){
-    if(![2,3].includes(teamCount)||!Number.isInteger(seed)||seed<0||seed>0xffffffff||
+    if(![2,3].includes(teamCount)||research&&teamCount!==2||!Number.isInteger(seed)||seed<0||seed>0xffffffff||
       !['verified','denied','unknown'].includes(encounter)||typeof visitVerified!=='boolean'||
       (safetyAt!==null&&(!Number.isSafeInteger(safetyAt)||safetyAt<0||safetyAt>T)))
       throw new TypeError('board match scenario');
@@ -84,6 +87,6 @@ export function createBoardMatch({board,starts,facilities,clock,K,Q,policyByRole
     const config={matchId:`board-${policy.toLowerCase()}`,seed,encounter,readiness:ready,safetyAt,deadline,h0,K,Q,
       policyByRole:policy==='P01'?null:policies};
     const result=teamCount===2?runClockedPair(config,{...runtime,visitVerified}):runThreeCycle(config,{...runtime,visitVerified});
-    return {manifest:structuredClone(manifest),scenario:{teamCount,seed,encounter,readiness:ready,safetyAt,...(mission?{visitVerified}:{})},result};
+    return {manifest:structuredClone(manifest),scenario:{teamCount,seed,encounter,readiness:ready,safetyAt,...(mission||research?{visitVerified}:{})},result};
   };
 }

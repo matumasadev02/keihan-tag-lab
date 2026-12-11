@@ -20,4 +20,11 @@ assert.deepEqual(attribute.publicOutput.proposal,{templateId:'statue',kind:'attr
 const frame={inningId:'i1',frame:{slot:0,teamId:'A',region:'east',observedAt:0}};
 assert.equal(propose({...base,frames:[frame]}).publicOutput.proposal,null);
 assert.throws(()=>propose({...base,frames:[{...frame,frame:{...frame.frame,slot:1}}]}),TypeError);
+// In strict mode staying until the next tick and a one-tick walk
+// have identical elapsed time but different movement requirements.
+const shortBoard={...board,input:{...board.input,walks:[{linkId:'ab',fromStationId:'a',toStationId:'b',duration:1}]}};
+const short={...base,board:shortBoard,initialStations:['a'],deadline:2,templates:[{id:'stay',kind:'visit-any',stationIds:['a']},{id:'move',kind:'visit-any',stationIds:['b']}],strictInterior:true,targetDifficulty:500};
+assert.equal(propose({...short,weights:[1,0,0],seed:42}).publicOutput.proposal.templateId,'move');
+assert.equal(propose({...short,weights:[0,0,1]}).publicOutput.proposal.templateId,'move');
+assert.equal(propose({...short,templates:[short.templates[0]],weights:[0,0,1]}).publicOutput.proposal.templateId,'stay');
 console.log('Verified synthetic M2 proposal pipeline checks passed');

@@ -9,9 +9,9 @@ import {selectScoredFixture} from './m2-selector.mjs';
 // Relative-time synthetic board only. Frames must already be authorized.
 // Individual earliest visit times are proxies, not a common-policy duration.
 export function proposeVerifiedVisit({board,at,deadline,cap,slot,seed,method,weights,targetDifficulty,initialStations,
- inningId,runner,regions,frames,pois,templates,waitSeconds=1,maxStates=10000,maxSets=10000}){
+ inningId,runner,regions,frames,pois,templates,waitSeconds=1,maxStates=10000,maxSets=10000,strictInterior=false}){
  const tick=x=>Number.isSafeInteger(x)&&x>=0;
- if(![at,deadline,cap,slot,maxStates,maxSets,targetDifficulty].every(tick)||at>=deadline||deadline>=cap||deadline-at>30||!maxStates||!maxSets||targetDifficulty>1000||!Array.isArray(weights)||weights.length!==3)throw new TypeError('verified slot');
+ if(typeof strictInterior!=='boolean'||strictInterior&&deadline-at<2||![at,deadline,cap,slot,maxStates,maxSets,targetDifficulty].every(tick)||at>=deadline||deadline>=cap||deadline-at>30||!maxStates||!maxSets||targetDifficulty>1000||!Array.isArray(weights)||weights.length!==3)throw new TypeError('verified slot');
  const stations=validateFixtureCatalogue({board,pois,templates});
  if(templates.length>64)throw new RangeError('template limit');
  const empty=selectScoredFixture({candidates:[],weights,seed,method});
@@ -24,19 +24,21 @@ export function proposeVerifiedVisit({board,at,deadline,cap,slot,seed,method,wei
  for(const t of [...templates].sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0)){
    const targets=[...new Set(t.kind==='visit-any'?t.stationIds:pois.filter(p=>p.confirmed&&p.attribute===t.attribute).map(p=>p.stationId))].sort();
    if(!targets.length)continue;
-   const checked=checkBoardVisit({...common,targets});
+   const checked=checkBoardVisit({...common,targets,...(strictInterior?{earliestVisitAt:at+1,deadline:deadline-1}:{})});
    if(checked.kind==='budget-exhausted')return none(checked.kind);
    if(checked.kind!=='feasible')continue;
    const times=[];
    for(const root of roots.roots){
-     let seconds=['station','waiting','transfer'].includes(root.mode)&&targets.includes(root.stationId)?0:null;
+     const alreadyThere=['station','waiting','transfer'].includes(root.mode)&&targets.includes(root.stationId);
+     // Staying at a target is legal until the next tick; waiting is not movement.
+     let seconds=alreadyThere?(strictInterior?1:0):null;
      if(seconds===null){
-       for(let d=at+1;d<=deadline;d++){
+       for(let d=at+1;d<=deadline-(strictInterior?1:0);d++){
          if(commonCommittedVisits({at,deadline:d,cap,stations,roots:[root],targets,actions,waitSeconds}).candidates.length){seconds=d-at;break;}
        }
      }
      if(seconds===null)return none('metric-unavailable');
-     times.push({stateId:JSON.stringify(root),seconds,requiresMove:seconds>0});
+     times.push({stateId:JSON.stringify(root),seconds,requiresMove:!alreadyThere});
    }
    metrics.push({id:t.id,times});
  }
