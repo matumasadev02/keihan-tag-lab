@@ -14,6 +14,8 @@ from pathlib import Path
 import re
 import shutil
 import sqlite3
+import ssl
+import socket
 import sys
 import time
 from datetime import datetime, timezone
@@ -109,6 +111,7 @@ def fetch_batch(qids, user_agent, opener=None, sleep=time.sleep):
     url = request_url(qids)
     for attempt in range(1, MAX_ATTEMPTS+1):
         retry = None
+        reason = 'unclassified'
         try:
             with opener.open(Request(url, headers={"User-Agent": user_agent,
                     "Accept": "application/json"}), timeout=45) as response:
@@ -120,6 +123,7 @@ def fetch_batch(qids, user_agent, opener=None, sleep=time.sleep):
                 data = json.loads(raw)
                 if isinstance(data, dict) and "error" in data:
                     if data["error"].get("code") in ("maxlag", "ratelimited"):
+                        reason = "API "+data["error"]["code"]
                         retry = response.headers.get("Retry-After") or ""
                     else:
                         raise RuntimeError("API error; stop pilot")
@@ -130,14 +134,33 @@ def fetch_batch(qids, user_agent, opener=None, sleep=time.sleep):
             try:
                 if e.code not in (429, 502, 503, 504):
                     raise RuntimeError("HTTP error "+str(e.code)) from None
+                reason = "HTTP "+str(e.code)
                 retry = e.headers.get("Retry-After") or ""
             finally:
                 e.close()
-        except (URLError, TimeoutError):
+        except (URLError, TimeoutError) as e:
+            cause = e.reason if isinstance(e, URLError) else e
+            if isinstance(cause, ssl.SSLCertVerificationError):
+                reason = "TLS certificate verification failed (code "+str(cause.verify_code)+")"
+            elif isinstance(cause, ssl.SSLError):
+                reason = "TLS error"
+            elif isinstance(cause, socket.gaierror):
+                reason = "DNS resolution error (errno "+str(cause.errno)+")"
+            elif isinstance(cause, TimeoutError):
+                reason = "connection or read timeout"
+            elif isinstance(cause, OSError):
+                reason = "network OS error (errno "+str(cause.errno)+")"
+            else:
+                reason = "network URL error"
             retry = ""
+        # Only controlled categories and numeric codes, not URLs, headers,
+        # exception strings, credentials, API bodies or contact details.
+        print(f"[attempt {attempt}/{MAX_ATTEMPTS}] {reason}",file=sys.stderr,flush=True)
         if retry is None or attempt == MAX_ATTEMPTS:
-            raise RuntimeError("pilot request failed within retry budget")
-        sleep(retry_delay(retry, attempt))
+            raise RuntimeError("pilot request failed within retry budget: "+reason)
+        delay = retry_delay(retry, attempt)
+        print(f"[retry] wait {delay:g}s",file=sys.stderr,flush=True)
+        sleep(delay)
     raise RuntimeError("unreachable")
 
 
