@@ -1,0 +1,502 @@
+{
+  "schema": "phase5-geodata-staging-evidence-v1",
+  "basis": "selected fields transcribed from owner terminal report; raw report bytes not retrieved",
+  "head": "4304929e0441455dd5a3fb6c96dfcaca4c832a83",
+  "extractionHead": "d133f4601ad225c0b07f4fed7cdb5d0eeff7c429",
+  "inputSha256": "a56b9f09ba09d44df93afc70d245b40534b39dc31a4b7671ccf337997cf4d259",
+  "sourceSha256": "69b01dd2eb9caf2fdfb7776a4049fcb8cc478e051f2d22c0abac68fed33d1fc8",
+  "boundarySha256": "561d654c657970c43dbe46677aad50fcc59226afb8e008ee0d3e47734ecfeb8c",
+  "license": "ODbL-1.0",
+  "missionEligible": false,
+  "status": "staging-only",
+  "counts": {
+    "nodes": 2208912,
+    "ways": 447303,
+    "relations": 4113
+  },
+  "directMissing": {
+    "n": 2534,
+    "w": 61929,
+    "r": 661
+  },
+  "relationGroups": [
+    {
+      "type": "area",
+      "route": null,
+      "relations": 1,
+      "incomplete": 0,
+      "missing": {
+        "n": 0,
+        "w": 0,
+        "r": 0
+      }
+    },
+    {
+      "type": "boundary",
+      "route": null,
+      "relations": 535,
+      "incomplete": 59,
+      "missing": {
+        "n": 29,
+        "w": 1691,
+        "r": 131
+      }
+    },
+    {
+      "type": "bridge",
+      "route": null,
+      "relations": 1,
+      "incomplete": 0,
+      "missing": {
+        "n": 0,
+        "w": 0,
+        "r": 0
+      }
+    },
+    {
+      "type": "building",
+      "route": null,
+      "relations": 11,
+      "incomplete": 0,
+      "missing": {
+        "n": 0,
+        "w": 0,
+        "r": 0
+      }
+    },
+    {
+      "type": "historic",
+      "route": null,
+      "relations": 2,
+      "incomplete": 0,
+      "missing": {
+        "n": 0,
+        "w": 0,
+        "r": 0
+      }
+    },
+    {
+      "type": "multipolygon",
+      "route": null,
+      "relations": 548,
+      "incomplete": 0,
+      "missing": {
+        "n": 0,
+        "w": 0,
+        "r": 0
+      }
+    },
+    {
+      "type": "network",
+      "route": null,
+      "relations": 2,
+      "incomplete": 1,
+      "missing": {
+        "n": 0,
+        "w": 0,
+        "r": 3
+      }
+    },
+    {
+      "type": "public_transport",
+      "route": null,
+      "relations": 58,
+      "incomplete": 0,
+      "missing": {
+        "n": 0,
+        "w": 0,
+        "r": 0
+      }
+    },
+    {
+      "type": "restriction",
+      "route": null,
+      "relations": 2045,
+      "incomplete": 5,
+      "missing": {
+        "n": 0,
+        "w": 5,
+        "r": 0
+      }
+    },
+    {
+      "type": "route",
+      "route": null,
+      "relations": 1,
+      "incomplete": 1,
+      "missing": {
+        "n": 1,
+        "w": 1,
+        "r": 0
+      }
+    },
+    {
+      "type": "route",
+      "route": "bicycle",
+      "relations": 6,
+      "incomplete": 3,
+      "missing": {
+        "n": 1,
+        "w": 312,
+        "r": 0
+      }
+    },
+    {
+      "type": "route",
+      "route": "bus",
+      "relations": 10,
+      "incomplete": 5,
+      "missing": {
+        "n": 100,
+        "w": 193,
+        "r": 0
+      }
+    },
+    {
+      "type": "route",
+      "route": "foot",
+      "relations": 8,
+      "incomplete": 7,
+      "missing": {
+        "n": 367,
+        "w": 1390,
+        "r": 5
+      }
+    },
+    {
+      "type": "route",
+      "route": "funicular",
+      "relations": 3,
+      "incomplete": 2,
+      "missing": {
+        "n": 4,
+        "w": 18,
+        "r": 0
+      }
+    },
+    {
+      "type": "route",
+      "route": "hiking",
+      "relations": 4,
+      "incomplete": 2,
+      "missing": {
+        "n": 57,
+        "w": 324,
+        "r": 0
+      }
+    },
+    {
+      "type": "route",
+      "route": "monorail",
+      "relations": 4,
+      "incomplete": 0,
+      "missing": {
+        "n": 0,
+        "w": 0,
+        "r": 0
+      }
+    },
+    {
+      "type": "route",
+      "route": "proposed",
+      "relations": 1,
+      "incomplete": 0,
+      "missing": {
+        "n": 0,
+        "w": 0,
+        "r": 0
+      }
+    },
+    {
+      "type": "route",
+      "route": "railway",
+      "relations": 38,
+      "incomplete": 23,
+      "missing": {
+        "n": 342,
+        "w": 16914,
+        "r": 5
+      }
+    },
+    {
+      "type": "route",
+      "route": "road",
+      "relations": 491,
+      "incomplete": 114,
+      "missing": {
+        "n": 96,
+        "w": 24183,
+        "r": 14
+      }
+    },
+    {
+      "type": "route",
+      "route": "subway",
+      "relations": 26,
+      "incomplete": 10,
+      "missing": {
+        "n": 30,
+        "w": 65,
+        "r": 0
+      }
+    },
+    {
+      "type": "route",
+      "route": "train",
+      "relations": 123,
+      "incomplete": 86,
+      "missing": {
+        "n": 1445,
+        "w": 16420,
+        "r": 4
+      }
+    },
+    {
+      "type": "route",
+      "route": "tram",
+      "relations": 7,
+      "incomplete": 2,
+      "missing": {
+        "n": 62,
+        "w": 60,
+        "r": 0
+      }
+    },
+    {
+      "type": "route_master",
+      "route": null,
+      "relations": 72,
+      "incomplete": 8,
+      "missing": {
+        "n": 0,
+        "w": 0,
+        "r": 481
+      }
+    },
+    {
+      "type": "route_master",
+      "route": "road",
+      "relations": 1,
+      "incomplete": 0,
+      "missing": {
+        "n": 0,
+        "w": 0,
+        "r": 0
+      }
+    },
+    {
+      "type": "site",
+      "route": null,
+      "relations": 20,
+      "incomplete": 2,
+      "missing": {
+        "n": 0,
+        "w": 2,
+        "r": 4
+      }
+    },
+    {
+      "type": "superroute",
+      "route": null,
+      "relations": 2,
+      "incomplete": 1,
+      "missing": {
+        "n": 0,
+        "w": 0,
+        "r": 2
+      }
+    },
+    {
+      "type": "superroute",
+      "route": "hiking",
+      "relations": 2,
+      "incomplete": 2,
+      "missing": {
+        "n": 0,
+        "w": 0,
+        "r": 11
+      }
+    },
+    {
+      "type": "superroute",
+      "route": "road",
+      "relations": 1,
+      "incomplete": 0,
+      "missing": {
+        "n": 0,
+        "w": 0,
+        "r": 0
+      }
+    },
+    {
+      "type": "tunnel",
+      "route": null,
+      "relations": 1,
+      "incomplete": 0,
+      "missing": {
+        "n": 0,
+        "w": 0,
+        "r": 0
+      }
+    },
+    {
+      "type": "waterway",
+      "route": null,
+      "relations": 89,
+      "incomplete": 27,
+      "missing": {
+        "n": 0,
+        "w": 351,
+        "r": 1
+      }
+    }
+  ],
+  "poiCandidateObjects": {
+    "n": 94070,
+    "w": 81235,
+    "r": 404
+  },
+  "searchTagCounts": [
+    {
+      "kind": "n",
+      "key": "amenity",
+      "objects": 70809
+    },
+    {
+      "kind": "n",
+      "key": "artwork_type",
+      "objects": 2232
+    },
+    {
+      "kind": "n",
+      "key": "entrance",
+      "objects": 6182
+    },
+    {
+      "kind": "n",
+      "key": "highway",
+      "objects": 63624
+    },
+    {
+      "kind": "n",
+      "key": "historic",
+      "objects": 8807
+    },
+    {
+      "kind": "n",
+      "key": "leisure",
+      "objects": 1976
+    },
+    {
+      "kind": "n",
+      "key": "railway",
+      "objects": 9024
+    },
+    {
+      "kind": "n",
+      "key": "tourism",
+      "objects": 12747
+    },
+    {
+      "kind": "n",
+      "key": "wikidata",
+      "objects": 2448
+    },
+    {
+      "kind": "r",
+      "key": "amenity",
+      "objects": 223
+    },
+    {
+      "kind": "r",
+      "key": "highway",
+      "objects": 146
+    },
+    {
+      "kind": "r",
+      "key": "historic",
+      "objects": 27
+    },
+    {
+      "kind": "r",
+      "key": "leisure",
+      "objects": 129
+    },
+    {
+      "kind": "r",
+      "key": "railway",
+      "objects": 6
+    },
+    {
+      "kind": "r",
+      "key": "tourism",
+      "objects": 27
+    },
+    {
+      "kind": "r",
+      "key": "wikidata",
+      "objects": 1121
+    },
+    {
+      "kind": "w",
+      "key": "amenity",
+      "objects": 62960
+    },
+    {
+      "kind": "w",
+      "key": "artwork_type",
+      "objects": 29
+    },
+    {
+      "kind": "w",
+      "key": "entrance",
+      "objects": 12
+    },
+    {
+      "kind": "w",
+      "key": "highway",
+      "objects": 351665
+    },
+    {
+      "kind": "w",
+      "key": "historic",
+      "objects": 1554
+    },
+    {
+      "kind": "w",
+      "key": "leisure",
+      "objects": 15761
+    },
+    {
+      "kind": "w",
+      "key": "railway",
+      "objects": 9311
+    },
+    {
+      "kind": "w",
+      "key": "tourism",
+      "objects": 1105
+    },
+    {
+      "kind": "w",
+      "key": "wikidata",
+      "objects": 10609
+    }
+  ],
+  "nodesOutsideBoundary": 23586,
+  "extractionReportSha256": "abc6e8fd17c997af8bf2b6eb39924feab7b94e706e53fc3db038840fa5b38c37",
+  "sqliteSha256": "6ee2ae65ba05276b40b3569946697ec6bc38b52e06ff3c3948cdc41b6bbd0516",
+  "sqliteBytes": 213553152,
+  "sqliteVersion": "3.54.1",
+  "pythonVersion": "3.14.10",
+  "osmiumVersion": "osmium version 1.19.1",
+  "elapsedSeconds": 93.508,
+  "pythonPeakRssKiB": 30484,
+  "childPeakRssKiB": 81224,
+  "verification": {
+    "groupTotalsRecomputed": true,
+    "sourceDatabaseIndependentlyRetrieved": false,
+    "rawStagingReportHashKnown": false,
+    "externalBackupVerified": false
+  }
+}
