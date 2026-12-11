@@ -6,7 +6,7 @@ import {createP03} from './p03-policy.mjs';
 import {createP02} from './p02-policy.mjs';
 import {initialSub,subStep} from './sub-admission.mjs';
 import {regionOf,regionFrame,visitEvidence} from './region-evidence.mjs';
-import {researchProposal,researchHunterChoice,researchRunnerChoice} from './research-loop.mjs';
+import {researchProposal,researchHunterChoice,researchRunnerChoice,createResearchInning} from './research-loop.mjs';
 import { projectMainNotice } from './main-notice.mjs';
 import { createRoutingEngine } from '../routing/earliest-arrival.mjs';
 import { comparePairs } from '../adjudication/adjudicate.mjs';
@@ -169,7 +169,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
   const events=[],records=[],published=[],decisionTrace=[],rejected=[],notices=[],regionSamples=[],regionNotices=[],generatedMissionRows=[],generatedNotices=[];
   const notification={inning,hunters,s:0,T,hard:T+W+V+2,
     main:{id:'m1',kind:'example',condition:visitMission?'west at tick 2':'synthetic',deadline:4},approvedAttributes:['station-zone']};
-  const research=board?.research??null;
+  const research=createResearchInning(board?.research??null,start);
   let researchPlan=null,researchProposalTrace=null;
   const researchActions=[];
   const boardNoticeSlots=(research?[research.config.noticeOffset]:board?.mainNoticeOffsets??[]).map(offset=>start+offset);
