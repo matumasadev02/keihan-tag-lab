@@ -1,0 +1,69 @@
+{
+  "schema": "phase5-geodata-acquisition-evidence-v1",
+  "status": "owner-reported-acquired",
+  "source": {
+    "schema": "phase5-geodata-source-v1",
+    "region": "kansai",
+    "license": "ODbL-1.0",
+    "sourceUrl": "https://download.geofabrik.de/asia/japan/kansai-latest.osm.pbf",
+    "checksumUrl": "https://download.geofabrik.de/asia/japan/kansai-latest.osm.pbf.md5",
+    "bytes": 357250585,
+    "sha256": "69b01dd2eb9caf2fdfb7776a4049fcb8cc478e051f2d22c0abac68fed33d1fc8",
+    "providerMd5": "344e08c7225abc447705fdb458ae6f07",
+    "retrievedAt": "2026-12-11T07:11:01Z",
+    "dataAt": "2026-12-10T21:21:06Z",
+    "boundarySha256": "561d654c657970c43dbe46677aad50fcc59226afb8e008ee0d3e47734ecfeb8c",
+    "osmiumVersion": "osmium version 1.19.1",
+    "stationSha256": "9e3a2724b2e7bf1abc5d4c4c9e270d2608cc432f4b1814a1baf0563f015a219d",
+    "sourceFile": "kansai-latest.osm.pbf",
+    "startedAt": "2026-12-11T07:07:35Z",
+    "head": "a1df28af4dc6461b3b6f564464d4d616fa1367b3",
+    "boundaryStatus": "provisional-extraction-only",
+    "backupStatus": "not-verified"
+  },
+  "boundary": {
+    "type": "Feature",
+    "properties": {
+      "purpose": "provisional-extraction-only",
+      "paddingDegrees": 0.04,
+      "stationCount": 59
+    },
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            135.44322,
+            34.65012
+          ],
+          [
+            135.8465,
+            34.65012
+          ],
+          [
+            135.8465,
+            35.070299999999996
+          ],
+          [
+            135.44322,
+            35.070299999999996
+          ],
+          [
+            135.44322,
+            34.65012
+          ]
+        ]
+      ]
+    }
+  },
+  "verification": {
+    "basis": "owner terminal output of manifest and boundary plus directory sizes",
+    "elapsedSeconds": 206,
+    "stationHashRecomputed": true,
+    "boundaryHashRecomputed": true,
+    "stationsInside": 59,
+    "sourceBytesIndependentlyRetrieved": false,
+    "backupReacquisitionVerified": false,
+    "extractionExecuted": false
+  }
+}
