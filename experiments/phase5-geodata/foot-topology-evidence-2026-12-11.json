@@ -1,0 +1,49 @@
+{
+  "schema": "phase5-geodata-foot-topology-v1",
+  "head": "22b70a66cdd87416b084a99c01d1a302eb42af03",
+  "stagingSha256": "6ee2ae65ba05276b40b3569946697ec6bc38b52e06ff3c3948cdc41b6bbd0516",
+  "stagingReportSha256": "b0ebb25e8735a5b6d64baef2efd78132db66365a021f221190b91593dbbb8ec9",
+  "sourceSha256": "69b01dd2eb9caf2fdfb7776a4049fcb8cc478e051f2d22c0abac68fed33d1fc8",
+  "boundarySha256": "561d654c657970c43dbe46677aad50fcc59226afb8e008ee0d3e47734ecfeb8c",
+  "license": "ODbL-1.0",
+  "attribution": "OpenStreetMap contributors; https://www.openstreetmap.org/copyright",
+  "missionEligible": false,
+  "status": "trial-topology-only",
+  "trialHighwayValues": [
+    "footway",
+    "living_street",
+    "path",
+    "pedestrian",
+    "residential",
+    "service",
+    "steps"
+  ],
+  "wayStatusCounts": {
+    "highway-outside-trial": 74719,
+    "direction-or-condition-unsupported": 5989,
+    "default-foot-trial": 248568,
+    "explicit-foot-trial": 3457,
+    "structure-or-area-unsupported": 14134,
+    "access-unknown-or-restricted": 4798
+  },
+  "segmentStatusCounts": {
+    "candidate-stored": 1006678,
+    "node-restriction-or-structure": 29018,
+    "boundary-endpoint-outside": 5233
+  },
+  "vertices": 990501,
+  "components": 42191,
+  "largestComponentVertices": 56923,
+  "stagedRestrictionRelations": 2045,
+  "sqliteSha256": "a33eea38bb6f6df45dd24e270c83106efdb1dbe0152d6cdef2f292217005c2c9",
+  "sqliteBytes": 127414272,
+  "elapsedSeconds": 64.228,
+  "peakRssKiB": 125060,
+  "limitations": [
+    "trial highway subset and tag exclusions, not a legal pedestrian access classifier",
+    "undirected topology only; restrictions, crossings, grade separation and directional semantics not fully verified",
+    "spherical segment lengths, not travel times; no station or POI connectors",
+    "shared node identity is not proof of traversability; no routing or mission eligibility"
+  ],
+  "evidenceBasis": "owner terminal report; duplicate display counted once; report bytes and SQLite DB not independently retrieved"
+}
