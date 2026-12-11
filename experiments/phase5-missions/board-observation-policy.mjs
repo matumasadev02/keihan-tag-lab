@@ -1,15 +1,31 @@
 import {enumeratePublicRoots} from './public-history-roots.mjs';
 import {createBoardActions} from '../../engine/phase4-baseline/board-actions.mjs';
+import {createEventBelief} from '../phase5-policy/event-belief.mjs';
 import {checkObservationPolicy} from './observation-policy.mjs';
 // A deliberately coarse own-observation model for a synthetic station visit.
 // Visit success is observable and absorbing. No proof of actual game evidence.
-export function checkBoardVisit({board,at,start=0,deadline,cap,initialStations,history,targets,waitSeconds=1,maxStates=10000,maxSets=10000,earliestVisitAt=at,maxStations=4}){
+export function checkBoardVisit({board,at,start=0,deadline,cap,initialStations,history,targets,waitSeconds=1,maxStates=10000,maxSets=10000,earliestVisitAt=at,maxStations=4,eventMode=false}){
  const tick=x=>Number.isSafeInteger(x)&&x>=0;
  if(![at,deadline,cap,maxStates,maxSets].every(tick)||!tick(earliestVisitAt)||earliestVisitAt<at||earliestVisitAt>deadline||at>=deadline||deadline>=cap||deadline-at>30||!maxStates||!maxSets||
     !Array.isArray(targets)||!targets.length||new Set(targets).size!==targets.length||targets.some(x=>!board?.input?.stations?.includes(x)))throw new TypeError('visit fixture');
- const enumeration=enumeratePublicRoots({board,at,start,cap,initialStations,history,waitSeconds,maxStates,maxStations});
+ const verifier=createPublicVisitVerifier({board,at,start,cap,initialStations,history,waitSeconds,maxStates,maxStations,eventMode});
+ return verifier.check({deadline,targets,earliestVisitAt,maxStates,maxSets});
+}
+// One authorized history, one exhaustive support; no external root injection.
+export function createPublicVisitVerifier({board,at,start=0,cap,initialStations,history,waitSeconds=1,maxStates=10000,maxStations=4,eventMode=false}){
+ if(typeof eventMode!=='boolean')throw new TypeError('event mode');
+ const enumeration=eventMode?eventRoots():enumeratePublicRoots({board,at,start,cap,initialStations,history,waitSeconds,maxStates,maxStations});
+ function eventRoots(){
+   const r=createEventBelief({board,start,cap,initialStations,waitSeconds,maxStates,maxStations}).estimate({at,history});
+   return r.kind==='estimated-belief'?{kind:'enumerated',roots:r.distribution.map(x=>x.state)}:{kind:r.kind,roots:[]};
+ }
+ const actions=createBoardActions(board);
+ return {enumeration,check:({deadline,targets,earliestVisitAt=at,maxStates:nodeBudget=maxStates,maxSets=10000})=>check({deadline,targets,earliestVisitAt,maxStates:nodeBudget,maxSets})};
+ function check({deadline,targets,earliestVisitAt,maxStates,maxSets}){
+ const tick=x=>Number.isSafeInteger(x)&&x>=0;
+ if(![deadline,earliestVisitAt,maxStates,maxSets].every(tick)||at>=deadline||deadline>=cap||deadline-at>30||earliestVisitAt<at||earliestVisitAt>deadline||!maxStates||!maxSets||!Array.isArray(targets)||!targets.length||new Set(targets).size!==targets.length||targets.some(x=>!board.input.stations.includes(x)))throw new TypeError('visit fixture');
  if(enumeration.kind!=='enumerated')return {kind:enumeration.kind,nodes:0,expanded:0};
- const actions=createBoardActions(board),nodes=new Map(),queue=[],wanted=new Set(targets);
+ const nodes=new Map(),queue=[],wanted=new Set(targets);
  const stationary=s=>['station','waiting','transfer'].includes(s.mode);
  const add=(s,t)=>{
    const key=JSON.stringify([t,s]);
@@ -49,4 +65,5 @@ export function checkBoardVisit({board,at,start=0,deadline,cap,initialStations,h
  }
  const result=checkObservationPolicy({nodes:[...nodes.values()],roots:[...new Set(roots)],horizon:deadline-at,maxSets});
  return {...result,nodes:nodes.size};
+ }
 }
