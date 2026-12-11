@@ -1,0 +1,49 @@
+{
+  "schema": "phase5-geodata-poi-coordinate-audit-v1",
+  "head": "cb6c95ec29c59d1a7f2bc8bc88b8d38a14c50bc1",
+  "stagingSha256": "6ee2ae65ba05276b40b3569946697ec6bc38b52e06ff3c3948cdc41b6bbd0516",
+  "stagingReportSha256": "b0ebb25e8735a5b6d64baef2efd78132db66365a021f221190b91593dbbb8ec9",
+  "sourceSha256": "69b01dd2eb9caf2fdfb7776a4049fcb8cc478e051f2d22c0abac68fed33d1fc8",
+  "boundarySha256": "561d654c657970c43dbe46677aad50fcc59226afb8e008ee0d3e47734ecfeb8c",
+  "license": "ODbL-1.0",
+  "status": "coordinate-diagnostics-only",
+  "missionEligible": false,
+  "statusCounts": {
+    "w": {
+      "simple-planar-area-candidate": 80912,
+      "structural:open": 323
+    },
+    "r": {
+      "nested-same-role-unsupported": 1,
+      "simple-planar-area-candidate": 355,
+      "structural:inner-degenerate-or-shared-node": 2,
+      "structural:outer-degenerate-or-shared-node": 5,
+      "structural:unsupported-member-or-role": 3,
+      "structural:unsupported-relation-type": 38
+    },
+    "multipolygonAll": {
+      "nested-same-role-unsupported": 2,
+      "simple-planar-area-candidate": 526,
+      "structural:duplicate-member": 1,
+      "structural:inner-degenerate-or-shared-node": 9,
+      "structural:outer-degenerate-or-shared-node": 5,
+      "structural:outer-inner-shared-node": 1,
+      "structural:unsupported-member-or-role": 4
+    }
+  },
+  "simpleWayAreaFlags": {
+    "explicit-no": 4,
+    "explicit-yes": 73,
+    "unspecified-or-other": 80835
+  },
+  "comparisonLimitPerObject": 500000,
+  "elapsedSeconds": 13.983,
+  "peakRssKiB": 34084,
+  "limitations": [
+    "local planar predicates in integer 1e-7 degree coordinates; not metric area or geodesic geometry",
+    "touching and same-role nesting conservatively unsupported, including some valid geometries",
+    "closed way is not necessarily an area; explicit area tag counts are not a full semantic classifier",
+    "no geometry export, repair, boundary clip, deduplication, walking or mission eligibility"
+  ],
+  "evidenceBasis": "owner terminal report; duplicate display counted once; report bytes and DB not independently retrieved"
+}
