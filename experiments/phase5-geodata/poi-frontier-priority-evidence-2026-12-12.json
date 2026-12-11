@@ -1,0 +1,105 @@
+{
+  "schema": "phase5-poi-frontier-priority-v1",
+  "head": "017b5e97750d7f03b1755cba535701cc13fc8e2d",
+  "hierarchyReportSha256": "a8893c830cf3ff861d159665c9a44d61d5eae6c41a4f5fa118c1139ccf495e04",
+  "identitySha256": "0a01a4ed943cff132fc998c120b60b643766491c2ced2d285559a52d2dfcc99d",
+  "license": "ODbL-1.0",
+  "attributeSourceLicense": "CC0-1.0",
+  "attribution": "OpenStreetMap contributors; https://www.openstreetmap.org/copyright",
+  "status": "diagnostics-only",
+  "missionEligible": false,
+  "initialRoots": 5426,
+  "poiTaggedRoots": 3403,
+  "searchedPoiRoots": 3387,
+  "poiRootsWithUnresolvedFrontier": 3386,
+  "poiReachableFrontierQids": 447,
+  "distinctFrontierQids": 634,
+  "poiRootFrontierPairs": 23601,
+  "budgetComparisons": {
+    "allRoots": [
+      {
+        "budget": 50,
+        "selected": 50,
+        "poiRootsWithAnyCurrentFrontierSelected": 3045,
+        "poiRootsWithAllCurrentFrontierSelected": 2340,
+        "poiRootFrontierPairsSelected": 21207
+      },
+      {
+        "budget": 100,
+        "selected": 100,
+        "poiRootsWithAnyCurrentFrontierSelected": 3253,
+        "poiRootsWithAllCurrentFrontierSelected": 2813,
+        "poiRootFrontierPairsSelected": 22345
+      },
+      {
+        "budget": 200,
+        "selected": 200,
+        "poiRootsWithAnyCurrentFrontierSelected": 3316,
+        "poiRootsWithAllCurrentFrontierSelected": 3109,
+        "poiRootFrontierPairsSelected": 23097
+      },
+      {
+        "budget": 400,
+        "selected": 400,
+        "poiRootsWithAnyCurrentFrontierSelected": 3369,
+        "poiRootsWithAllCurrentFrontierSelected": 3295,
+        "poiRootFrontierPairsSelected": 23465
+      },
+      {
+        "budget": 634,
+        "selected": 634,
+        "poiRootsWithAnyCurrentFrontierSelected": 3386,
+        "poiRootsWithAllCurrentFrontierSelected": 3386,
+        "poiRootFrontierPairsSelected": 23601
+      }
+    ],
+    "poiRoots": [
+      {
+        "budget": 50,
+        "selected": 50,
+        "poiRootsWithAnyCurrentFrontierSelected": 3214,
+        "poiRootsWithAllCurrentFrontierSelected": 2714,
+        "poiRootFrontierPairsSelected": 21937
+      },
+      {
+        "budget": 100,
+        "selected": 100,
+        "poiRootsWithAnyCurrentFrontierSelected": 3283,
+        "poiRootsWithAllCurrentFrontierSelected": 3009,
+        "poiRootFrontierPairsSelected": 22778
+      },
+      {
+        "budget": 200,
+        "selected": 200,
+        "poiRootsWithAnyCurrentFrontierSelected": 3347,
+        "poiRootsWithAllCurrentFrontierSelected": 3204,
+        "poiRootFrontierPairsSelected": 23278
+      },
+      {
+        "budget": 400,
+        "selected": 400,
+        "poiRootsWithAnyCurrentFrontierSelected": 3382,
+        "poiRootsWithAllCurrentFrontierSelected": 3346,
+        "poiRootFrontierPairsSelected": 23554
+      },
+      {
+        "budget": 634,
+        "selected": 634,
+        "poiRootsWithAnyCurrentFrontierSelected": 3386,
+        "poiRootsWithAllCurrentFrontierSelected": 3386,
+        "poiRootFrontierPairsSelected": 23601
+      }
+    ]
+  },
+  "outputSha256": "bc1ae90ca8c153a151a0c4bd25df59c34d62919ca609c5e49721eb4a4189e073",
+  "outputBytes": 87273,
+  "elapsedSeconds": 0.64,
+  "limitations": [
+    "POI roots are distinct tagged QIDs, not verified physical locations; includes outside boundary",
+    "budget comparison covers current known frontier only, not new ancestors or semantic usefulness",
+    "ranking is not approval to fetch; no network or mission eligibility"
+  ],
+  "reportSha256": "1651d475cb20e598b42e808aa1be73335cb60797ce2c80b1b08f07f82a285957",
+  "reportBytes": 3459,
+  "evidenceBasis": "Owner-uploaded report bytes hashed and parsed; hierarchy report hash and identity database hash matched repository-recorded expected values, not independently rehashed source files. Ranking output not independently obtained or validated."
+}
