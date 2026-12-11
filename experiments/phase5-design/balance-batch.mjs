@@ -4,7 +4,7 @@ import {mkdirSync,readFileSync,writeFileSync,renameSync,existsSync,readdirSync} 
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {modes,profiles,runBalanceCase,summarizeBalance} from './long-balance.mjs';
-export const protocol=Object.freeze({id:'phase5-balance-v1',development:{first:100054,count:8},final:{first:200000,count:128,locked:true},teams:[2,3],encounter:'verified',profiles:profiles.map(p=>({...p})),modes:[...modes],predictionOptions:{}});
+export const protocol=Object.freeze({id:'phase5-balance-v1',development:{first:100054,count:8},final:{first:200000,count:128,locked:true},teams:[2,3],encounter:'verified',profiles:profiles.map(p=>({...p})),modes:[...modes],predictionOptions:Object.freeze({aggregatePredictionContext:true,maxPredictionStates:20000})});
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 export const protocolHash=hash(protocol);
 export function buildGroups({split='development',shards=1,index=0}={}){
