@@ -169,10 +169,10 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
   const events=[],records=[],published=[],decisionTrace=[],rejected=[],notices=[],regionSamples=[],regionNotices=[],generatedMissionRows=[],generatedNotices=[];
   const notification={inning,hunters,s:0,T,hard:T+W+V+2,
     main:{id:'m1',kind:'example',condition:visitMission?'west at tick 2':'synthetic',deadline:4},approvedAttributes:['station-zone']};
-  const research=createResearchInning(board?.research??null,start);
+  const research=createResearchInning(board?.research??null,start,hunters);
   let researchPlan=null,researchProposalTrace=null;
   const researchActions=[],hunterSamples=[],hunterNotices=[],runnerAvoidanceActions=[];
-  const hunterPublication=research?.hunterPublicMode==='synthetic-regions-v1';
+  const hunterPublication=['synthetic-regions-v1','synthetic-event-regions-v1'].includes(research?.hunterPublicMode);
   const boardNoticeSlots=(research?[research.config.noticeOffset]:board?.mainNoticeOffsets??[]).map(offset=>start+offset);
   let boardNotification=!research&&boardNoticeSlots.length?{inning,hunters,s:start,T:duration,hard:cap,
     main:{id:'m1',kind:'fixed-station-visit',condition:`station ${mainMission.stationId} at ${sampleAt}`,deadline:start+mainMission.deadlineOffset},approvedAttributes:[]}:null;
