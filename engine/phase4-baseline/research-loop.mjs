@@ -1,6 +1,9 @@
 import {proposeVerifiedVisit} from '../../experiments/phase5-missions/verified-m2-pipeline.mjs';
 import {convertRegionHistory} from '../../experiments/phase5-missions/public-region-history.mjs';
 import {chooseRunnerVisit} from '../../experiments/phase5-policy/runner-visit-lookahead.mjs';
+import {createEventBelief} from '../../experiments/phase5-policy/event-belief.mjs';
+import {chooseEventBeliefAction} from '../../experiments/phase5-policy/event-belief-action.mjs';
+import {createBoardActions} from './board-actions.mjs';
 import {chooseBeliefAction} from '../../experiments/phase5-policy/belief-action.mjs';
 // Explicit opt-in research setting. Rail fixtures use absolute clocks;
 // preserve the existing relative walking-only experiment.
@@ -8,14 +11,14 @@ const tick=x=>Number.isSafeInteger(x)&&x>=0;
 const exact=(x,keys)=>x&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
 export function validateResearchLoop({board,starts,clock,policyByRole,mainMission,mainNoticeOffsets,regionConfig,researchLoop:r}){
  const stations=board.input.stations;
- const {allowThreeTeams=false,runnerMode='baseline',...required}=r??{};
- if(!['baseline','lookahead'].includes(runnerMode)||typeof allowThreeTeams!=='boolean'||!exact(required,['missionMode','hunterMode','issueOffset','deadlineOffset','noticeOffset','fixedStation','initialStations','templates','weights','targetDifficulty','maxStates','maxSets'])||
+ const {allowThreeTeams=false,runnerMode='baseline',eventMode=false,maxStations=4,maxMetricQueries=10000,maxTotalNodes=10000,maxTotalSets=10000,...required}=r??{};
+ if(typeof eventMode!=='boolean'||![4,16,32,59].includes(maxStations)||![maxMetricQueries,maxTotalNodes,maxTotalSets].every(n=>tick(n)&&n>0&&n<=640000)||(!eventMode&&maxStations!==4)||eventMode&&allowThreeTeams||!['baseline','lookahead'].includes(runnerMode)||typeof allowThreeTeams!=='boolean'||!exact(required,['missionMode','hunterMode','issueOffset','deadlineOffset','noticeOffset','fixedStation','initialStations','templates','weights','targetDifficulty','maxStates','maxSets'])||
  !['fixed','M1','M2a','M2b','M2c'].includes(r.missionMode)||!['baseline','belief'].includes(r.hunterMode)||
- stations.length!==4||board.competitionStations.length!==4||
- clock.T>30||clock.waitSeconds!==1||policyByRole.runner!=='P04'||policyByRole.hunter!=='P02'||mainMission!==null||mainNoticeOffsets!==null||
+ stations.length<4||stations.length>maxStations||board.competitionStations.length!==stations.length||
+ (eventMode?clock.T>1800||!board.input.trips.length:clock.T>30||clock.waitSeconds!==1)||policyByRole.runner!=='P04'||policyByRole.hunter!=='P02'||mainMission!==null||mainNoticeOffsets!==null||
  !regionConfig||!Array.isArray(regionConfig.publicationOffsets)||!regionConfig.publicationOffsets.includes(r.issueOffset)||
  ![r.issueOffset,r.deadlineOffset,r.noticeOffset,r.targetDifficulty,r.maxStates,r.maxSets].every(tick)||
- r.issueOffset<1||r.deadlineOffset-r.issueOffset<2||r.deadlineOffset>r.noticeOffset||r.noticeOffset>=clock.T||
+ r.issueOffset<1||r.deadlineOffset-r.issueOffset<2||r.deadlineOffset-r.issueOffset>30||r.deadlineOffset>r.noticeOffset||r.noticeOffset>=clock.T||
  r.targetDifficulty>1000||!r.maxStates||!r.maxSets||r.maxStates>10000||r.maxSets>10000||
  !stations.includes(r.fixedStation)||!Array.isArray(r.initialStations)||!r.initialStations.includes(starts.runner)||
  new Set(r.initialStations).size!==r.initialStations.length||r.initialStations.some(s=>!stations.includes(s))||
@@ -25,7 +28,7 @@ export function validateResearchLoop({board,starts,clock,policyByRole,mainMissio
  const relativeBoard=structuredClone(board);
  const absolute=relativeBoard.input.trips.length>0;
  if(!absolute)relativeBoard.input.horizon=clock.T;
- return {config:structuredClone(r),board:relativeBoard,regions:structuredClone(regionConfig.regions),cap:clock.T,absolute,allowThreeTeams,runnerMode};
+ return {config:structuredClone(r),board:relativeBoard,regions:structuredClone(regionConfig.regions),cap:clock.T,absolute,allowThreeTeams,runnerMode,eventMode,maxStations,maxMetricQueries,maxTotalNodes,maxTotalSets,waitSeconds:clock.waitSeconds};
 }
 const generationSeed=(seed,inning)=>{
  // A separate generation draw; do not use either team's movement stream.
@@ -45,15 +48,22 @@ export function researchProposal({research,inning,runner,start,at,frames,seed,co
  const result=proposeVerifiedVisit({board:research.board,start:offset,at:at-start+offset,deadline:c.deadlineOffset+offset,cap:research.cap+offset,slot:0,seed:u,
    method:c.missionMode,weights:c.weights,targetDifficulty:c.targetDifficulty,initialStations:c.initialStations,
    inningId:inning,runner,regions:research.regions,frames:research.absolute?frames.map(frame=>({inningId:inning,frame})):historyFrames({inning,start,frames}),pois:[],templates:c.templates,
-   maxStates:c.maxStates,maxSets:c.maxSets,strictInterior:true});
+   maxStates:c.maxStates,maxSets:c.maxSets,strictInterior:true,waitSeconds:research.waitSeconds,maxStations:research.maxStations,
+   ...(research.eventMode?{eventMode:true,maxMetricQueries:research.maxMetricQueries,maxTotalNodes:research.maxTotalNodes,maxTotalSets:research.maxTotalSets,includeDiagnostics:true}:{})});
  const proposal=result.publicOutput.proposal;
- return {proposal:proposal?{...proposal,deadline:proposal.deadline-offset}:null,internalStatus:result.internalStatus,nextSeed:result.nextSeed,at:at-start};
+ return {proposal:proposal?{...proposal,deadline:proposal.deadline-offset}:null,internalStatus:result.internalStatus,nextSeed:result.nextSeed,at:at-start,...(research.eventMode?{diagnostics:result.diagnostics}:{})};
+}
+export function createResearchInning(research,start){
+ if(!research?.eventMode||research.config.hunterMode!=='belief')return research;
+ const {board,cap,waitSeconds,maxStations,config}=research;
+ return {...research,eventEstimator:createEventBelief({board,start,cap:start+cap,initialStations:config.initialStations,waitSeconds,maxStations,maxStates:config.maxStates}),eventActions:createBoardActions(board)};
 }
 export function researchHunterChoice({research,inning,runner,start,at,frames,teamId,ownStation,context,seed,baseline,legalIds}){
  const c=research.config;
  const history=convertRegionHistory({inningId:inning,runner,at,start,absolute:research.absolute,stations:research.board.input.stations,regions:research.regions,
-   frames:frames.map(frame=>({inningId:inning,frame}))});
+   frames:frames.map(frame=>({inningId:inning,frame})),maxStations:research.maxStations});
  const offset=research.absolute?start:0;
+ if(research.eventMode)return chooseEventBeliefAction({estimator:research.eventEstimator,actions:research.eventActions,at,start,cap:start+research.cap,waitSeconds:research.waitSeconds,ownStation,context,history,baseline,legalIds});
  const chosen=chooseBeliefAction({board:research.board,start:offset,at:at-start+offset,cap:research.cap+offset,ownStation,
    context:{...context,arrivedAt:context.arrivedAt-start+offset},teamId,initialStations:c.initialStations,history,seed,maxStates:c.maxStates});
  if(!legalIds.includes(chosen.actionId)||chosen.rng!==baseline.rng)throw new Error('research legal action or RNG mismatch');
@@ -64,5 +74,5 @@ export function researchRunnerChoice({research,start,at,ownStation,context,objec
  const offset=research.absolute?start:0;
  return chooseRunnerVisit({board:research.board,start:offset,at:at-start+offset,cap:research.cap+offset,deadline:objective.sampleAt-start+offset,
    ownStation,context:{...context,arrivedAt:context.arrivedAt-start+offset},targets:objective.stationIds??[objective.stationId],
-   baseline,legalIds,maxNodes:research.config.maxStates});
+   baseline,legalIds,waitSeconds:research.waitSeconds,maxNodes:research.config.maxStates});
 }
