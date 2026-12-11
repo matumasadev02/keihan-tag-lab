@@ -14,14 +14,14 @@ const tick=x=>Number.isSafeInteger(x)&&x>=0;
 const exact=(x,keys)=>x&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
 export function validateResearchLoop({board,starts,clock,policyByRole,mainMission,mainNoticeOffsets,regionConfig,researchLoop:r}){
  const stations=board.input.stations;
- const {allowThreeTeams=false,runnerMode='baseline',hunterPublicMode='off',eventMode=false,optimizeVisits=false,maxStations=4,maxMetricQueries=10000,maxTotalNodes=10000,maxTotalSets=10000,...required}=r??{};
- if(typeof optimizeVisits!=='boolean'||!['off','synthetic-regions-v1','synthetic-event-regions-v1'].includes(hunterPublicMode)||(runnerMode==='avoidance')!==(hunterPublicMode!=='off')||hunterPublicMode==='synthetic-regions-v1'&&(eventMode||allowThreeTeams)||hunterPublicMode==='synthetic-event-regions-v1'&&!eventMode||typeof eventMode!=='boolean'||![4,16,32,59].includes(maxStations)||![maxMetricQueries,maxTotalNodes,maxTotalSets].every(n=>tick(n)&&n>0&&n<=640000)||(!eventMode&&maxStations!==4)||!['baseline','lookahead','avoidance'].includes(runnerMode)||typeof allowThreeTeams!=='boolean'||!exact(required,['missionMode','hunterMode','issueOffset','deadlineOffset','noticeOffset','fixedStation','initialStations','templates','weights','targetDifficulty','maxStates','maxSets'])||
+ const {allowThreeTeams=false,runnerMode='baseline',hunterPublicMode='off',eventMode=false,optimizeVisits=false,longVisitMode=false,maxMetricNodes=10000,maxStations=4,maxMetricQueries=10000,maxTotalNodes=10000,maxTotalSets=10000,...required}=r??{};
+ if(typeof longVisitMode!=='boolean'||longVisitMode&&!eventMode||!tick(maxMetricNodes)||!maxMetricNodes||maxMetricNodes>640000||typeof optimizeVisits!=='boolean'||!['off','synthetic-regions-v1','synthetic-event-regions-v1'].includes(hunterPublicMode)||(runnerMode==='avoidance')!==(hunterPublicMode!=='off')||hunterPublicMode==='synthetic-regions-v1'&&(eventMode||allowThreeTeams)||hunterPublicMode==='synthetic-event-regions-v1'&&!eventMode||typeof eventMode!=='boolean'||![4,16,32,59].includes(maxStations)||![maxMetricQueries,maxTotalNodes,maxTotalSets].every(n=>tick(n)&&n>0&&n<=640000)||(!eventMode&&maxStations!==4)||!['baseline','lookahead','avoidance'].includes(runnerMode)||typeof allowThreeTeams!=='boolean'||!exact(required,['missionMode','hunterMode','issueOffset','deadlineOffset','noticeOffset','fixedStation','initialStations','templates','weights','targetDifficulty','maxStates','maxSets'])||
  !['fixed','M1','M2a','M2b','M2c'].includes(r.missionMode)||!['baseline','belief'].includes(r.hunterMode)||
  stations.length<4||stations.length>maxStations||board.competitionStations.length!==stations.length||
  (eventMode?clock.T>1800||!board.input.trips.length:clock.T>30||clock.waitSeconds!==1)||policyByRole.runner!=='P04'||policyByRole.hunter!=='P02'||mainMission!==null||mainNoticeOffsets!==null||
  !regionConfig||!Array.isArray(regionConfig.publicationOffsets)||!regionConfig.publicationOffsets.includes(r.issueOffset)||
  ![r.issueOffset,r.deadlineOffset,r.noticeOffset,r.targetDifficulty,r.maxStates,r.maxSets].every(tick)||
- r.issueOffset<1||r.deadlineOffset-r.issueOffset<2||r.deadlineOffset-r.issueOffset>30||r.deadlineOffset>r.noticeOffset||r.noticeOffset>=clock.T||
+ r.issueOffset<1||r.deadlineOffset-r.issueOffset<2||r.deadlineOffset-r.issueOffset>(longVisitMode?600:30)||r.deadlineOffset>r.noticeOffset||r.noticeOffset>=clock.T||
  r.targetDifficulty>1000||!r.maxStates||!r.maxSets||r.maxStates>10000||r.maxSets>10000||
  !stations.includes(r.fixedStation)||!Array.isArray(r.initialStations)||!r.initialStations.includes(starts.runner)||
  new Set(r.initialStations).size!==r.initialStations.length||r.initialStations.some(s=>!stations.includes(s))||
@@ -31,7 +31,7 @@ export function validateResearchLoop({board,starts,clock,policyByRole,mainMissio
  const relativeBoard=structuredClone(board);
  const absolute=relativeBoard.input.trips.length>0;
  if(!absolute)relativeBoard.input.horizon=clock.T;
- return {config:structuredClone(r),board:relativeBoard,regions:structuredClone(regionConfig.regions),cap:clock.T,absolute,allowThreeTeams,runnerMode,hunterPublicMode,eventMode,optimizeVisits,maxStations,maxMetricQueries,maxTotalNodes,maxTotalSets,waitSeconds:clock.waitSeconds};
+ return {config:structuredClone(r),board:relativeBoard,regions:structuredClone(regionConfig.regions),cap:clock.T,absolute,allowThreeTeams,runnerMode,hunterPublicMode,eventMode,optimizeVisits,longVisitMode,maxMetricNodes,maxStations,maxMetricQueries,maxTotalNodes,maxTotalSets,waitSeconds:clock.waitSeconds};
 }
 const generationSeed=(seed,inning)=>{
  // A separate generation draw; do not use either team's movement stream.
@@ -52,7 +52,7 @@ export function researchProposal({research,inning,runner,start,at,frames,seed,co
    method:c.missionMode,weights:c.weights,targetDifficulty:c.targetDifficulty,initialStations:c.initialStations,
    inningId:inning,runner,regions:research.regions,frames:research.absolute?frames.map(frame=>({inningId:inning,frame})):historyFrames({inning,start,frames}),pois:[],templates:c.templates,
    maxStates:c.maxStates,maxSets:c.maxSets,strictInterior:true,waitSeconds:research.waitSeconds,maxStations:research.maxStations,
-   ...(research.eventMode?{eventMode:true,optimize:research.optimizeVisits,maxMetricQueries:research.maxMetricQueries,maxTotalNodes:research.maxTotalNodes,maxTotalSets:research.maxTotalSets,includeDiagnostics:true}:{})});
+   ...(research.eventMode?{eventMode:true,optimize:research.optimizeVisits,longVisitMode:research.longVisitMode,maxMetricNodes:research.maxMetricNodes,maxMetricQueries:research.maxMetricQueries,maxTotalNodes:research.maxTotalNodes,maxTotalSets:research.maxTotalSets,includeDiagnostics:true}:{})});
  const proposal=result.publicOutput.proposal;
  return {proposal:proposal?{...proposal,deadline:proposal.deadline-offset}:null,internalStatus:result.internalStatus,nextSeed:result.nextSeed,at:at-start,...(research.eventMode?{diagnostics:result.diagnostics}:{})};
 }
