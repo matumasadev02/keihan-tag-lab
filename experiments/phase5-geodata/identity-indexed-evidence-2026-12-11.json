@@ -1,0 +1,72 @@
+{
+  "schema": "phase5-geodata-poi-identity-links-v1",
+  "head": "3c051f4e240cadba10a2b19c3b4683081bad7e79",
+  "stagingSha256": "6ee2ae65ba05276b40b3569946697ec6bc38b52e06ff3c3948cdc41b6bbd0516",
+  "stagingReportSha256": "b0ebb25e8735a5b6d64baef2efd78132db66365a021f221190b91593dbbb8ec9",
+  "sourceSha256": "69b01dd2eb9caf2fdfb7776a4049fcb8cc478e051f2d22c0abac68fed33d1fc8",
+  "boundarySha256": "561d654c657970c43dbe46677aad50fcc59226afb8e008ee0d3e47734ecfeb8c",
+  "license": "ODbL-1.0",
+  "attribution": "OpenStreetMap contributors; https://www.openstreetmap.org/copyright",
+  "missionEligible": false,
+  "attributeSha256": "008dde958c314dc26dc8a514f5114e7d354c6806270759e56beaed032541b8f6",
+  "attributeReportSha256": "0a4de31580156d1a3afa67be9a1b61234fd4485fe09c9f23fae445d5fca317ac",
+  "attributeSourceLicense": "CC0-1.0",
+  "status": "identity-hints-only",
+  "uniqueQids": 5426,
+  "validQidObjects": 14178,
+  "invalidQidObjects": 0,
+  "sourceObjectStatusCounts": {
+    "response-present-unverified": 14165,
+    "identity-mismatch": 12,
+    "missing": 1
+  },
+  "poiObjectStatusCounts": {
+    "response-present-unverified": 3439,
+    "identity-mismatch": 8,
+    "missing": 1
+  },
+  "groupCounts": {
+    "multiple-source-objects": 951,
+    "multiple-osm-kinds": 544,
+    "single-source-object": 4475,
+    "multiple-poi-candidates": 34
+  },
+  "directPoiMemberOverlapCounts": {
+    "qid-evidence-incomplete": 98,
+    "same-tagged-qid": 3,
+    "different-tagged-qids": 18
+  },
+  "sqliteSha256": "0a01a4ed943cff132fc998c120b60b643766491c2ced2d285559a52d2dfcc99d",
+  "sqliteBytes": 1699840,
+  "elapsedSeconds": 1.704,
+  "peakRssKiB": 36064,
+  "limitations": [
+    "same tagged QID or relation membership is not proof of identical physical entities",
+    "all staged candidates including outside boundary; no area DB join or proximity matching",
+    "no names or claims copied from CC0 attribute file, only response status",
+    "no automatic merge, redirect, access, walking or mission eligibility"
+  ],
+  "evidenceBasis": "owner terminal report; original and candidate database bytes not independently retrieved",
+  "queryProfile": {
+    "queryVariant": "indexed-exists",
+    "queryPlans": {
+      "qid": [
+        "SEARCH t USING COVERING INDEX search_tag_lookup (key=?)",
+        "SEARCH n USING INTEGER PRIMARY KEY (rowid=?) LEFT-JOIN",
+        "CORRELATED SCALAR SUBQUERY 1",
+        "SEARCH x USING PRIMARY KEY (kind=? AND object_id=? AND key=?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "member": [
+        "SCAN m",
+        "SEARCH rq USING PRIMARY KEY (kind=? AND object_id=? AND key=?) LEFT-JOIN",
+        "SEARCH x EXISTS USING PRIMARY KEY (kind=? AND object_id=? AND key=?)",
+        "SEARCH mq USING PRIMARY KEY (kind=? AND object_id=? AND key=?) LEFT-JOIN",
+        "SEARCH x EXISTS USING PRIMARY KEY (kind=? AND object_id=? AND key=?)"
+      ]
+    },
+    "qidRowsAndInsertSeconds": 0.345067,
+    "groupSeconds": 0.035571,
+    "memberRowsAndInsertSeconds": 0.430299
+  }
+}
