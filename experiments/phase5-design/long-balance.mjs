@@ -40,7 +40,12 @@ export function runBalanceCase({profile,mode,teamCount,seed,encounter='verified'
      const d=a.diagnostics;if(d){forecastWork+=d.forecastWork;forecastCalls+=d.forecastCalls;for(const f of d.failureKinds)failures[f.kind]=(failures[f.kind]??0)+1;}
    }
  }
- return {profile:profile.id,mode,teamCount,seed,encounter,kind:r.kind,reason:r.reason,
+ // Keep actual base-score fields separate from mission counts. Three-team
+ // allocation uses the engine's exact numerator and denominator.
+ const roleAudit=normal?r.innings.map(i=>({inning:i.inning,runner:i.runner,hunters:i.hunters??[i.hunter],L:i.L,T:i.T,
+   achieved:i.main.filter(m=>m.result?.status==='achieved').length,score:i.score,...(i.allocation?{allocation:i.allocation}:{})})):null;
+ const teamTotals=normal&&teamCount===3?{denominator:r.scoreUnitDenominator,runner:r.runnerTotals,hunter:r.hunterTotals}:null;
+ return {profile:profile.id,mode,teamCount,seed,encounter,kind:r.kind,reason:r.reason,roleAudit,teamTotals,
  metrics:{issued:metric(is=>is.reduce((n,i)=>n+i.main.filter(m=>m.start<i.terminal).length,0)),achieved:metric(is=>is.reduce((n,i)=>n+i.main.filter(m=>m.result?.status==='achieved').length,0)),survival:metric(is=>is.reduce((n,i)=>n+i.L,0)),captures:metric(is=>is.filter(i=>i.reason==='capture').length)},
  reasons,failures,proposalStatuses,forecastCalls,forecastWork,frames,measurements:{elapsedMs,heapBefore:before.heapUsed,heapAfter:after.heapUsed,rssBefore:before.rss,rssAfter:after.rss,processMaxRssKiB:process.resourceUsage().maxRSS},
  audit:{innings:r.innings,ledger:r.ledger,actions:r.boardInnings.map(i=>i.events.filter(e=>e.kind==='action'))}};
