@@ -1,0 +1,395 @@
+{
+  "schema": "phase5-foot-fragmentation-v1",
+  "head": "3c051f4e240cadba10a2b19c3b4683081bad7e79",
+  "stagingSha256": "6ee2ae65ba05276b40b3569946697ec6bc38b52e06ff3c3948cdc41b6bbd0516",
+  "footTopologySha256": "a33eea38bb6f6df45dd24e270c83106efdb1dbe0152d6cdef2f292217005c2c9",
+  "footReportSha256": "7cf0f699fcf4d503425cc73634008ae542335d8ac4364268db62db17ffb05ce5",
+  "license": "ODbL-1.0",
+  "attribution": "OpenStreetMap contributors; https://www.openstreetmap.org/copyright",
+  "status": "diagnostics-only",
+  "missionEligible": false,
+  "vertices": 990501,
+  "components": 42191,
+  "largestComponentVertices": 56923,
+  "componentSizeDistribution": {
+    "1000-9999": 93,
+    "10-99": 7725,
+    "2-9": 33476,
+    "100-999": 891,
+    "10000+": 6
+  },
+  "largestComponents": [
+    56923,
+    46716,
+    31959,
+    31507,
+    22284,
+    15882,
+    9886,
+    9700,
+    8966,
+    7207,
+    6937,
+    6785,
+    6283,
+    6092,
+    5779,
+    5586,
+    5138,
+    5026,
+    4947,
+    4863
+  ],
+  "excludedWayContacts": [
+    {
+      "status": "access-unknown-or-restricted",
+      "highway": "footway",
+      "ways": 940,
+      "no-component-contact": 657,
+      "one-component-contact": 260,
+      "multiple-component-contacts": 23
+    },
+    {
+      "status": "access-unknown-or-restricted",
+      "highway": "path",
+      "ways": 286,
+      "no-component-contact": 177,
+      "one-component-contact": 85,
+      "multiple-component-contacts": 24
+    },
+    {
+      "status": "access-unknown-or-restricted",
+      "highway": "pedestrian",
+      "ways": 10,
+      "no-component-contact": 1,
+      "one-component-contact": 7,
+      "multiple-component-contacts": 2
+    },
+    {
+      "status": "access-unknown-or-restricted",
+      "highway": "residential",
+      "ways": 37,
+      "no-component-contact": 9,
+      "one-component-contact": 20,
+      "multiple-component-contacts": 8
+    },
+    {
+      "status": "access-unknown-or-restricted",
+      "highway": "service",
+      "ways": 3316,
+      "no-component-contact": 2159,
+      "one-component-contact": 990,
+      "multiple-component-contacts": 167
+    },
+    {
+      "status": "access-unknown-or-restricted",
+      "highway": "steps",
+      "ways": 209,
+      "no-component-contact": 171,
+      "one-component-contact": 36,
+      "multiple-component-contacts": 2
+    },
+    {
+      "status": "direction-or-condition-unsupported",
+      "highway": "footway",
+      "ways": 40,
+      "no-component-contact": 19,
+      "one-component-contact": 15,
+      "multiple-component-contacts": 6
+    },
+    {
+      "status": "direction-or-condition-unsupported",
+      "highway": "living_street",
+      "ways": 3,
+      "no-component-contact": 1,
+      "one-component-contact": 2
+    },
+    {
+      "status": "direction-or-condition-unsupported",
+      "highway": "path",
+      "ways": 2,
+      "one-component-contact": 2
+    },
+    {
+      "status": "direction-or-condition-unsupported",
+      "highway": "pedestrian",
+      "ways": 192,
+      "no-component-contact": 42,
+      "one-component-contact": 98,
+      "multiple-component-contacts": 52
+    },
+    {
+      "status": "direction-or-condition-unsupported",
+      "highway": "residential",
+      "ways": 2902,
+      "no-component-contact": 404,
+      "one-component-contact": 1364,
+      "multiple-component-contacts": 1134
+    },
+    {
+      "status": "direction-or-condition-unsupported",
+      "highway": "service",
+      "ways": 2838,
+      "no-component-contact": 1176,
+      "one-component-contact": 1234,
+      "multiple-component-contacts": 428
+    },
+    {
+      "status": "direction-or-condition-unsupported",
+      "highway": "steps",
+      "ways": 12,
+      "no-component-contact": 2,
+      "one-component-contact": 5,
+      "multiple-component-contacts": 5
+    },
+    {
+      "status": "highway-outside-trial",
+      "highway": "bridleway",
+      "ways": 6,
+      "no-component-contact": 4,
+      "one-component-contact": 2
+    },
+    {
+      "status": "highway-outside-trial",
+      "highway": "bus_stop",
+      "ways": 10,
+      "no-component-contact": 8,
+      "one-component-contact": 2
+    },
+    {
+      "status": "highway-outside-trial",
+      "highway": "busway",
+      "ways": 63,
+      "no-component-contact": 56,
+      "one-component-contact": 6,
+      "multiple-component-contacts": 1
+    },
+    {
+      "status": "highway-outside-trial",
+      "highway": "construction",
+      "ways": 305,
+      "no-component-contact": 267,
+      "one-component-contact": 34,
+      "multiple-component-contacts": 4
+    },
+    {
+      "status": "highway-outside-trial",
+      "highway": "corridor",
+      "ways": 344,
+      "no-component-contact": 265,
+      "one-component-contact": 70,
+      "multiple-component-contacts": 9
+    },
+    {
+      "status": "highway-outside-trial",
+      "highway": "cycleway",
+      "ways": 1144,
+      "no-component-contact": 426,
+      "one-component-contact": 550,
+      "multiple-component-contacts": 168
+    },
+    {
+      "status": "highway-outside-trial",
+      "highway": "elevator",
+      "ways": 21,
+      "no-component-contact": 17,
+      "one-component-contact": 4
+    },
+    {
+      "status": "highway-outside-trial",
+      "highway": "motorway",
+      "ways": 1009,
+      "no-component-contact": 1005,
+      "one-component-contact": 4
+    },
+    {
+      "status": "highway-outside-trial",
+      "highway": "motorway_link",
+      "ways": 1210,
+      "no-component-contact": 1153,
+      "one-component-contact": 57
+    },
+    {
+      "status": "highway-outside-trial",
+      "highway": "platform",
+      "ways": 2,
+      "no-component-contact": 1,
+      "one-component-contact": 1
+    },
+    {
+      "status": "highway-outside-trial",
+      "highway": "primary",
+      "ways": 4349,
+      "no-component-contact": 1795,
+      "one-component-contact": 1698,
+      "multiple-component-contacts": 856
+    },
+    {
+      "status": "highway-outside-trial",
+      "highway": "primary_link",
+      "ways": 443,
+      "no-component-contact": 311,
+      "one-component-contact": 119,
+      "multiple-component-contacts": 13
+    },
+    {
+      "status": "highway-outside-trial",
+      "highway": "proposed",
+      "ways": 71,
+      "no-component-contact": 60,
+      "one-component-contact": 11
+    },
+    {
+      "status": "highway-outside-trial",
+      "highway": "raceway",
+      "ways": 8,
+      "no-component-contact": 8
+    },
+    {
+      "status": "highway-outside-trial",
+      "highway": "rest_area",
+      "ways": 10,
+      "no-component-contact": 8,
+      "one-component-contact": 2
+    },
+    {
+      "status": "highway-outside-trial",
+      "highway": "secondary",
+      "ways": 2140,
+      "no-component-contact": 750,
+      "one-component-contact": 787,
+      "multiple-component-contacts": 603
+    },
+    {
+      "status": "highway-outside-trial",
+      "highway": "secondary_link",
+      "ways": 35,
+      "no-component-contact": 19,
+      "one-component-contact": 14,
+      "multiple-component-contacts": 2
+    },
+    {
+      "status": "highway-outside-trial",
+      "highway": "services",
+      "ways": 13,
+      "no-component-contact": 12,
+      "one-component-contact": 1
+    },
+    {
+      "status": "highway-outside-trial",
+      "highway": "tertiary",
+      "ways": 10500,
+      "no-component-contact": 3234,
+      "one-component-contact": 4762,
+      "multiple-component-contacts": 2504
+    },
+    {
+      "status": "highway-outside-trial",
+      "highway": "tertiary_link",
+      "ways": 171,
+      "no-component-contact": 80,
+      "one-component-contact": 79,
+      "multiple-component-contacts": 12
+    },
+    {
+      "status": "highway-outside-trial",
+      "highway": "track",
+      "ways": 4548,
+      "no-component-contact": 2411,
+      "one-component-contact": 1748,
+      "multiple-component-contacts": 389
+    },
+    {
+      "status": "highway-outside-trial",
+      "highway": "trunk",
+      "ways": 2748,
+      "no-component-contact": 1374,
+      "one-component-contact": 1017,
+      "multiple-component-contacts": 357
+    },
+    {
+      "status": "highway-outside-trial",
+      "highway": "trunk_link",
+      "ways": 539,
+      "no-component-contact": 369,
+      "one-component-contact": 155,
+      "multiple-component-contacts": 15
+    },
+    {
+      "status": "highway-outside-trial",
+      "highway": "unclassified",
+      "ways": 45029,
+      "no-component-contact": 16310,
+      "one-component-contact": 16490,
+      "multiple-component-contacts": 12229
+    },
+    {
+      "status": "highway-outside-trial",
+      "highway": "unclassified_link",
+      "ways": 1,
+      "no-component-contact": 1
+    },
+    {
+      "status": "structure-or-area-unsupported",
+      "highway": "footway",
+      "ways": 6759,
+      "no-component-contact": 2284,
+      "one-component-contact": 2201,
+      "multiple-component-contacts": 2274
+    },
+    {
+      "status": "structure-or-area-unsupported",
+      "highway": "living_street",
+      "ways": 1,
+      "multiple-component-contacts": 1
+    },
+    {
+      "status": "structure-or-area-unsupported",
+      "highway": "path",
+      "ways": 1198,
+      "no-component-contact": 117,
+      "one-component-contact": 425,
+      "multiple-component-contacts": 656
+    },
+    {
+      "status": "structure-or-area-unsupported",
+      "highway": "pedestrian",
+      "ways": 1016,
+      "no-component-contact": 237,
+      "one-component-contact": 574,
+      "multiple-component-contacts": 205
+    },
+    {
+      "status": "structure-or-area-unsupported",
+      "highway": "residential",
+      "ways": 1994,
+      "no-component-contact": 45,
+      "one-component-contact": 517,
+      "multiple-component-contacts": 1432
+    },
+    {
+      "status": "structure-or-area-unsupported",
+      "highway": "service",
+      "ways": 1372,
+      "no-component-contact": 261,
+      "one-component-contact": 471,
+      "multiple-component-contacts": 640
+    },
+    {
+      "status": "structure-or-area-unsupported",
+      "highway": "steps",
+      "ways": 1794,
+      "no-component-contact": 679,
+      "one-component-contact": 1100,
+      "multiple-component-contacts": 15
+    }
+  ],
+  "elapsedSeconds": 10.202,
+  "peakRssKiB": 184812,
+  "limitations": [
+    "excluded-way contacts only; no traversal, reopening or connectivity gain assumed",
+    "component contacts can span nonadjacent refs, barriers, or outside boundary",
+    "accepted-way segment exclusions, station access and restriction relations need separate analysis"
+  ],
+  "evidenceBasis": "parsed owner pasted report; attached text bytes 10821, SHA-256 035d8b9de9174655a7a1a7ea7c369b9a83ff40a6a85df634a41f486151985b0c; original WSL report bytes and DB not independently retrieved"
+}
