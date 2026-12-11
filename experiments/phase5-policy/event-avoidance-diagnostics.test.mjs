@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {chooseEventAvoidance} from './event-hunter-avoidance.mjs';
+const actions={candidates:()=>[{hint:{actionId:'wait'},readyAt:2,stationId:'a'},{hint:{actionId:'walk'},readyAt:3,stationId:'b'}]};
+const baseline={actionId:'wait',rng:42};
+const failure={kind:'budget-exhausted',distribution:[],work:8};
+const success={kind:'estimated-belief',distribution:[{state:{mode:'station',stationId:'a'},mass:1}],work:4};
+let calls=0;
+const estimator=result=>({forecast:({forecastTimes})=>{calls++;return {current:result,results:forecastTimes.map(at=>({at,result}))};}});
+const base={actions,at:1,start:0,cap:10,waitSeconds:1,ownStation:'a',context:{kind:'initial',arrivedAt:0},baseline,hunters:[{id:'B',history:[]},{id:'C',history:[]}],estimators:new Map([['B',estimator(failure)],['C',estimator(success)]])};
+const a=chooseEventAvoidance({...base,allowedIds:['wait']});
+assert.equal(a.actionId,baseline.actionId);assert.equal(a.rng,42);assert.equal(a.reason,'single-compatible-action');assert.equal(calls,0);
+const b=chooseEventAvoidance({...base,allowedIds:['wait','walk']});
+assert.equal(b.actionId,baseline.actionId);assert.equal(b.reason,'prediction-unavailable');assert.equal(calls,1);
+assert.deepEqual(b.diagnostics,{forecastCalls:1,forecastWork:8,failureKinds:[{hunter:'B',kind:'budget-exhausted'}]});
+const c=chooseEventAvoidance({...base,allowedIds:['wait','walk'],estimators:new Map([['B',estimator(success)],['C',estimator(success)]])});
+assert.equal(c.actionId,'walk');assert.equal(c.rng,42);assert.equal(c.diagnostics.forecastCalls,2);
+console.log('EVENT_AVOIDANCE_DIAGNOSTICS '+JSON.stringify({forced:a.diagnostics,failed:b.diagnostics,selected:c.diagnostics}));
