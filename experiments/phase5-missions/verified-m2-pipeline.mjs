@@ -9,9 +9,9 @@ import {selectScoredFixture} from './m2-selector.mjs';
 // Four-station synthetic board only. Frames must already be authorized.
 // Individual earliest visit times are proxies, not a common-policy duration.
 export function proposeVerifiedVisit({board,at,start=0,deadline,cap,slot,seed,method,weights,targetDifficulty,initialStations,
- inningId,runner,regions,frames,pois,templates,waitSeconds=1,maxStates=10000,maxSets=10000,strictInterior=false,includeDiagnostics=false}){
+ inningId,runner,regions,frames,pois,templates,waitSeconds=1,maxStates=10000,maxSets=10000,strictInterior=false,includeDiagnostics=false,reuseMetrics=true}){
  const tick=x=>Number.isSafeInteger(x)&&x>=0;
- if(typeof includeDiagnostics!=='boolean'||typeof strictInterior!=='boolean'||strictInterior&&deadline-at<2||![at,deadline,cap,slot,maxStates,maxSets,targetDifficulty].every(tick)||at>=deadline||deadline>=cap||deadline-at>30||!maxStates||!maxSets||targetDifficulty>1000||!Array.isArray(weights)||weights.length!==3)throw new TypeError('verified slot');
+ if(typeof reuseMetrics!=='boolean'||typeof includeDiagnostics!=='boolean'||typeof strictInterior!=='boolean'||strictInterior&&deadline-at<2||![at,deadline,cap,slot,maxStates,maxSets,targetDifficulty].every(tick)||at>=deadline||deadline>=cap||deadline-at>30||!maxStates||!maxSets||targetDifficulty>1000||!Array.isArray(weights)||weights.length!==3)throw new TypeError('verified slot');
  const stations=validateFixtureCatalogue({board,pois,templates});
  if(templates.length>64)throw new RangeError('template limit');
  const empty=selectScoredFixture({candidates:[],weights,seed,method});
@@ -21,6 +21,16 @@ export function proposeVerifiedVisit({board,at,start=0,deadline,cap,slot,seed,me
  const roots=enumeratePublicRoots(common);
  if(roots.kind!=='enumerated')return none(roots.kind);
  const actions=createBoardActions(board),stateIds=roots.roots.map(s=>JSON.stringify(s)),metrics=[];
+ const reachCache=new Map();let metricQueries=0;
+ function reaches(root,d,targets){
+   const key=JSON.stringify([root,d]);
+   if(reuseMetrics&&reachCache.has(key))return targets.some(t=>reachCache.get(key).has(t));
+   metricQueries++;
+   const r=commonCommittedVisits({at,start,deadline:d,cap,stations,roots:[root],targets:reuseMetrics?stations:targets,actions,waitSeconds});
+   const set=new Set(r.candidates);
+   if(reuseMetrics)reachCache.set(key,set);
+   return targets.some(t=>set.has(t));
+ }
  for(const t of [...templates].sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0)){
    const targets=[...new Set(t.kind==='visit-any'?t.stationIds:pois.filter(p=>p.confirmed&&p.attribute===t.attribute).map(p=>p.stationId))].sort();
    if(!targets.length)continue;
@@ -34,7 +44,7 @@ export function proposeVerifiedVisit({board,at,start=0,deadline,cap,slot,seed,me
      let seconds=alreadyThere?(strictInterior?1:0):null;
      if(seconds===null){
        for(let d=at+1;d<=deadline-(strictInterior?1:0);d++){
-         if(commonCommittedVisits({at,start,deadline:d,cap,stations,roots:[root],targets,actions,waitSeconds}).candidates.length){seconds=d-at;break;}
+         if(reaches(root,d,targets)){seconds=d-at;break;}
        }
      }
      if(seconds===null)return none('metric-unavailable');
@@ -43,7 +53,7 @@ export function proposeVerifiedVisit({board,at,start=0,deadline,cap,slot,seed,me
    metrics.push({id:t.id,times});
  }
  const scored=scoreFixtureCandidates({stateIds,candidates:metrics,window:deadline-at,targetDifficulty});
- const diagnostics={rootCount:stateIds.length,scored};
+ const diagnostics={rootCount:stateIds.length,scored,metricQueries};
  const draw=selectScoredFixture({candidates:scored,weights,seed,method});
  const selected=templates.find(t=>t.id===draw.selectedId);
  if(!selected)return none('no-verified-candidate',diagnostics);
