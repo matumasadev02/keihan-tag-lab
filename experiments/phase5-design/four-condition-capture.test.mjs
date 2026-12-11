@@ -16,7 +16,10 @@ for(const row of r.rows){
      for(const i of result.innings){
        const [sn,sd]=i.score.runner.split('/').map(Number),[hn,hd]=i.score.hunter.split('/').map(Number);
        assert.equal(sn*i.T,sd*i.L);assert.equal(hn*i.T,hd*(i.T-i.L));
-       for(const m of i.main)if(m.result.status==='achieved')assert.ok(m.result.t<i.terminal&&m.result.t>m.start&&m.result.t<m.deadline);
+       for(const m of i.main){
+         if(m.start>=i.terminal)assert.equal(m.result,null);
+         else if(m.result?.status==='achieved')assert.ok(m.result.t<i.terminal&&m.result.t>m.start&&m.result.t<m.deadline);
+       }
      }
    }else assert.equal(t.survival.value,null);
    for(const i of result.boardInnings){
