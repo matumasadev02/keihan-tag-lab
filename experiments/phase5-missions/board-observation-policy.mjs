@@ -1,19 +1,20 @@
 import {enumeratePublicRoots} from './public-history-roots.mjs';
 import {createBoardActions} from '../../engine/phase4-baseline/board-actions.mjs';
 import {createEventBelief} from '../phase5-policy/event-belief.mjs';
+import {verifyEventVisit} from './event-visit.mjs';
 import {checkObservationPolicy} from './observation-policy.mjs';
 // A deliberately coarse own-observation model for a synthetic station visit.
 // Visit success is observable and absorbing. No proof of actual game evidence.
-export function checkBoardVisit({board,at,start=0,deadline,cap,initialStations,history,targets,waitSeconds=1,maxStates=10000,maxSets=10000,earliestVisitAt=at,maxStations=4,eventMode=false,optimize=false}){
+export function checkBoardVisit({board,at,start=0,deadline,cap,initialStations,history,targets,waitSeconds=1,maxStates=10000,maxSets=10000,earliestVisitAt=at,maxStations=4,eventMode=false,optimize=false,longVisitMode=false}){
  const tick=x=>Number.isSafeInteger(x)&&x>=0;
- if(![at,deadline,cap,maxStates,maxSets].every(tick)||!tick(earliestVisitAt)||earliestVisitAt<at||earliestVisitAt>deadline||at>=deadline||deadline>=cap||deadline-at>30||!maxStates||!maxSets||
+ if(![at,deadline,cap,maxStates,maxSets].every(tick)||!tick(earliestVisitAt)||earliestVisitAt<at||earliestVisitAt>deadline||at>=deadline||deadline>=cap||deadline-at>(longVisitMode?600:30)||!maxStates||!maxSets||
     !Array.isArray(targets)||!targets.length||new Set(targets).size!==targets.length||targets.some(x=>!board?.input?.stations?.includes(x)))throw new TypeError('visit fixture');
- const verifier=createPublicVisitVerifier({board,at,start,cap,initialStations,history,waitSeconds,maxStates,maxStations,eventMode,optimize});
+ const verifier=createPublicVisitVerifier({board,at,start,cap,initialStations,history,waitSeconds,maxStates,maxStations,eventMode,optimize,longVisitMode});
  return verifier.check({deadline,targets,earliestVisitAt,maxStates,maxSets});
 }
 // One authorized history, one exhaustive support; no external root injection.
-export function createPublicVisitVerifier({board,at,start=0,cap,initialStations,history,waitSeconds=1,maxStates=10000,maxStations=4,eventMode=false,optimize=false}){
- if(typeof eventMode!=='boolean'||typeof optimize!=='boolean')throw new TypeError('event mode');
+export function createPublicVisitVerifier({board,at,start=0,cap,initialStations,history,waitSeconds=1,maxStates=10000,maxStations=4,eventMode=false,optimize=false,longVisitMode=false}){
+ if(typeof eventMode!=='boolean'||typeof optimize!=='boolean'||typeof longVisitMode!=='boolean'||longVisitMode&&!eventMode)throw new TypeError('event mode');
  let rootDiagnostics=null;
  const enumeration=eventMode?eventRoots():enumeratePublicRoots({board,at,start,cap,initialStations,history,waitSeconds,maxStates,maxStations});
  function eventRoots(){
@@ -40,7 +41,7 @@ export function createPublicVisitVerifier({board,at,start=0,cap,initialStations,
  return {enumeration:structuredClone(enumeration),rootDiagnostics,check:({deadline,targets,earliestVisitAt=at,maxStates:nodeBudget=maxStates,maxSets=10000})=>check({deadline,targets,earliestVisitAt,maxStates:nodeBudget,maxSets})};
  function check({deadline,targets,earliestVisitAt,maxStates,maxSets}){
  const tick=x=>Number.isSafeInteger(x)&&x>=0;
- if(![deadline,earliestVisitAt,maxStates,maxSets].every(tick)||at>=deadline||deadline>=cap||deadline-at>30||earliestVisitAt<at||earliestVisitAt>deadline||!maxStates||!maxSets||!Array.isArray(targets)||!targets.length||new Set(targets).size!==targets.length||targets.some(x=>!board.input.stations.includes(x)))throw new TypeError('visit fixture');
+ if(![deadline,earliestVisitAt,maxStates,maxSets].every(tick)||at>=deadline||deadline>=cap||deadline-at>(longVisitMode?600:30)||earliestVisitAt<at||earliestVisitAt>deadline||!maxStates||!maxSets||!Array.isArray(targets)||!targets.length||new Set(targets).size!==targets.length||targets.some(x=>!board.input.stations.includes(x)))throw new TypeError('visit fixture');
  if(enumeration.kind!=='enumerated')return {kind:enumeration.kind,nodes:0,expanded:0};
  const nodes=new Map(),queue=[],wanted=new Set(targets);
  const stationary=s=>['station','waiting','transfer'].includes(s.mode);
@@ -50,6 +51,7 @@ export function createPublicVisitVerifier({board,at,start=0,cap,initialStations,
  // cannot affect current or future legal decisions until the next movement.
  const canonical=(s,t)=>optimize&&s.context&&t-s.context.arrivedAt>=maxBuffer?{...s,context:{kind:'initial',arrivedAt:start}}:s;
  if(optimize&&enumeration.roots.some(s=>impossible(s,at)))return {kind:'infeasible',nodes:0,expanded:0};
+ if(longVisitMode)return verifyEventVisit({roots:enumeration.roots,at,start,cap,deadline,earliestVisitAt,targets,actions,waitSeconds,maxStates,maxSets,canonical,impossible});
  const add=(raw,t)=>{
    const s=canonical(raw,t);
    const key=JSON.stringify([t,s]);
