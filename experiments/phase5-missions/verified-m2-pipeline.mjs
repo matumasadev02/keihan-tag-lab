@@ -29,14 +29,16 @@ export function proposeVerifiedVisit({board,at,deadline,cap,slot,seed,method,wei
    if(checked.kind!=='feasible')continue;
    const times=[];
    for(const root of roots.roots){
-     let seconds=['station','waiting','transfer'].includes(root.mode)&&targets.includes(root.stationId)?0:null;
+     const alreadyThere=['station','waiting','transfer'].includes(root.mode)&&targets.includes(root.stationId);
+     // Staying at a target is legal until the next tick; waiting is not movement.
+     let seconds=alreadyThere?(strictInterior?1:0):null;
      if(seconds===null){
-       for(let d=at+1;d<=deadline;d++){
+       for(let d=at+1;d<=deadline-(strictInterior?1:0);d++){
          if(commonCommittedVisits({at,deadline:d,cap,stations,roots:[root],targets,actions,waitSeconds}).candidates.length){seconds=d-at;break;}
        }
      }
      if(seconds===null)return none('metric-unavailable');
-     times.push({stateId:JSON.stringify(root),seconds,requiresMove:seconds>0});
+     times.push({stateId:JSON.stringify(root),seconds,requiresMove:!alreadyThere});
    }
    metrics.push({id:t.id,times});
  }
