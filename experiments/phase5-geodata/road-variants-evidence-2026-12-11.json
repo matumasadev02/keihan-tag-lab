@@ -1,0 +1,215 @@
+{
+  "schema": "phase5-foot-road-variants-evidence-v1",
+  "head": "4f8d7369cbc640839601041a17d1120a11f1e7a2",
+  "stagingSha256": "6ee2ae65ba05276b40b3569946697ec6bc38b52e06ff3c3948cdc41b6bbd0516",
+  "license": "ODbL-1.0",
+  "attribution": "OpenStreetMap contributors; https://www.openstreetmap.org/copyright",
+  "missionEligible": false,
+  "stationSha256": "9e3a2724b2e7bf1abc5d4c4c9e270d2608cc432f4b1814a1baf0563f015a219d",
+  "reportSha256": "98566ca48061210558dcaef1addc4f0738df851c183d469af984a917b82966d3",
+  "reportBytes": 587495,
+  "status": "diagnostics-only",
+  "variants": {
+    "A": {
+      "vertices": 990501,
+      "components": 42191,
+      "largestComponentVertices": 56923,
+      "largestComponentFraction": 0.05746889705310747,
+      "stagedRestrictionRelations": 2045,
+      "wayStatusCounts": {
+        "highway-outside-trial": 74719,
+        "direction-or-condition-unsupported": 5989,
+        "default-foot-trial": 248568,
+        "explicit-foot-trial": 3457,
+        "structure-or-area-unsupported": 14134,
+        "access-unknown-or-restricted": 4798
+      },
+      "segmentStatusCounts": {
+        "candidate-stored": 1006678,
+        "node-restriction-or-structure": 29018,
+        "boundary-endpoint-outside": 5233
+      },
+      "sqliteSha256": "bae619e8dcfcb0b70047e2516e37c2d1d8a481602da5011f197f611a88421ce7",
+      "sqliteBytes": 127414272,
+      "elapsedSeconds": 59.725,
+      "stationCount": 59,
+      "stationProximity": {
+        "100": {
+          "stationsWithVertices": 57,
+          "stationsTouchingLargestComponent": 4,
+          "medianVertices": 57,
+          "medianComponents": 4
+        },
+        "250": {
+          "stationsWithVertices": 59,
+          "stationsTouchingLargestComponent": 4,
+          "medianVertices": 314,
+          "medianComponents": 14
+        },
+        "500": {
+          "stationsWithVertices": 59,
+          "stationsTouchingLargestComponent": 5,
+          "medianVertices": 1070,
+          "medianComponents": 50
+        }
+      },
+      "entranceOccurrences": 598,
+      "uniqueEntranceNodes": 469,
+      "stationsWithEntranceCandidate": 57,
+      "sharedEntranceOccurrences": 0
+    },
+    "B1": {
+      "vertices": 991737,
+      "components": 42119,
+      "largestComponentVertices": 56929,
+      "largestComponentFraction": 0.05740332366343093,
+      "stagedRestrictionRelations": 2045,
+      "wayStatusCounts": {
+        "highway-outside-trial": 74538,
+        "direction-or-condition-unsupported": 6021,
+        "default-foot-trial": 248568,
+        "explicit-foot-trial": 3579,
+        "structure-or-area-unsupported": 14160,
+        "access-unknown-or-restricted": 4799
+      },
+      "segmentStatusCounts": {
+        "candidate-stored": 1008136,
+        "node-restriction-or-structure": 29110,
+        "boundary-endpoint-outside": 5233
+      },
+      "sqliteSha256": "9f8e5e70e9cbf949e0f7814386880b7c1c6c364d650729c1d9ed8b67705ccebc",
+      "sqliteBytes": 127537152,
+      "elapsedSeconds": 51.463,
+      "stationCount": 59,
+      "stationProximity": {
+        "100": {
+          "stationsWithVertices": 57,
+          "stationsTouchingLargestComponent": 4,
+          "medianVertices": 57,
+          "medianComponents": 4
+        },
+        "250": {
+          "stationsWithVertices": 59,
+          "stationsTouchingLargestComponent": 4,
+          "medianVertices": 314,
+          "medianComponents": 14
+        },
+        "500": {
+          "stationsWithVertices": 59,
+          "stationsTouchingLargestComponent": 5,
+          "medianVertices": 1072,
+          "medianComponents": 50
+        }
+      },
+      "entranceOccurrences": 598,
+      "uniqueEntranceNodes": 469,
+      "stationsWithEntranceCandidate": 57,
+      "sharedEntranceOccurrences": 0
+    },
+    "B2": {
+      "vertices": 1137467,
+      "components": 21561,
+      "largestComponentVertices": 107587,
+      "largestComponentFraction": 0.0945847220183091,
+      "stagedRestrictionRelations": 2045,
+      "wayStatusCounts": {
+        "highway-outside-trial": 29690,
+        "direction-or-condition-unsupported": 11794,
+        "default-foot-trial": 285406,
+        "explicit-foot-trial": 3579,
+        "structure-or-area-unsupported": 16312,
+        "access-unknown-or-restricted": 4884
+      },
+      "segmentStatusCounts": {
+        "candidate-stored": 1209016,
+        "node-restriction-or-structure": 31541,
+        "boundary-endpoint-outside": 7484
+      },
+      "sqliteSha256": "b145b220085da9d537234b223834b13b6b0c4ba31c7d3757cdee36b57eb9f3d8",
+      "sqliteBytes": 148996096,
+      "elapsedSeconds": 68.237,
+      "stationCount": 59,
+      "stationProximity": {
+        "100": {
+          "stationsWithVertices": 59,
+          "stationsTouchingLargestComponent": 7,
+          "medianVertices": 59,
+          "medianComponents": 3
+        },
+        "250": {
+          "stationsWithVertices": 59,
+          "stationsTouchingLargestComponent": 7,
+          "medianVertices": 331,
+          "medianComponents": 11
+        },
+        "500": {
+          "stationsWithVertices": 59,
+          "stationsTouchingLargestComponent": 7,
+          "medianVertices": 1131,
+          "medianComponents": 30
+        }
+      },
+      "entranceOccurrences": 598,
+      "uniqueEntranceNodes": 469,
+      "stationsWithEntranceCandidate": 57,
+      "sharedEntranceOccurrences": 0
+    },
+    "B3": {
+      "vertices": 1181275,
+      "components": 16543,
+      "largestComponentVertices": 154664,
+      "largestComponentFraction": 0.13092971577321114,
+      "stagedRestrictionRelations": 2045,
+      "wayStatusCounts": {
+        "highway-outside-trial": 19190,
+        "direction-or-condition-unsupported": 13250,
+        "default-foot-trial": 293453,
+        "explicit-foot-trial": 3589,
+        "structure-or-area-unsupported": 17131,
+        "access-unknown-or-restricted": 5052
+      },
+      "segmentStatusCounts": {
+        "candidate-stored": 1283006,
+        "node-restriction-or-structure": 32652,
+        "boundary-endpoint-outside": 8471
+      },
+      "sqliteSha256": "893ac68b5f1325d6add4b66a2293091f24b2f7fbeab61b233f5eda77d85d761d",
+      "sqliteBytes": 156377088,
+      "elapsedSeconds": 72.921,
+      "stationCount": 59,
+      "stationProximity": {
+        "100": {
+          "stationsWithVertices": 59,
+          "stationsTouchingLargestComponent": 2,
+          "medianVertices": 60,
+          "medianComponents": 3
+        },
+        "250": {
+          "stationsWithVertices": 59,
+          "stationsTouchingLargestComponent": 2,
+          "medianVertices": 346,
+          "medianComponents": 9
+        },
+        "500": {
+          "stationsWithVertices": 59,
+          "stationsTouchingLargestComponent": 2,
+          "medianVertices": 1153,
+          "medianComponents": 26
+        }
+      },
+      "entranceOccurrences": 598,
+      "uniqueEntranceNodes": 469,
+      "stationsWithEntranceCandidate": 57,
+      "sharedEntranceOccurrences": 0
+    }
+  },
+  "elapsedSeconds": 257.462,
+  "peakRssKiB": 155980,
+  "limitations": [
+    "only road class varies; existing access, node, direction and structure exclusions retained",
+    "undirected trial topology; restriction relations not applied",
+    "station representative coordinate proximity and railway tagged node contacts are not entrance matching or access",
+    "no inferred edges, route, travel time or mission eligibility"
+  ],
+  "evidenceBasis": "aggregates transcribed from parsed owner-uploaded JSON; uploaded bytes hashed, raw report kept by owner; SQLite DBs not independently acquired"
+}
