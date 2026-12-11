@@ -1,0 +1,120 @@
+{
+  "schema": "phase5-wikidata-target-attributes-v1",
+  "head": "16de5c598b7f1c5fae177bb457fc2d1c8e10a22c",
+  "manifestSha256": "0c3161c1655440508b3f6bc98b6d98093e7a12fffe6a96a6482adb90d19cf5ed",
+  "targetFetchReportSha256": "769b876884a057f64427198c62ffc8a5ec643173d7f98d8120a7af23770002ef",
+  "initialAttributeSha256": "008dde958c314dc26dc8a514f5114e7d354c6806270759e56beaed032541b8f6",
+  "planSha256": "3726f2b947f67b6dbb2296c045df444b893faae527ca43a99c1861de4ca1bdb1",
+  "license": "CC0-1.0",
+  "properties": [
+    "P31",
+    "P279",
+    "P180",
+    "P547"
+  ],
+  "languages": [
+    "ja",
+    "en"
+  ],
+  "status": "direct-target-attributes-unverified",
+  "missionEligible": false,
+  "entityStatusCounts": {
+    "response-present-unverified": 857
+  },
+  "propertyStatementCounts": {
+    "P31": {
+      "direct-item-unverified": 488
+    },
+    "P279": {
+      "direct-item-unverified": 1662
+    },
+    "P180": {},
+    "P547": {
+      "direct-item-unverified": 14
+    }
+  },
+  "propertyEntityCoverage": {
+    "P31": {
+      "entities-with-statements": 402,
+      "entities-without-statements": 455
+    },
+    "P279": {
+      "entities-with-statements": 826,
+      "entities-without-statements": 31
+    },
+    "P180": {
+      "entities-without-statements": 857
+    },
+    "P547": {
+      "entities-without-statements": 847,
+      "entities-with-statements": 10
+    }
+  },
+  "directTargetOccurrences": {
+    "not-present": 1427,
+    "present": 737
+  },
+  "combinedEntityStatusCounts": {
+    "response-present-unverified": 6271,
+    "identity-mismatch": 11,
+    "missing": 1
+  },
+  "combinedTargetCoverage": {
+    "initial": {
+      "occurrencesByProperty": {
+        "P31": {
+          "response-present-unverified": 6853,
+          "not-requested": 2
+        },
+        "P279": {
+          "response-present-unverified": 14
+        },
+        "P180": {
+          "response-present-unverified": 2
+        },
+        "P547": {
+          "response-present-unverified": 24
+        }
+      },
+      "unresolvedNondeprecatedDistinctByProperty": {
+        "P31": 0,
+        "P279": 0,
+        "P180": 0,
+        "P547": 0
+      },
+      "unresolvedNondeprecatedDistinctOverall": 0
+    },
+    "additional": {
+      "occurrencesByProperty": {
+        "P31": {
+          "not-requested": 450,
+          "response-present-unverified": 38
+        },
+        "P279": {
+          "not-requested": 963,
+          "response-present-unverified": 699
+        },
+        "P180": {},
+        "P547": {
+          "not-requested": 14
+        }
+      },
+      "unresolvedNondeprecatedDistinctByProperty": {
+        "P31": 158,
+        "P279": 639,
+        "P180": 0,
+        "P547": 11
+      },
+      "unresolvedNondeprecatedDistinctOverall": 789
+    }
+  },
+  "outputSha256": "e664d96ca7076645eb08efc96a602357f6de383a6064c5c0f38f768682e5198d",
+  "outputBytes": 1007446,
+  "elapsedSeconds": 1.26,
+  "limitations": [
+    "targetResponsePresent and directTargetOccurrences describe additional batch scope only",
+    "combinedTargetCoverage includes original and additional entity response states, not semantic validity",
+    "no recursive expansion, hierarchy closure, OSM matching or mission eligibility"
+  ],
+  "evidenceBasis": "owner terminal report; original JSONL and report bytes not independently obtained"
+}
