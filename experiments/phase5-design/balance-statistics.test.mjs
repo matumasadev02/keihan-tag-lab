@@ -25,3 +25,11 @@ const duplicate={...full,rows:[...full.rows,full.rows[0]]};assert.throws(()=>ana
 const wrong=structuredClone(full);wrong.rows[0].metrics.survival.value=999999;assert.throws(()=>analyzeDevelopment(wrong),TypeError);
 const final=structuredClone(full);final.rows[0].seed=200000;assert.throws(()=>analyzeDevelopment(final),TypeError);
 console.log('BALANCE_STATISTICS normalized metrics, seeded cluster resampling, missingness and development-only gate passed');
+
+const audited=structuredClone(full);
+const sample=audited.rows.find(r=>r.teamCount===3);
+sample.roleAudit=[{inning:'i1',runner:'A',hunters:['B','C'],L:900,T:1800,achieved:1,score:{runner:'1/2',hunter:'1/2'},allocation:{A:'0',B:'14400',C:'14400'}}];
+sample.teamTotals={denominator:3600,runner:{A:'14400',B:'0',C:'0'},hunter:{A:'0',B:'14400',C:'14400'}};
+const scores=analyzeDevelopment(audited,{draws:1000}).summaries.find(s=>s.profile===sample.profile&&s.teamCount===3&&s.mode===sample.mode).roleScoreDistributions;
+assert.equal(scores.auditMatches,1);assert.equal(scores.teams[0].runnerBaseRatio.mean,.5);
+assert.equal(scores.teams[1].threeTeamHunterAllocatedPoints.mean,4);
