@@ -2,6 +2,7 @@ import importlib.util
 from pathlib import Path
 import sqlite3
 import unittest
+from tempfile import TemporaryDirectory
 
 spec = importlib.util.spec_from_file_location("stage_osm", Path(__file__).with_name("stage-osm.py"))
 stage = importlib.util.module_from_spec(spec)
@@ -20,6 +21,22 @@ class StageTest(unittest.TestCase):
                      "r1 T Mx1@", "n1 dD T x0 y0"]:
             with self.assertRaises((ValueError,KeyError)):
                 stage.parse_opl(line)
+
+    def test_path_guards(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            a, b = root/"a", root/"b"
+            a.mkdir()
+            b.mkdir()
+            stage.separate(a,b)
+            for x,y in [(a,a),(a,a/"child"),(a/"child",a)]:
+                with self.assertRaises(ValueError):
+                    stage.separate(x,y)
+            (a/"file").write_text("fixture",encoding="utf-8")
+            self.assertEqual(stage.read_regular(a,"file"),a/"file")
+            (a/"alias").symlink_to(a/"file")
+            with self.assertRaises(ValueError):
+                stage.read_regular(a,"alias")
 
     def test_stage(self):
         db = sqlite3.connect(":memory:")
