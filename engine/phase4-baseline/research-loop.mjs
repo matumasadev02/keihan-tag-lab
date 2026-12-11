@@ -7,7 +7,8 @@ const tick=x=>Number.isSafeInteger(x)&&x>=0;
 const exact=(x,keys)=>x&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
 export function validateResearchLoop({board,starts,clock,policyByRole,mainMission,mainNoticeOffsets,regionConfig,researchLoop:r}){
  const stations=board.input.stations;
- if(!exact(r,['missionMode','hunterMode','issueOffset','deadlineOffset','noticeOffset','fixedStation','initialStations','templates','weights','targetDifficulty','maxStates','maxSets'])||
+ const {allowThreeTeams=false,...required}=r??{};
+ if(typeof allowThreeTeams!=='boolean'||!exact(required,['missionMode','hunterMode','issueOffset','deadlineOffset','noticeOffset','fixedStation','initialStations','templates','weights','targetDifficulty','maxStates','maxSets'])||
  !['fixed','M1','M2a','M2b','M2c'].includes(r.missionMode)||!['baseline','belief'].includes(r.hunterMode)||
  stations.length!==4||board.competitionStations.length!==4||
  clock.T>30||clock.waitSeconds!==1||policyByRole.runner!=='P04'||policyByRole.hunter!=='P02'||mainMission!==null||mainNoticeOffsets!==null||
@@ -23,7 +24,7 @@ export function validateResearchLoop({board,starts,clock,policyByRole,mainMissio
  const relativeBoard=structuredClone(board);
  const absolute=relativeBoard.input.trips.length>0;
  if(!absolute)relativeBoard.input.horizon=clock.T;
- return {config:structuredClone(r),board:relativeBoard,regions:structuredClone(regionConfig.regions),cap:clock.T,absolute};
+ return {config:structuredClone(r),board:relativeBoard,regions:structuredClone(regionConfig.regions),cap:clock.T,absolute,allowThreeTeams};
 }
 const generationSeed=(seed,inning)=>{
  // A separate generation draw; do not use either team's movement stream.
