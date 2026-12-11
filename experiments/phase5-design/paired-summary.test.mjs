@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {pairedSummary} from './paired-summary.mjs';
+const row=(key,state,value=null)=>({key,state,value});
+const a=[row('a','normal',2),row('b','normal',8),row('c','pending'),row('d','failed'),row('e','exception')];
+const b=[row('a','normal',5),row('b','normal',7),row('c','normal',9),row('d','failed'),row('f','normal',3)];
+const r=pairedSummary(a,b);
+assert.equal(r.pairs,6);assert.equal(r.completePairs,2);assert.equal(r.meanDifference,1);
+assert.deepEqual(r.statusCounts,{'normal/normal':2,'pending/normal':1,'failed/failed':1,'exception/missing':1,'missing/normal':1});
+assert.deepEqual(pairedSummary([...a].reverse(),[...b].reverse()),r);
+assert.equal(pairedSummary([],[]).meanDifference,null);
+assert.equal(pairedSummary([row('a','pending')],[row('a','normal',0)]).meanDifference,null);
+assert.throws(()=>pairedSummary([a[0],a[0]],[]),TypeError);
+assert.throws(()=>pairedSummary([row('x','pending',0)],[]),TypeError);
+assert.throws(()=>pairedSummary([row('x','normal',NaN)],[]),TypeError);
+console.log('Paired match summary checks passed');
