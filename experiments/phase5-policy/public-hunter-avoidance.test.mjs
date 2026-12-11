@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {choosePublicAvoidance as choose} from './public-hunter-avoidance.mjs';
+const stations=['a','b','c','d'];
+const board={kind:'synthetic-board-input',input:{horizon:20,stations,trips:[],walks:[{linkId:'ab',fromStationId:'a',toStationId:'b',duration:1},{linkId:'ac',fromStationId:'a',toStationId:'c',duration:1}],buffers:{initial:0,walk:1,samePlatform:1,differentPlatform:1}},competitionStations:stations};
+const baseline={actionId:JSON.stringify(['walk','ab']),rng:123};
+const base={board,at:0,cap:12,ownStation:'a',context:{kind:'initial',arrivedAt:0},baseline,allowedIds:[baseline.actionId,JSON.stringify(['walk','ac'])],hunters:[{id:'H',initialStations:['b'],history:[{observedAt:0,publishedAt:0,stations:['b']}]}]};
+const r=choose(base);assert.equal(r.actionId,JSON.stringify(['walk','ac']));assert.equal(r.rng,123);
+assert.deepEqual(choose({...base,actualHunterStation:'c'}),r);
+assert.equal(choose({...base,allowedIds:[baseline.actionId]}).actionId,baseline.actionId);
+assert.equal(choose({...base,hunters:[]}).actionId,baseline.actionId);
+assert.equal(choose({...base,hunters:[{...base.hunters[0],initialStations:['b','c'],history:[]}],maxStates:1}).reason,'prediction-unavailable');
+assert.throws(()=>choose({...base,hunters:[{...base.hunters[0],history:[{observedAt:0,publishedAt:1,stations:['b']}]}]}),TypeError);
+assert.throws(()=>choose({...base,allowedIds:[baseline.actionId,'illegal']}),TypeError);
+assert.equal(choose({...base,hunters:[...base.hunters,{id:'J',initialStations:['c'],history:[]}]}).actionId,baseline.actionId);
+console.log('Public hunter avoidance: legal subset, hidden input isolation, two hunters, future and budget checks passed');
