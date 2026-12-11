@@ -217,11 +217,11 @@ def main():
     if run_git(repo,"status","--porcelain"):
         raise ValueError("clean committed checkout required")
     head = run_git(repo,"rev-parse","HEAD")
-    evidence = json.loads((repo/"experiments/phase5-geodata/acquisition-evidence-2026-12-11.json").read_text())
+    evidence = json.loads((repo/"experiments/phase5-geodata/acquisition-evidence-2026-12-11.json").read_text(encoding="utf-8"))
     expected = evidence["source"]
     report_path = read_regular(source,"report.json")
     report_sha = file_hash(report_path)
-    report = json.loads(report_path.read_text())
+    report = json.loads(report_path.read_text(encoding="utf-8"))
     if (report["schema"] != "phase5-geodata-extraction-v1" or report["status"] != "diagnostics-only"
         or report["sourceSha256"] != expected["sha256"] or report["boundarySha256"] != expected["boundarySha256"]
         or report["stationSha256"] != expected["stationSha256"] or report["acquisitionHead"] != expected["head"]
