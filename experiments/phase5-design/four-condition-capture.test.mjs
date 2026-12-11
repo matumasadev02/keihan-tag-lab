@@ -50,4 +50,13 @@ for(const attribution of ['non-player','undetermined','player']){
  assert.equal(state.offers[0].waived,attribution==='non-player');
  assert.equal(step(5,'request','g2','A').accepted,attribution==='non-player');
 }
+const diagnostics=r.rows.flatMap(row=>row.trials.filter(t=>t.achieved.state!=='normal').map(t=>({condition:row.id,seed:t.match.scenario.seed,kind:t.match.result.kind,reason:t.match.result.reason,timeline:t.match.result.timeline,innings:t.match.result.boardInnings.map(i=>({inning:i.inning,start:i.start,terminal:i.events.at(-1),proposal:i.researchProposalTrace,records:i.records}))})));
+console.log('FOUR_CONDITION_NONNORMAL '+JSON.stringify(diagnostics));
+for(const row of r.rows)for(const t of row.trials)for(const i of t.match.result.boardInnings){
+ const issue=i.start+3;
+ if(i.records.some(x=>x.occurredAt<=issue&&((x.payload.classification==='eligible'&&x.receivedAt>issue)||x.payload.classification==='hold'))&&i.researchProposalTrace){
+   assert.equal(i.researchProposalTrace.proposal,null);
+   assert.equal(i.researchProposalTrace.internalStatus,'continuity-unconfirmed');
+ }
+}
 console.log('FOUR_CONDITION_CAPTURE_SUMMARY '+JSON.stringify(r.summaries.map(s=>({id:s.id,normalMatches:s.normalMatches,issued:s.issued,totals:s.totals,completePairs:s.paired.survival.completePairs,survivalDifference:s.paired.survival.meanDifference,captureDifference:s.paired.captures.meanDifference}))));
