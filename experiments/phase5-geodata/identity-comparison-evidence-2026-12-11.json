@@ -1,0 +1,44 @@
+{
+  "schema": "phase5-identity-comparison-v1",
+  "head": "3c051f4e240cadba10a2b19c3b4683081bad7e79",
+  "originalReportSha256": "5d7e72a9f5011fbdc752405d1777c967e59e223a92a1c9ebbb4ba113d526d888",
+  "candidateReportSha256": "d4fb67de51b91f2edea8d9a21de06286508f985966053be7c8fe433d30f95a12",
+  "originalSha256": "270e001e148fae169f9aefec3cfe4684f967b07c843084d8006ba9c856d2cbf3",
+  "candidateSha256": "0a01a4ed943cff132fc998c120b60b643766491c2ced2d285559a52d2dfcc99d",
+  "logicalRowCounts": {
+    "osm_qid_link": 14178,
+    "qid_group": 5426,
+    "poi_member_link": 119
+  },
+  "originalElapsedSeconds": 285.387,
+  "candidateElapsedSeconds": 1.704,
+  "queryProfile": {
+    "queryVariant": "indexed-exists",
+    "queryPlans": {
+      "qid": [
+        "SEARCH t USING COVERING INDEX search_tag_lookup (key=?)",
+        "SEARCH n USING INTEGER PRIMARY KEY (rowid=?) LEFT-JOIN",
+        "CORRELATED SCALAR SUBQUERY 1",
+        "SEARCH x USING PRIMARY KEY (kind=? AND object_id=? AND key=?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "member": [
+        "SCAN m",
+        "SEARCH rq USING PRIMARY KEY (kind=? AND object_id=? AND key=?) LEFT-JOIN",
+        "SEARCH x EXISTS USING PRIMARY KEY (kind=? AND object_id=? AND key=?)",
+        "SEARCH mq USING PRIMARY KEY (kind=? AND object_id=? AND key=?) LEFT-JOIN",
+        "SEARCH x EXISTS USING PRIMARY KEY (kind=? AND object_id=? AND key=?)"
+      ]
+    },
+    "qidRowsAndInsertSeconds": 0.345067,
+    "groupSeconds": 0.035571,
+    "memberRowsAndInsertSeconds": 0.430299
+  },
+  "status": "logical-rows-identical",
+  "missionEligible": false,
+  "limitations": [
+    "one historical and one new runtime; not a controlled benchmark",
+    "metadata and physical SQLite layout excluded from row equivalence"
+  ],
+  "evidenceBasis": "owner terminal report; comparison independently not rerun"
+}
