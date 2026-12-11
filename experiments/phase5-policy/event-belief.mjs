@@ -83,5 +83,22 @@ export function createEventBelief({board,start=0,cap,initialStations,waitSeconds
      t=boundary;
    }
  }
- return Object.freeze({estimate});
+ // Forecasts use only the history available at the decision time.
+ // Restore the current checkpoint even if a forecast fails or throws.
+ function forecast({at,history,forecastTimes}){
+   if(!Array.isArray(forecastTimes)||!forecastTimes.length||forecastTimes.some(t=>!tick(t)||t<at||t>=cap))throw new TypeError('event forecast clock');
+   const current=estimate({at,history}),saved=checkpoint;
+   const times=[...new Set(forecastTimes)].sort((a,b)=>a-b);
+   try{
+     const results=[];
+     let failed=current.kind==='estimated-belief'?null:current;
+     for(const time of times){
+       const result=failed??(time===at?current:estimate({at:time,history}));
+       if(result.kind!=='estimated-belief')failed=result;
+       results.push({at:time,result});
+     }
+     return {current,results};
+   }finally{checkpoint=saved;}
+ }
+ return Object.freeze({estimate,forecast});
 }
