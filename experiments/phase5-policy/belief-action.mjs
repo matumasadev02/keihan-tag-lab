@@ -3,13 +3,13 @@ import {createP02} from '../../engine/phase4-baseline/p02-policy.mjs';
 import {policyInput} from '../../engine/phase4-baseline/contract.mjs';
 import {estimatePublicBelief} from './public-belief.mjs';
 // One-step station-presence proxy, not capture probability or game evidence.
-export function chooseBeliefAction({board,at,cap,ownStation,context,teamId,initialStations,history,seed,waitSeconds=1,maxStates=10000}){
+export function chooseBeliefAction({board,at,start=0,cap,ownStation,context,teamId,initialStations,history,seed,waitSeconds=1,maxStates=10000}){
  const actions=createBoardActions(board),ownPosition={mode:'station',stationId:ownStation,readyAt:at};
- const rows=actions.candidates({position:ownPosition,context,at,start:0,cap,waitSeconds});
+ const rows=actions.candidates({position:ownPosition,context,at,start,cap,waitSeconds});
  const view=policyInput({teamId,role:'hunter',at,ownPosition,publishedLocations:[],actionHints:rows.map(r=>r.hint)});
  const base=createP02(board.input,{}).choose(view,rows.map(r=>({actionId:r.hint.actionId,stationId:r.stationId,readyAt:r.readyAt})),seed);
  const fallback=reason=>({actionId:base.actionId,rng:base.rng,reason});
- const input={board,at,cap,initialStations,history,waitSeconds,maxStates};
+ const input={board,at,start,cap,initialStations,history,waitSeconds,maxStates};
  const current=estimatePublicBelief(input); // rejects future publication at decision time
  if(current.kind!=='estimated-belief')return fallback(current.kind);
  const forecasts=new Map(),scores=[];

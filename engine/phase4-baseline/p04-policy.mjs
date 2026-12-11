@@ -9,13 +9,14 @@ export function chooseP04({input,estimates,rng,objective,fallback}){
   const base=fallback.choose(view,estimates,rng);
   if(objective===null)return base;
   if(!objective||Object.keys(objective).length!==3)throw new TypeError('P04 objective');
-  const {kind,sampleAt,stationId}=objective;
+  const {kind,sampleAt,stationId,stationIds}=objective;
+  const multi=kind==='research-station-choice';
   const west=kind==='fixed-west-visit';
   if(west?sampleAt!==2||typeof objective.verified!=='boolean':
-    kind!=='fixed-station-visit'||typeof stationId!=='string'||!stationId||!Number.isSafeInteger(sampleAt)||sampleAt<=0)
+    (multi?(!Array.isArray(stationIds)||stationIds.length!==2||new Set(stationIds).size!==2||stationIds.some(s=>typeof s!=='string'||!s)):(kind!=='fixed-station-visit'||typeof stationId!=='string'||!stationId))||!Number.isSafeInteger(sampleAt)||sampleAt<=0)
     throw new TypeError('P04 objective');
   if((west&&!objective.verified)||view.at>=sampleAt)return base;
-  const target=station=>west?['a','b'].includes(station):station===stationId;
+  const target=station=>west?['a','b'].includes(station):multi?stationIds.includes(station):station===stationId;
   const hints=new Map(view.actionHints.map(h=>[h.actionId,h]));
   // Prefer a target destination ready by the sample boundary,
   // or a wait there that covers that boundary. The scheduler still

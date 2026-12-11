@@ -6,18 +6,18 @@ import {commonCommittedVisits} from './committed-visits.mjs';
 import {createBoardActions} from '../../engine/phase4-baseline/board-actions.mjs';
 import {scoreFixtureCandidates} from './m2-score-sensitivity.mjs';
 import {selectScoredFixture} from './m2-selector.mjs';
-// Relative-time synthetic board only. Frames must already be authorized.
+// Four-station synthetic board only. Frames must already be authorized.
 // Individual earliest visit times are proxies, not a common-policy duration.
-export function proposeVerifiedVisit({board,at,deadline,cap,slot,seed,method,weights,targetDifficulty,initialStations,
- inningId,runner,regions,frames,pois,templates,waitSeconds=1,maxStates=10000,maxSets=10000,strictInterior=false}){
+export function proposeVerifiedVisit({board,at,start=0,deadline,cap,slot,seed,method,weights,targetDifficulty,initialStations,
+ inningId,runner,regions,frames,pois,templates,waitSeconds=1,maxStates=10000,maxSets=10000,strictInterior=false,includeDiagnostics=false}){
  const tick=x=>Number.isSafeInteger(x)&&x>=0;
- if(typeof strictInterior!=='boolean'||strictInterior&&deadline-at<2||![at,deadline,cap,slot,maxStates,maxSets,targetDifficulty].every(tick)||at>=deadline||deadline>=cap||deadline-at>30||!maxStates||!maxSets||targetDifficulty>1000||!Array.isArray(weights)||weights.length!==3)throw new TypeError('verified slot');
+ if(typeof includeDiagnostics!=='boolean'||typeof strictInterior!=='boolean'||strictInterior&&deadline-at<2||![at,deadline,cap,slot,maxStates,maxSets,targetDifficulty].every(tick)||at>=deadline||deadline>=cap||deadline-at>30||!maxStates||!maxSets||targetDifficulty>1000||!Array.isArray(weights)||weights.length!==3)throw new TypeError('verified slot');
  const stations=validateFixtureCatalogue({board,pois,templates});
  if(templates.length>64)throw new RangeError('template limit');
  const empty=selectScoredFixture({candidates:[],weights,seed,method});
- const none=internalStatus=>({nextSeed:empty.nextSeed,internalStatus,publicOutput:{slot,at,proposal:null}});
- const history=convertRegionHistory({inningId,runner,at,stations,regions,frames});
- const common={board,at,deadline,cap,initialStations,history,waitSeconds,maxStates,maxSets};
+ const none=(internalStatus,diagnostics=null)=>({nextSeed:empty.nextSeed,internalStatus,publicOutput:{slot,at,proposal:null},...(includeDiagnostics?{diagnostics}:{})});
+ const history=convertRegionHistory({inningId,runner,at,start,absolute:true,stations,regions,frames});
+ const common={board,at,start,deadline,cap,initialStations,history,waitSeconds,maxStates,maxSets};
  const roots=enumeratePublicRoots(common);
  if(roots.kind!=='enumerated')return none(roots.kind);
  const actions=createBoardActions(board),stateIds=roots.roots.map(s=>JSON.stringify(s)),metrics=[];
@@ -34,7 +34,7 @@ export function proposeVerifiedVisit({board,at,deadline,cap,slot,seed,method,wei
      let seconds=alreadyThere?(strictInterior?1:0):null;
      if(seconds===null){
        for(let d=at+1;d<=deadline-(strictInterior?1:0);d++){
-         if(commonCommittedVisits({at,deadline:d,cap,stations,roots:[root],targets,actions,waitSeconds}).candidates.length){seconds=d-at;break;}
+         if(commonCommittedVisits({at,start,deadline:d,cap,stations,roots:[root],targets,actions,waitSeconds}).candidates.length){seconds=d-at;break;}
        }
      }
      if(seconds===null)return none('metric-unavailable');
@@ -43,10 +43,11 @@ export function proposeVerifiedVisit({board,at,deadline,cap,slot,seed,method,wei
    metrics.push({id:t.id,times});
  }
  const scored=scoreFixtureCandidates({stateIds,candidates:metrics,window:deadline-at,targetDifficulty});
+ const diagnostics={rootCount:stateIds.length,scored};
  const draw=selectScoredFixture({candidates:scored,weights,seed,method});
  const selected=templates.find(t=>t.id===draw.selectedId);
- if(!selected)return none('no-verified-candidate');
+ if(!selected)return none('no-verified-candidate',diagnostics);
  const proposal={templateId:selected.id,kind:selected.kind,deadline,
    ...(selected.kind==='attribute'?{attribute:selected.attribute}:{stationIds:[...selected.stationIds].sort()})};
- return {nextSeed:draw.nextSeed,internalStatus:'proposed',publicOutput:{slot,at,proposal}};
+ return {nextSeed:draw.nextSeed,internalStatus:'proposed',publicOutput:{slot,at,proposal},...(includeDiagnostics?{diagnostics}:{})};
 }
