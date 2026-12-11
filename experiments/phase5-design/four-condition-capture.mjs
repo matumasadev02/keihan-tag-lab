@@ -20,7 +20,7 @@ export function runFourConditionCapture(){
  });
  const summaries=rows.map(r=>{
    const normal=r.trials.filter(t=>t.achieved.state==='normal');
-   return {id:r.id,normalMatches:normal.length,issued:normal.reduce((s,t)=>s+t.match.result.innings.reduce((n,i)=>n+i.main.length,0),0),
+   return {id:r.id,normalMatches:normal.length,issued:normal.reduce((s,t)=>s+t.match.result.innings.reduce((n,i)=>n+i.main.filter(m=>m.start<i.terminal).length,0),0),
      totals:Object.fromEntries(['achieved','survival','captures'].map(k=>[k,normal.reduce((s,t)=>s+t[k].value,0)])),
      paired:Object.fromEntries(['achieved','survival','captures'].map(k=>[k,pairedSummary(rows[0].trials.map(t=>t[k]),r.trials.map(t=>t[k]))]))};
  });
