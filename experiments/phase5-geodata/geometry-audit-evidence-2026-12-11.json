@@ -1,0 +1,47 @@
+{
+  "schema": "phase5-geodata-poi-geometry-audit-v1",
+  "head": "80727b521e76b10dc4c585c7f7bf0b5dedf32231",
+  "stagingSha256": "6ee2ae65ba05276b40b3569946697ec6bc38b52e06ff3c3948cdc41b6bbd0516",
+  "stagingReportSha256": "b0ebb25e8735a5b6d64baef2efd78132db66365a021f221190b91593dbbb8ec9",
+  "sourceSha256": "69b01dd2eb9caf2fdfb7776a4049fcb8cc478e051f2d22c0abac68fed33d1fc8",
+  "boundarySha256": "561d654c657970c43dbe46677aad50fcc59226afb8e008ee0d3e47734ecfeb8c",
+  "license": "ODbL-1.0",
+  "status": "structural-diagnostics-only",
+  "missionEligible": false,
+  "statusCounts": {
+    "w": {
+      "closed-ring-structural": 80912,
+      "open": 323
+    },
+    "r": {
+      "inner-degenerate-or-shared-node": 2,
+      "outer-degenerate-or-shared-node": 5,
+      "rings-structural": 356,
+      "unsupported-member-or-role": 3,
+      "unsupported-relation-type": 38
+    },
+    "multipolygonAll": {
+      "duplicate-member": 1,
+      "inner-degenerate-or-shared-node": 9,
+      "outer-degenerate-or-shared-node": 5,
+      "outer-inner-shared-node": 1,
+      "rings-structural": 528,
+      "unsupported-member-or-role": 4
+    }
+  },
+  "ringCounts": {
+    "poiOuter": 596,
+    "poiInner": 202,
+    "allOuter": 790,
+    "allInner": 471
+  },
+  "elapsedSeconds": 7.997,
+  "peakRssKiB": 33620,
+  "limitations": [
+    "node-ID closure only, not coordinate validity, polygon topology or area semantics",
+    "all staged candidates, including outside boundary; overlapping categories",
+    "no nested relation expansion, blank-role inference, centroid or deduplication",
+    "no walking access, route, photo permission or mission eligibility"
+  ],
+  "evidenceBasis": "owner terminal report; original report bytes and DB not independently retrieved"
+}
