@@ -33,9 +33,10 @@ const generationSeed=(seed,inning)=>{
 function historyFrames({inning,start,frames}){
  return frames.map(f=>({inningId:inning,frame:{...f,slot:f.slot-start,observedAt:f.observedAt===null?null:f.observedAt-start}}));
 }
-export function researchProposal({research,inning,runner,start,at,frames,seed}){
+export function researchProposal({research,inning,runner,start,at,frames,seed,continuityConfirmed=true}){
  const c=research.config,u=generationSeed(seed,inning);
  const nextSeed=(Math.imul(u,1664525)+1013904223)>>>0;
+ if(!continuityConfirmed)return {proposal:null,internalStatus:'continuity-unconfirmed',nextSeed,at:at-start};
  if(c.missionMode==='fixed')return {proposal:{templateId:'fixed',kind:'visit-any',stationIds:[c.fixedStation],deadline:c.deadlineOffset},internalStatus:'fixed',nextSeed,at:at-start};
  const result=proposeVerifiedVisit({board:research.board,at:at-start,deadline:c.deadlineOffset,cap:research.cap,slot:0,seed:u,
    method:c.missionMode,weights:c.weights,targetDifficulty:c.targetDifficulty,initialStations:c.initialStations,
