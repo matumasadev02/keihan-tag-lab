@@ -30,12 +30,14 @@ class VariantTest(unittest.TestCase):
         try:
             m.stage.init_db(src)
             m.stage.ingest(src,[
-                "n1 Trailway=subway_entrance x135.500 y34.900",
+                "n1 T x135.500 y34.900",
                 "n2 T x135.501 y34.900","n3 T x135.502 y34.900",
-                "n4 Trailway=train_station_entrance x135.503 y34.900",
+                "n4 T x135.503 y34.900",
                 "n5 Trailway=subway_entrance x135.500 y34.901",
+                "n6 Trailway=train_station_entrance x135.503 y34.900",
                 "w10 Thighway=footway Nn1,n2","w11 Thighway=footway Nn3,n4",
-                "w12 Thighway=unclassified,foot=yes Nn2,n3"
+                "w12 Thighway=unclassified,foot=yes Nn2,n3",
+                "w13 Thighway=footway Nn1,n5","w14 Thighway=footway Nn3,n6"
             ],(135,34,136,36))
             results=[]
             for v in m.VARIANTS:
@@ -47,7 +49,7 @@ class VariantTest(unittest.TestCase):
             self.assertEqual([r["components"] for r in results],[2,1,1,1])
             s=results[0]["stations"][0]
             self.assertEqual(s["proximity"]["500"]["components"],2)
-            self.assertEqual([r["sharedGraphNode"] for r in s["railwayTaggedNodesWithin500m"]],[True,True,False])
+            self.assertEqual([r["sharedGraphNode"] for r in s["railwayTaggedNodesWithin500m"]],[False,False])
         finally:
             src.close()
 if __name__=="__main__":unittest.main()
