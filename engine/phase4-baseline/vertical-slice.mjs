@@ -6,6 +6,7 @@ import {createP03} from './p03-policy.mjs';
 import {createP02} from './p02-policy.mjs';
 import {initialSub,subStep} from './sub-admission.mjs';
 import {regionOf,regionFrame,visitEvidence} from './region-evidence.mjs';
+import {researchProposal,researchHunterChoice} from './research-loop.mjs';
 import { projectMainNotice } from './main-notice.mjs';
 import { createRoutingEngine } from '../routing/earliest-arrival.mjs';
 import { comparePairs } from '../adjudication/adjudicate.mjs';
@@ -150,7 +151,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
   const start=board?.start??0,duration=board?.T??T,cap=start+duration;
   const mainMission=board?.mainMission;
   const sampleAt=mainMission?start+mainMission.sampleOffset:visitMission?2:null;
-  const objective=mainMission?{kind:'fixed-station-visit',stationId:mainMission.stationId,sampleAt}:
+  let objective=mainMission?{kind:'fixed-station-visit',stationId:mainMission.stationId,sampleAt}:
     visitMission?{kind:'fixed-west-visit',sampleAt:2,verified:true}:null;
   const safetyTick=safetyAt===null?null:start+safetyAt;
   const reportDelay=board?.captureDelay??delay;
@@ -168,8 +169,11 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
   const events=[],records=[],published=[],decisionTrace=[],rejected=[],notices=[],regionSamples=[],regionNotices=[],generatedMissionRows=[],generatedNotices=[];
   const notification={inning,hunters,s:0,T,hard:T+W+V+2,
     main:{id:'m1',kind:'example',condition:visitMission?'west at tick 2':'synthetic',deadline:4},approvedAttributes:['station-zone']};
-  const boardNoticeSlots=(board?.mainNoticeOffsets??[]).map(offset=>start+offset);
-  const boardNotification=boardNoticeSlots.length?{inning,hunters,s:start,T:duration,hard:cap,
+  const research=board?.research??null;
+  let researchPlan=null,researchProposalTrace=null;
+  const researchActions=[];
+  const boardNoticeSlots=(research?[research.config.noticeOffset]:board?.mainNoticeOffsets??[]).map(offset=>start+offset);
+  let boardNotification=!research&&boardNoticeSlots.length?{inning,hunters,s:start,T:duration,hard:cap,
     main:{id:'m1',kind:'fixed-station-visit',condition:`station ${mainMission.stationId} at ${sampleAt}`,deadline:start+mainMission.deadlineOffset},approvedAttributes:[]}:null;
   const regionConfig=board?.regionConfig??null;
   const slots=board?(regionConfig?.publicationOffsets??[]).map(offset=>start+offset):[4,8];
@@ -244,6 +248,25 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
         if(frame)notices.push(frame);
       }
     }
+    if(research&&at===start+research.config.issueOffset){
+      const draw=researchProposal({research,inning,runner,start,at,frames:regionNotices,seed});
+      researchProposalTrace=draw;
+      if(draw.proposal){
+        const stationId=draw.proposal.stationIds[0];
+        researchPlan={id:'m1',start:research.config.issueOffset,deadline:research.config.deadlineOffset};
+        objective={kind:'fixed-station-visit',stationId,sampleAt:start+researchPlan.deadline-1};
+        boardNotification={inning,hunters,s:start,T:duration,hard:cap,
+          main:{id:'m1',kind:'research-visit',condition:'visit '+stationId,deadline:start+researchPlan.deadline},approvedAttributes:[]};
+      }
+    }
+    if(researchPlan&&at>start+researchPlan.start&&at<start+researchPlan.deadline&&!generatedMissionRows.length){
+      const evidence=visitEvidence({position:states[runner].position,runner,inning,at:at-start,
+        sampleAt:at-start,stationId:objective.stationId,verified:board.visitVerified});
+      if(evidence){
+        generatedMissionRows.push(evidence);
+        generatedNotices.push({inning,verified:true,kind:'result',target:'m1',receipt:at,status:'achieved',responsibility:'undetermined',attributes:[]});
+      }
+    }
     if(boardNotification&&boardNoticeSlots.includes(at)){
       // No result from missing visit evidence, and no continuation claim
       // while capture evidence remains unresolved. Never infer failure.
@@ -274,10 +297,16 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
       // Internal diagnostic only; never an input to either team.
       if(!board)decisionTrace.push({team:t,at,input:structuredClone(input),rng:rng[t]});
       const policy=policyByRole?.[input.role]??'P01';
-      const choice=policy==='P04'?chooseP04({input,estimates:estimates(s,at,options,fixture),rng:rng[t],fallback:fixture.p02,
+      let choice=policy==='P04'?chooseP04({input,estimates:estimates(s,at,options,fixture),rng:rng[t],fallback:fixture.p02,
         objective}):
         policy==='P03'?fixture.p03.choose(input,estimates(s,at,options,fixture),rng[t]):
         policy==='P02'?fixture.p02.choose(input,estimates(s,at,options,fixture),rng[t]):p01(input,rng[t]);
+      if(research&&input.role==='hunter'&&research.config.hunterMode==='belief'){
+        const chosen=researchHunterChoice({research,inning,runner,start,at,frames:regionNotices,teamId:t,
+          ownStation:s.position.stationId,context:s.context,seed:rng[t],baseline:choice,legalIds:[...options.keys()]});
+        choice=chosen;
+        researchActions.push({at,team:t,actionId:chosen.actionId,rng:chosen.rng,reason:chosen.reason});
+      }
       rng[t]=choice.rng;
       const probe=!missed&&t===missedTransferTeam&&options.get(choice.actionId)?.leg?.kind==='board';
       const accepted=submit(s,at,options,choice.actionId,fixture,probe);
@@ -289,6 +318,9 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
     nexts.push(cap,...boardNoticeSlots.filter(slot=>slot>at),...slots.filter(slot=>slot>at),...records.filter(r=>r.receivedAt>at).map(r=>r.receivedAt));
     if(activeRegion)nexts.push(...slots.map(slot=>slot-regionDelay).filter(t=>t>at));
     if(sampleAt!==null&&at<sampleAt)nexts.push(sampleAt);
+    if(research){const issue=start+research.config.issueOffset,deadline=start+research.config.deadlineOffset;
+      if(at<issue)nexts.push(issue);else if(researchPlan&&at<deadline)nexts.push(at+1);
+    }
     if(sub){if(autoSub)nexts.push(at+1);else nexts.push(...subScript.filter(c=>c.at>at).map(c=>c.at));if(sub.slot&&sub.slot.deadline>at)nexts.push(sub.slot.deadline);}
     if(safetyTick!==null&&safetyTick>at)nexts.push(safetyTick);
     const next=Math.min(...nexts);
@@ -298,7 +330,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
   // The match clock shifts relative mission rows and owns settlement.
   if(board)return {events,records,notices,...(regionConfig?{regionNotices}:{}),...(mainMission?{
     mainPlan:[{id:'m1',start:0,deadline:mainMission.deadlineOffset}],generatedMissionRows
-  }:{})};
+  }:{}),...(research?{mainPlan:researchPlan?[researchPlan]:[],generatedMissionRows,researchProposalTrace,researchActions}:{})};
   // Wait through the synthetic closure window. Reports outside the bridge
   // boundary are held, not silently removed; no automatic correction.
   const config={inning,runner,hunters,systemActors:['S'],s:0,T,W,V,
