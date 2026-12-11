@@ -59,7 +59,7 @@ function refs(out,label,input,relations){
  if(p.status!==0&&p.status!==1)throw Error(label+' check-refs failed: '+String(p.status??p.signal));
  // Exit 1 also covers processing errors. Never assert missing references
  // based solely on that exit status. Preserve the diagnostic text.
- return {exitCode:p.status,status:p.status===0?'satisfied':'not-confirmed',diagnostic:log.trim()};
+ return {exitCode:p.status,status:p.status===0?'satisfied':'not-confirmed',diagnostic:log.replaceAll(input,label+'.osm.pbf').replaceAll(out,'[output]').trim()};
 }
 async function inspect(out,label,input,core){
  console.error('['+label+'] count, reference checks and tagged-object comparison');
@@ -71,15 +71,15 @@ async function inspect(out,label,input,core){
   matching:await matchingDigest(input,core,out)};
 }
 async function verifySource(dir,repo){
- const m=JSON.parse(readFileSync(join(dir,'manifest.json'),'utf8'));
- validateSourceManifest(m);
- const sourceName=new URL(m.sourceUrl).pathname.split('/').at(-1);
- if(m.sourceFile!==sourceName)throw Error('source filename mismatch');
  const regular=name=>{
   const p=join(dir,name);
   if(realpathSync(p)!==p||!statSync(p).isFile())throw Error('expected regular input file: '+name);
   return p;
  };
+ const m=JSON.parse(readFileSync(regular('manifest.json'),'utf8'));
+ validateSourceManifest(m);
+ const sourceName=new URL(m.sourceUrl).pathname.split('/').at(-1);
+ if(m.sourceFile!==sourceName)throw Error('source filename mismatch');
  const source=regular(sourceName),checksum=regular(sourceName+'.md5'),boundary=regular('boundary.geojson');
  const actual=await fileHashes(source);
  if(actual.bytes!==m.bytes||actual.sha256!==m.sha256||actual.providerMd5!==m.providerMd5||
@@ -116,7 +116,8 @@ async function main(){
   broad:await inspect(out,'all-multipolygon',broad,commands.core),narrow:await inspect(out,'tag-only',narrow,commands.core)};
  const same=(a,b)=>a.sha256===b.sha256&&a.objects===b.objects;
  const matchingPreserved={broad:same(results.regional.matching,results.broad.matching),narrow:same(results.regional.matching,results.narrow.matching)};
- await verifySource(sourceDir,repo);
+ const after=await verifySource(sourceDir,repo);
+ if(JSON.stringify(after.m)!==JSON.stringify(m))throw Error('source manifest changed during comparison');
  const report={schema:'phase5-geodata-extraction-v1',head,acquisitionHead:m.head,sourceSha256:m.sha256,boundarySha256:m.boundarySha256,
   stationSha256:m.stationSha256,osmiumVersion,startedAt,finishedAt:utc(),boundaryStatus:m.boundaryStatus,backupStatus:m.backupStatus,
   filters:{core:commands.core,broadExtra:'r/type=multipolygon'},measurement,results,matchingPreserved,
