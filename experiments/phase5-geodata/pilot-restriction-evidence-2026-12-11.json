@@ -1,0 +1,121 @@
+{
+  "schema": "phase5-geodata-pilot-restriction-evidence-v1",
+  "head": "dd856b11fd495a89a8d4783fadf7fd7786e944d9",
+  "pilot": {
+    "basis": "owner terminal summary only; per-batch report and raw responses not retrieved",
+    "searchSha256": "176c6d0804960d9c6f4257f730ec00dd4d2b92e8934cc12c149d906ac846eb82",
+    "planSha256": "0abce88ebef344ae4736f90fb84ecc1aa7044a0c2e45476089d762cce1cebb1e",
+    "qidCount": 5426,
+    "plannedBatches": 109,
+    "fetchedBatches": 2,
+    "requestedQids": 100,
+    "status": "pilot-only",
+    "missionEligible": false,
+    "elapsedSeconds": 10.234,
+    "entityStatusCounts": null,
+    "responseBytes": null,
+    "priorFailure": "maxlag confirmed by separate one-QID diagnostic"
+  },
+  "restriction": {
+    "basis": "owner uploaded restriction-report.json; SHA of uploaded bytes computed",
+    "reportBytes": 3366,
+    "reportSha256": "583f5332f04531df778ed8fa9e53c64ec45ec6ace29b51b4edd9fa259106aeaf",
+    "sourceSha256": "69b01dd2eb9caf2fdfb7776a4049fcb8cc478e051f2d22c0abac68fed33d1fc8",
+    "subsetSha256": "e1e71ecb0bbda6aca18a0e125f82fd684f165fb13252b1f8b39b61a79b615113",
+    "subsetBytes": 4244,
+    "getidExitCode": 0,
+    "osmiumVersion": "osmium version 1.19.1",
+    "status": "diagnostics-only",
+    "missionEligible": false,
+    "objectCounts": {
+      "n": 121,
+      "w": 12,
+      "r": 5
+    },
+    "missingWayNodeOccurrences": 0,
+    "rows": [
+      {
+        "id": 8107956,
+        "restriction": "only_straight_on",
+        "restrictionMatches": true,
+        "expectedMissingMember": {
+          "kind": "w",
+          "id": 124877300,
+          "role": "from",
+          "present": true,
+          "membershipMatches": true,
+          "missingWayNodes": []
+        },
+        "directMissing": [],
+        "walkingApplicability": "unverified"
+      },
+      {
+        "id": 8298801,
+        "restriction": "no_left_turn",
+        "restrictionMatches": true,
+        "expectedMissingMember": {
+          "kind": "w",
+          "id": 91712841,
+          "role": "to",
+          "present": true,
+          "membershipMatches": true,
+          "missingWayNodes": []
+        },
+        "directMissing": [],
+        "walkingApplicability": "unverified"
+      },
+      {
+        "id": 14728716,
+        "restriction": "no_u_turn",
+        "restrictionMatches": true,
+        "expectedMissingMember": {
+          "kind": "w",
+          "id": 151051705,
+          "role": "via",
+          "present": true,
+          "membershipMatches": true,
+          "missingWayNodes": []
+        },
+        "directMissing": [],
+        "walkingApplicability": "unverified"
+      },
+      {
+        "id": 14728780,
+        "restriction": "no_u_turn",
+        "restrictionMatches": true,
+        "expectedMissingMember": {
+          "kind": "w",
+          "id": 473316693,
+          "role": "via",
+          "present": true,
+          "membershipMatches": true,
+          "missingWayNodes": []
+        },
+        "directMissing": [],
+        "walkingApplicability": "unverified"
+      },
+      {
+        "id": 20979586,
+        "restriction": "no_u_turn",
+        "restrictionMatches": true,
+        "expectedMissingMember": {
+          "kind": "w",
+          "id": 1529397395,
+          "role": "from",
+          "present": true,
+          "membershipMatches": true,
+          "missingWayNodes": []
+        },
+        "directMissing": [],
+        "walkingApplicability": "unverified"
+      }
+    ],
+    "elapsedSeconds": 16.882
+  },
+  "verification": {
+    "subsetIndependentlyRetrieved": false,
+    "pilotRawResponsesRetrieved": false,
+    "externalBackupVerified": false,
+    "missionEligible": false
+  }
+}
