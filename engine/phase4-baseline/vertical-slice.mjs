@@ -255,16 +255,20 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
       const draw=researchProposal({research,inning,runner,start,at,frames:regionNotices,seed,continuityConfirmed:!blocked});
       researchProposalTrace=draw;
       if(draw.proposal){
-        const stationId=draw.proposal.stationIds[0];
+        const stationIds=[...draw.proposal.stationIds];
+        const stationId=stationIds[0];
         researchPlan={id:'m1',start:research.config.issueOffset,deadline:research.config.deadlineOffset};
-        objective={kind:'fixed-station-visit',stationId,sampleAt:start+researchPlan.deadline-1};
+        objective=stationIds.length===1?{kind:'fixed-station-visit',stationId,sampleAt:start+researchPlan.deadline-1}:
+          {kind:'research-station-choice',stationIds,sampleAt:start+researchPlan.deadline-1};
         boardNotification={inning,hunters,s:start,T:duration,hard:cap,
-          main:{id:'m1',kind:'research-visit',condition:'visit '+stationId,deadline:start+researchPlan.deadline},approvedAttributes:[]};
+          main:{id:'m1',kind:'research-visit',condition:'visit '+stationIds.join(' or '),deadline:start+researchPlan.deadline},approvedAttributes:[]};
       }
     }
     if(researchPlan&&at>start+researchPlan.start&&at<start+researchPlan.deadline&&!generatedMissionRows.length){
-      const evidence=visitEvidence({position:states[runner].position,runner,inning,at:at-start,
-        sampleAt:at-start,stationId:objective.stationId,verified:board.visitVerified});
+      const present=atStation(states[runner].position);
+      const targets=objective.stationIds??[objective.stationId];
+      const evidence=targets.includes(present)?visitEvidence({position:states[runner].position,runner,inning,at:at-start,
+        sampleAt:at-start,stationId:present,verified:board.visitVerified}):null;
       if(evidence){
         generatedMissionRows.push(evidence);
         generatedNotices.push({inning,verified:true,kind:'result',target:'m1',receipt:at,status:'achieved',responsibility:'undetermined',attributes:[]});
