@@ -46,7 +46,7 @@ def way_refs(db, oid):
     return "closed-ring-structural",refs
 
 
-def assemble(parts):
+def assemble_rings(parts):
     """Conservative, unambiguous endpoint chaining by node ID, not proximity."""
     endpoints=defaultdict(list)
     rings=[]
@@ -57,7 +57,7 @@ def assemble(parts):
             endpoints[refs[0]].append(i)
             endpoints[refs[-1]].append(i)
     if any(len(v)!=2 for v in endpoints.values()):
-        return "unclosed-or-branching",0
+        return "unclosed-or-branching",[]
     unused={i for i,p in enumerate(parts) if p[0]!=p[-1]}
     for first in range(len(parts)):
         if first not in unused:
@@ -67,7 +67,7 @@ def assemble(parts):
         while ring[-1]!=ring[0]:
             nxt=[i for i in endpoints[ring[-1]] if i in unused]
             if len(nxt)!=1:
-                return "unclosed-or-branching",0
+                return "unclosed-or-branching",[]
             i=nxt[0]
             unused.remove(i)
             segment=parts[i]
@@ -79,41 +79,52 @@ def assemble(parts):
     for ring in rings:
         nodes=set(ring[:-1])
         if len(ring)<4 or len(nodes)!=len(ring)-1 or seen.intersection(nodes):
-            return "degenerate-or-shared-node",0
+            return "degenerate-or-shared-node",[]
         seen.update(nodes)
-    return "rings-structural",len(rings)
+    return "rings-structural",rings
 
 
-def relation_status(db, oid, kind):
+def relation_rings(db, oid, kind):
     if kind!="multipolygon":
-        return "unsupported-relation-type",0,0
+        return "unsupported-relation-type",[],[]
     members=db.execute("SELECT member_kind,member_id,role FROM relation_member WHERE relation_id=? ORDER BY ordinal",(oid,)).fetchall()
     if not members or len(members)>MAX_REFS:
-        return "empty-or-member-limit",0,0
+        return "empty-or-member-limit",[],[]
     # Nested relations, blank roles and auxiliary nodes are not inferred.
     if any(k!="w" or role not in ("inner","outer") for k,_,role in members):
-        return "unsupported-member-or-role",0,0
+        return "unsupported-member-or-role",[],[]
     if len({i for _,i,_ in members})!=len(members):
-        return "duplicate-member",0,0
+        return "duplicate-member",[],[]
     parts={"outer":[],"inner":[]}
     total=0
     for _,i,role in members:
         status,refs=way_refs(db,i)
         if status not in ("open","closed-ring-structural"):
-            return "member-"+status,0,0
+            return "member-"+status,[],[]
         total+=len(refs)
         if total>MAX_REFS:
-            return "reference-limit",0,0
+            return "reference-limit",[],[]
         parts[role].append(refs)
     if not parts["outer"]:
-        return "no-outer",0,0
-    outer,n=assemble(parts["outer"])
-    inner,m=assemble(parts["inner"])
+        return "no-outer",[],[]
+    outer,n=assemble_rings(parts["outer"])
+    inner,m=assemble_rings(parts["inner"])
     if outer!="rings-structural" or inner!="rings-structural":
-        return "outer-"+outer if outer!="rings-structural" else "inner-"+inner,0,0
+        return "outer-"+outer if outer!="rings-structural" else "inner-"+inner,[],[]
     if {i for p in parts["outer"] for i in p}.intersection(i for p in parts["inner"] for i in p):
-        return "outer-inner-shared-node",0,0
+        return "outer-inner-shared-node",[],[]
     return "rings-structural",n,m
+
+
+
+def assemble(parts):
+    status,rings=assemble_rings(parts)
+    return status,len(rings)
+
+
+def relation_status(db, oid, kind):
+    status,outer,inner=relation_rings(db,oid,kind)
+    return status,len(outer),len(inner)
 
 
 def audit(src):
