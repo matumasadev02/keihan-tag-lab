@@ -7,6 +7,30 @@ const avg=xs=>xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null;
 const ratio=(n,d)=>d?n/d:null;
 const key=(p,t,s,m)=>JSON.stringify([p,t,s,m]);
 const normalize=(r,k)=>r.metrics[k].value/(r.teamCount*(k==='survival'?1800:1));
+const distribution=xs=>({n:xs.length,mean:avg(xs),min:xs.length?Math.min(...xs):null,max:xs.length?Math.max(...xs):null});
+function fraction(s){
+ if(typeof s!=='string'||!/^\d+\/\d+$/.test(s))return null;
+ const [n,d]=s.split('/').map(Number);return d>0&&Number.isFinite(n/d)?n/d:null;
+}
+function scoreDistributions(rs,teamCount){
+ const teams=['A','B','C'].slice(0,teamCount);
+ return {auditMatches:rs.filter(r=>Array.isArray(r.roleAudit)).length,teams:teams.map(team=>{
+   const runner=[],hunter=[],mission=[],runnerPoints=[],hunterPoints=[];
+   for(const r of rs){
+     for(const i of r.roleAudit??[]){
+       if(i.runner===team){const x=fraction(i.score?.runner);if(x!==null)runner.push(x);mission.push(i.achieved);}
+       else if(i.hunters.includes(team)){const x=fraction(i.score?.hunter);if(x!==null)hunter.push(x);}
+     }
+     const t=r.teamTotals;
+     if(t&&Number.isFinite(t.denominator)&&t.denominator>0){
+       const a=Number(t.runner?.[team])/t.denominator,b=Number(t.hunter?.[team])/t.denominator;
+       if(Number.isFinite(a)&&Number.isFinite(b)){runnerPoints.push(a);hunterPoints.push(b);}
+     }
+   }
+   return {team,runnerBaseRatio:distribution(runner),hunterBaseRatio:distribution(hunter),runnerMissionCount:distribution(mission),
+     threeTeamRunnerPoints:distribution(runnerPoints),threeTeamHunterAllocatedPoints:distribution(hunterPoints)};
+ })};
+}
 function interval(values){
  const sorted=[...values].sort((a,b)=>a-b),q=p=>{const i=(sorted.length-1)*p,j=Math.floor(i);return sorted[j]+(sorted[Math.min(j+1,sorted.length-1)]-sorted[j])*(i-j);};
  return [q(.025),q(.975)];
@@ -45,7 +69,7 @@ export function analyzeDevelopment(report,{draws=10000,bootstrapSeed=80391}={}){
        survivalShare:ratio(totals.survival,ok.length*s.teamCount*1800),achievementShare:ratio(totals.achieved,ok.length*s.teamCount),
        captureShare:ratio(totals.captures,ok.length*s.teamCount),issuanceShare:ratio(totals.issued,ok.length*s.teamCount),
        achievedAfterIssue:ratio(totals.achieved,totals.issued),reasons,failures,budgetFailureShare:ratio(failures['budget-exhausted']??0,needed),
-       elapsedMs:avg(rs.map(r=>r.measurements?.elapsedMs).filter(Number.isFinite))});
+       elapsedMs:avg(rs.map(r=>r.measurements?.elapsedMs).filter(Number.isFinite)),roleScoreDistributions:scoreDistributions(ok,s.teamCount)});
    }
    for(const [control,treatment] of comparisons){
      const deltas=[],statusCounts={};
