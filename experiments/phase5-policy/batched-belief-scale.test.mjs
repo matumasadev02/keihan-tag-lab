@@ -30,3 +30,19 @@ assert.equal(root.kind,'enumerated');assert.equal(belief.kind,'estimated-belief'
 assert.deepEqual(root.roots,belief.distribution.map(x=>x.state));
 assert.ok(Math.abs(belief.distribution.reduce((s,x)=>s+x.mass,0)-1)<1e-12);
 console.log('BATCHED_BELIEF_SCALE '+JSON.stringify({savings,stations:59,elapsed:59,rootCount:root.roots.length,expanded:belief.expanded,ms}));
+
+ // Explicit size sweep with branching, unlike the short real-graph input.
+const sweep=[];
+for(const n of [4,16,32,59]){
+ const stations=Array.from({length:n},(_,i)=>'s'+i);
+ const walks=stations.flatMap((fromStationId,i)=>[1,2].map(d=>({linkId:fromStationId+'-'+d,fromStationId,toStationId:stations[(i+d)%n],duration:d+1})));
+ const board={kind:'synthetic-board-input',input:{horizon:20,stations,trips:[],walks,buffers:{initial:0,walk:1,samePlatform:1,differentPlatform:1}},competitionStations:stations};
+ const x={board,at:6,cap:12,initialStations:stations,history:[],maxStations:n,maxStates:10000};
+ const t=performance.now(),roots=enumeratePublicRoots(x),belief=estimatePublicBelief(x),ms=performance.now()-t;
+ assert.equal(roots.kind,'enumerated');assert.equal(belief.kind,'estimated-belief');
+ assert.deepEqual(roots.roots,belief.distribution.map(v=>v.state));
+ assert.ok(roots.roots.length>n);
+ assert.ok(Math.abs(belief.distribution.reduce((s,v)=>s+v.mass,0)-1)<1e-12);
+ sweep.push({stations:n,rootCount:roots.roots.length,expanded:belief.expanded,ms});
+}
+console.log('BRANCHING_SIZE_SWEEP '+JSON.stringify(sweep));
