@@ -3,9 +3,9 @@ import {createBoardActions} from '../../engine/phase4-baseline/board-actions.mjs
 import {checkObservationPolicy} from './observation-policy.mjs';
 // A deliberately coarse own-observation model for a synthetic station visit.
 // Visit success is observable and absorbing. No proof of actual game evidence.
-export function checkBoardVisit({board,at,deadline,cap,initialStations,history,targets,waitSeconds=1,maxStates=10000,maxSets=10000}){
+export function checkBoardVisit({board,at,deadline,cap,initialStations,history,targets,waitSeconds=1,maxStates=10000,maxSets=10000,earliestVisitAt=at}){
  const tick=x=>Number.isSafeInteger(x)&&x>=0;
- if(![at,deadline,cap,maxStates,maxSets].every(tick)||at>=deadline||deadline>=cap||deadline-at>30||!maxStates||!maxSets||
+ if(![at,deadline,cap,maxStates,maxSets].every(tick)||!tick(earliestVisitAt)||earliestVisitAt<at||earliestVisitAt>deadline||at>=deadline||deadline>=cap||deadline-at>30||!maxStates||!maxSets||
     !Array.isArray(targets)||!targets.length||new Set(targets).size!==targets.length||targets.some(x=>!board?.input?.stations?.includes(x)))throw new TypeError('visit fixture');
  const enumeration=enumeratePublicRoots({board,at,cap,initialStations,history,waitSeconds,maxStates});
  if(enumeration.kind!=='enumerated')return {kind:enumeration.kind,nodes:0,expanded:0};
@@ -15,7 +15,7 @@ export function checkBoardVisit({board,at,deadline,cap,initialStations,history,t
    const key=JSON.stringify([t,s]);
    if(!nodes.has(key)){
      if(nodes.size>=maxStates)return null;
-     const goal=stationary(s)&&wanted.has(s.stationId);
+     const goal=t>=earliestVisitAt&&stationary(s)&&wanted.has(s.stationId);
      // Do not assume the player knows the internal arrival context.
      const observation=goal?'visited':JSON.stringify([s.mode,stationary(s)?s.stationId:null]);
      nodes.set(key,{id:key,observation,goal,actions:[]});
