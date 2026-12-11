@@ -8,15 +8,15 @@ import {selectScoredFixture} from './m2-selector.mjs';
 // Four-station synthetic board only. Frames must already be authorized.
 // Individual earliest visit times are proxies, not a common-policy duration.
 export function proposeVerifiedVisit({board,at,start=0,deadline,cap,slot,seed,method,weights,targetDifficulty,initialStations,
- inningId,runner,regions,frames,pois,templates,waitSeconds=1,maxStates=10000,maxSets=10000,strictInterior=false,includeDiagnostics=false,reuseMetrics=true,maxStations=4,maxMetricQueries=10000,eventMode=false,maxTotalNodes=640000,maxTotalSets=640000}){
+ inningId,runner,regions,frames,pois,templates,waitSeconds=1,maxStates=10000,maxSets=10000,strictInterior=false,includeDiagnostics=false,reuseMetrics=true,maxStations=4,maxMetricQueries=10000,eventMode=false,maxTotalNodes=640000,maxTotalSets=640000,optimize=false}){
  const tick=x=>Number.isSafeInteger(x)&&x>=0;
- if(typeof eventMode!=='boolean'||typeof reuseMetrics!=='boolean'||typeof includeDiagnostics!=='boolean'||typeof strictInterior!=='boolean'||strictInterior&&deadline-at<2||![at,deadline,cap,slot,maxStates,maxSets,targetDifficulty,maxMetricQueries,maxTotalNodes,maxTotalSets].every(tick)||at>=deadline||deadline>=cap||deadline-at>30||!maxStates||!maxSets||!maxMetricQueries||!maxTotalNodes||!maxTotalSets||targetDifficulty>1000||!Array.isArray(weights)||weights.length!==3)throw new TypeError('verified slot');
+ if(typeof optimize!=='boolean'||typeof eventMode!=='boolean'||typeof reuseMetrics!=='boolean'||typeof includeDiagnostics!=='boolean'||typeof strictInterior!=='boolean'||strictInterior&&deadline-at<2||![at,deadline,cap,slot,maxStates,maxSets,targetDifficulty,maxMetricQueries,maxTotalNodes,maxTotalSets].every(tick)||at>=deadline||deadline>=cap||deadline-at>30||!maxStates||!maxSets||!maxMetricQueries||!maxTotalNodes||!maxTotalSets||targetDifficulty>1000||!Array.isArray(weights)||weights.length!==3)throw new TypeError('verified slot');
  const stations=validateFixtureCatalogue({board,pois,templates,maxStations});
  if(templates.length>64)throw new RangeError('template limit');
  const empty=selectScoredFixture({candidates:[],weights,seed,method});
  const none=(internalStatus,diagnostics=null)=>({nextSeed:empty.nextSeed,internalStatus,publicOutput:{slot,at,proposal:null},...(includeDiagnostics?{diagnostics}:{})});
  const history=convertRegionHistory({inningId,runner,at,start,absolute:true,stations,regions,frames,maxStations});
- const common={board,at,start,deadline,cap,initialStations,history,waitSeconds,maxStates,maxSets,maxStations,eventMode};
+ const common={board,at,start,deadline,cap,initialStations,history,waitSeconds,maxStates,maxSets,maxStations,eventMode,optimize};
  const verifier=createPublicVisitVerifier(common),roots=verifier.enumeration;
  if(roots.kind!=='enumerated')return none(roots.kind,eventMode?{stage:'public-roots',rootDiagnostics:verifier.rootDiagnostics}:null);
  const actions=createBoardActions(board),stateIds=roots.roots.map(s=>JSON.stringify(s)),metrics=[];

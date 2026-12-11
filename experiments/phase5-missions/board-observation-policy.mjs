@@ -4,16 +4,16 @@ import {createEventBelief} from '../phase5-policy/event-belief.mjs';
 import {checkObservationPolicy} from './observation-policy.mjs';
 // A deliberately coarse own-observation model for a synthetic station visit.
 // Visit success is observable and absorbing. No proof of actual game evidence.
-export function checkBoardVisit({board,at,start=0,deadline,cap,initialStations,history,targets,waitSeconds=1,maxStates=10000,maxSets=10000,earliestVisitAt=at,maxStations=4,eventMode=false}){
+export function checkBoardVisit({board,at,start=0,deadline,cap,initialStations,history,targets,waitSeconds=1,maxStates=10000,maxSets=10000,earliestVisitAt=at,maxStations=4,eventMode=false,optimize=false}){
  const tick=x=>Number.isSafeInteger(x)&&x>=0;
  if(![at,deadline,cap,maxStates,maxSets].every(tick)||!tick(earliestVisitAt)||earliestVisitAt<at||earliestVisitAt>deadline||at>=deadline||deadline>=cap||deadline-at>30||!maxStates||!maxSets||
     !Array.isArray(targets)||!targets.length||new Set(targets).size!==targets.length||targets.some(x=>!board?.input?.stations?.includes(x)))throw new TypeError('visit fixture');
- const verifier=createPublicVisitVerifier({board,at,start,cap,initialStations,history,waitSeconds,maxStates,maxStations,eventMode});
+ const verifier=createPublicVisitVerifier({board,at,start,cap,initialStations,history,waitSeconds,maxStates,maxStations,eventMode,optimize});
  return verifier.check({deadline,targets,earliestVisitAt,maxStates,maxSets});
 }
 // One authorized history, one exhaustive support; no external root injection.
-export function createPublicVisitVerifier({board,at,start=0,cap,initialStations,history,waitSeconds=1,maxStates=10000,maxStations=4,eventMode=false}){
- if(typeof eventMode!=='boolean')throw new TypeError('event mode');
+export function createPublicVisitVerifier({board,at,start=0,cap,initialStations,history,waitSeconds=1,maxStates=10000,maxStations=4,eventMode=false,optimize=false}){
+ if(typeof eventMode!=='boolean'||typeof optimize!=='boolean')throw new TypeError('event mode');
  let rootDiagnostics=null;
  const enumeration=eventMode?eventRoots():enumeratePublicRoots({board,at,start,cap,initialStations,history,waitSeconds,maxStates,maxStations});
  function eventRoots(){
@@ -22,6 +22,21 @@ export function createPublicVisitVerifier({board,at,start=0,cap,initialStations,
    return r.kind==='estimated-belief'?{kind:'enumerated',roots:r.distribution.map(x=>x.state)}:{kind:r.kind,roots:[]};
  }
  const actions=createBoardActions(board);
+ const maxBuffer=Math.max(...Object.values(board.input.buffers));
+ const reverse=new Map(board.input.stations.map(s=>[s,new Map()]));
+ if(optimize){
+   const addEdge=(a,b,d)=>{const row=reverse.get(b);row.set(a,Math.min(row.get(a)??Infinity,d));};
+   for(const w of board.input.walks)addEdge(w.fromStationId,w.toStationId,w.duration);
+   for(const tr of board.input.trips)for(let i=0;i<tr.stops.length;i++)if(tr.stops[i].canBoard)for(let j=i+1;j<tr.stops.length;j++)if(tr.stops[j].canAlight)addEdge(tr.stops[i].stationId,tr.stops[j].stationId,tr.stops[j].arrival-tr.stops[i].departure);
+ }
+ function lowerBounds(targets){
+   const dist=new Map(board.input.stations.map(s=>[s,Infinity])),done=new Set();
+   for(const s of targets)dist.set(s,0);
+   for(;;){let u=null,best=Infinity;for(const [s,d] of dist)if(!done.has(s)&&d<best){u=s;best=d;}
+     if(u===null)break;done.add(u);
+     for(const [v,d] of reverse.get(u))if(best+d<dist.get(v))dist.set(v,best+d);
+   }return dist;
+ }
  return {enumeration:structuredClone(enumeration),rootDiagnostics,check:({deadline,targets,earliestVisitAt=at,maxStates:nodeBudget=maxStates,maxSets=10000})=>check({deadline,targets,earliestVisitAt,maxStates:nodeBudget,maxSets})};
  function check({deadline,targets,earliestVisitAt,maxStates,maxSets}){
  const tick=x=>Number.isSafeInteger(x)&&x>=0;
@@ -29,7 +44,14 @@ export function createPublicVisitVerifier({board,at,start=0,cap,initialStations,
  if(enumeration.kind!=='enumerated')return {kind:enumeration.kind,nodes:0,expanded:0};
  const nodes=new Map(),queue=[],wanted=new Set(targets);
  const stationary=s=>['station','waiting','transfer'].includes(s.mode);
- const add=(s,t)=>{
+ const bound=optimize?lowerBounds(targets):null;
+ const impossible=(s,t)=>bound!==null&&(stationary(s)?t+bound.get(s.stationId)>deadline:s.arrivalAt+bound.get(s.toStationId)>deadline);
+ // Once every boarding buffer has elapsed, the hidden arrival context
+ // cannot affect current or future legal decisions until the next movement.
+ const canonical=(s,t)=>optimize&&s.context&&t-s.context.arrivedAt>=maxBuffer?{...s,context:{kind:'initial',arrivedAt:start}}:s;
+ if(optimize&&enumeration.roots.some(s=>impossible(s,at)))return {kind:'infeasible',nodes:0,expanded:0};
+ const add=(raw,t)=>{
+   const s=canonical(raw,t);
    const key=JSON.stringify([t,s]);
    if(!nodes.has(key)){
      if(nodes.size>=maxStates)return null;
@@ -50,7 +72,7 @@ export function createPublicVisitVerifier({board,at,start=0,cap,initialStations,
  }
  for(let i=0;i<queue.length;i++){
    const {key,s,t}=queue[i],n=nodes.get(key);
-   if(n.goal||t===deadline)continue;
+   if(n.goal||t===deadline||impossible(s,t))continue;
    const rows=s.mode==='station'?actions.candidates({position:{mode:'station',stationId:s.stationId,readyAt:t},context:s.context,at:t,start,cap:deadline,waitSeconds}):null;
    const next=rows?rows.map(r=>{
      const last=r.plan.at(-1);
