@@ -11,7 +11,7 @@
 | [Phase 2 — 鉄道・経路探索基盤](https://github.com/matumasadev02/keihan-tag-lab/milestone/3) | データ検証・CI、運行系統・無料基礎移動・距離・徒歩の精緻化、乗車状態/時間依存を含む経路探索基盤 | #18・#19、PR #13 等 |
 | [Phase 3 — ゲーム進行・基本ルール](https://github.com/matumasadev02/keihan-tag-lab/milestone/4) | 役割移行、イベント裁定、移動資源、位置公開、確保、ミッション報酬/対価の採用範囲を明文化 | #20・#21 |
 | [Phase 4 — 基本エンジン・対戦実験](https://github.com/matumasadev02/keihan-tag-lab/milestone/5) | 決定論的な状態遷移、観測分離、回帰テスト、固定シードによる基準エージェント対戦 | 着手時にIssueを分割 |
-| [Phase 5 — 動的ミッション・最適化](https://github.com/matumasadev02/keihan-tag-lab/milestone/6) | 安全な達成可能性・漏洩・生成不能処理、固定/動的/数理/LLM統合の比較、最適化実験 | #22、着手時にIssueを分割 |
+| [Phase 5 — 動的ミッション・最適化](https://github.com/matumasadev02/keihan-tag-lab/milestone/6) | 安全な達成可能性・漏洩・生成不能処理、固定/動的/数理/LLM統合の比較、最適化実験、広域地理情報基盤と属性指定ミッションの研究接続 | #22・#392・#412 |
 | [Phase 6 — Webアプリ・実地・公開準備](https://github.com/matumasadev02/keihan-tag-lab/milestone/7) | GMレスの同期・認証・例外処理、実地の安全性・通信・プライバシー・運用負荷の検証 | 着手時にIssueを分割 |
 
 Phase 0〜6に対応する全7件のMilestone（[1](https://github.com/matumasadev02/keihan-tag-lab/milestone/1)〜[7](https://github.com/matumasadev02/keihan-tag-lab/milestone/7)、期限はいずれも未設定）を作成済み。新規Issue・PRは対応するMilestoneに割り当て、個別の開閉状況・割当・進捗はGitHub上の管理情報を正とする（本書では個別PRの状態を逐次更新しない）。実地検証はシミュレーションを優先して後段に置くが、安全・プライバシーのモデル境界は早期に設計する。
@@ -23,6 +23,8 @@ Phase 0〜6に対応する全7件のMilestone（[1](https://github.com/matumasad
 - Phase 2は #18 の基本構造検証を先行し、#19のデータ/系統/無料移動網改善をPR #13のレビュー後に分割。経路探索の試作は現行近似と制約を明示して進められる。
 - Phase 3の #20 は得点や位置公開の確定を待たずにイベント時刻・記録モデルの候補を整理できる。#21は得点・経路基盤との依存を明示して小さな研究PRに分割する。
 - Phase 4以降は決定論的基準モデルを先に構築し、合意済み規則と仮設定を設定ファイル等で区別する。研究段階の実装は正式採用ではない。Phase 5の #22 はプロトコル設計・定性的な漏洩構造の検討を前倒し研究可能（実ネットワーク上の定量的な漏洩評価はPhase 2・4基盤に依存）。検証結果に応じて前段階を見直す。
+
+- Phase 5の地理情報基盤 #412 は、関西全域の原本取得、京都・大阪間の広域検索DB、既存59駅の固定実験盤面を分離して整備する。4駅の合成研究と並行し、実データを用いた生成・探索比較の前に出典・利用条件・品質・徒歩接続を確認する。拡張路線・競技区域の採用や実地での許可は別判断。詳細は [Phase 5地理情報基盤計画](../research/2026-12-11-phase5-geodata-plan.md)。
 
 ## 3. 必須の反例と検証ゲート
 
