@@ -4,12 +4,12 @@
 // commitments, complete coverage and permitted actions; this is not a live
 // estimator or a real safety/evidence check.
 import {commonVisits as stationVisits} from './common-visits.mjs';
-function committedVisits({at,start=0,deadline,cap,stations,roots,targets,actions,waitSeconds=1,commonVisits}){
+function committedVisits({at,start=0,deadline,cap,stations,roots,targets,actions,waitSeconds=1,maxStations=4,commonVisits}){
  const tick=x=>Number.isSafeInteger(x)&&x>=0;
  const keys=(x,ks)=>x&&Object.keys(x).length===ks.length&&ks.every(k=>Object.hasOwn(x,k));
  const ids=new Set(stations);
  if(![at,start,deadline,cap,waitSeconds].every(tick)||start>at||!waitSeconds||at>=deadline||deadline>=cap||
-    ids.size!==4||stations.length!==4||!Array.isArray(roots)||!Array.isArray(targets)||
+    ids.size!==stations.length||![4,16,32,59].includes(maxStations)||stations.length<4||stations.length>maxStations||!Array.isArray(roots)||!Array.isArray(targets)||
     new Set(targets).size!==targets.length||targets.some(t=>!ids.has(t))||typeof commonVisits!=='function')
    throw new TypeError('committed fixture scope');
  const context=(c,until)=>c&&['initial','walk','alight'].includes(c.kind)&&tick(c.arrivedAt)&&c.arrivedAt<=until&&
@@ -38,7 +38,7 @@ function committedVisits({at,start=0,deadline,cap,stations,roots,targets,actions
    let reached=new Set(stationary?[stationId]:[]);
    if(readyAt<=deadline)reached.add(stationId);
    if(readyAt<deadline){
-     const result=commonVisits({at:readyAt,start,deadline,cap,stations,roots:[{stationId,context:c}],targets,actions,waitSeconds});
+     const result=commonVisits({at:readyAt,start,deadline,cap,stations,roots:[{stationId,context:c}],targets,actions,waitSeconds,maxStations});
      if(result.kind==='unknown')throw new Error('known fixture root lost');
      for(const t of result.candidates)reached.add(t);
    }
