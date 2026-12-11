@@ -1,11 +1,11 @@
 // Research-only finite four-station station-ready fixture. Not a live state estimator.
 // Public roots must be externally fixed and exhaustive for this fixture; no secret state input.
 // Targets and traversable actions are synthetic, pre-permitted by the fixture; not real safety evidence.
-export function commonVisits({at,start=0,deadline,cap,stations,roots,observation=null,targets,actions,waitSeconds=1}){
+export function commonVisits({at,start=0,deadline,cap,stations,roots,observation=null,targets,actions,waitSeconds=1,maxStations=4}){
   const tick=x=>Number.isSafeInteger(x)&&x>=0;
   const stationSet=new Set(stations);
   if(![at,start,deadline,cap,waitSeconds].every(tick)||start>at||at>=deadline||deadline>=cap||!waitSeconds||
-     stationSet.size!==stations.length||stations.length!==4||!Array.isArray(roots)||!Array.isArray(targets)||
+     stationSet.size!==stations.length||![4,16,32,59].includes(maxStations)||stations.length<4||stations.length>maxStations||!Array.isArray(roots)||!Array.isArray(targets)||
      new Set(targets).size!==targets.length||targets.some(x=>!stationSet.has(x))||
      typeof actions?.candidates!=='function')throw new TypeError('fixture scope');
   if(observation!==null&&(!tick(observation.observedAt)||observation.observedAt>at||

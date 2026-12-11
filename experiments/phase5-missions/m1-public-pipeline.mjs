@@ -6,9 +6,9 @@ import {commonCommittedVisits} from './committed-visits.mjs';
 import {selectPublicVisit} from './m1-selection.mjs';
 const text=x=>typeof x==='string'&&x.length>0;
 const exact=(x,ks)=>x&&Object.keys(x).length===ks.length&&ks.every(k=>Object.hasOwn(x,k));
-export function validateFixtureCatalogue({board,pois,templates}){
+export function validateFixtureCatalogue({board,pois,templates,maxStations=4}){
  const stations=board?.input?.stations;
- if(!Array.isArray(stations)||stations.length!==4||!Array.isArray(pois)||!Array.isArray(templates)||
+ if(!Array.isArray(stations)||![4,16,32,59].includes(maxStations)||stations.length<4||stations.length>maxStations||new Set(stations).size!==stations.length||!Array.isArray(pois)||!Array.isArray(templates)||
     new Set(pois.map(p=>p?.id)).size!==pois.length||new Set(templates.map(t=>t?.id)).size!==templates.length)
    throw new TypeError('fixture catalogue');
  for(const p of pois)if(!exact(p,['id','stationId','attribute','confirmed'])||!text(p.id)||!stations.includes(p.stationId)||

@@ -4,9 +4,9 @@
 const tick=x=>Number.isSafeInteger(x)&&x>=0;
 const text=x=>typeof x==='string'&&x.length>0;
 const exact=(x,keys)=>x&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
-export function convertRegionHistory({inningId,runner,at,start=0,absolute=false,stations,regions,frames}){
+export function convertRegionHistory({inningId,runner,at,start=0,absolute=false,stations,regions,frames,maxStations=4}){
  if(typeof absolute!=='boolean'||!text(inningId)||!text(runner)||![at,start].every(tick)||start>at||
-   !Array.isArray(stations)||stations.length!==4||!stations.every(text)||new Set(stations).size!==4||
+   !Array.isArray(stations)||![4,16,32,59].includes(maxStations)||stations.length<4||stations.length>maxStations||!stations.every(text)||new Set(stations).size!==stations.length||
    !regions||!Array.isArray(frames))throw new TypeError('region fixture');
  const values=Object.values(regions);
  if(!values.length||values.some(v=>!Array.isArray(v)||!v.length||v.some(s=>!stations.includes(s)))||
