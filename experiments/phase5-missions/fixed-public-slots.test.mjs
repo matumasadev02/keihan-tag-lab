@@ -15,4 +15,7 @@ assert.deepEqual(later.outputs[0],result.outputs[0]);
 assert.equal(later.outputs[1].proposal,null);
 assert.throws(()=>runPublicSlots({...base,window:5}),TypeError);
 assert.throws(()=>runPublicSlots({...base,period:0}),TypeError);
+const zero={...base,firstAt:10};
+assert.deepEqual(runPublicSlots(zero),{nextSeed:42,outputs:[],internal:[]});
+for(const invalid of [{board:null},{pois:[{id:'p'}]},{templates:[{id:'bad'}]},{initialStations:['z']},{history:[{observedAt:1,publishedAt:2,stations:['z']}]},{waitSeconds:0},{maxStates:0},{cap:0}])assert.throws(()=>runPublicSlots({...zero,...invalid}),TypeError);
 console.log('Fixed public proposal slots checked');
