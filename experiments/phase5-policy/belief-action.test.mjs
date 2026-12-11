@@ -9,7 +9,7 @@ assert.equal(r.actionId,JSON.stringify(['walk','ab']));
 assert.equal(r.rng,(Math.imul(42,1664525)+1013904223)>>>0);
 assert.deepEqual(choose({...base,actualOpponentStation:'d'}),r);
 const legal=createBoardActions(board).candidates({position:{mode:'station',stationId:'a',readyAt:0},context:base.context,at:0,start:0,cap:12,waitSeconds:1}).map(x=>x.hint.actionId);
-for(const extra of [{maxStates:1},{history:[{observedAt:0,publishedAt:0,stations:['c']}]},{initialStations:['d']}]){
+for(const extra of [{maxStates:1,initialStations:['b','c']},{history:[{observedAt:0,publishedAt:0,stations:['c']}]},{initialStations:['d']}]){
  const a=choose({...base,...extra});assert.ok(legal.includes(a.actionId));assert.equal(a.rng,r.rng);assert.notEqual(a.reason,'belief-station-presence');
 }
 assert.throws(()=>choose({...base,history:[{observedAt:0,publishedAt:1,stations:['b']}]}),TypeError);
