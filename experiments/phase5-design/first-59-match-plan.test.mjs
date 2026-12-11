@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {prepareFirst59Match} from './first-59-match-plan.mjs';
+const p=prepareFirst59Match();
+assert.equal(p.base.board.input.stations.length,59);assert.equal(p.scenario.teamCount,2);assert.equal(p.base.clock.T,1800);
+assert.equal(p.research.deadlineOffset-p.research.issueOffset,30);
+assert.ok(p.base.regionConfig.publicationOffsets.includes(p.research.issueOffset));
+const r=p.baseline(p.scenario).result;
+assert.equal(r.kind,'normal');assert.equal(r.innings.length,2);assert.equal(r.ledger.settlements.length,2);
+assert.deepEqual([...new Set(r.innings.map(i=>i.runner))].sort(),['A','B']);
+console.log('FIRST_59_BASELINE '+JSON.stringify({stations:59,kind:r.kind,innings:r.innings.length,seed:p.scenario.seed,reason:r.reason}));
