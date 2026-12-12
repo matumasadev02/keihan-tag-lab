@@ -66,6 +66,39 @@ class NotebookTests(unittest.TestCase):
                         self.fail("second writer")
             self.assertFalse((p / ".notebook-writer").exists())
 
+    def test_lock_loss_and_foreign_owner(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            lock = p / ".notebook-writer"
+            with self.assertRaisesRegex(RuntimeError, "cleanup failed"):
+                with c.writer_lock(p):
+                    next(lock.iterdir()).unlink()
+                    lock.rmdir()
+            with self.assertRaisesRegex(RuntimeError, "ownership changed"):
+                with c.writer_lock(p):
+                    next(lock.iterdir()).unlink()
+                    (lock / "owner-foreign").write_text("foreign")
+            self.assertEqual([x.name for x in lock.iterdir()], ["owner-foreign"])
+            (lock / "owner-foreign").unlink()
+            lock.rmdir()
+            with self.assertRaisesRegex(ValueError, "worker failure") as raised:
+                with c.writer_lock(p):
+                    next(lock.iterdir()).unlink()
+                    lock.rmdir()
+                    raise ValueError("worker failure")
+            self.assertTrue(any("cleanup also failed" in n for n in raised.exception.__notes__))
+
+    def test_report_readback_failure(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "report.json"
+            real_replace = c.os.replace
+            def corrupt(src, dst):
+                real_replace(src, dst)
+                Path(dst).write_text("corrupt")
+            with patch.object(c.os, "replace", corrupt):
+                with self.assertRaisesRegex(RuntimeError, "readback mismatch"):
+                    c.atomic_json(path, {"result": 1})
+
     def test_parallel_progress_and_failure(self):
         out = io.StringIO()
         seen = []
