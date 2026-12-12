@@ -2,6 +2,8 @@
 import contextlib
 import io
 import json
+import re
+import nbformat
 from pathlib import Path
 import tempfile
 import unittest
@@ -20,9 +22,19 @@ class NotebookTests(unittest.TestCase):
         for name in names:
             n = json.loads((ROOT / f"phase5_{name}.ipynb").read_text(encoding="utf-8"))
             self.assertEqual(n["nbformat"], 4)
+            self.assertEqual(n["nbformat_minor"], 5)
+            ids = [x["id"] for x in n["cells"]]
+            self.assertEqual(len(ids), len(set(ids)))
+            self.assertTrue(all(re.fullmatch(r"[A-Za-z0-9_-]{1,64}", x) for x in ids))
+            nbformat.validate(nbformat.from_dict(n))
             self.assertEqual(n["metadata"]["kernelspec"]["name"], "python3")
             cells = [x for x in n["cells"] if x["cell_type"] == "code"]
             self.assertEqual(len(cells), 4)
+            pins = {"prediction_budget": "7fa622e7f24f978f4e43be719d84f2d850da3a85",
+                    "development": "0711d6176c80f8b4fa0470d671a0366110e26d21",
+                    "analysis": "0711d6176c80f8b4fa0470d671a0366110e26d21",
+                    "balanced_development": "fb343d9fb1e4a789e227ef841dceafd12ba6842a"}
+            self.assertIn(f'os.environ.get("KEIHAN_COMMIT", "{pins[name]}")', "".join(cells[0]["source"]))
             self.assertEqual("".join(cells[1]["source"]), common)
             for x in cells:
                 self.assertEqual(x["outputs"], [])
