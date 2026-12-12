@@ -1,0 +1,13 @@
+{
+  "schema": "phase5-frontier-fixed-fetch-evidence-v1",
+  "head": "9534ba99d999227836b4f0c8ea8021e9164f9619",
+  "candidateSha256": "ea8fcbb2e859e3e2c39563af1e8885488cd8a4bc34146cbf65883c9db44a4827",
+  "candidateBytes": 41967,
+  "preflightSha256": "d160a054c2cd1ffd2e75eceb1f3ff70f385b330cf6baca1b5d7820f9d3d85293",
+  "preflightBytes": 4422,
+  "budget": 200,
+  "pairCount": 23278,
+  "fetchAuthorized": false,
+  "missionEligible": false,
+  "evidenceBasis": "owner-uploaded reports.zip; both exact JSON byte digests recomputed; source DB not independently acquired"
+}
