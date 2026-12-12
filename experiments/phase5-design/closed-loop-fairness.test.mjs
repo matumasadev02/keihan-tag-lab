@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import {planGroups,runGroup,settingsForGroup,summarize} from './closed-loop-fairness.mjs';
-import {check,protocolHash} from './closed-loop-fairness-batch.mjs';
+import {mkdtempSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {check,protocolHash,groupSchema,run as runBatch,collect} from './closed-loop-fairness-batch.mjs';
 import {createBoardMatch} from '../../engine/phase4-baseline/board-match.mjs';
 const groups=planGroups(),missions=groups.filter(g=>g.kind==='mission'),fair=groups.filter(g=>g.kind==='fairness');
 assert.equal(missions.length,128);assert.equal(fair.length,16);
@@ -31,5 +34,28 @@ const o={protocolHash},record={schema:'phase5-closed-loop-fairness-group-v1',ori
 assert.equal(check(record,g,o),record);assert.throws(()=>check({...record,rows:rows.slice(1)},g,o));
 const s=summarize([record]);assert.equal(s.expectedMatches,368);assert.equal(s.receivedMatches,2);
 assert.equal(s.comparisons.filter(x=>x.normal).length,1);
+// Real rows through the same persistence and resume path used by the CLI.
+// Inject origin only to keep the CI Node version and checkout-independent test.
+const dir=mkdtempSync(join(tmpdir(),'phase5-closed-loop-batch-'));
+try{
+ const source={commit:'a'.repeat(40),protocolHash,node:'v22.14.0',platform:'linux',arch:'x64'};
+ let calls=0;
+ const options={getOrigin:()=>source,execute:group=>{calls++;assert.deepEqual(group,g);return rows;}};
+ const empty=collect(dir,options);assert.equal(empty.missing.length,144);
+ const saved=runBatch(dir,g.id,options);
+ assert.equal(saved.schema,groupSchema);
+ assert.deepEqual(JSON.parse(readFileSync(join(dir,g.id+'.json'),'utf8')),saved);
+ assert.deepEqual(runBatch(dir,g.id,options),saved);
+ assert.equal(calls,1);
+ const report=collect(dir,options);
+ assert.equal(report.missing.length,143);assert.equal(report.summary.receivedMatches,2);
+ assert.deepEqual(report.records,[saved]);
+ assert.throws(()=>runBatch(dir,g.id,{...options,getOrigin:()=>({...source,commit:'b'.repeat(40)})}),/provenance mismatch/);
+ assert.throws(()=>collect(dir,{getOrigin:()=>({...source,commit:'b'.repeat(40)})}),/provenance mismatch/);
+ assert.throws(()=>runBatch(dir,'mission-reference-200000-3-600-600',options),/unknown development group/);
+ writeFileSync(join(dir,'unknown.json'),'{}');
+ assert.throws(()=>collect(dir,options),/unexpected result file/);
+}finally{rmSync(dir,{recursive:true,force:true});}
+console.log('CLOSED_LOOP_BATCH_ROUNDTRIP passed');
 console.log('CLOSED_LOOP_SMOKE '+JSON.stringify({group:g,rows}));
 console.log('FAIRNESS_SMOKE '+JSON.stringify({group:h,rows:rs}));
