@@ -78,16 +78,17 @@ export function createBoardMatch({board,starts,facilities,clock,K,Q,policyByRole
    * @param {{teamCount:2|3,seed:number,encounter:'verified'|'denied'|'unknown',
    * readiness?:boolean[],safetyAt?:number|null,visitVerified?:boolean}} options safetyAt is relative to each inning start.
    */
-  return function run({teamCount,seed,encounter,readiness,safetyAt=null,visitVerified=true,researchRunnerOrder=null}){
+  return function run({teamCount,seed,encounter,readiness,safetyAt=null,visitVerified=true,researchRunnerOrder=null,researchControls=null}){
     if(![2,3].includes(teamCount)||research&&teamCount===3&&!research.allowThreeTeams||!Number.isInteger(seed)||seed<0||seed>0xffffffff||
       !['verified','denied','unknown'].includes(encounter)||typeof visitVerified!=='boolean'||
       (safetyAt!==null&&(!Number.isSafeInteger(safetyAt)||safetyAt<0||safetyAt>T)))
       throw new TypeError('board match scenario');
     if(researchRunnerOrder!==null&&(teamCount!==3||!research?.eventMode||!Array.isArray(researchRunnerOrder)||researchRunnerOrder.length!==3||new Set(researchRunnerOrder).size!==3||!researchRunnerOrder.every(t=>['A','B','C'].includes(t))))throw new TypeError('research runner order');
+    if(researchControls!==null&&(!research?.eventMode||teamCount!==3||!['fixed','cycle-forward','cycle-reverse'].includes(researchControls?.allocation)||!['ABC','BCA','CAB'].includes(researchControls?.rngOrder)||![0,120,240].includes(researchControls?.phaseOffset)||deadline+researchControls.phaseOffset>table.horizon||Object.keys(researchControls).length!==3))throw new TypeError('research controls');
     const ready=readiness===undefined?Array(teamCount).fill(true):structuredClone(readiness);
-    const config={matchId:`board-${policy.toLowerCase()}`,seed,encounter,readiness:ready,safetyAt,deadline,h0,K,Q,
+    const config={matchId:`board-${policy.toLowerCase()}`,seed,encounter,readiness:ready,safetyAt,deadline:deadline+(researchControls?.phaseOffset??0),h0,K,Q,...(researchControls===null?{}:{researchControls:structuredClone(researchControls)}),
       policyByRole:policy==='P01'?null:policies,...(researchRunnerOrder===null?{}:{researchRunnerOrder:[...researchRunnerOrder]})};
     const result=teamCount===2?runClockedPair(config,{...runtime,visitVerified}):runThreeCycle(config,{...runtime,visitVerified});
-    return {manifest:structuredClone(manifest),scenario:{teamCount,seed,encounter,readiness:ready,safetyAt,...(researchRunnerOrder===null?{}:{researchRunnerOrder:[...researchRunnerOrder]}),...(mission||research?{visitVerified}:{})},result};
+    return {manifest:structuredClone(manifest),scenario:{teamCount,seed,encounter,readiness:ready,safetyAt,...(researchControls===null?{}:{researchControls:structuredClone(researchControls)}),...(researchRunnerOrder===null?{}:{researchRunnerOrder:[...researchRunnerOrder]}),...(mission||research?{visitVerified}:{})},result};
   };
 }
