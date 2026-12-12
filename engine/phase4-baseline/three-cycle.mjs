@@ -19,10 +19,11 @@ function choose(candidates,rng){
 // Scores in units of 1/(2*T); coefficients are explicit research inputs.
 export function runThreeCycle({seed,K,Q,matchId='three-fixture',deadline=60,h0=2,
   fixedReserve=0,unusedBuffer=0,encounter='verified',safetyAt=null,
-  hunterStart='b',secondHunterStart='d',maxCycles=1,readiness=undefined,readinessRecords=null,missionByRunner=null,policyByRole=null,extendedRailFixture=false,missedTransferTeam=null,subPoint=0,researchRunnerOrder=null},board=null){
+  hunterStart='b',secondHunterStart='d',maxCycles=1,readiness=undefined,readinessRecords=null,missionByRunner=null,policyByRole=null,extendedRailFixture=false,missedTransferTeam=null,subPoint=0,researchRunnerOrder=null,researchControls=null},board=null){
   const {T=12,W=2,V=1}=board??{};
   const boardInnings=[];
   if(researchRunnerOrder!==null&&(!board?.research?.eventMode||maxCycles!==1||!Array.isArray(researchRunnerOrder)||researchRunnerOrder.length!==3||new Set(researchRunnerOrder).size!==3||!researchRunnerOrder.every(t=>teams.includes(t))))throw new TypeError('research runner order');
+  if(researchControls!==null&&(!board?.research?.eventMode||maxCycles!==1||!['fixed','cycle-forward','cycle-reverse'].includes(researchControls?.allocation)||!['ABC','BCA','CAB'].includes(researchControls?.rngOrder)||![0,120,240].includes(researchControls?.phaseOffset)||Object.keys(researchControls).length!==3))throw new TypeError('research controls');
   if(!Number.isInteger(maxCycles)||maxCycles<1||maxCycles>10)throw new RangeError('fixture unit limit');
   if(readiness===undefined)readiness=Array(3*maxCycles).fill(true);
   if(
@@ -32,7 +33,7 @@ export function runThreeCycle({seed,K,Q,matchId='three-fixture',deadline=60,h0=2
     !Number.isSafeInteger(h0+T+W+V)||!Array.isArray(readiness)||readiness.length!==3*maxCycles||
     !Array.from(readiness).every(x=>typeof x==='boolean'))throw new TypeError('three fixture');
   const hard=deadline-fixedReserve-unusedBuffer,worst=BigInt(h0)+BigInt(T+W+V);
-  let now=0,rng=(seed^0x27d4eb2f)>>>0,ledger=emptyLedger();
+  let now=researchControls?.phaseOffset??0,rng=(seed^0x27d4eb2f)>>>0,ledger=emptyLedger();
   let resourceLedger=[];
   const rankRows=[];
   const history=[],innings=[],timeline=[],draws=[],runnerTotals=totals(),hunterTotals=totals();
@@ -65,8 +66,10 @@ export function runThreeCycle({seed,K,Q,matchId='three-fixture',deadline=60,h0=2
     }
     timeline.push({kind:'start',inning,at:now});
     const settings=missionSettings(missionByRunner,teams,runner);
+    const swapped=researchControls?.allocation==='cycle-forward'?runner==='B':researchControls?.allocation==='cycle-reverse'?runner!=='B':false;
+    const inningBoard=board?{...board,matchId,start,...(researchControls===null?{}:{starts:{...board.starts,hunters:swapped?[...board.starts.hunters].reverse():[...board.starts.hunters]},researchRngOrder:researchControls.rngOrder})}:null;
     const played=runInning({seed,runner,inning,encounter,safetyAt,...settings,policyByRole,extendedRailFixture,missedTransferTeam,teamCount:3,hunterStart,secondHunterStart},
-      board?{...board,matchId,start}:null);
+      inningBoard);
     const offset=board?0:start;
     const {mainPlan,missionRows}=absoluteMissionRows(played,start,settings);
     if(board||missionByRunner!==null){
@@ -76,7 +79,7 @@ export function runThreeCycle({seed,K,Q,matchId='three-fixture',deadline=60,h0=2
     }
     const records=played.records.map(r=>({...r,matchId,occurredAt:r.occurredAt+offset,receivedAt:r.receivedAt+offset}));
     const safety=played.events.find(e=>e.kind==='safety');
-    if(board)boardInnings.push({inning,runner,hunters,start,events:played.events,records,...(board.mainNoticeOffsets||board.research?{mainNotices:played.notices}:{}),...(board.research?{researchProposalTrace:played.researchProposalTrace,researchActions:played.researchActions}:{}),...(played.regionNotices?{regionNotices:played.regionNotices}:{}),...(played.hunterNotices?{hunterNotices:played.hunterNotices,runnerAvoidanceActions:played.runnerAvoidanceActions}:{})});
+    if(board)boardInnings.push({inning,runner,hunters,start,...(researchControls===null?{}:{hunterStations:Object.fromEntries(hunters.map((h,j)=>[h,inningBoard.starts.hunters[j]])),researchRngOrder:researchControls.rngOrder}),events:played.events,records,...(board.mainNoticeOffsets||board.research?{mainNotices:played.notices}:{}),...(board.research?{researchProposalTrace:played.researchProposalTrace,researchActions:played.researchActions}:{}),...(played.regionNotices?{regionNotices:played.regionNotices}:{}),...(played.hunterNotices?{hunterNotices:played.hunterNotices,runnerAvoidanceActions:played.runnerAvoidanceActions}:{})});
     const end=played.events.at(-1).at+offset,close=start+T+W;
     timeline.push({kind:'stop',inning,at:end},{kind:'close',inning,at:close});
     now=close+V;
