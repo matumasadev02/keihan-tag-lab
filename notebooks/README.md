@@ -1,12 +1,13 @@
 # Phase 5 notebook execution
 
-These three standalone notebooks are wrappers around the existing reviewed Node.js commands. They contain no simulation logic or new statistical formulas. The final evaluation remains locked. Lane F is out of scope.
+These four standalone notebooks are wrappers around the existing reviewed Node.js commands. They contain no simulation logic or new statistical formulas. The final evaluation remains locked. Lane F is out of scope.
 
 | Notebook | Purpose | Default workers |
 |---|---|---:|
 | phase5_prediction_budget.ipynb | Reproduce the 16-case budget comparison at 7fa622e | 1 |
 | phase5_development.ipynb | Run 64 groups / 256 trials | 2 |
 | phase5_analysis.ipynb | Collect, analyze and display existing development results | none |
+| phase5_balanced_development.ipynb | Run the 320-match and 768-check follow-up at fb343d9 | 2 |
 
 Development and analysis default to the independently reviewed and merged development configuration commit (#516): 0711d6176c80f8b4fa0470d671a0366110e26d21. Use exactly the same commit and experiment name in both notebooks. Do not use a moving branch name. Environment variables KEIHAN_COMMIT, KEIHAN_EXPERIMENT, KEIHAN_WORKERS and KEIHAN_AUTO_MOUNT can also be set in the runtime before execution. Never embed credentials in the notebook. Private repository access requires Git credentials already configured inside the runtime; CLI sign-in is not GitHub authentication. A failed clone should be resolved by authenticating or preparing the exact clean checkout in the documented /content/keihan-tag-lab-SHA path.
 
@@ -28,11 +29,41 @@ Use one runtime per output directory (not a distributed lock service). A directo
 
 The analysis notebook never calls a match runner. It uses the existing seeded statistical code, writes JSON and shows descriptive summaries and paired intervals; incomplete pooled inference remains gated. No formal adoption decision is made.
 
-The common helper is embedded verbatim in each notebook so a CLI upload of a single ipynb works. When changing phase5_common.py, synchronize the second code cell of all three notebooks. The offline test checks Python syntax, embedding, locks, atomic writes, worker failure, resumption and provenance. Run:
+The common helper is embedded verbatim in each notebook so a CLI upload of a single ipynb works. When changing phase5_common.py, synchronize the second code cell of all four notebooks. The offline test checks Python syntax, embedding, locks, atomic writes, worker failure, resumption and provenance. Run:
 
 ```sh
+python3 -m pip install nbformat==5.10.4
 python3 -B notebooks/test_phase5_common.py
 node experiments/phase5-design/notebook-orchestration.test.mjs
 ```
 
 These tests use mocked execution, not a real Colab runtime or Drive. No 256-trial execution is part of CI. The notebook outputs must remain cleared in Git.
+
+## Notebook format and Windows PowerShell
+
+All four tracked notebooks use nbformat 4.5, stable unique cell IDs, cleared outputs and reviewed immutable default commits. The balanced development notebook is pinned to `fb343d9fb1e4a789e227ef841dceafd12ba6842a`; the first development and analysis notebooks retain their earlier commit to preserve result provenance. Do not replace the existing default pins with the latest main.
+
+PowerShell (after ensuring no local edits would be overwritten):
+
+```powershell
+$env:PYTHONUTF8 = "1"
+$env:PYTHONIOENCODING = "utf-8"
+chcp 65001
+colab sessions
+# Create and mount only if the named session is absent or unmounted.
+colab new -s keihan
+colab drivemount -s keihan
+colab exec -s keihan --timeout 600 -f notebooks/phase5_balanced_development.ipynb
+```
+
+WSL/Linux:
+
+```bash
+colab sessions
+# Create and mount only when necessary.
+colab new -s keihan
+colab drivemount -s keihan
+colab exec -s keihan --timeout 600 -f notebooks/phase5_balanced_development.ipynb
+```
+
+The timeout is for kernel message silence; preparation can also be quiet. After a disconnect check the browser runtime before rerunning; never remove a writer lock while a previous worker is active. A local output notebook is not a source notebook. Do not commit it or runtime authentication values. A Windows CP932 logging failure does not by itself indicate a simulation failure. Schema validation in CI checks nbformat itself; Windows/Colab runtime compatibility still needs a real run.
