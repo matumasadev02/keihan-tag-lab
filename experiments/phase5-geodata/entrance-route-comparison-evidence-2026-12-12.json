@@ -1,0 +1,21 @@
+{
+  "schema": "phase5-entrance-route-comparison-evidence-v1",
+  "head": "9534ba99d999227836b4f0c8ea8021e9164f9619",
+  "entranceReportSha256": "ccceb8aa4ff1e513936b18c3630cb75a05c85ccb6af2a235dc5908a5f2ba5edb",
+  "entranceReportBytes": 293635,
+  "routeReportSha256": "c8b82ec4763b7e6aab3c5208eac6146f18bc00f585f869387762a58c54f11ce5",
+  "routeReportBytes": 138872,
+  "graphs": {
+    "B2E": {
+      "sqliteSha256": "22736b75a2ee819c914fcbf843c64d655eeab3429fb8d5b3b23c459c2774524b",
+      "sqliteBytes": 148897792
+    },
+    "B3E": {
+      "sqliteSha256": "d0fc37986b85b5e532a0112665249f530d6bc3596366f6c3605f97cd48bc31bf",
+      "sqliteBytes": 156504064
+    }
+  },
+  "pairs": 7,
+  "missionEligible": false,
+  "evidenceBasis": "exact owner-uploaded report hashes recomputed; SQLite files not independently acquired"
+}
