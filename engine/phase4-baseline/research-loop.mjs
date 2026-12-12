@@ -1,3 +1,4 @@
+import {buildLateCatalogue} from '../../experiments/phase5-missions/late-catalogue.mjs';
 import {proposeVerifiedVisit} from '../../experiments/phase5-missions/verified-m2-pipeline.mjs';
 import {convertRegionHistory} from '../../experiments/phase5-missions/public-region-history.mjs';
 import {hunterPublicHistory} from '../../experiments/phase5-policy/hunter-public-history.mjs';
@@ -14,7 +15,8 @@ const tick=x=>Number.isSafeInteger(x)&&x>=0;
 const exact=(x,keys)=>x&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
 export function validateResearchLoop({board,starts,clock,policyByRole,mainMission,mainNoticeOffsets,regionConfig,researchLoop:r}){
  const stations=board.input.stations;
- const {allowThreeTeams=false,runnerMode='baseline',hunterPublicMode='off',eventMode=false,optimizeVisits=false,longVisitMode=false,aggregatePredictionContext=false,maxPredictionStates=null,maxMetricNodes=10000,maxStations=4,maxMetricQueries=10000,maxTotalNodes=10000,maxTotalSets=10000,...required}=r??{};
+ const {catalogueMode='fixed',maxCatalogueNodes=50000,allowThreeTeams=false,runnerMode='baseline',hunterPublicMode='off',eventMode=false,optimizeVisits=false,longVisitMode=false,aggregatePredictionContext=false,maxPredictionStates=null,maxMetricNodes=10000,maxStations=4,maxMetricQueries=10000,maxTotalNodes=10000,maxTotalSets=10000,...required}=r??{};
+ if(!['fixed','expanded'].includes(catalogueMode)||!tick(maxCatalogueNodes)||maxCatalogueNodes<1||maxCatalogueNodes>640000||catalogueMode==='expanded'&&(!eventMode||!longVisitMode||!optimizeVisits||r.missionMode==='fixed'))throw new TypeError('research catalogue settings');
  if(typeof aggregatePredictionContext!=='boolean'||maxPredictionStates!==null&&(!tick(maxPredictionStates)||maxPredictionStates<1||maxPredictionStates>100000)||!eventMode&&(aggregatePredictionContext||maxPredictionStates!==null)||typeof longVisitMode!=='boolean'||longVisitMode&&!eventMode||!tick(maxMetricNodes)||!maxMetricNodes||maxMetricNodes>640000||typeof optimizeVisits!=='boolean'||!['off','synthetic-regions-v1','synthetic-event-regions-v1'].includes(hunterPublicMode)||(['avoidance','public-greedy','public-control'].includes(runnerMode))!==(hunterPublicMode!=='off')||['public-greedy','public-control'].includes(runnerMode)&&hunterPublicMode!=='synthetic-event-regions-v1'||hunterPublicMode==='synthetic-regions-v1'&&(eventMode||allowThreeTeams)||hunterPublicMode==='synthetic-event-regions-v1'&&!eventMode||typeof eventMode!=='boolean'||![4,16,32,59].includes(maxStations)||![maxMetricQueries,maxTotalNodes,maxTotalSets].every(n=>tick(n)&&n>0&&n<=640000)||(!eventMode&&maxStations!==4)||!['baseline','lookahead','avoidance','public-greedy','public-control'].includes(runnerMode)||typeof allowThreeTeams!=='boolean'||!exact(required,['missionMode','hunterMode','issueOffset','deadlineOffset','noticeOffset','fixedStation','initialStations','templates','weights','targetDifficulty','maxStates','maxSets'])||
  !['fixed','M1','M2a','M2b','M2c'].includes(r.missionMode)||!['baseline','belief'].includes(r.hunterMode)||
  stations.length<4||stations.length>maxStations||board.competitionStations.length!==stations.length||
@@ -31,7 +33,7 @@ export function validateResearchLoop({board,starts,clock,policyByRole,mainMissio
  const relativeBoard=structuredClone(board);
  const absolute=relativeBoard.input.trips.length>0;
  if(!absolute)relativeBoard.input.horizon=clock.T;
- return {config:structuredClone(r),board:relativeBoard,regions:structuredClone(regionConfig.regions),cap:clock.T,absolute,allowThreeTeams,runnerMode,hunterPublicMode,eventMode,optimizeVisits,longVisitMode,aggregatePredictionContext,maxPredictionStates,maxMetricNodes,maxStations,maxMetricQueries,maxTotalNodes,maxTotalSets,waitSeconds:clock.waitSeconds};
+ return {config:structuredClone(r),board:relativeBoard,regions:structuredClone(regionConfig.regions),cap:clock.T,absolute,catalogueMode,maxCatalogueNodes,allowThreeTeams,runnerMode,hunterPublicMode,eventMode,optimizeVisits,longVisitMode,aggregatePredictionContext,maxPredictionStates,maxMetricNodes,maxStations,maxMetricQueries,maxTotalNodes,maxTotalSets,waitSeconds:clock.waitSeconds};
 }
 const generationSeed=(seed,inning)=>{
  // A separate generation draw; do not use either team's movement stream.
@@ -48,13 +50,21 @@ export function researchProposal({research,inning,runner,start,at,frames,seed,co
  if(!continuityConfirmed)return {proposal:null,internalStatus:'continuity-unconfirmed',nextSeed,at:at-start};
  if(c.missionMode==='fixed')return {proposal:{templateId:'fixed',kind:'visit-any',stationIds:[c.fixedStation],deadline:c.deadlineOffset},internalStatus:'fixed',nextSeed,at:at-start};
  const offset=research.absolute?start:0;
+ const authorizedFrames=research.absolute?frames.map(frame=>({inningId:inning,frame})):historyFrames({inning,start,frames});
+ let templates=c.templates,catalogue=null;
+ if(research.catalogueMode==='expanded'){
+   const history=convertRegionHistory({inningId:inning,runner,at:at-start+offset,start:offset,absolute:true,stations:research.board.input.stations,regions:research.regions,frames:authorizedFrames,maxStations:research.maxStations});
+   catalogue=buildLateCatalogue({board:research.board,at:at-start+offset,start:offset,cap:research.cap+offset,deadline:c.deadlineOffset+offset,initialStations:c.initialStations,history,waitSeconds:research.waitSeconds,maxStations:research.maxStations,maxStates:c.maxStates,maxMetricNodes:research.maxCatalogueNodes});
+   if(catalogue.kind!=='complete')return {proposal:null,internalStatus:catalogue.kind,nextSeed,at:at-start,diagnostics:{stage:'catalogue',catalogue}};
+   templates=catalogue.templates;
+ }
  const result=proposeVerifiedVisit({board:research.board,start:offset,at:at-start+offset,deadline:c.deadlineOffset+offset,cap:research.cap+offset,slot:0,seed:u,
    method:c.missionMode,weights:c.weights,targetDifficulty:c.targetDifficulty,initialStations:c.initialStations,
-   inningId:inning,runner,regions:research.regions,frames:research.absolute?frames.map(frame=>({inningId:inning,frame})):historyFrames({inning,start,frames}),pois:[],templates:c.templates,
+   inningId:inning,runner,regions:research.regions,frames:authorizedFrames,pois:[],templates,
    maxStates:c.maxStates,maxSets:c.maxSets,strictInterior:true,waitSeconds:research.waitSeconds,maxStations:research.maxStations,
    ...(research.eventMode?{eventMode:true,optimize:research.optimizeVisits,longVisitMode:research.longVisitMode,maxMetricNodes:research.maxMetricNodes,maxMetricQueries:research.maxMetricQueries,maxTotalNodes:research.maxTotalNodes,maxTotalSets:research.maxTotalSets,includeDiagnostics:true}:{})});
  const proposal=result.publicOutput.proposal;
- return {proposal:proposal?{...proposal,deadline:proposal.deadline-offset}:null,internalStatus:result.internalStatus,nextSeed:result.nextSeed,at:at-start,...(research.eventMode?{diagnostics:result.diagnostics}:{})};
+ return {proposal:proposal?{...proposal,deadline:proposal.deadline-offset}:null,internalStatus:result.internalStatus,nextSeed:result.nextSeed,at:at-start,...(research.eventMode?{diagnostics:catalogue?{...result.diagnostics,catalogue}:result.diagnostics}:{})};
 }
 export function createResearchInning(research,start,hunterIds=[]){
  if(!research?.eventMode)return research;
