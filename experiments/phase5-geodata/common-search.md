@@ -1,0 +1,17 @@
+# F6/F7 共通検索の限定接続
+
+Refs #412 #569 #570。採用候補の復号済み139501候補cacheを固定snapshotの全域意味検索に組み込む。駅半径の点検索は既存Rtreeを維持。共通入力はqueryId/snapshotId/scope/limit/filters、経路条件はroute={startPolicy,maxRoundTripSeconds}を追加。scopeはallまたはstationIds/radiusM。型付きID・名称・タグ・分類・描写・記念属性、出典、未知判定を維持。面overlayは全域意味検索のみ。経路条件では3駅まで、各駅先頭20意味マッチを距離順で評価、残りは未試行。任意の属性条件で選ばれた候補と固定観測報告の駅・地物IDを照合し、証拠のある組のみ全記録始点のB3E往復を実探索して前報告と完全一致を確認する。候補・始点欠測、未確認駅、到達不能、制限超過を区別。徒歩時間上限は駅出口/観測/再入場を含まない。範囲内の始点があっても全始点の成立や駅所属、利用許可、視認性を保証しない。confirmed-onlyは未知を返し、架空辺や近接接続は追加しない。
+
+旧意味6・空間2要求と新経路6要求の計14要求×3、42測定を同一プロセスで実行。全反復の結果SHA一致、起動/cache構築/RSS/p95を記録。旧11要求とは別ワークロードで直接高速化率を比較しない。任意query JSONの単発実行にも対応。入力・snapshot固定、元DB非変更。cacheは同一プロセス・同一snapshot限定、候補数上限を固定。分類/描写の正例拡張、面の空間検索、新規観測根拠収集、統合DB構築性能、一般の経路計算、実地適格性は後続。実入力未実行、正式規則・他レーン・最終評価ロック不変。
+
+```bash
+python3 -B experiments/phase5-geodata/common-search.py \
+ "$OBSERVATION" "$OVERLAY" "$GRAPH" "$RESULT/common-search.json" \
+ --suite --root "$GEODATA"
+```
+
+単発の場合は --suite の代わりに --query ABSOLUTE_QUERY.json。例（snapshotは固定値）:
+
+```json
+{"queryId":"example","snapshotId":"aa7fc3d25ee779fd83ab22db99369aceaa116c69f7f3fd7dbf5931f0b927d3a7","scope":{"stationIds":["kh_gion_shijo","kh_rokujizo"],"radiusM":1000},"limit":20,"filters":{"tag":{"key":"tourism","value":"artwork"}},"route":{"startPolicy":"recorded-hint-research-only","maxRoundTripSeconds":600}}
+```
