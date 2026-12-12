@@ -4,7 +4,7 @@ import {execFileSync} from 'node:child_process';
 import {mkdirSync,existsSync,readFileSync,readdirSync,openSync,writeFileSync,fsyncSync,closeSync,renameSync,unlinkSync,rmdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {planGroups,protocol,protocolHash,runGroup} from './phase5-b-pilot.mjs';
+import {planGroups,protocolHash,runGroup} from './phase5-b-pilot.mjs';
 
 export const plan=planGroups(),groupSchema='phase5-b-pilot-record-v1',collectionSchema='phase5-b-pilot-collection-v1';
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -39,7 +39,7 @@ export function metricsFromRow(row,g){
    if(row.scoreUnitDenominator!==3600||!row.hunterTotals||!same(Object.keys(row.hunterTotals).sort(),teams))throw Error('three-team score fields');
    const totals=Object.fromEntries(teams.map(t=>[t,0n]));
    for(const i of row.innings){
-     if(!i.allocation||!same(Object.keys(i.allocation).sort(),[...i.hunters].sort()))throw Error('allocation fields');
+     if(!i.allocation||!same(Object.keys(i.allocation).sort(),teams)||String(i.allocation[i.runner])!=='0')throw Error('allocation fields');
      let n=0n;
      for(const t of i.hunters){const x=i.allocation[t];if(!/^\d+$/.test(String(x)))throw Error('allocation value');totals[t]+=BigInt(x);n+=BigInt(x);}
      if(n!==BigInt(i.reason==='capture'?32*(i.T-i.L):0))throw Error('allocation conservation');
