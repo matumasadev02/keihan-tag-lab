@@ -29,3 +29,16 @@ assert.equal(check(record,g,o),record);assert.throws(()=>check({...record,rows:r
 const summary=summarize([record]);assert.equal(summary.receivedMatches,2);assert.equal(summary.expectedMatches,320);
 assert.ok(summary.balanced.every(x=>!x.complete));assert.ok(summary.paired.every(x=>x.complete===0&&x.mean===null));
 console.log('BALANCED_DEVELOPMENT_SMOKE '+JSON.stringify({group:g,rows:rows.map(r=>({condition:r.condition,normal:r.normal,innings:r.innings,hunterTotals:r.hunterTotals,elapsedMs:r.elapsedMs}))}));
+
+const n=natural.find(g=>g.profile==='reference'&&g.seed===100054),nr=runGroup(n);
+assert.equal(nr.length,4);assert.ok(nr.every(r=>r.normal));
+assert.ok(nr.every(r=>r.innings.map(i=>i.runner).join('')===nr[0].innings.map(i=>i.runner).join('')));
+const mission=nr.find(r=>r.condition.hunterMode==='belief'&&!r.condition.swap).mission;
+assert.equal(mission.length,48);
+assert.ok(mission.some(m=>m.status==='proposed'));
+assert.ok(mission.every(m=>m.status!=='proposed'||m.verifiedCount>0&&m.selected));
+const ns=summarize([{group:n,rows:nr}]);
+assert.equal(ns.receivedMatches,4);
+assert.equal(ns.paired.filter(x=>x.profile==='reference').length,3);
+assert.ok(ns.paired.filter(x=>x.profile==='reference').every(x=>x.complete===1));
+console.log('BALANCED_NATURAL_SMOKE '+JSON.stringify({group:n,rows:nr.map(r=>({condition:r.condition,normal:r.normal,innings:r.innings,hunterTotals:r.hunterTotals,elapsedMs:r.elapsedMs,mission:r.mission})),summary:ns.paired.filter(x=>x.profile==='reference')}));
