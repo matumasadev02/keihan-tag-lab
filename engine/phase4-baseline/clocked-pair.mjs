@@ -25,7 +25,7 @@ const tick=x=>Number.isSafeInteger(x)&&x>=0;
 // Explicit fixture readiness, not proof of production readiness.
 // No reuse of a first-inning confirmation for a later inning.
 export function runClockedPair({matchId='clock-fixture',seed,encounter='verified',safetyAt=null,
-  deadline=40,h0=2,fixedReserve=0,unusedBuffer=0,maxPairs=1,readiness=undefined,readinessRecords=null,missionByRunner=null,policyByRole=null,extendedRailFixture=false,missedTransferTeam=null,subPoint=0,K=8},board=null){
+  deadline=40,h0=2,fixedReserve=0,unusedBuffer=0,maxPairs=1,readiness=undefined,readinessRecords=null,missionByRunner=null,policyByRole=null,extendedRailFixture=false,missedTransferTeam=null,subPoint=0,K=8,researchControls=null},board=null){
   const {T=12,W=2,V=1}=board??{};
   if(!Number.isInteger(maxPairs)||maxPairs<1||maxPairs>10)throw new RangeError('fixture unit limit');
   if(readiness===undefined)readiness=Array(2*maxPairs).fill(true);
@@ -33,7 +33,8 @@ export function runClockedPair({matchId='clock-fixture',seed,encounter='verified
     (readinessRecords!==null&&!Array.isArray(readinessRecords))||typeof matchId!=='string'||!matchId||![deadline,h0,fixedReserve,unusedBuffer].every(tick)||
     !Array.isArray(readiness)||readiness.length!==2*maxPairs||!Array.from(readiness).every(x=>typeof x==='boolean'))
     throw new TypeError('fixture clock');
-  let now=0,ledger=emptyLedger();
+  if(researchControls!==null&&(!board?.research?.eventMode||maxPairs!==1||researchControls?.allocation!=='fixed'||!['AB','BA'].includes(researchControls?.rngOrder)||![0,120,240].includes(researchControls?.phaseOffset)||Object.keys(researchControls).length!==3))throw new TypeError('pair research controls');
+  let now=researchControls?.phaseOffset??0,ledger=emptyLedger();
   const timeline=[],innings=[],rankRows=[],boardInnings=[];
   let resourceLedger=[];
   const finish=(kind,reason)=>{
@@ -63,7 +64,7 @@ export function runClockedPair({matchId='clock-fixture',seed,encounter='verified
     timeline.push({kind:'start',inning,at:now});
     const settings=missionSettings(missionByRunner,teams,runner);
     const played=runInning({seed,runner,inning,encounter,safetyAt,...settings,policyByRole,extendedRailFixture,missedTransferTeam},
-      board?{...board,matchId,start}:null);
+      board?{...board,matchId,start,...(researchControls===null?{}:{researchRngOrder:researchControls.rngOrder})}:null);
     const offset=board?0:start;
     const {mainPlan,missionRows}=absoluteMissionRows(played,start,settings);
     if(board||missionByRunner!==null){

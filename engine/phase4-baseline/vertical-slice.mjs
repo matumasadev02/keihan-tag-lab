@@ -167,7 +167,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
   const rng={A:(seed^0x9e3779b9)>>>0,B:(seed^0x85ebca6b)>>>0};
   if(teamCount===3)rng.C=(seed^0xc2b2ae35)>>>0;
   if(board?.researchRngOrder!==undefined){
-    if(teamCount!==3||!board?.research?.eventMode||!['ABC','BCA','CAB'].includes(board.researchRngOrder))throw new TypeError('research RNG order');
+    if(!board?.research?.eventMode||!(teamCount===3?['ABC','BCA','CAB']:['AB','BA']).includes(board.researchRngOrder))throw new TypeError('research RNG order');
     const original={...rng};
     for(const [i,t] of activeTeams.entries())rng[t]=original[board.researchRngOrder[i]];
   }
