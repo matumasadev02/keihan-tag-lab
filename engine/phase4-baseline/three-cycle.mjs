@@ -54,7 +54,7 @@ export function runThreeCycle({seed,K,Q,matchId='three-fixture',deadline=60,h0=2
     const runner=researchRunnerOrder===null?selected.runner:researchRunnerOrder[index]; rng=selected.rng;
     if(!offer.candidates.includes(runner))throw new Error('ineligible research runner');
     const hunters=teams.filter(t=>t!==runner),inning='i'+(index+1);
-    draws.push({inning,candidates:offer.candidates,rngBefore:before,rngAfter:rng,runner});
+    draws.push({inning,candidates:offer.candidates,rngBefore:before,rngAfter:rng,runner,...(researchRunnerOrder===null?{}:{researchOverride:true,randomCandidate:selected.runner})});
     const start=now+h0;
     timeline.push({kind:'prepare',inning,at:now,readyAt:start});
     const gate=checkStart({teams,matchId,inning,now,start,ready:readiness[index],receipts:readinessRecords});
