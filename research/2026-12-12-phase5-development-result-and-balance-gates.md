@@ -4,8 +4,8 @@
 
 実験コード: `0711d6176c80f8b4fa0470d671a0366110e26d21`。設定ハッシュ `f6f5548d03dd79d7b22b98d6c61096dfadfeb87effae9aed843c173942e7b131`。Node v22.14.0 linux/x64。59駅合成ダイヤ、1800秒、600秒訪問課題、確保あり、開発シード100054〜100061、4設定×2チーム数×4方策、64組256試合。状態集約あり、予測上限20,000。
 
-- [収集JSON](https://drive.google.com/file/d/1AixuEStBZUR6AqjVg5lcKCjwISf1JjtZ/view) SHA256 `0857f068fc88ce23e93e0a658b1c4dccfd251cd002eb9990aadce03c55972a`
-- [統計JSON](https://drive.google.com/file/d/1rMP-_dS7N8bhZKeUTResGpCxfWZjDiqj/view) SHA256 `bf25c351149f918af939306777740868b8b2f86e362e7e`
+- [収集JSON](https://drive.google.com/file/d/1AixuEStBZUR6AqjVg5lcKCjwISf1JjtZ/view) SHA256 `0857f068fc88ce23e93e0a658b1c1b4dccfd251cd002eb9990aadce03c55972a`
+- [統計JSON](https://drive.google.com/file/d/1rMP-_dS7N8bhZKeUTResGpCxfWZjDiqj/view) SHA256 `bf25c351149f918af939306777740868b8b2c76073302e8494d7b2f86e362e7e`
 - Colab実機の両ノートブックの完了出力、Drive上64組のファイル一覧、収集JSONの256件の一意な条件・シード・方策、全件正常・欠測なしを確認。Pythonで全16統合指標の平均・百分位95%区間を独立再計算し、保存値と絶対誤差1e-12以内で一致。再現用 `python3 experiments/phase5-design/audit-development.py COLLECTION STATISTICS` を追加。元の64組全部を再計算したのではなく、収集済み行の独立集計である。別途5組の行動履歴を取得し原因候補を調査。
 
 | 方策 | 試合 | 発令/達成 | 確保 | 生存秒 | 160イニング生存割合 | 平均実行秒 |
