@@ -166,6 +166,11 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
   if(teamCount===3)states[hunters[1]]=fresh(board?.starts.hunters[1]??secondHunterStart,start);
   const rng={A:(seed^0x9e3779b9)>>>0,B:(seed^0x85ebca6b)>>>0};
   if(teamCount===3)rng.C=(seed^0xc2b2ae35)>>>0;
+  if(board?.researchRngOrder!==undefined){
+    if(teamCount!==3||!board?.research?.eventMode||!['ABC','BCA','CAB'].includes(board.researchRngOrder))throw new TypeError('research RNG order');
+    const original={...rng};
+    for(const [i,t] of activeTeams.entries())rng[t]=original[board.researchRngOrder[i]];
+  }
   const events=[],records=[],published=[],decisionTrace=[],rejected=[],notices=[],regionSamples=[],regionNotices=[],generatedMissionRows=[],generatedNotices=[];
   const notification={inning,hunters,s:0,T,hard:T+W+V+2,
     main:{id:'m1',kind:'example',condition:visitMission?'west at tick 2':'synthetic',deadline:4},approvedAttributes:['station-zone']};
