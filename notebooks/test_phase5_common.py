@@ -16,7 +16,7 @@ ORIGIN = dict(commit=SHA, protocolHash="b"*64, node="v22.14.0", platform="linux"
 class NotebookTests(unittest.TestCase):
     def test_notebooks_are_standalone_and_in_sync(self):
         common = (ROOT / "phase5_common.py").read_text(encoding="utf-8")
-        names = ("prediction_budget", "development", "analysis")
+        names = ("prediction_budget", "development", "analysis", "balanced_development")
         for name in names:
             n = json.loads((ROOT / f"phase5_{name}.ipynb").read_text(encoding="utf-8"))
             self.assertEqual(n["nbformat"], 4)

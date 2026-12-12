@@ -19,9 +19,10 @@ function choose(candidates,rng){
 // Scores in units of 1/(2*T); coefficients are explicit research inputs.
 export function runThreeCycle({seed,K,Q,matchId='three-fixture',deadline=60,h0=2,
   fixedReserve=0,unusedBuffer=0,encounter='verified',safetyAt=null,
-  hunterStart='b',secondHunterStart='d',maxCycles=1,readiness=undefined,readinessRecords=null,missionByRunner=null,policyByRole=null,extendedRailFixture=false,missedTransferTeam=null,subPoint=0},board=null){
+  hunterStart='b',secondHunterStart='d',maxCycles=1,readiness=undefined,readinessRecords=null,missionByRunner=null,policyByRole=null,extendedRailFixture=false,missedTransferTeam=null,subPoint=0,researchRunnerOrder=null},board=null){
   const {T=12,W=2,V=1}=board??{};
   const boardInnings=[];
+  if(researchRunnerOrder!==null&&(!board?.research?.eventMode||maxCycles!==1||!Array.isArray(researchRunnerOrder)||researchRunnerOrder.length!==3||new Set(researchRunnerOrder).size!==3||!researchRunnerOrder.every(t=>teams.includes(t))))throw new TypeError('research runner order');
   if(!Number.isInteger(maxCycles)||maxCycles<1||maxCycles>10)throw new RangeError('fixture unit limit');
   if(readiness===undefined)readiness=Array(3*maxCycles).fill(true);
   if(
@@ -50,9 +51,10 @@ export function runThreeCycle({seed,K,Q,matchId='three-fixture',deadline=60,h0=2
     if(offer.kind==='normal-end')return finish('normal','no-additional-cycle-reserve');
     if(offer.kind!=='candidate-only')return finish('blocked','insufficient-cycle-reserve');
     const before=rng,selected=choose(offer.candidates,rng);
-    const runner=selected.runner; rng=selected.rng;
+    const runner=researchRunnerOrder===null?selected.runner:researchRunnerOrder[index]; rng=selected.rng;
+    if(!offer.candidates.includes(runner))throw new Error('ineligible research runner');
     const hunters=teams.filter(t=>t!==runner),inning='i'+(index+1);
-    draws.push({inning,candidates:offer.candidates,rngBefore:before,rngAfter:rng,runner});
+    draws.push({inning,candidates:offer.candidates,rngBefore:before,rngAfter:rng,runner,...(researchRunnerOrder===null?{}:{researchOverride:true,randomCandidate:selected.runner})});
     const start=now+h0;
     timeline.push({kind:'prepare',inning,at:now,readyAt:start});
     const gate=checkStart({teams,matchId,inning,now,start,ready:readiness[index],receipts:readinessRecords});

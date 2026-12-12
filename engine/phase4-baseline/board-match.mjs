@@ -78,15 +78,16 @@ export function createBoardMatch({board,starts,facilities,clock,K,Q,policyByRole
    * @param {{teamCount:2|3,seed:number,encounter:'verified'|'denied'|'unknown',
    * readiness?:boolean[],safetyAt?:number|null,visitVerified?:boolean}} options safetyAt is relative to each inning start.
    */
-  return function run({teamCount,seed,encounter,readiness,safetyAt=null,visitVerified=true}){
+  return function run({teamCount,seed,encounter,readiness,safetyAt=null,visitVerified=true,researchRunnerOrder=null}){
     if(![2,3].includes(teamCount)||research&&teamCount===3&&!research.allowThreeTeams||!Number.isInteger(seed)||seed<0||seed>0xffffffff||
       !['verified','denied','unknown'].includes(encounter)||typeof visitVerified!=='boolean'||
       (safetyAt!==null&&(!Number.isSafeInteger(safetyAt)||safetyAt<0||safetyAt>T)))
       throw new TypeError('board match scenario');
+    if(researchRunnerOrder!==null&&(teamCount!==3||!research?.eventMode||!Array.isArray(researchRunnerOrder)||researchRunnerOrder.length!==3||new Set(researchRunnerOrder).size!==3||!researchRunnerOrder.every(t=>['A','B','C'].includes(t))))throw new TypeError('research runner order');
     const ready=readiness===undefined?Array(teamCount).fill(true):structuredClone(readiness);
     const config={matchId:`board-${policy.toLowerCase()}`,seed,encounter,readiness:ready,safetyAt,deadline,h0,K,Q,
-      policyByRole:policy==='P01'?null:policies};
+      policyByRole:policy==='P01'?null:policies,...(researchRunnerOrder===null?{}:{researchRunnerOrder:[...researchRunnerOrder]})};
     const result=teamCount===2?runClockedPair(config,{...runtime,visitVerified}):runThreeCycle(config,{...runtime,visitVerified});
-    return {manifest:structuredClone(manifest),scenario:{teamCount,seed,encounter,readiness:ready,safetyAt,...(mission||research?{visitVerified}:{})},result};
+    return {manifest:structuredClone(manifest),scenario:{teamCount,seed,encounter,readiness:ready,safetyAt,...(researchRunnerOrder===null?{}:{researchRunnerOrder:[...researchRunnerOrder]}),...(mission||research?{visitVerified}:{})},result};
   };
 }
