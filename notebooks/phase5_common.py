@@ -8,6 +8,7 @@ import re
 import subprocess
 import tempfile
 import time
+import uuid
 
 REMOTE = "https://github.com/matumasadev02/keihan-tag-lab.git"
 NODE = Path("/content/keihan-node-v22.14.0-linux-x64/bin/node")
@@ -82,23 +83,49 @@ def atomic_json(path, value):
             tmp.unlink(missing_ok=True)
             raise
     try:
+        expected = tmp.read_bytes()
         os.replace(tmp, path)
+        if path.read_bytes() != expected:
+            raise RuntimeError(f"Saved report readback mismatch: {path.name}")
     finally:
         tmp.unlink(missing_ok=True)
 
 @contextlib.contextmanager
 def writer_lock(records):
-    # One runtime per result directory. Never automatically remove a stale
-    # lock: an operator must first establish that no writer remains alive.
+    # Local/mounted-filesystem guard, not a distributed lease. Do not use
+    # multiple runtimes or manually alter a lock while any writer is active.
     lock = records / ".notebook-writer"
+    owner = lock / ("owner-" + uuid.uuid4().hex)
     try:
         lock.mkdir()
     except FileExistsError:
         raise RuntimeError(f"Writer lock exists: {lock}. Check for active workers.")
+    # Leave an incomplete lock for operator inspection if initialization fails.
+    with owner.open("x", encoding="utf-8") as f:
+        f.write(owner.name + "\n")
+        f.flush()
+        os.fsync(f.fileno())
+
+    def release():
+        try:
+            if set(lock.iterdir()) != {owner} or owner.read_text(encoding="utf-8") != owner.name + "\n":
+                raise RuntimeError("Writer lock ownership changed; no cleanup attempted")
+            owner.unlink()
+            lock.rmdir()
+        except OSError as exc:
+            raise RuntimeError("Writer lock cleanup failed or disappeared; verify saved results and runtime before retrying") from exc
+
     try:
         yield
-    finally:
-        lock.rmdir()
+    except BaseException as exc:
+        # Never hide the original worker/save error behind a cleanup error.
+        try:
+            release()
+        except Exception as cleanup:
+            exc.add_note(f"Writer lock cleanup also failed: {cleanup}")
+        raise
+    else:
+        release()
 
 def worker_count(requested=2):
     if type(requested) is not int or requested < 1:

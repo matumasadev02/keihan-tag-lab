@@ -67,3 +67,7 @@ colab exec -s keihan --timeout 600 -f notebooks/phase5_balanced_development.ipyn
 ```
 
 The timeout is for kernel message silence; preparation can also be quiet. After a disconnect check the browser runtime before rerunning; never remove a writer lock while a previous worker is active. A local output notebook is not a source notebook. Do not commit it or runtime authentication values. A Windows CP932 logging failure does not by itself indicate a simulation failure. Schema validation in CI checks nbformat itself; Windows/Colab runtime compatibility still needs a real run.
+
+## Writer lock and report readback (review pending)
+
+The lock contains a unique owner marker. Missing or changed ownership at cleanup is an error, even if all groups were saved. Do not suppress it or delete another writer's marker. If cleanup also fails during a worker error, the original exception is retained with a diagnostic note (Python 3.11+). A report is read back byte-for-byte after replacement; this checks the current mount view, not remote synchronization. If initialization or cleanup fails, stop the runtime, establish that no previous process/session is active, inspect the directory and verify provenance/group counts and both reports before any manual recovery. A missing lock does not prove that no writer is active. Do not automatically rerun or unlock. This does not establish the cause of the prior Drive disappearance or cross-runtime exclusion. Verify on a fresh development-only directory before final evaluation.
