@@ -14,6 +14,16 @@ SCHEMA="phase5-f-final-backup-v1"
 # These artifacts were produced after the original geodata inventory design.
 # Search both trees by basename and exact digest; preserve all matching paths.
 REQUIRED=[
+ ("regional.osm.pbf","641d01e4d96e498cc4069872462e2e72b2db22e0379b107860777bd50d636f49","#417","compare-local.mjs"),
+ ("all-multipolygon.osm.pbf","bd4b095843a5359c92851e77c741e274554a25bbdac70d3d3835245be12fcc89","#417","compare-local.mjs"),
+ ("tag-only.osm.pbf","a56b9f09ba09d44df93afc70d245b40534b39dc31a4b7671ccf337997cf4d259","#417","compare-local.mjs"),
+ ("A.sqlite","bae619e8dcfcb0b70047e2516e37c2d1d8a481602da5011f197f611a88421ce7","#412","foot-road-variants.py"),
+ ("B1.sqlite","9f8e5e70e9cbf949e0f7814386880b7c1c6c364d650729c1d9ed8b67705ccebc","#412","foot-road-variants.py"),
+ ("B2.sqlite","b145b220085da9d537234b223834b13b6b0c4ba31c7d3757cdee36b57eb9f3d8","#412","foot-road-variants.py"),
+ ("B3.sqlite","893ac68b5f1325d6add4b66a2293091f24b2f7fbeab61b233f5eda77d85d761d","#412","foot-road-variants.py"),
+ ("B2E.sqlite","22736b75a2ee819c914fcbf843c64d655eeab3429fb8d5b3b23c459c2774524b","#528","foot-entrance-variants.py"),
+ ("entrance-contact-hints.jsonl","1ab76c7a18f3eb2fa781de5b1a9c1def42a31e97a0c8af7b92c8045337db895c","#412","foot-entrance-contacts.py"),
+ ("entrance-contact-report.json","a76793b09ab7049e24dcc185c47c8334e1e8a88feb93e039182316dda0399e0c","#412","foot-entrance-contacts.py"),
  ("B3E.sqlite","d0fc37986b85b5e532a0112665249f530d6bc3596366f6c3605f97cd48bc31bf","#528","foot-entrance-variants.py"),
  ("station-ledger.json","fd7b8f5bcae71eab1e13462e968cf8b589344011b77295cd4f09271697d50fe3","#528","geodata-local-validation.py"),
  ("frontier-candidates.json","ea8fcbb2e859e3e2c39563af1e8885488cd8a4bc34146cbf65883c9db44a4827","#528","geodata-local-validation.py"),
