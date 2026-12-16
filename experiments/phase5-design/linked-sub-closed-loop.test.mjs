@@ -64,3 +64,33 @@ test('sequential state: parent-end clears private objective, no invented waiver 
  assert.equal(s.seed,prior.seed);
  assert.equal(prior.state.slot.phase,'presented');
 });
+
+test('P3: capture hold suppresses request, offer, acceptance and achievement',()=>{
+ let s=initialLinkedSub({inning:'i1',runner:'A',seed:42});
+ const parent={id:'m1',start:1,deadline:10};
+ const position={mode:'station',stationId:'a',readyAt:0};
+ const step=(at,blocked)=>linkedSubTick(s,{at,cap:22,parent,position,canWait:true,blocked,verified:true});
+ const unchanged=(before,after)=>{
+   assert.deepEqual(after.state.rows,before.state.rows);
+   assert.deepEqual(after.state.offers,before.state.offers);
+   assert.deepEqual(after.privateOffers,before.privateOffers);
+   assert.equal(after.seed,before.seed);
+ };
+ let before=s;s=step(2,true);unchanged(before,s);assert.equal(s.state.slot,null);
+ s=step(3,false);assert.equal(s.state.slot.phase,'generating');
+ before=s;s=step(4,true);unchanged(before,s);assert.equal(s.state.slot.phase,'generating');
+ // Separate fixture for the presented/active phases.
+ s=initialLinkedSub({inning:'i1',runner:'A',seed:42});
+ s=step(2,false);s=step(3,false);
+ before=s;s=step(4,true);unchanged(before,s);assert.equal(s.state.slot.phase,'presented');
+ s=initialLinkedSub({inning:'i1',runner:'A',seed:42});
+ s=step(2,false);s=step(3,false);s=step(4,false);
+ before=s;s=step(5,true);unchanged(before,s);assert.equal(s.state.slot.phase,'active');
+});
+
+test('P3: linked mode rejects unsupported scope and clock',()=>{
+ for(const config of [{multiSlotOffsets:null},{maxStations:16},{linkedSubMode:'true'}]){
+   assert.throws(()=>createBoardMatch({...settings,researchLoop:{...settings.researchLoop,...config}}),TypeError);
+ }
+ assert.throws(()=>createBoardMatch({...settings,clock:{...settings.clock,waitSeconds:2}}),TypeError);
+});
