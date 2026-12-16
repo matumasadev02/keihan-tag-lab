@@ -53,8 +53,9 @@ export function control({settings,teamCount,templates,station,deadline,budget=fa
  const expectation=budget?'budget-exhausted':deadline===30?'negative':'positive';
  const minima=a.checked.filter(x=>x.id.startsWith('fixture-minimum-'));
  const matchesExpectation=budget?a.checked.every(x=>x.result.kind==='budget-exhausted')&&a.m2.internalSelectedId===null:
-   deadline===30?feasible.length===0&&a.m2.internalSelectedId===null:
-   all.result.kind==='feasible-under-assumptions'&&minima.length===3&&
+   deadline===30?a.checked.every(x=>['infeasible','no-time-qualified-candidate'].includes(x.result.kind))&&a.m2.internalSelectedId===null:
+   a.checked.every(x=>['feasible-under-assumptions','infeasible','no-time-qualified-candidate'].includes(x.result.kind))&&
+      all.result.kind==='feasible-under-assumptions'&&minima.length===3&&
       minima.every(x=>x.result.kind==='feasible-under-assumptions')&&a.m2.internalSelectedId!==null;
  const clockContext={inning:'fixture-i1',s:0,T:clock.T,hard:clock.T,
    hunters:teamCount===2?['B']:['B','C']};
