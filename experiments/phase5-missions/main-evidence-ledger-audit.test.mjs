@@ -60,3 +60,23 @@ test('unissued, mismatched and missing result evidence does not pass audit',()=>
    reason:'review',evidenceRef:'fixture',proposedResult:f.source.result});
  assert.equal(audit({ledger}).reason,'correction-pending');
 });
+
+test('P3: contradictory classified responsibility and invalid lifecycle fail closed',()=>{
+ // Synthetic inconsistent records only: the real D020 fixture does not
+ // currently classify main responsibility. Change both copies to reach
+ // the deeper audit checks rather than settlement-mismatch.
+ const f=fixture(['B']);
+ const conflicting=structuredClone(f);
+ for(const result of [conflicting.source.result,conflicting.ledger.settlements[0].payload.result]){
+   result.main.find(m=>m.id==='fixture-main-2').result.attribution='player';
+ }
+ const effect=conflicting.ledger.settlements[0].payload.effects.find(e=>e.payload.entity==='fixture-main-2');
+ effect.payload.attribution='player';
+ assert.equal(auditFixtureEvidenceLedger(conflicting).reason,'responsibility-conflict');
+ const wrongPhase=structuredClone(f);
+ for(const result of [wrongPhase.source.result,wrongPhase.ledger.settlements[0].payload.result]){
+   result.main.find(m=>m.id==='fixture-main-0').phase='active';
+ }
+ assert.equal(auditFixtureEvidenceLedger(wrongPhase).reason,'lifecycle-mismatch');
+ assert.equal(auditFixtureEvidenceLedger(f).kind,'offline-audited');
+});
