@@ -175,10 +175,12 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
   const notification={inning,hunters,s:0,T,hard:T+W+V+2,
     main:{id:'m1',kind:'example',condition:visitMission?'west at tick 2':'synthetic',deadline:4},approvedAttributes:['station-zone']};
   const research=createResearchInning(board?.research??null,start,hunters);
-  let researchPlan=null,researchProposalTrace=null;
+  let researchPlan=null,researchProposalTrace=null,researchNextSeed=null;
+  const multiSlots=research?.multiSlotOffsets??null;
+  const researchPlans=[],researchProposalTraces=[],researchNotifications=[];
   const researchActions=[],hunterSamples=[],hunterNotices=[],runnerAvoidanceActions=[];
   const hunterPublication=['synthetic-regions-v1','synthetic-event-regions-v1'].includes(research?.hunterPublicMode);
-  const boardNoticeSlots=(research?[research.config.noticeOffset]:board?.mainNoticeOffsets??[]).map(offset=>start+offset);
+  const boardNoticeSlots=(research?(multiSlots?multiSlots.map(offset=>offset+research.config.noticeOffset-research.config.issueOffset):[research.config.noticeOffset]):board?.mainNoticeOffsets??[]).map(offset=>start+offset);
   let boardNotification=!research&&boardNoticeSlots.length?{inning,hunters,s:start,T:duration,hard:cap,
     main:{id:'m1',kind:'fixed-station-visit',condition:`station ${mainMission.stationId} at ${sampleAt}`,deadline:start+mainMission.deadlineOffset},approvedAttributes:[]}:null;
   const regionConfig=board?.regionConfig??null;
@@ -258,40 +260,56 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
         if(frame)notices.push(frame);
       }
     }
-    if(research&&at===start+research.config.issueOffset){
+    if(multiSlots&&researchPlan&&at>=start+researchPlan.deadline){
+      researchPlan=null;objective=null;
+    }
+    const slotIndex=multiSlots?multiSlots.indexOf(at-start):0;
+    if(research&&(multiSlots?slotIndex>=0:at===start+research.config.issueOffset)){
       // Same continuity gate as result notifications: no issuance while a
       // capture claim is unresolved. Do not expose private claim details.
       const blocked=records.some(r=>r.occurredAt<=at&&(r.payload.classification==='hold'||(r.receivedAt>at&&r.payload.classification==='eligible')));
-      const draw=researchProposal({research,inning,runner,start,at,frames:regionNotices,seed,continuityConfirmed:!blocked});
-      researchProposalTrace=draw;
+      const shift=multiSlots?multiSlots[slotIndex]-research.config.issueOffset:0;
+      const slotResearch=multiSlots?{...research,config:{...research.config,issueOffset:research.config.issueOffset+shift,
+        deadlineOffset:research.config.deadlineOffset+shift,noticeOffset:research.config.noticeOffset+shift}}:research;
+      const draw=researchProposal({research:slotResearch,inning,runner,start,at,frames:regionNotices,seed,continuityConfirmed:!blocked,
+        ...(multiSlots?{slotIndex,slotSeed:researchNextSeed}:{})});
+      if(multiSlots){
+        researchNextSeed=draw.nextSeed;
+        researchProposalTraces.push({slot:slotIndex,...draw});
+      }else researchProposalTrace=draw;
       if(draw.proposal){
         const stationIds=[...draw.proposal.stationIds];
         const stationId=stationIds[0];
-        researchPlan={id:'m1',start:research.config.issueOffset,deadline:research.config.deadlineOffset};
+        researchPlan={id:multiSlots?'m'+(slotIndex+1):'m1',start:slotResearch.config.issueOffset,deadline:slotResearch.config.deadlineOffset};
+        if(multiSlots)researchPlans.push(researchPlan);
         objective=stationIds.length===1?{kind:'fixed-station-visit',stationId,sampleAt:start+researchPlan.deadline-1}:
           {kind:'research-station-choice',stationIds,sampleAt:start+researchPlan.deadline-1};
         boardNotification={inning,hunters,s:start,T:duration,hard:cap,
-          main:{id:'m1',kind:'research-visit',condition:'visit '+stationIds.join(' or '),deadline:start+researchPlan.deadline},approvedAttributes:[]};
+          main:{id:researchPlan.id,kind:'research-visit',condition:'visit '+stationIds.join(' or '),deadline:start+researchPlan.deadline},approvedAttributes:[]};
+        if(multiSlots)researchNotifications.push({at:start+slotResearch.config.noticeOffset,settings:boardNotification});
       }
     }
-    if(researchPlan&&at>start+researchPlan.start&&at<start+researchPlan.deadline&&!generatedMissionRows.length){
+    if(researchPlan&&at>start+researchPlan.start&&at<start+researchPlan.deadline&&!generatedMissionRows.some(r=>r.target===researchPlan.id)){
       const present=atStation(states[runner].position);
       const targets=objective.stationIds??[objective.stationId];
       const evidence=targets.includes(present)?visitEvidence({position:states[runner].position,runner,inning,at:at-start,
         sampleAt:at-start,stationId:present,verified:board.visitVerified}):null;
       if(evidence){
-        generatedMissionRows.push(evidence);
-        generatedNotices.push({inning,verified:true,kind:'result',target:'m1',receipt:at,status:'achieved',responsibility:'undetermined',attributes:[]});
+        generatedMissionRows.push(multiSlots?{...evidence,target:researchPlan.id,id:'synthetic-main-visit-'+researchPlan.id,seq:generatedMissionRows.length+1}:evidence);
+        generatedNotices.push({inning,verified:true,kind:'result',target:researchPlan.id,receipt:at,status:'achieved',responsibility:'undetermined',attributes:[]});
       }
     }
-    if(boardNotification&&boardNoticeSlots.includes(at)){
+    if((multiSlots?researchNotifications.some(n=>n.at===at):boardNotification)&&boardNoticeSlots.includes(at)){
       // No result from missing visit evidence, and no continuation claim
       // while capture evidence remains unresolved. Never infer failure.
       const blocked=records.some(r=>r.occurredAt<=at&&(r.payload.classification==='hold'||(r.receivedAt>at&&r.payload.classification==='eligible')));
       if(!blocked){
         generatedNotices.push({inning,verified:true,kind:'continuity',through:at,receipt:at});
-        const frame=projectMainNotice(boardNotification,generatedNotices,[],at);
-        if(frame)notices.push(frame);
+        const targets=multiSlots?researchNotifications.filter(n=>n.at===at).map(n=>n.settings):[boardNotification];
+        for(const target of targets){
+          const frame=projectMainNotice(target,generatedNotices,[],at);
+          if(frame)notices.push(frame);
+        }
       }
     }
     for(const t of activeTeams){
@@ -324,7 +342,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
         choice=chosen;
         researchActions.push({at,team:t,actionId:chosen.actionId,rng:chosen.rng,reason:chosen.reason});
       }
-      const missionActive=!!(researchPlan&&objective&&at<objective.sampleAt&&!generatedMissionRows.length);
+      const missionActive=!!(researchPlan&&objective&&at<objective.sampleAt&&!generatedMissionRows.some(r=>r.target===researchPlan.id));
       if(['lookahead','avoidance','public-greedy','public-control'].includes(research?.runnerMode)&&input.role==='runner'&&missionActive){
         choice=researchRunnerChoice({research,start,at,ownStation:s.position.stationId,context:s.context,objective,baseline:choice,legalIds:[...options.keys()]});
       }
@@ -343,7 +361,10 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
     nexts.push(cap,...boardNoticeSlots.filter(slot=>slot>at),...slots.filter(slot=>slot>at),...records.filter(r=>r.receivedAt>at).map(r=>r.receivedAt));
     if(activeRegion)nexts.push(...slots.map(slot=>slot-regionDelay).filter(t=>t>at));
     if(sampleAt!==null&&at<sampleAt)nexts.push(sampleAt);
-    if(research){const issue=start+research.config.issueOffset,deadline=start+research.config.deadlineOffset;
+    if(multiSlots){
+      nexts.push(...multiSlots.map(offset=>start+offset).filter(t=>t>at));
+      if(researchPlan&&at<start+researchPlan.deadline)nexts.push(at+1);
+    }else if(research){const issue=start+research.config.issueOffset,deadline=start+research.config.deadlineOffset;
       if(at<issue)nexts.push(issue);else if(researchPlan&&at<deadline)nexts.push(at+1);
     }
     if(sub){if(autoSub)nexts.push(at+1);else nexts.push(...subScript.filter(c=>c.at>at).map(c=>c.at));if(sub.slot&&sub.slot.deadline>at)nexts.push(sub.slot.deadline);}
@@ -355,7 +376,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
   // The match clock shifts relative mission rows and owns settlement.
   if(board)return {events,records,notices,...(regionConfig?{regionNotices}:{}),...(mainMission?{
     mainPlan:[{id:'m1',start:0,deadline:mainMission.deadlineOffset}],generatedMissionRows
-  }:{}),...(research?{mainPlan:researchPlan?[researchPlan]:[],generatedMissionRows,researchProposalTrace,researchActions}:{}) ,...(hunterPublication?{hunterNotices,runnerAvoidanceActions}:{})};
+  }:{}),...(research?{mainPlan:multiSlots?researchPlans:researchPlan?[researchPlan]:[],generatedMissionRows,researchProposalTrace,researchActions,...(multiSlots?{researchProposalTraces}:{})}:{}) ,...(hunterPublication?{hunterNotices,runnerAvoidanceActions}:{})};
   // Wait through the synthetic closure window. Reports outside the bridge
   // boundary are held, not silently removed; no automatic correction.
   const config={inning,runner,hunters,systemActors:['S'],s:0,T,W,V,
