@@ -1,4 +1,4 @@
-// Opt-in small synthetic board fixture, not live sub admission.
+// Opt-in synthetic board fixture, not live sub admission.
 // The private objective is a visit at the station where the offer is made.
 // Wait is always a legal board action at a decision-ready station; only
 // the earliest interior attempt is verified here, not safety against hunters.
@@ -62,6 +62,13 @@ export function linkedSubTick(previous,{at,cap,parent,blocked,position,canWait,v
  if(!s.state.slot){s.parentId=null;s.offer=null;}
  return s;
 }
+// At offer tick t, acceptance at t+1 and first interior attempt at t+2
+// can both stay in a currently committed wait. Equality is safe: the
+// scheduler completes that wait at t+2 before testing station presence.
+export function linkedCommittedWait(position,at){
+ return tick(at)&&tick(at+2)&&position?.mode==='waiting'&&tick(position.until)&&position.until>=at+2;
+}
+
 export function linkedWaitStation(s){
  return s?.state.slot&&['presented','active'].includes(s.state.slot.phase)?s.offer?.stationId??null:null;
 }
