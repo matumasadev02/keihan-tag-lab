@@ -10,7 +10,7 @@ const board={kind:'synthetic-board-input',input:{horizon:20,stations,trips:[],wa
  {linkId:'ac',fromStationId:'a',toStationId:'c',duration:2},{linkId:'bc',fromStationId:'b',toStationId:'c',duration:3}],
  buffers:{initial:0,walk:2,samePlatform:1,differentPlatform:4}},competitionStations:stations};
 const templates=[{id:'bad',kind:'visit-any',stationIds:['d']},{id:'visit',kind:'visit-any',stationIds:['c']}];
-const input={board,at:0,deadline:4,cap:12,slot:0,seed:42,method:'M2a',weights:[1,1,1],targetDifficulty:500,
+const input={board,at:0,deadline:4,cap:12,slot:0,seed:42,method:'M2a',weights:[1,1,1],targetDifficulty:500,strictInterior:true,
  initialStations:['a','b'],inningId:'i1',runner:'A',regions:{west:['a','b'],east:['c','d']},frames:[],pois:[],templates};
 const clock={inning:'i1',s:0,T:12,hard:30,hunters:['B','C']};
 const schedule={slot:0,at:0,deadline:4};
@@ -24,7 +24,7 @@ const budget=proposeVerifiedVisit({...input,maxStates:1});
 
 test('empty, budget and valid empty replay have identical public output and no main plan or end effect',()=>{
  const no=issue(empty);
- assert.deepEqual(no,{publicIssue:{slot:0,at:0,main:null},mainPlan:[]});
+ assert.deepEqual(no,{context:clock,publicIssue:{slot:0,at:0,main:null},mainPlan:[]});
  for(const g of [acceptedEmpty,budget])assert.deepEqual(issue(g),no);
  const cfg={...clock,hunters:['B'],W:1,V:1,now:14,closedThrough:13,runner:'A',systemActors:['S'],mainPlan:no.mainPlan};
  const result=adjudicateInning(cfg,[]);
@@ -66,4 +66,47 @@ test('issue guard, invalid transport fallback and secret input differences',()=>
  assert.deepEqual(issue(proposeVerifiedVisit({...input,privateActualStation:'d',privateSub:'other'})),issued);
  assert.throws(()=>issue({...good,publicOutput:{...good.publicOutput,at:1}}),TypeError);
  assert.throws(()=>issue({...good,publicOutput:{...good.publicOutput,proposal:{...good.publicOutput.proposal,private:'d'}}}),TypeError);
+});
+
+test('attribute projection and D028 guard, including caller-supplied approval',()=>{
+ const attribute=proposeVerifiedVisit({...input,templates:[{id:'statue',kind:'attribute',attribute:'statue'}],
+   pois:[{id:'p',stationId:'c',attribute:'statue',confirmed:true}]});
+ const issued=issue(attribute);
+ assert.deepEqual(issued.publicIssue.main.condition,{attribute:'statue'});
+ const result={inning:'i1',verified:true,kind:'result',target:'fixture-main-0',receipt:4,
+   status:'failed',responsibility:'player',attributes:['station-zone']};
+ const n=fixtureMainNotice({issued,clock:{...clock,approvedAttributes:['station-zone']},
+   events:[cont(4),result],publicStops:[],slot:4});
+ assert.equal(n.status,'failed');
+ assert.deepEqual(n.attributes,[]);
+});
+
+test('strict interior, upper bound, duplicate stations and unverified continuity',()=>{
+ const run=(s,output=good.publicOutput)=>fixtureMainSlot({schedule:s,clock,
+   publicOutput:output,events:[cont(0)],publicStops:[]});
+ const proposalAt=deadline=>({...good.publicOutput,proposal:{...good.publicOutput.proposal,deadline}});
+ assert.throws(()=>run({...schedule,deadline:1},proposalAt(1)),TypeError);
+ assert.throws(()=>run({...schedule,deadline:12},proposalAt(12)),TypeError);
+ assert.doesNotThrow(()=>run({...schedule,deadline:2},{...good.publicOutput,proposal:null}));
+ assert.throws(()=>run(schedule,{...good.publicOutput,proposal:{...good.publicOutput.proposal,stationIds:['c','c']}}),TypeError);
+ const reversed=['d','c'];
+ const sorted=run(schedule,{...good.publicOutput,proposal:{...good.publicOutput.proposal,stationIds:reversed}});
+ assert.deepEqual(sorted.publicIssue.main.condition.stationIds,['c','d']);
+ assert.deepEqual(reversed,['d','c']);
+ assert.deepEqual(issue(good,[cont(0,{verified:false})]),issue(empty));
+ assert.deepEqual(issue(good,[cont(0)],[{tick:0,receipt:1}]),issue(good));
+});
+
+test('notice rejects cross-inning, clock, role and plan mismatches',()=>{
+ const issued=issue(good);
+ const run=(value,c=clock)=>fixtureMainNotice({issued:value,clock:c,events:[cont(4)],publicStops:[],slot:4});
+ for(const c of [{...clock,inning:'i2'},{...clock,T:13},{...clock,hard:31},
+   {...clock,hunters:['B']},{...clock,hunters:['B','D']},{...clock,hunters:['B','B']},{...clock,hunters:undefined}])
+   assert.throws(()=>run(issued,c),TypeError);
+ assert.throws(()=>run({...issued,mainPlan:[]}),TypeError);
+ assert.throws(()=>run({...issued,mainPlan:[{...issued.mainPlan[0],deadline:5}]}),TypeError);
+ assert.throws(()=>run({...issued,publicIssue:{...issued.publicIssue,main:{...issued.publicIssue.main,condition:{stationIds:['c'],secret:'d'}}}}),TypeError);
+ assert.throws(()=>run({...issue(empty),mainPlan:issued.mainPlan}),TypeError);
+ assert.throws(()=>run(null),TypeError);
+ assert.deepEqual(run(issued).recipients,['B','C']);
 });
