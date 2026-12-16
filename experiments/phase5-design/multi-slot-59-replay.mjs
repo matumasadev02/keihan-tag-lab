@@ -68,15 +68,17 @@ export function run59MultiSlotReplay(){
    const result=control.result;
    const normal=result.kind==='normal'&&!result.timeline.some(e=>e.kind==='settlement'&&e.status==='exception');
    matches.push({teamCount,kind:result.kind,reason:result.reason,normal,sourceHashes:control.manifest.sourceHashes});
-   for(const i of result.boardInnings){
-     const settled=result.innings.find(x=>x.inning===i.inning);
-     if(!normal||!settled){records.push({teamCount,inning:i.inning,status:'not-compared'});continue;}
+   for(let j=0;j<teamCount;j++){
+     const i=result.boardInnings[j];
+     const settled=i?result.innings.find(x=>x.inning===i.inning):null;
+     if(!normal||!settled){records.push({teamCount,inning:i?.inning??('i'+(j+1)),status:'not-compared'});continue;}
      const replay=replayFixture59History({settings,inning:i.inning,runner:i.runner,hunters:i.hunters,
        start:i.start,terminal:settled.terminal,frames:i.regionNotices});
      records.push({teamCount,status:'compared',...replay});
    }
    if(normal&&result.boardInnings.length!==teamCount)throw Error('unexpected complete rotation');
  }
+ if(records.length!==plan.teams.reduce((a,b)=>a+b,0))throw Error('missing planned inning');
  return {schema:plan.schema,plan,planHash:hash(plan),environment:{node:process.version,platform:process.platform,arch:process.arch},
    matches,records,adoption:'fixed-history-replay-only'};
 }
