@@ -41,6 +41,10 @@ REQUIRED=[
  ("f8-common-catalogue.json","601678075581b6b774fc9a3b583e3dac495eabe1018d7f6bd56a91572562b2bf","#570","f8-common-catalogue.mjs"),
  ("f8-minimum-set.json","ed92cf05f69374571ca6efeaa9fd9fbb290b2c6f557eb316a9754b942a2a2f5f","#575","f8-minimum-set.mjs"),
  ("common-search.json","cb516d2ee99a94998ecc930722acd8c3f2bd7faafd09c07f3282ded00db8b31a","#575","common-search.py"),
+ ("rebuild-summary.json","9d4b7ab48f32eb6c93c46577f0c0882cb5e26c468947af699933648bd12a16f0","#596","f-fixed-input-rebuild.py"),
+ ("search-exit-coverage.json","65dabefd9ecdb28a22e65d6574445dce34cced73c95b21bc40a203c0c41583f1","#596","common-search.py --coverage-suite"),
+ ("uji-bounded-observations.json","537704340a5af6f061ab124220025c56e4d19b822a7c135ef1d264433c6b38b3","#596","f-uji-bounded-observations.py"),
+ ("f8-public-history-replay.json","e8443b2e51eb1ff32e279db5658520e24c40709f988a81ced95f315c0401e186","#600","f8-public-history-replay.mjs"),
 ]
 
 def artifact_name(path,name):
