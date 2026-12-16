@@ -2,6 +2,7 @@
 import argparse
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 BASE=Path(__file__).resolve().parent
@@ -20,7 +21,7 @@ REQUIRED=[
  ("station-relation-audit.json","1dd82e9fbdd27355839cfbb4d02d25c1774828e7e1773e71b2a9045e864a959e","#536","station-relation-audit.py"),
  ("station-operator-evidence.json","bfde1940770e63d2bc300a08925979ab06189ab1862505df5de7a4016dc161d1","#412","station-operator-evidence.py"),
  ("area-overlay.json","8cf4ae67e449d5db3d676c4d7be3459b42a69e4a81293268133590326e1b23ab","#543/#544","bounded-area-overlay.py"),
- ("direct-target-probes.json","dccd2f7efa802d525daea93f163599dc9177d4b76bdacd0d196bdac9179db354","#535","direct-target-probes.py"),
+ ("direct-target-probes.json","dccd2f7efa802d525daea93f163599dc9177d4b76bdacd0d196bdac9179db354","#535","direct-target-positive-probes.py"),
  ("observation-point-probes.json","e6412cb880034c8de43413a5a5c22b376b1502f5cb2afa6459bfb63d4b7b307c","#558","observation-point-probes.py"),
  ("b3e-route-benchmark.json","c254711d347b17231fd181f3a7e6587b30d16e79aa983571aab4369bb021a422","#558","b3e-route-benchmark.py"),
  ("observation-time-handoff.json","9598fe6c8b457fab75a6999f4d371f110d09631b5e02c8c0e8563e8a06664ae4","#564","observation-time-handoff.mjs"),
@@ -32,11 +33,15 @@ REQUIRED=[
  ("common-search.json","cb516d2ee99a94998ecc930722acd8c3f2bd7faafd09c07f3282ded00db8b31a","#575","common-search.py"),
 ]
 
+def artifact_name(path,name):
+    base=Path(path).name
+    return base==name or (name.endswith(".json") and re.fullmatch(re.escape(name[:-5])+r"-[0-9]{8}T[0-9]{6}Z\.json",base) is not None)
+
 def require_artifacts(roots,trees,required=REQUIRED):
     found=[]
     for name,digest,source,regeneration in required:
         matches=[dict(tree=k,**row) for k,rows in trees.items() for row in rows
-                 if Path(row["path"]).name==name and row["sha256"]==digest]
+                 if artifact_name(row["path"],name) and row["sha256"]==digest]
         if not matches:
             raise ValueError("missing required artifact: "+name+" "+digest)
         heads=set()
