@@ -5,7 +5,7 @@ import {chooseP04} from './p04-policy.mjs';
 import {createP03} from './p03-policy.mjs';
 import {createP02} from './p02-policy.mjs';
 import {initialSub,subStep} from './sub-admission.mjs';
-import {initialLinkedSub,linkedSubTick,linkedWaitStation} from './linked-sub-loop.mjs';
+import {initialLinkedSub,linkedSubTick,linkedWaitStation,linkedCommittedWait} from './linked-sub-loop.mjs';
 import {regionOf,regionFrame,visitEvidence} from './region-evidence.mjs';
 import {researchProposal,researchHunterChoice,researchRunnerChoice,createResearchInning,researchAvoidanceChoice} from './research-loop.mjs';
 import { projectMainNotice } from './main-notice.mjs';
@@ -305,8 +305,10 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
       const own=states[runner],blocked=records.some(r=>r.occurredAt<=at&&(r.payload.classification==='hold'||(r.receivedAt>at&&r.payload.classification==='eligible')));
       const parent=researchPlan&&!generatedMissionRows.some(r=>r.target===researchPlan.id)?researchPlan:null;
       // A stationary, decision-ready competition station has a legal wait.
-      const canWait=own.position.mode==='station'&&own.position.readyAt<=at&&fixture.actions.competitionEligible(own.position)&&
-        fixture.actions.candidates({position:own.position,context:own.context,at,start,cap,waitSeconds:board.waitSeconds}).some(o=>o.hint.actionId==='wait');
+      const canWait=fixture.actions.competitionEligible(own.position)&&
+        ((own.position.mode==='station'&&own.position.readyAt<=at&&
+          fixture.actions.candidates({position:own.position,context:own.context,at,start,cap,waitSeconds:board.waitSeconds}).some(o=>o.hint.actionId==='wait'))||
+          (research.linkedSub59Mode===true&&linkedCommittedWait(own.position,at)));
       linked=linkedSubTick(linked,{at:at-start,cap:duration,parent,blocked,position:own.position,canWait,verified:board.visitVerified});
     }
     if((multiSlots?researchNotifications.some(n=>n.at===at):boardNotification)&&boardNoticeSlots.includes(at)){
