@@ -6,6 +6,7 @@ import hashlib
 import importlib.util
 import itertools
 import json
+import math
 from pathlib import Path
 import resource
 import time
@@ -83,9 +84,48 @@ def attach(row,sid,rt,index,route_pair):
                 routePairs=records,actualDirectionCalls=calls,
                 allRecordedStartsWithinBound=all(r["status"]=="within-walk-bound" for r in records))
 
+def area_box(station,radius):
+    lon,lat=station["lng"],station["lat"]
+    if not (-80<lat<80 and -180<lon<180 and 0<radius<=5000):
+        raise ValueError("local area bounds")
+    d=math.degrees(radius/6371008.8)
+    w=d/math.cos(math.radians(abs(lat)+d))
+    if not -180<lon-w<=lon+w<180:
+        raise ValueError("longitude wrap unsupported")
+    return [lon-w,lat-d,lon+w,lat+d]
+
+def intersects(a,b):
+    return a[0]<=b[2] and b[0]<=a[2] and a[1]<=b[3] and b[1]<=a[3]
+
+def area_candidates(cache,box):
+    for k,n,tags,geometry in cache:
+        if k not in ("w","r") or "bbox" not in geometry:
+            continue
+        b=geometry["bbox"]
+        if (len(b)!=4 or not all(type(v) in (int,float) and math.isfinite(v) for v in b)
+            or not -180<=b[0]<=b[2]<=180 or not -90<=b[1]<=b[3]<=90):
+            raise ValueError("invalid area bbox")
+        if intersects(b,box):
+            yield k,n,tags,geometry
+
+def validate_query_path(path,out):
+    if path is None:
+        return None
+    if not path.is_absolute() or path.resolve(strict=True)!=path or not path.is_file():
+        raise ValueError("absolute nonsymlink query file required")
+    geo.stage.separate(path,out)
+    return geo.stage.file_hash(path)
+
 def validate(query,stations,snapshot):
     if not isinstance(query,dict) or query.get("snapshotId")!=snapshot:
         raise ValueError("snapshot mismatch")
+    scope=query.get("scope")
+    if isinstance(scope,dict) and "geometry" in scope:
+        if "route" in query or scope["geometry"]!="area-bbox":
+            raise ValueError("area bbox does not support routing")
+        base=dict(query,scope={k:v for k,v in scope.items() if k!="geometry"})
+        spatial.validate(base,stations)
+        return "area-bbox",base,None
     if "route" not in query:
         if query.get("scope")=="all":
             semantic.validate(query)
@@ -116,6 +156,22 @@ class Search:
                 if row["osmType"]=="way" and ("w",row["osmId"]) in self.overlay_ids:
                     row.update(candidateSource="fixed-area-overlay",routeStatus="unknown-connection")
             return result
+        if mode=="area-bbox":
+            groups=[]
+            request=dict(base,scope="all")
+            for sid in sorted(base["scope"]["stationIds"]):
+                box=area_box(self.stations[sid],base["scope"]["radiusM"])
+                result=semantic.search(area_candidates(self.cache,box),self.attrs,self.states,self.adj,request)
+                result.pop("query")
+                result["limitations"]=["bbox overlap with conservative station search rectangle only; actual polygon intersection, distance and access unknown"]
+                for row in result["results"]:
+                    if (row["osmType"]=="way" and ("w",row["osmId"]) in self.overlay_ids):
+                        row["candidateSource"]="fixed-area-overlay"
+                    row.update(routeStatus="unknown-connection",distanceM=None,spatialStatus="bbox-overlap-hint")
+                groups.append(dict(stationId=sid,searchBbox=box,**result))
+            return dict(query=q,groups=groups,status="research-only",missionEligible=False,publicProposal=None,
+                limitations=["rectangle overlap candidates only; radius is used to construct a conservative search rectangle",
+                    "no actual polygon distance, containment or route endpoint; unknown attributes retained"])
         if mode=="spatial":
             return spatial.search(self.points,self.attrs,self.states,self.adj,self.stations,q)
         groups=[]
@@ -152,6 +208,17 @@ def suite(sid,observations):
         route("route-empty",{"tag":{"key":"keihan_tag_lab:benchmark_control","value":"never_assumed_present"}},loaded.STATIONS)])
     return out
 
+def coverage_suite(sid):
+    def q(name,filters,scope="all"):
+        return dict(queryId=name,snapshotId=sid,scope=scope,limit=20,filters=filters)
+    scope=dict(stationIds=loaded.STATIONS,radiusM=5000,geometry="area-bbox")
+    return [q("coverage-class-Q860861",{"classQid":"Q860861"}),
+        q("coverage-memorial",{"commemoratesQid":"Q1119956"}),
+        q("coverage-depicts-control",{"depictsQid":"Q1119956"}),
+        q("coverage-area-castle",{"tag":{"key":"historic","value":"castle"}},scope),
+        q("coverage-area-name",{"name":"京都"},scope),
+        q("coverage-area-empty",{"tag":{"key":"keihan_tag_lab:benchmark_control","value":"never_assumed_present"}},scope)]
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for n in ("observation","overlay","graph","output"):
@@ -160,6 +227,7 @@ def main():
     group=p.add_mutually_exclusive_group(required=True)
     group.add_argument("--query",type=Path)
     group.add_argument("--suite",action="store_true")
+    group.add_argument("--coverage-suite",action="store_true")
     a=p.parse_args()
     inputs=(a.observation,a.overlay,a.graph)
     if not all(x.is_absolute() for x in (*inputs,a.output,a.root)) or any(x.resolve(strict=True)!=x for x in inputs):
@@ -168,6 +236,7 @@ def main():
     out=a.output.parent.resolve(strict=True)/a.output.name
     for x in (root,geo.REPO,*inputs):
         geo.stage.separate(x,out)
+    query_sha=validate_query_path(a.query,out)
     if out.exists() or out.is_symlink() or geo.stage.run_git(geo.REPO,"status","--porcelain"):
         raise ValueError("new output and clean checkout")
     head=geo.stage.run_git(geo.REPO,"rev-parse","HEAD")
@@ -195,7 +264,8 @@ def main():
         raise ValueError("fixed station count")
     attrs,states,adj=geo.attributes(root)
     index=observation_index(report)
-    queries=suite(sid,loaded.pairs(report)) if a.suite else [json.loads(a.query.read_text(encoding="utf-8"))]
+    queries=(suite(sid,loaded.pairs(report)) if a.suite else coverage_suite(sid) if a.coverage_suite
+             else [json.loads(a.query.read_text(encoding="utf-8"))])
     with ExitStack() as stack:
         def db(name,key):
             return stack.enter_context(geo.read_db(geo.locate(root,name,fixed[key]),fixed[key]))
@@ -218,7 +288,7 @@ def main():
         for q in queries:
             mode,_,_=validate(q,stations,sid)
             times=[];hashes=set()
-            for _ in range(3 if a.suite else 1):
+            for _ in range(3 if a.suite or a.coverage_suite else 1):
                 t=time.perf_counter()
                 result=search.run(q)
                 times.append(time.perf_counter()-t)
@@ -230,18 +300,20 @@ def main():
             rows.append(dict(mode=mode,seconds=times,resultSha256=next(iter(hashes)),result=result))
         t=time.perf_counter()
     verify()
+    if validate_query_path(a.query,out)!=query_sha:
+        raise ValueError("query input changed")
     for name,key in (("attribute-candidates.jsonl","initialAttributes"),("target-attribute-candidates.jsonl","additionalAttributes")):
         geo.locate(root,name,fixed[key])
     if geo.stage.file_hash(sp)!=fixed["stations"] or geo.stage.run_git(geo.REPO,"rev-parse","HEAD")!=head or geo.stage.run_git(geo.REPO,"status","--porcelain"):
         raise ValueError("input changed")
     samples=[s for r in rows for s in r["seconds"]]
     result=dict(schema="phase5-common-search-v1",head=head,snapshotId=sid,inputSha256=fixed,
-        queryCount=len(rows),measurementCount=len(samples),queryP95Seconds=loaded.base.bench.percentile95(samples),
+        queryCount=len(rows),measurementCount=len(samples),queryFileSha256=query_sha,queryP95Seconds=loaded.base.bench.percentile95(samples),
         startupSeconds=startup,cacheBuildSeconds=cache_seconds,cacheRowCount=len(cache),shutdownSeconds=time.perf_counter()-t,
         peakRssKiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,queries=rows,missionEligible=False,publicProposal=None,
         limitations=["bounded common search, not general observation evidence acquisition or integrated DB build",
             "new suite workload differs from frozen prior 11 requests; do not treat p95 as direct speedup comparison",
-            "no area spatial query, no live issuance or F6/F7 completion"])
+            "area bbox overlap is an optional coarse candidate mode, not exact geometry distance or route; no live issuance or F6/F7 completion"])
     with out.open("x",encoding="utf-8") as f:
         json.dump(result,f,ensure_ascii=False,indent=2)
         f.write("\n")

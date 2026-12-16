@@ -1,6 +1,7 @@
 import importlib.util
 from pathlib import Path
 import unittest
+import tempfile
 
 spec=importlib.util.spec_from_file_location("common",Path(__file__).with_name("common-search.py"))
 m=importlib.util.module_from_spec(spec)
@@ -56,5 +57,35 @@ class Tests(unittest.TestCase):
             m.validate(dict(route,limit=21),stations,"s")
         with self.assertRaises(ValueError):
             m.validate(dict(route,route=dict(route["route"],maxRoundTripSeconds=0)),stations,"s")
+    def test_area_bbox_preserves_typed_ids_and_unknown_route(self):
+        cache=(("n",1,{"name":"test"},{"lon":135,"lat":35}),
+            ("w",1,{"name":"test"},{"bbox":[134.999,34.999,135.001,35.001]}),
+            ("r",1,{"name":"test"},{"bbox":[135,35,135.02,35.02]}),
+            ("w",2,{"name":"test"},{"bbox":[136,36,137,37]}))
+        search=m.Search(None,cache,{("w",1)},{},{},{},{"a":{"lng":135,"lat":35}},({}, {}, {}),None,"s")
+        q=dict(queryId="q",snapshotId="s",scope=dict(stationIds=["a"],radiusM=1000,geometry="area-bbox"),limit=10,filters={"name":"test"})
+        res=search.run(q)
+        self.assertEqual(res["groups"][0]["totalMatches"],2)
+        for row in res["groups"][0]["results"]:
+            self.assertEqual(row["spatialStatus"],"bbox-overlap-hint")
+            self.assertEqual(row["routeStatus"],"unknown-connection")
+            self.assertIsNone(row["distanceM"])
+        self.assertFalse(res["missionEligible"])
+        with self.assertRaises(ValueError):
+            search.run(dict(q,route=dict(startPolicy="confirmed-only",maxRoundTripSeconds=60)))
+        self.assertEqual(len(m.coverage_suite("s")),6)
+
+    def test_query_path(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d).resolve()
+            p=root/"q.json"
+            out=root/"out.json"
+            p.write_text("{}",encoding="utf-8")
+            self.assertEqual(m.validate_query_path(p,out),m.geo.stage.file_hash(p))
+            with self.assertRaises(ValueError):m.validate_query_path(Path("q.json"),out)
+            with self.assertRaises(ValueError):m.validate_query_path(p,p)
+            link=root/"link.json"
+            link.symlink_to(p)
+            with self.assertRaises(ValueError):m.validate_query_path(link,out)
 if __name__=="__main__":
     unittest.main()
