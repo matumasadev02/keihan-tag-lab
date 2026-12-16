@@ -74,7 +74,7 @@ export function runClockedPair({matchId='clock-fixture',seed,encounter='verified
     }
     const records=played.records.map(r=>({...r,matchId,occurredAt:r.occurredAt+offset,receivedAt:r.receivedAt+offset}));
     const safety=played.events.find(e=>e.kind==='safety');
-    if(board)boardInnings.push({inning,runner,hunters:[hunter],start,events:played.events,records,...(board.mainNoticeOffsets||board.research?{mainNotices:played.notices}:{}),...(board.research?{researchProposalTrace:played.researchProposalTrace,researchActions:played.researchActions,...(played.researchProposalTraces?{researchProposalTraces:played.researchProposalTraces}:{})}:{}),...(played.regionNotices?{regionNotices:played.regionNotices}:{}),...(played.hunterNotices?{hunterNotices:played.hunterNotices,runnerAvoidanceActions:played.runnerAvoidanceActions}:{})});
+    if(board)boardInnings.push({inning,runner,hunters:[hunter],start,events:played.events,records,...(board.mainNoticeOffsets||board.research?{mainNotices:played.notices}:{}),...(board.research?{researchProposalTrace:played.researchProposalTrace,researchActions:played.researchActions,...(played.researchProposalTraces?{researchProposalTraces:played.researchProposalTraces}:{}),...(played.linkedSubPrivateOffers?{linkedSubPrivateOffers:played.linkedSubPrivateOffers}:{})}:{}),...(played.regionNotices?{regionNotices:played.regionNotices}:{}),...(played.hunterNotices?{hunterNotices:played.hunterNotices,runnerAvoidanceActions:played.runnerAvoidanceActions}:{})});
     // Hold the reserved window even after an early stop. No credit for
     // unused time yet; cap/receipt/settlement are distinct timestamps.
     const end=played.events.at(-1).at+offset;
