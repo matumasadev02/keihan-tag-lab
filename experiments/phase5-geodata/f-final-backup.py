@@ -45,6 +45,20 @@ REQUIRED=[
  ("search-exit-coverage.json","65dabefd9ecdb28a22e65d6574445dce34cced73c95b21bc40a203c0c41583f1","#596","common-search.py --coverage-suite"),
  ("uji-bounded-observations.json","537704340a5af6f061ab124220025c56e4d19b822a7c135ef1d264433c6b38b3","#596","f-uji-bounded-observations.py"),
  ("f8-public-history-replay.json","e8443b2e51eb1ff32e279db5658520e24c40709f988a81ced95f315c0401e186","#600","f8-public-history-replay.mjs"),
+ # Preserve the upstream reports required by the existing fixed-input builders
+ # and the diagnostic evidence behind F3/F4, not just the final DBs.
+ ("report.json","abc6e8fd17c997af8bf2b6eb39924feab7b94e706e53fc3db038840fa5b38c37","staging-evidence-2026-12-11.json","compare-local.mjs"),
+ ("area-report.json","f141a97666fb8d76b06d5feec90c6d66d60c9419b269c2d6d8a9a6dd4331fb09","position-evidence-2026-12-11.json","poi-area-db.py"),
+ ("identity-link-report.json","d4fb67de51b91f2edea8d9a21de06286508f985966053be7c8fe433d30f95a12","position-evidence-2026-12-11.json","poi-identity-links.py"),
+ ("attribute-report.json","0a4de31580156d1a3afa67be9a1b61234fd4485fe09c9f23fae445d5fca317ac","target-plan-evidence-2026-12-11.json","wikidata-attributes.py"),
+ ("target-attribute-report.json","a871eb6a38434ab60d20ce6637a54493026bf0bbbec39f8baba4eb1fb09740b4","hierarchy-evidence-2026-12-11.json","wikidata-target-attributes.py"),
+ ("target-plan-report.json","1911ff49b14a3587cfdd73eb761ce53e42e518f828fad57e0519d87955e200eb","target-fetch-evidence-2026-12-11.json","wikidata-target-plan.py"),
+ ("position-report.json","5b1515fc2b62209a2d3b03c5a2e4d230a0c9212a0fe6b481842d26f9c9af8d5a","position-evidence-2026-12-11.json","poi-position-audit.py"),
+ ("unavailable-position-hints.jsonl","c0d511640becacc7e4d37c87ddd56339becfa5bee1db6cff327aacb8e823f043","position-unavailable-evidence-2026-12-11.json","poi-position-unavailable.py"),
+ ("unavailable-report.json","6379cb3fa9125e5689af540b15270562cb37b763b2d6d10cbd1ab3309945343c","position-unavailable-evidence-2026-12-11.json","poi-position-unavailable.py"),
+ ("way-audit.json","c7ec79e14db043deee3d186fac2d6cfb7eeae8afc24488f12a697274d13184a1","bounded-area-overlay.py AUDIT_SHA","unclassified-way-audit.py"),
+ ("priority-report.json","1651d475cb20e598b42e808aa1be73335cb60797ce2c80b1b08f07f82a285957","poi-frontier-priority-evidence-2026-12-12.json","poi-frontier-priority.py"),
+ ("poi-frontier-priority.jsonl","bc1ae90ca8c153a151a0c4bd25df59c34d62919ca609c5e49721eb4a4189e073","poi-frontier-priority-evidence-2026-12-12.json","poi-frontier-priority.py"),
 ]
 
 def artifact_name(path,name):
