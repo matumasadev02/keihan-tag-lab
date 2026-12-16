@@ -1,4 +1,5 @@
 import {runInning} from './vertical-slice.mjs';
+import {auditRuntimeMain} from './runtime-main-audit.mjs';
 import {missionRank} from './mission-rank.mjs';
 import {missionSettings,absoluteMissionRows,recordFreeMoves} from './mission-rows.mjs';
 import {checkStart} from './readiness.mjs';
@@ -86,6 +87,7 @@ export function runThreeCycle({seed,K,Q,matchId='three-fixture',deadline=60,h0=2
     const scope={matchId,inningId:inning,teamIds:teams,systemIds:['S']};
     const config={inning,runner,hunters,systemActors:['S'],s:start,T,W,V,hard,now,closedThrough:close,mainPlan};
     const saved=saveNormal({scope,config,records,localSafety:safety?safety.at+offset:null,ledger,missionRows});
+    if(board?.research?.mainEvidenceAuditMode)boardInnings.at(-1).mainEvidenceAudit=auditRuntimeMain({match:matchId,inning,revision:'r1',source:saved,mainPlan,missionRows,notices:played.notices,asOf:now});
     timeline.push({kind:'settlement',inning,at:now,status:saved.kind});
     if(saved.kind!=='settled')return finish('review-required',saved.reason??saved.why??saved.kind);
     const r=saved.result;
