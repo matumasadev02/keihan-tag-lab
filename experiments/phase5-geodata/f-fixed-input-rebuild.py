@@ -38,7 +38,7 @@ def signature(path):
                 h.update(json.dumps(row,ensure_ascii=False,separators=(",",":"),allow_nan=False,
                     default=lambda b:{"blobHex":b.hex()}).encode()+b"\n")
                 count+=1
-            ddl=db.execute("SELECT sql FROM sqlite_master WHERE name=?",(name,)).fetchone()[0]
+            ddl=db.execute("SELECT sql FROM sqlite_master WHERE name=? AND type='table'",(name,)).fetchone()[0]
             tables[name]=dict(columns=cols,ddl=ddl,rows=count,sha256=h.hexdigest())
         # Compare explicit indexes and triggers too, independently of page layout.
         objects=db.execute("SELECT type,name,tbl_name,sql FROM sqlite_master WHERE type IN ('index','trigger','view') AND sql IS NOT NULL ORDER BY type,name").fetchall()
