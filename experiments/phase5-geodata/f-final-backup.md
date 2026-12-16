@@ -1,6 +1,17 @@
 # F2 保存と別ディレクトリ復元の実行手順
 
-#412。既存地理データinventory（固定原本、109+18組のWikidata受領記録、主要DB）を再利用し、別のvalidationツリーも全通常ファイルの相対パス・サイズ・SHAで固定する。抽出PBF・徒歩網対照・後続実測を含む31固定成果物の固定SHAと生成スクリプト/PR参照を記録。追加4報告（#596の3報告と#600の公開履歴再生）は元JSONをvalidationツリーに保持する。別ツリーの再構築DB実体は元DBとの論理一致を記録したrebuild-summaryと区別する。F8の次の実験成果も最終凍結前に追加する。実行HEADはJSON内の値がある場合に記録し、それ以外は既存の証跡を参照する。必須ファイルが欠落していれば停止する。既存DB・成果物を上書きしない。全項目の出典と再生成対応表の最終監査は別途必要。外部通信を自動で行わない。
+#412。既存地理データinventory（固定原本、109+18組のWikidata受領記録、主要DB）を再利用し、別のvalidationツリーも全通常ファイルの相対パス・サイズ・SHAで固定する。抽出PBF・徒歩網対照・後続実測を含む43固定成果物の固定SHAと生成スクリプト/PR参照を記録。追加4報告（#596の3報告と#600の公開履歴再生）は元JSONをvalidationツリーに保持する。別ツリーの再構築DB実体は元DBとの論理一致を記録したrebuild-summaryと区別する。F8の次の実験成果も最終凍結前に追加する。実行HEADはJSON内の値がある場合に記録し、それ以外は既存の証跡を参照する。必須ファイルが欠落していれば停止する。既存DB・成果物を上書きしない。全項目の出典と再生成対応表の最終監査は別途必要。外部通信を自動で行わない。
+
+## 出典と再生成情報の対応（最終版の監査用）
+
+- OSM原本・境界・取得manifest/MD5：acquisition-evidence-2026-12-11.json の source（取得URL、データ時点、取得HEAD、ODbL-1.0）。原本は再ダウンロードで代替せず保存する。
+- 抽出PBFとreport.json：extraction-evidence-2026-12-11.json、staging-evidence-2026-12-11.json、compare-local.mjs。staging.sqliteと報告はstage-osm.py、node-search.sqliteと報告はnode-search.py。各対応evidenceのheadとSHAを参照。
+- 点/面・型付きID・徒歩網：node-search/area/identity-indexed/road-variants-evidence-2026-12-11.json と入口比較の固定記録、既存ビルダー、位置診断の上流SHA。OSM由来はODbL-1.0、Wikidata属性由来はCC0-1.0として別出典を維持。
+- Wikidata初回109組5426 QIDと追加18組857 QID：wikidata-catalogue/target-fetch-evidence-2026-12-11.json、取得manifest・各生応答・受領記録。wikidata-catalogue.py / wikidata-target-fetch.py は取得経緯の参照であり、固定生応答の再取得を要求しない。属性・計画・階層の加工は wikidata-attributes.py / wikidata-target-plan.py / wikidata-target-attributes.py / wikidata-hierarchy.py のオフライン手順と各evidenceを参照。
+- 位置不明137固有端点、102way監査と56面overlay、追加取得候補比較：今回追加した固定報告・JSONLと対応evidence、生成スクリプトを参照。way-audit.json は既存実行手順の日時付き名称も許容する。
+- 後続の経路・時間方策・検索・F8の研究報告：REQUIRED のPR/スクリプト参照と各JSONのhead。別環境の再計算結果を元報告と取り違えない。
+
+台帳は全通常ファイルのサイズとSHAを記録する。JSONにheadがないPBF/SQLite/JSONL等は上記の固定evidenceと対応する実行報告で追跡する。付随ログ等の個別由来を未確認のまま全件監査済みとしない。ライセンス情報、実行HEAD、出典・再生成手順の対応を最終審査で確認する。今回の追加12件は既に固定SHAが記録された既存成果であり、新規取得・再生成・外部公開は行わない。F8の未受領成果は後から追加する。
 
 ## 固定版を作成
 
