@@ -6,7 +6,6 @@ import {initialSub,subStep} from './sub-admission.mjs';
 import {offerIndependentFixture} from '../../experiments/phase5-missions/sub-candidate-gate.mjs';
 const tick=x=>Number.isSafeInteger(x)&&x>=0;
 const stationary=p=>['station','waiting','transfer'].includes(p?.mode);
-const next=n=>(Math.imul(n,1664525)+1013904223)>>>0;
 const parentEnds=['achieved','failed','expired','interrupted','invalid'];
 
 export function initialLinkedSub({inning,runner,seed}){
