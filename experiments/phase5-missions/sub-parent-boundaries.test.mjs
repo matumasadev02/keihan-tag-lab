@@ -53,11 +53,12 @@ test('parent end while generating or presented releases without inventing attrib
  for(const offered of [false,true]){
    const rows=[req(1,1)];
    if(offered)rows.push(ev(2,2,'offer','g','S',{deadline:4,challengeLength:5}));
-   rows.push(ev(3,2,'main-achieve','m1'));
+   rows.push(ev(3,offered?3:2,'main-achieve','m1'));
    const result=run(rows);
    assert.equal(result.sub[0].result.status,'expired');
    assert.equal(result.sub[0].result.cause,'parent-end');
    assert.equal(result.sub[0].result.attribution,'undetermined');
+   assert.equal(result.sub[0].result.t,offered?3:2);
  }
 });
 
