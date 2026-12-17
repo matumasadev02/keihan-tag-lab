@@ -45,6 +45,7 @@ REQUIRED=[
  ("search-exit-coverage.json","65dabefd9ecdb28a22e65d6574445dce34cced73c95b21bc40a203c0c41583f1","#596","common-search.py --coverage-suite"),
  ("uji-bounded-observations.json","537704340a5af6f061ab124220025c56e4d19b822a7c135ef1d264433c6b38b3","#596","f-uji-bounded-observations.py"),
  ("f8-public-history-replay.json","e8443b2e51eb1ff32e279db5658520e24c40709f988a81ced95f315c0401e186","#600","f8-public-history-replay.mjs"),
+ ("f8-nonempty-controls.json","cc7eb842db899af086a2f9fba9c4926594a7019403da0b24abd8987656cb1823","#611","f8-nonempty-controls.mjs"),
  # Preserve the upstream reports required by the existing fixed-input builders
  # and the diagnostic evidence behind F3/F4, not just the final DBs.
  ("report.json","abc6e8fd17c997af8bf2b6eb39924feab7b94e706e53fc3db038840fa5b38c37","staging-evidence-2026-12-11.json","compare-local.mjs"),
