@@ -352,7 +352,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
         const chosen=researchHunterChoice({research,inning,runner,start,at,frames:regionNotices,teamId:t,
           ownStation:s.position.stationId,context:s.context,seed:rng[t],baseline:choice,legalIds:[...options.keys()]});
         choice=chosen;
-        researchActions.push({at,team:t,actionId:chosen.actionId,rng:chosen.rng,reason:chosen.reason});
+        researchActions.push({at,team:t,actionId:chosen.actionId,rng:chosen.rng,reason:chosen.reason,...(research.predictionAuditMode?{predictionAudit:chosen.predictionAudit}:{})});
       }
       const missionActive=!!(researchPlan&&objective&&at<objective.sampleAt&&!generatedMissionRows.some(r=>r.target===researchPlan.id));
       if(['lookahead','avoidance','public-greedy','public-control'].includes(research?.runnerMode)&&input.role==='runner'&&missionActive){
