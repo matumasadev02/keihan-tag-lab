@@ -32,8 +32,9 @@ export function compareOrdinary(a,b){
  // assertion even for null observations, but null is not a positive control.
  if(!same(x,y))throw Error('same public input produced different generation trace');
  const observation=p.at(-1);
- const ordinary=observation?.slot===at&&observation.region!==null&&observation.observedAt!==null;
- const distinct=!same(u,v);
+ const ordinary=observation?.slot===at&&typeof observation.region==='string'&&observation.observedAt===at;
+ const distinct=['station','waiting'].includes(u.mode)&&['station','waiting'].includes(v.mode)&&
+   typeof u.stationId==='string'&&typeof v.stationId==='string'&&u.stationId!==v.stationId;
  const status=!ordinary?'missing-observation':!distinct?'same-private-position':x.proposal?'distinct-observed-issued':'distinct-observed-null';
  return {status,at,publicPrefixHash:hash(p),privatePositionHashes:[hash(u),hash(v)],proposal:x.proposal,internalStatus:x.internalStatus,
    observation,noticeEquality:same(a.mainNotices,b.mainNotices)};
