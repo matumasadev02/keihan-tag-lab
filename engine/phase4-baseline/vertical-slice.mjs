@@ -187,6 +187,8 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
     main:{id:'m1',kind:'fixed-station-visit',condition:`station ${mainMission.stationId} at ${sampleAt}`,deadline:start+mainMission.deadlineOffset},approvedAttributes:[]}:null;
   const regionConfig=board?.regionConfig??null;
   const slots=board?(regionConfig?.publicationOffsets??[]).map(offset=>start+offset):[4,8];
+  // Private research output only. Never pass these snapshots back to policies.
+  const audit=board?.h4Audit?{inning,runner,start,cap,safetyTick,decisions:[]}:null;
   let at=start,priorContacts=new Map(),localSafety=null;
   while(true){
     // Safety and cap prevent new decisions at their boundary.
@@ -343,6 +345,11 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
       }
       // Internal diagnostic only; never an input to either team.
       if(!board)decisionTrace.push({team:t,at,input:structuredClone(input),rng:rng[t]});
+      const snapshot=audit?structuredClone({at,team:t,input,rngBefore:rng[t],
+        legalIds:[...options.keys()],context:s.context,
+        regionPrefix:t===runner?0:regionNotices.length,
+        hunterPrefix:t===runner?hunterNotices.length:0,
+        objective:t===runner?objective:null}):null;
       const policy=policyByRole?.[input.role]??'P01';
       let choice=policy==='P04'?chooseP04({input,estimates:estimates(s,at,options,fixture),rng:rng[t],fallback:fixture.p02,
         objective}):
@@ -364,6 +371,8 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
       }
       // Private runner objective only. Do not add it to policyInput or hunter notices.
       if(linked&&t===runner&&linkedWaitStation(linked)===s.position.stationId&&options.has('wait'))choice={...choice,actionId:'wait'};
+      if(audit)audit.decisions.push({...snapshot,actionId:choice.actionId,rngAfter:choice.rng,
+        allowedIds:[...(t===runner&&hunterPublication?choice.allowedIds:options.keys())]});
       rng[t]=choice.rng;
       const probe=!missed&&t===missedTransferTeam&&options.get(choice.actionId)?.leg?.kind==='board';
       const accepted=submit(s,at,options,choice.actionId,fixture,probe);
@@ -389,6 +398,10 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
     at=next;
   }
   // The match clock shifts relative mission rows and owns settlement.
+  if(audit)board.h4Audit.push({...audit,...structuredClone({
+    terminalEvent:events.at(-1),records,generatedMissionRows,generatedNotices,
+    mainNotices:notices,regionNotices,hunterNotices
+  })});
   if(board)return {events,records,notices,...(regionConfig?{regionNotices}:{}),...(mainMission?{
     mainPlan:[{id:'m1',start:0,deadline:mainMission.deadlineOffset}],generatedMissionRows
   }:{}),...(research?{mainPlan:multiSlots?researchPlans:researchPlan?[researchPlan]:[],generatedMissionRows,researchProposalTrace,researchActions,...(multiSlots?{researchProposalTraces}:{}),...(linked?{subRows:linked.state.rows,linkedSubPrivateOffers:linked.privateOffers}:{})}:{}) ,...(hunterPublication?{hunterNotices,runnerAvoidanceActions}:{})};
