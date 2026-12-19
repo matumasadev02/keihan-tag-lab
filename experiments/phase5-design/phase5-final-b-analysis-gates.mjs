@@ -56,6 +56,51 @@ export function rehearse(scenario='all-normal'){
    if(scenario.startsWith('abnormal-')&&group.id===target.id)m[0]=null;
    return {group,metrics:m};
  });
+ return summarize(rows,scenario);
+}
+
+// Only the synthetic receipt pattern crosses the storage boundary.
+// Outcomes are manufactured here, independent of any game or reserved seed.
+export function rehearseReceipt({missing,abnormal}){
+ const known=new Set(groups.map(g=>g.id));
+ for(const ids of [missing,abnormal]){
+   if(!Array.isArray(ids)||ids.some(id=>!known.delete(id)))throw Error('invalid synthetic receipt');
+ }
+ const absent=new Set(missing),failed=new Set(abnormal);
+ const rows=groups.map((group,index)=>{
+   if(absent.has(group.id))return {group,metrics:null};
+   const metrics=fixtureRecord(group).rows.map((row,j)=>{
+     if(j===0&&failed.has(group.id))return null;
+     // Alternate two artificial effects to exercise non-degenerate intervals.
+     const v={...row.metrics};
+     if(index%2){v.captures=0;v.survival=1;v.hunterPoints=0;}
+     return v;
+   });
+   return {group,metrics};
+ });
+ const out=summarize(rows,'synthetic-storage-pattern');
+ return {...out,thresholds:thresholds(out.pooled.map(v=>v.ci9875)),
+   byTeam:[2,3].map(n=>{
+     const valid=new Set(groups.map(g=>g.seed));
+     for(const r of rows)if(!r.metrics?.every(Boolean))valid.delete(r.group.seed);
+     const paired=rows.filter(r=>r.group.teamCount===n&&valid.has(r.group.seed));
+     const points=mean(paired.map(r=>diff(r.metrics,'hunterPoints','hunter')));
+     return {teamCount:n,groups:paired.length,points,perInning:points===null?null:points/n};
+   })};
+}
+
+// Numerical comparisons only. Never an acceptance decision.
+export function thresholds(intervals){
+ if(intervals.length!==4)throw Error('interval count');
+ if(intervals.some(x=>x===null))return null;
+ if(intervals.some(x=>!Array.isArray(x)||x.length!==2||!Number.isFinite(x[0])||
+    !Number.isFinite(x[1])||x[0]>x[1]))throw Error('invalid interval');
+ const [[issued],[achieved],[,survival],[points]]=intervals;
+ return {catalogue:issued>.05&&achieved>=-.05,
+   hunter:(survival<-.005||points>.1)&&survival<=.005&&points>=-.1};
+}
+
+function summarize(rows,scenario){
  const overall=describe(rows),strata=split(rows,g=>g.profile+'/'+g.teamCount),controls=split(rows,key),teams=split(rows,g=>String(g.teamCount));
  const seeds=[...new Set(groups.map(g=>g.seed))];
  const complete=rows.filter(r=>r.metrics?.every(m=>m!==null));

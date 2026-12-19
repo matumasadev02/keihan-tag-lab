@@ -1,0 +1,20 @@
+"""Rehearse fixed intervals from verified B1 receipt patterns, never actual metrics."""
+import json
+import subprocess
+from pathlib import Path
+
+from final_b_synthetic_store import SyntheticStore
+
+
+def analyze(store: SyntheticStore):
+    receipt = store.inspect()
+    pattern = {k: receipt[k] for k in ("missing", "abnormal")}
+    script = """
+        import {readFileSync} from 'node:fs';
+        import {rehearseReceipt} from './phase5-final-b-analysis-gates.mjs';
+        console.log(JSON.stringify(rehearseReceipt(JSON.parse(readFileSync(0,'utf8')))));
+    """
+    result = subprocess.run(["node", "--input-type=module", "-e", script],
+                            cwd=Path(__file__).resolve().parent, check=True,
+                            input=json.dumps(pattern), text=True, stdout=subprocess.PIPE)
+    return json.loads(result.stdout)
