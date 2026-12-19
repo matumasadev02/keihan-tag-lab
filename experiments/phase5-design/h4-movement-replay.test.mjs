@@ -1,3 +1,4 @@
+import {checkMissions} from './h4-mission-check.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {planGroups,settingsForCondition} from './phase5-b-pilot.mjs';
@@ -10,6 +11,7 @@ for(const teams of [2,3]){
    const match=createBoardMatch(settingsForCondition(g,c))({teamCount:teams,seed:g.seed,
      researchControls:g.controls,encounter:'verified',h4Trace:true});
    const check=m=>replay(g.id,c,m);
+   verifyMissions(g,c,match);
    const out=check(match);
    assert.equal(out.checked,out.decisions);
    assert(out.checked>0&&out.finalLocked&&!out.authorization&&out.decision==='hold');
@@ -40,3 +42,22 @@ test('all feasible first actions, inclusive last tick, budget and unreachable fa
  assert.equal(reachable(moves,state,options,['c'],2,1),null);
  assert.equal(reachable(moves,state,options,['c'],1,10),null);
 });
+
+function verifyMissions(g,c,m){
+   const run=x=>checkMissions(g.id,c,x);
+   const out=run(m);
+   assert.equal(out.decision,'hold');
+   const bad=structuredClone(m);
+   bad.result.timeline.find(e=>e.kind==='settlement').at++;
+   assert.throws(()=>run(bad));
+   if(out.achieved){
+     const changed=structuredClone(m);
+     changed.h4Trace.flatMap(t=>t.generatedMissionRows)[0].gate=false;
+     assert.throws(()=>run(changed));
+   }
+   if(out.notified){
+     const changed=structuredClone(m);
+     changed.h4Trace.flatMap(t=>t.mainNotices)[0].tick++;
+     assert.throws(()=>run(changed));
+   }
+}
