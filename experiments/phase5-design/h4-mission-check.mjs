@@ -3,8 +3,8 @@ import {replay} from './h4-movement-replay.mjs';
 import {planGroups,settingsForCondition} from './phase5-b-pilot.mjs';
 
 // One-slot development only. Evidence provenance and non-achievement causes remain open.
-export function checkMissions(id,condition,match){
- const movement=replay(id,condition,match);
+export function checkMissions(id,condition,match,{visitVerified=true}={}){
+ const movement=replay(id,condition,match,{visitVerified});
  const {clock,researchLoop:r}=settingsForCondition(planGroups().find(g=>g.id===id),condition);
  const {result,h4Trace}=match;
  assert.equal(result.kind,'normal');
@@ -23,7 +23,7 @@ export function checkMissions(id,condition,match){
    const start=s+r.issueOffset,deadline=s+r.deadlineOffset,tick=s+r.noticeOffset;
    if(!targets){
      assert.deepEqual(i.main,[]);assert.deepEqual(t.mainNotices,[]);
-     assert.deepEqual(t.generatedMissionRows,[]);continue;
+     assert.deepEqual(t.generatedMissionRows,[]);assert.deepEqual(t.generatedNotices,[]);continue;
    }
    assert(targets.length&&start<t.terminalEvent.at);
    assert.equal(i.main.length,1);
@@ -31,23 +31,52 @@ export function checkMissions(id,condition,match){
    assert.deepEqual([m.id,m.start,m.deadline],['m1',start,deadline]);
    issued++;
    const success=m.result?.status==='achieved';
+   const expected=[];
+   assert.equal(m.phase,'ended');
    if(success){
+     assert(visitVerified);
+     assert.deepEqual(m.result,{status:'achieved',t:m.result.t,cause:'verified-achievement',attribution:'undetermined'});
+     expected.push({inning:t.inning,verified:true,kind:'result',target:'m1',receipt:m.result.t,
+       status:'achieved',responsibility:'undetermined',attributes:[]});
      achieved++;
      const at=m.result.t-s;
      assert(start<m.result.t&&m.result.t<deadline&&m.result.t<i.terminal);
      assert.deepEqual(t.generatedMissionRows,[{gate:true,inning:t.inning,id:'synthetic-main-visit',
        seq:1,tick:at,receipt:at,verdict:'verified',resolvedAt:at,kind:'main-achieve',target:'m1',actor:t.runner}]);
-   }else {unverified++;assert.deepEqual(t.generatedMissionRows,[]);}
-   if(tick>=t.terminalEvent.at)assert.deepEqual(t.mainNotices,[]);
-   else {
-     assert.equal(t.mainNotices.length,1);
-     const n=t.mainNotices[0];
-     assert.deepEqual(n.recipients,b.hunters);
-     assert.equal(n.tick,tick);
-     assert.deepEqual(n.main,{id:'m1',kind:'research-visit',condition:'visit '+targets.join(' or '),deadline});
-     assert.equal(n.status==='achieved',success);
+   }else {
+     unverified++;
+     assert.deepEqual(t.generatedMissionRows,[]);
+     assert.deepEqual(m.result,withoutAchievement(deadline,i.terminal,i.reason));
+   }
+   const blocked=t.records.some(e=>e.occurredAt<=tick&&(e.payload.classification==='hold'||
+     (e.payload.classification==='eligible'&&e.receivedAt>tick)));
+   if(tick<t.terminalEvent.at&&!blocked){
+     expected.push({inning:t.inning,verified:true,kind:'continuity',through:tick,receipt:tick});
      notified++;
    }
+   assert.deepEqual(t.generatedNotices,expected,'notification evidence');
+   checkPublication(t,b.hunters,targets,deadline,tick,expected);
  }
  return {...movement,issued,achieved,notified,unverifiedOutcomes:unverified};
+}
+
+// This checks settlement classification only, not why the evidence was absent.
+export function withoutAchievement(deadline,terminal,reason){
+ if(terminal<=deadline){
+   assert.equal(reason,'capture');
+   return {status:'expired',t:terminal,cause:'inning-terminal',attribution:'undetermined'};
+ }
+ return {status:'failed',t:deadline,cause:'natural-deadline',attribution:'undetermined'};
+}
+
+export function checkPublication(t,hunters,targets,deadline,tick,events){
+ const current=events.filter(e=>e.inning===t.inning&&e.verified===true&&e.receipt<=tick);
+ const continuous=current.some(e=>e.kind==='continuity'&&e.through===tick&&e.receipt===tick);
+ // The one-slot generator only emits verified achievements, never failure claims.
+ const known=current.some(e=>e.kind==='result'&&e.target==='m1'&&e.status==='achieved');
+ assert.deepEqual(t.mainNotices,continuous?[{
+   recipients:hunters,tick,publicPhase:'running',safetyNotice:null,attributes:[],
+   main:{id:'m1',kind:'research-visit',condition:'visit '+targets.join(' or '),deadline},
+   status:known?'achieved':'pending'
+ }]:[]);
 }
