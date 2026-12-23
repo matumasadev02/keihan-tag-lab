@@ -58,12 +58,13 @@ export function reachable(moves,state,options,targets,limit,budget){
  return ids.length?ids.sort():null;
 }
 
-export function replay(id,condition,match){
+export function replay(id,condition,match,{visitVerified=true}={}){
  const previous=auditTrace(id,condition,match);
  const g=planGroups().find(x=>x.id===id);
  const {board,clock,starts,researchLoop:r}=settingsForCondition(g,condition);
  assert.equal(match.scenario.encounter,'verified');
- assert.equal(match.scenario.visitVerified,true);
+ assert.equal(typeof visitVerified,'boolean');
+ assert.equal(match.scenario.visitVerified,visitVerified);
  assert.deepEqual(match.manifest.starts,starts);
  const moves=timetable(board.input,clock.waitSeconds);
  let checked=0,active=0,fallback=0;
@@ -96,7 +97,7 @@ export function replay(id,condition,match){
        const a=runnerRows[runnerIndex++];
        assert.deepEqual([a.at,a.team,a.actionId,a.allowedIds],[d.at,d.team,d.actionId,d.allowedIds]);
        const issued=!!targets&&d.at>=issue;
-       if(issued&&d.at>issue&&d.at<=limit&&targets.includes(state.station))achieved=true;
+       if(visitVerified&&issued&&d.at>issue&&d.at<=limit&&targets.includes(state.station))achieved=true;
        const mission=issued&&!achieved&&d.at<limit;
        assert.equal(a.missionActive,mission,'mission activity');
        if(issued){
@@ -108,7 +109,7 @@ export function replay(id,condition,match){
        if(ids)assert.deepEqual(d.allowedIds,ids,'mission-compatible choices');
        else {assert.equal(d.allowedIds.length,1);fallback++;}
        // During a wait the runner remains at the station even without a new decision.
-       if(targets&&d.actionId==='wait'&&Math.max(d.at,issue+1)<=Math.min(next.at,limit)
+       if(visitVerified&&targets&&d.actionId==='wait'&&Math.max(d.at,issue+1)<=Math.min(next.at,limit)
           &&targets.includes(state.station))achieved=true;
      }
      states.set(d.team,next);

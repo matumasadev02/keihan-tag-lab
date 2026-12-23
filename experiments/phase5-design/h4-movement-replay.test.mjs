@@ -61,3 +61,40 @@ function verifyMissions(g,c,m){
      assert.throws(()=>run(changed));
    }
 }
+
+import {checkPublication,withoutAchievement} from './h4-mission-check.mjs';
+
+test('missing verification leaves the public result pending despite internal deadline failure',()=>{
+ const g=planGroups()[0],c=g.conditions[0];
+ const match=createBoardMatch(settingsForCondition(g,c))({teamCount:g.teamCount,seed:g.seed,
+   researchControls:g.controls,encounter:'verified',h4Trace:true,visitVerified:false});
+ const out=checkMissions(g.id,c,match,{visitVerified:false});
+ assert(out.notified>0&&out.unverifiedOutcomes===out.issued&&out.achieved===0);
+ assert.throws(()=>checkMissions(g.id,c,match));
+ assert.equal(match.result.innings[0].main[0].result.status,'failed');
+ assert.equal(match.h4Trace[0].mainNotices[0].status,'pending');
+ match.h4Trace[0].generatedNotices[0].receipt++;
+ assert.throws(()=>checkMissions(g.id,c,match,{visitVerified:false}),/notification evidence/);
+});
+
+test('capture wins ties, and private or late evidence cannot change the frame',()=>{
+ assert.equal(withoutAchievement(10,10,'capture').status,'expired');
+ assert.equal(withoutAchievement(10,11,'capture').status,'failed');
+ const t={inning:'i1',mainNotices:[]};
+ const check=events=>checkPublication(t,['B'],['x'],10,12,events);
+ const continuity={inning:'i1',verified:true,kind:'continuity',through:12,receipt:12};
+ const result={inning:'i1',verified:true,kind:'result',target:'m1',status:'achieved',receipt:12};
+ check([result]);
+ t.mainNotices=[{recipients:['B'],tick:12,publicPhase:'running',safetyNotice:null,attributes:[],
+   main:{id:'m1',kind:'research-visit',condition:'visit x',deadline:10},status:'pending'}];
+ check([continuity]);
+ for(const change of [{receipt:13},{inning:'i2'},{verified:false},{target:'m2'}])
+   check([continuity,{...result,...change}]);
+ assert.throws(()=>check([continuity,result]));
+ for(const change of [{status:'failed'},{attributes:['station-zone']},{secret:'x'}]){
+   const initial=t.mainNotices[0];
+   t.mainNotices[0]={...initial,...change};
+   assert.throws(()=>check([continuity]));
+   t.mainNotices[0]=initial;
+ }
+});
