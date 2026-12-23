@@ -4,6 +4,7 @@ Does not establish capture validity, mission effects, rankings or authorization.
 import argparse
 import hashlib
 import json
+import sys
 from fractions import Fraction
 from pathlib import Path
 
@@ -82,4 +83,9 @@ if __name__ == "__main__":
     parser.add_argument("directory", type=Path)
     parser.add_argument("--origin-commit", required=True)
     args = parser.parse_args()
-    print(json.dumps(audit_scores(args.directory, args.origin_commit)))
+    try:
+        result = audit_scores(args.directory, args.origin_commit)
+    except Exception as exc:
+        print("Score verification failed (" + type(exc).__name__ + ")", file=sys.stderr)
+        sys.exit(1)
+    print(json.dumps(result))
