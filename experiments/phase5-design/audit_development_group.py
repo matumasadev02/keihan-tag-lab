@@ -77,6 +77,12 @@ def audit_group(directory, key, source, revision):
     need(subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
          == revision, "wrong checkout")
     receipt = inspect(directory, source)
+    return replay_group(directory, group, receipt, revision)
+
+
+def replay_group(directory, group, receipt, revision):
+    key = group["id"]
+    source = receipt["origin"]["commit"]
     digest = receipt["rawHashes"][key]
     script = Path(__file__).resolve().with_name("h4-evidence-replay.mjs")
     output = subprocess.check_output(["node", script, directory.resolve(), key, source, digest],
@@ -85,15 +91,52 @@ def audit_group(directory, key, source, revision):
     return combine(group, raw, receipt, json.loads(output), revision)
 
 
+def audit_inventory(directory, source, revision):
+    """Recompute all four conditions per group; never import cached reports."""
+    need(re.fullmatch("[0-9a-f]{40}", revision), "audit revision")
+    need(subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+         == revision, "wrong checkout")
+    receipt = inspect(directory, source)
+    locked(receipt)
+    groups = expected_groups()
+    need(receipt["inventoryComplete"] is True and
+         set(receipt["rawHashes"]) == {g["id"] for g in groups}, "incomplete inventory")
+    reports = []
+    totals = dict(matches=0, innings=0, movements=0, fallback=0, issued=0,
+                  achieved=0, notified=0, unverifiedOutcomes=0)
+    for group in groups:
+        report = replay_group(directory, group, receipt, revision)
+        reports.append(report)
+        for case in report["cases"]:
+            totals["matches"] += 1
+            totals["innings"] += case["scoreInnings"]["verified"]
+            totals["movements"] += case["replayedMovements"]["verified"]
+            totals["fallback"] += case["fallbackDecisions"]
+            for name, value in case["missions"].items():
+                totals[name] += value
+    need(totals["matches"] == receipt["matches"] == 256 and totals["innings"] == 640,
+         "incomplete normal replay")
+    # Detect changes even to early groups after their replay has finished.
+    need(inspect(directory, source) == receipt, "receipt changed")
+    return dict(schema="phase5-development-inventory-audit-v1", receipt=receipt,
+                auditOrigin=reports[0]["auditOrigin"], groups=reports, totals=totals, **LOCK)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("directory", type=Path)
-    parser.add_argument("group")
+    scope = parser.add_mutually_exclusive_group(required=True)
+    scope.add_argument("group", nargs="?")
+    scope.add_argument("--all-development", action="store_true",
+                       help="replay all 64 groups sequentially; write stdout outside the evidence directory")
     parser.add_argument("--origin-commit", required=True)
     parser.add_argument("--audit-commit", required=True)
     args = parser.parse_args()
     try:
-        report = audit_group(args.directory, args.group, args.origin_commit, args.audit_commit)
+        if args.all_development:
+            report = audit_inventory(args.directory, args.origin_commit, args.audit_commit)
+        else:
+            report = audit_group(args.directory, args.group, args.origin_commit, args.audit_commit)
         print(json.dumps(report, allow_nan=False))
     except Exception:
         print("Development group audit failed. No report issued.", file=sys.stderr)
