@@ -45,3 +45,50 @@ node engine/phase4-baseline/board-actions.test.mjs
 ```
 
 対象PRの独立レビューにはSHA、実行コマンド、Node版、終了コード、確認できた件数、必須指摘、未実施項目を記す。最新mainでの統合回帰も別記録。実行失敗・通常保留・例外を区別する。CIが必要な場合は省略しない。59駅の本対戦や性能計測は接続後に別途実施。ログや設定に認証情報を入れない。
+
+## Phase 5 開発用64組の復元と一括監査
+
+[#635 の実測](https://github.com/matumasadev02/keihan-tag-lab/pull/635)と同じ原本を確認する手順。生成元は `4442dc92ea72aa4b652e6e135c1b569880beda80`。別の実行では所要時間などが変わるため、同じ設定から再生成したファイルで不足を補えない。少数組の復元試験や #573 の集計用データも混ぜない。
+
+[開発原本の受領手順](../experiments/phase5-design/development-receipt.md)に従い、書き込みを止めた非公開コピーの絶対パスを `EVIDENCE_DIR` に指定する。出力先の親 `REPORT_PARENT` は原本とリポジトリの外にある非公開ディレクトリの絶対パスとする。Linux x64、Node.js v22.14.0、Python 3.11以上、#648 統合後の変更のない監査版を使い、リポジトリ直下から Bash で実行する。
+
+```bash
+(
+  set -eu
+  umask 077
+  test "$(node --version)" = v22.14.0
+  test "$(uname -sm)" = 'Linux x86_64'
+  python3 --version
+  audit=$(git rev-parse HEAD)
+  changes=$(git status --porcelain)
+  test -z "$changes"
+  source_commit=4442dc92ea72aa4b652e6e135c1b569880beda80
+  expected=5666383a5d8814ffb724bc52f1309c0e7fad63e9d4dc5d172ffac5d667098c5f
+  records=$(realpath -e "${EVIDENCE_DIR:?}")
+  parent=$(realpath -e "${REPORT_PARENT:?}")
+  case "$parent/" in "$records/"*|"$(pwd -P)/"*) exit 1 ;; esac
+  out=$(mktemp -d "$parent/h4.XXXXXXXX")
+  printf '%s\n' "$audit" "$out"
+  python3 experiments/phase5-design/development_receipt.py "$records" \
+    --origin-commit "$source_commit" > "$out/receipt.json"
+  (cd "$out" && printf '%s  receipt.json\n' "$expected" | sha256sum --check -)
+  python3 experiments/phase5-design/audit_development_group.py "$records" \
+    --all-development --origin-commit "$source_commit" --audit-commit "$audit" \
+    > "$out/pending.json"
+  python3 - "$out" "$expected" <<'PY'
+import hashlib, json, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+pending = root / "pending.json"
+report = json.loads(pending.read_bytes())
+receipt = (json.dumps(report["receipt"], allow_nan=False) + "\n").encode()
+if hashlib.sha256(receipt).hexdigest() != sys.argv[2]:
+    raise SystemExit("receipt mismatch")
+pending.rename(root / "audit.json")
+PY
+)
+```
+
+照合するのは受領コマンドの標準出力全体（末尾の改行を含む）。一括監査の出力に含まれる受領記録も同じ形式で照合する。不一致ならファイルの取り違え、出力形式、実行環境の差を調べる。終了値が0で、今回作成したディレクトリに `audit.json` がある場合のみ参照する。原本・監査結果は公開しない。
+
+[再生記録](../research/2026-12-25-phase5-h4-evidence-review.md)との比較では、256試合・640イニング、移動20,218件、発令と達成各504件、通知492件を確認する。`coverage.original` の未検証を再生移動の検証件数で埋めない。違反は検証件数の内数で、対象外理由は試合単位。受領記録の一致はH4完了や最終実行を許可しない。
