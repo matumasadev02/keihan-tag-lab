@@ -16,7 +16,7 @@ class GroupAudit(unittest.TestCase):
         origin = dict(commit="a"*40, node="v22.14.0", platform="linux", arch="x64")
         match = fixture(2)
         result = match["result"]
-        result["boardInnings"] = [dict(events=[dict(kind="action")]) for _ in range(2)]
+        result["boardInnings"] = [dict(mainNotices=[], events=[dict(kind="action")]) for _ in range(2)]
         for i in result["innings"]:
             i.update(main=[], terminal=i["L"])
         cases = [dict(condition=c, match=match, summary=dict(prediction=None)) for c in g["conditions"]]
@@ -26,7 +26,8 @@ class GroupAudit(unittest.TestCase):
                             reasons=["missing-groups", "unverified-H4"], **LOCK)
         proofs = [dict(id=g["id"], condition=deepcopy(c), innings=2, checked=2, decisions=2,
                        fallback=0, issued=0, achieved=0, notified=0, unverifiedOutcomes=0,
-                       unverified=["secret-state counterfactuals"], **LOCK) for c in g["conditions"]]
+                       unverified=["secret-state counterfactuals", "settlement after receipt",
+                                   "notice content provenance"], **LOCK) for c in g["conditions"]]
         self.replay = dict(id=g["id"], source=deepcopy(origin), digest=digest, cases=proofs,
                            auditOrigin=dict(origin, commit=self.revision), **LOCK)
 
@@ -55,6 +56,12 @@ class GroupAudit(unittest.TestCase):
             lambda r: r["cases"].reverse(),
             lambda r: r["cases"][1].update(condition=r["cases"][0]["condition"]),
             lambda r: r["cases"][0].update(checked=1),
+            lambda r: r["cases"][0].update(issued=1, unverifiedOutcomes=1),
+            lambda r: r["cases"][0].update(achieved=1),
+            lambda r: r["cases"][0].update(notified=1),
+            lambda r: r["cases"][0].update(unverifiedOutcomes=1),
+            lambda r: r["cases"][0].update(unverified=[]),
+            lambda r: r["cases"][0].update(fallback=1),
             lambda r: r["cases"][0].update(authorization=True),
         ]:
             self.replay = deepcopy(original)

@@ -47,13 +47,23 @@ def combine(group, raw, receipt, replay, revision):
         need(actions == proof["checked"] == proof["decisions"], "decision count")
         fallback = proof["fallback"]
         need(0 <= fallback <= actions, "fallback")
+        missions = [m for i in match["result"]["innings"] for m in i["main"]]
+        achieved = sum(m["result"]["status"] == "achieved" for m in missions)
+        notified = sum(len(b["mainNotices"]) for b in match["result"]["boardInnings"])
+        expected = dict(issued=len(missions), achieved=achieved, notified=notified,
+                        unverifiedOutcomes=len(missions)-achieved)
+        need(all(type(proof[k]) is int and proof[k] == v for k, v in expected.items()), "mission counts")
+        gaps = {"secret-state counterfactuals", "settlement after receipt", "notice content provenance"}
+        if fallback:
+            gaps.add("runner fallback policy")
+        need(isinstance(proof["unverified"], list) and gaps.issubset(proof["unverified"]), "lost gaps")
         # Membership and replay do not establish observation provenance.
         rows.append(dict(condition=condition, original=inspect_case(case),
                          prediction=case["summary"]["prediction"],
                          scoreInnings=count([True]*scores, None),
                          replayedMovements=count([True]*actions, "no decisions"),
                          fallbackDecisions=fallback,
-                         missions={k: proof[k] for k in ("issued", "achieved", "notified", "unverifiedOutcomes")},
+                         missions=expected,
                          remaining=proof["unverified"]))
     return dict(schema="phase5-development-group-audit-v1", id=key, sha256=digest,
                 origin=receipt["origin"], auditOrigin=replay["auditOrigin"],
