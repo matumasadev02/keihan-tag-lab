@@ -17,7 +17,10 @@ for(const teamCount of [2,3]){
      teamCount,seed:g.seed,encounter:'denied',researchControls:g.controls,...(trace?{h4Trace:true}:{})});
    const {h4Trace,...rest}=run(true);
    assert.equal(rest.result.kind,'normal');
-   assert.equal(h4Trace.length,teamCount);
+   const expected=Array.from({length:teamCount},(_,i)=>'i'+(i+1));
+   for(const rows of [rest.result.innings,rest.result.boardInnings,h4Trace]){
+     assert.deepEqual(rows.map(row=>row.inning),expected,'missing or reordered inning');
+   }
    assert.equal(h4Trace.some(t=>t.decisions.some(d=>d.beliefAudit)),c.hunterMode==='belief');
    assert.deepEqual(rest,run(false));
  }
