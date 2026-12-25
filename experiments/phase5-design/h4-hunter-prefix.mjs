@@ -7,6 +7,40 @@ import {conditions,planGroups,settingsForCondition} from './phase5-b-pilot.mjs';
 import {startPairs} from './ordinary-public-positive-pairs.mjs';
 import {auditTrace} from './h4-development-audit.mjs';
 
+import {createBoardActions} from '../../engine/phase4-baseline/board-actions.mjs';
+
+function checkBelief(trace,s,enabled){
+  const actions=createBoardActions(s.board);
+  let choices=0,forecasts=0;
+  for(const inning of trace)for(const d of inning.decisions){
+    if(!enabled||d.team===inning.runner){
+      assert(!Object.hasOwn(d,'beliefAudit'));
+      continue;
+    }
+    const {start,cap,runner}=inning;
+    const {at,context}=d;
+    // Independently reconstruct the absolute-clock history of this 59-station fixture.
+    const history=inning.regionNotices.filter(f=>f.slot<=at).map(f=>{
+      assert.equal(f.teamId,runner);
+      assert(f.slot>=start);
+      if(f.region===null){
+        assert.equal(f.observedAt,null);
+        return {observedAt:f.slot,publishedAt:f.slot,stations:null};
+      }
+      assert(Number.isSafeInteger(f.observedAt)&&f.observedAt>=start&&f.observedAt<=f.slot);
+      return {observedAt:f.observedAt,publishedAt:f.slot,stations:[...s.regionConfig.regions[f.region]].sort()};
+    });
+    assert.deepEqual(d.beliefAudit?.choices,[{at,history}],'Belief input');
+    choices++;
+    const rows=actions.candidates({at,start,cap,context,position:d.input.ownPosition,waitSeconds:s.clock.waitSeconds});
+    const times=rows.map(row=>row.readyAt).filter(time=>time<cap);
+    const expected=times.length?[{at,history,forecastTimes:[at,...times]}]:[];
+    assert.deepEqual(d.beliefAudit.forecasts,expected,'Belief forecast');
+    forecasts+=expected.length;
+  }
+  return {choices,forecasts};
+}
+
 function publicHistory(t,team,at){
   return [
     t.regionNotices.filter(x=>x.slot<=at),
@@ -50,6 +84,24 @@ for(const teamCount of [2,3])for(const c of conditions){
       assert.equal(match.result.kind,'normal');
       assert.equal(match.h4Trace.length,teamCount);
       auditTrace(g.id,c,match);
+      const enabled=c.hunterMode==='belief';
+      const counts=checkBelief(match.h4Trace,s,enabled);
+      t.diagnostic(JSON.stringify(counts));
+      if(enabled){
+        assert(counts.forecasts>0);
+        const d=match.h4Trace.flatMap(x=>x.decisions).find(x=>x.beliefAudit?.forecasts[0]?.history.length);
+        assert(d,'missing nonempty history');
+        // Mutate only private call evidence. Keep observations, actions and RNG intact.
+        for(const [key,error] of [['choices',/Belief input/],['forecasts',/Belief forecast/]]){
+          const saved=d.beliefAudit[key];
+          d.beliefAudit[key]=[];
+          assert.throws(()=>checkBelief(match.h4Trace,s,true),error);
+          d.beliefAudit[key]=structuredClone(saved);
+          d.beliefAudit[key][0].history[0].publishedAt=d.at+1;
+          assert.throws(()=>checkBelief(match.h4Trace,s,true),error);
+          d.beliefAudit[key]=saved;
+        }
+      }
       return match.h4Trace;
     });
     const rows=arms[0].map((a,i)=>compare(a,arms[1][i]));

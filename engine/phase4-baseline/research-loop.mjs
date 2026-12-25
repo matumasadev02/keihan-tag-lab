@@ -91,12 +91,22 @@ export function createResearchInning(research,start,hunterIds=[]){
  return {...research,eventEstimator:config.hunterMode==='belief'?create(config.initialStations):null,eventActions:createBoardActions(board),
    hunterEstimators:new Map(research.hunterPublicMode==='synthetic-event-regions-v1'&&research.runnerMode==='avoidance'?hunterIds.map(id=>[id,create(board.input.stations)]):[])};
 }
-export function researchHunterChoice({research,inning,runner,start,at,frames,teamId,ownStation,context,seed,baseline,legalIds}){
+export function researchHunterChoice({research,beliefAudit,inning,runner,start,at,frames,teamId,ownStation,context,seed,baseline,legalIds}){
  const c=research.config;
  const history=convertRegionHistory({inningId:inning,runner,at,start,absolute:research.absolute,stations:research.board.input.stations,regions:research.regions,
    frames:frames.map(frame=>({inningId:inning,frame})),maxStations:research.maxStations});
  const offset=research.absolute?start:0;
- if(research.eventMode)return chooseEventBeliefAction({estimator:research.eventEstimator,actions:research.eventActions,at,start,cap:start+research.cap,waitSeconds:research.waitSeconds,ownStation,context,history,baseline,legalIds,includePredictionAudit:research.predictionAuditMode===true});
+ if(research.eventMode){
+   // The private trace observes the actual call, including skipped forecasts.
+   const estimator=beliefAudit?{forecast(request){
+     beliefAudit.forecasts.push(structuredClone(request));
+     return research.eventEstimator.forecast(request);
+   }}:research.eventEstimator;
+   return chooseEventBeliefAction({estimator,actions:research.eventActions,at,start,cap:start+research.cap,
+     waitSeconds:research.waitSeconds,ownStation,context,history,baseline,legalIds,
+     recordInput:beliefAudit?input=>beliefAudit.choices.push(structuredClone(input)):undefined,
+     includePredictionAudit:research.predictionAuditMode===true});
+ }
  const chosen=chooseBeliefAction({board:research.board,start:offset,at:at-start+offset,cap:research.cap+offset,ownStation,
    context:{...context,arrivedAt:context.arrivedAt-start+offset},teamId,initialStations:c.initialStations,history,seed,maxStates:c.maxStates});
  if(!legalIds.includes(chosen.actionId)||chosen.rng!==baseline.rng)throw new Error('research legal action or RNG mismatch');

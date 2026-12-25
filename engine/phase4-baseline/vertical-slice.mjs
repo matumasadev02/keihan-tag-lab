@@ -356,7 +356,9 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
         policy==='P03'?fixture.p03.choose(input,estimates(s,at,options,fixture),rng[t]):
         policy==='P02'?fixture.p02.choose(input,estimates(s,at,options,fixture),rng[t]):p01(input,rng[t]);
       if(research&&input.role==='hunter'&&research.config.hunterMode==='belief'){
-        const chosen=researchHunterChoice({research,inning,runner,start,at,frames:regionNotices,teamId:t,
+        const beliefAudit=snapshot&&research.eventMode?{choices:[],forecasts:[]}:null;
+        if(beliefAudit)snapshot.beliefAudit=beliefAudit;
+        const chosen=researchHunterChoice({research,beliefAudit,inning,runner,start,at,frames:regionNotices,teamId:t,
           ownStation:s.position.stationId,context:s.context,seed:rng[t],baseline:choice,legalIds:[...options.keys()]});
         choice=chosen;
         researchActions.push({at,team:t,actionId:chosen.actionId,rng:chosen.rng,reason:chosen.reason,...(research.predictionAuditMode?{predictionAudit:chosen.predictionAudit}:{})});

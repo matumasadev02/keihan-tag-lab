@@ -1,6 +1,7 @@
 // One-step expected station presence on the event-driven public model.
 // Baseline is already validated and has consumed exactly one movement draw.
-export function chooseEventBeliefAction({estimator,actions,at,start,cap,waitSeconds,ownStation,context,history,baseline,legalIds,includePredictionAudit=false}){
+export function chooseEventBeliefAction({estimator,actions,at,start,cap,waitSeconds,ownStation,context,history,baseline,legalIds,includePredictionAudit=false,recordInput}){
+ recordInput?.({at,history});
  const rows=actions.candidates({position:{mode:'station',stationId:ownStation,readyAt:at},context,at,start,cap,waitSeconds});
  if(rows.length!==legalIds.length||rows.some(r=>!legalIds.includes(r.hint.actionId))||!legalIds.includes(baseline.actionId))throw new Error('event hunter legal mismatch');
  const candidates=rows.filter(r=>r.readyAt<cap);
