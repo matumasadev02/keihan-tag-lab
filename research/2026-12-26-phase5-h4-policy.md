@@ -4,7 +4,7 @@
 
 ## どこまで先読みが役立ったか
 
-- #411 の[単独訪問](../experiments/phase5-policy/fixed-visit-comparison.test.mjs)は4駅、開発シード100000〜100003、深さ8、展開上限1,000。時刻8で目標駅にいたのは [P02が2/4、有限探索C1が4/4](2026-12-25-phase5-h4-evidence-review.md)。上限に達するか範囲内で経路が見つからなければ、[合法性を確認した基準手](../experiments/phase5-policy/finite-depth-visit.mjs)に戻る。鬼も確保もない。
+- #411 の[単独訪問](../experiments/phase5-policy/fixed-visit-comparison.test.mjs)は4駅、開発シード100000〜100003、深さ8、展開上限1,000。時刻8で目標駅にいたのは [P02が2/4、有限探索C1が4/4](2026-12-25-phase5-h4-evidence-review.md)。展開上限内に探索を終えられないか、範囲内で経路が見つからなければ、[合法性を確認した基準手](../experiments/phase5-policy/finite-depth-visit.mjs)に戻る。鬼も確保もない。
 - 別の[4駅の対戦実験](2026-12-11-phase5-runner-lookahead-result.md)では開発シード100040〜100043で32試合。複数手の訪問探索と基準方策を比べた正常15組で達成件数と生存時間の平均差はいずれも0。未確定の1組は差0に含めない。単独訪問の差から対戦上の利益は推定できない。
 
 ## 59駅での鬼の判断
