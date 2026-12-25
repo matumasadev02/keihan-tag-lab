@@ -91,6 +91,31 @@ def replay_group(directory, group, receipt, revision):
     return combine(group, raw, receipt, json.loads(output), revision)
 
 
+def summarize_coverage(reports, receipt):
+    """Count each check in its own units. Replay cannot close original gaps."""
+    coverage = dict(original={}, replayedMovements={}, scoreInnings={})
+    for report in reports:
+        for case in report["cases"]:
+            for name, check in case["original"].items():
+                if name != "condition":
+                    add_check(coverage["original"].setdefault(name, {}), check)
+            for name in ("replayedMovements", "scoreInnings"):
+                add_check(coverage[name], case[name])
+    for field in ("unverified", "violations"):
+        counts = {name: row[field] for name, row in coverage["original"].items()}
+        need(counts == receipt[field], "receipt coverage mismatch")
+    return coverage
+
+
+def add_check(total, check):
+    for field in ("target", "verified", "violations", "unverified"):
+        total[field] = total.get(field, 0) + check[field]
+    reasons = total.setdefault("notApplicableMatches", {})
+    reason = check["notApplicable"]
+    if reason is not None:
+        reasons[reason] = reasons.get(reason, 0) + 1
+
+
 def audit_inventory(directory, source, revision):
     """Recompute all four conditions per group; never import cached reports."""
     need(re.fullmatch("[0-9a-f]{40}", revision), "audit revision")
@@ -116,10 +141,12 @@ def audit_inventory(directory, source, revision):
                 totals[name] += value
     need(totals["matches"] == receipt["matches"] == 256 and totals["innings"] == 640,
          "incomplete normal replay")
+    coverage = summarize_coverage(reports, receipt)
     # Detect changes even to early groups after their replay has finished.
     need(inspect(directory, source) == receipt, "receipt changed")
     return dict(schema="phase5-development-inventory-audit-v1", receipt=receipt,
-                auditOrigin=reports[0]["auditOrigin"], groups=reports, totals=totals, **LOCK)
+                auditOrigin=reports[0]["auditOrigin"], groups=reports, totals=totals,
+                coverage=coverage, **LOCK)
 
 
 if __name__ == "__main__":
