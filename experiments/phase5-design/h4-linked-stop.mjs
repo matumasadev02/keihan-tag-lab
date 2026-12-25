@@ -71,8 +71,12 @@ for(const n of [2,3]){
       assert.deepEqual(b.mainNotices,[]);
       assert.deepEqual(t.mainNotices,[]);
       if(hold&&safetyAt===null){
-        assert.equal(b.researchProposalTraces.length,2);
-        assert(b.researchProposalTraces.every(x=>x.proposal===null));
+        const slots=b.researchProposalTraces.map(({slot,at,internalStatus,proposal})=>
+          [slot,at,internalStatus,proposal]);
+        assert.deepEqual(slots,[
+          [0,1,'continuity-unconfirmed',null],
+          [1,601,'continuity-unconfirmed',null]
+        ]);
       }
       if(!hold&&safetyAt===null){
         assert.equal(r.kind,'normal');
