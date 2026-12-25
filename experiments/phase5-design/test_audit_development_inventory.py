@@ -33,7 +33,11 @@ class Inventory(unittest.TestCase):
             raw = json.dumps(dict(group=group, origin=self.origin, cases=cases)).encode()
             hashes[key] = hashlib.sha256(raw).hexdigest()
             (self.root/(key+".json")).write_bytes(raw)
+        gaps = dict(recordedRunnerMembership=640, issuedProposal=0, normalScore=0,
+                    independentLegality=256, permittedObservation=256,
+                    safetyAndPendingCapture=256, noticeAndEvidence=256)
         self.receipt = dict(origin=self.origin, rawHashes=hashes, inventoryComplete=True,
+                            unverified=gaps, violations=dict.fromkeys(gaps, 0),
                             reasons=["unverified-H4"], matches=256, **audit.LOCK)
 
     def child(self, argv, **kwargs):
@@ -67,6 +71,44 @@ class Inventory(unittest.TestCase):
         self.assertEqual(report["decision"], "hold")
         self.assertFalse(report["authorization"])
         self.assertTrue(report["finalLocked"])
+
+    def test_coverage_keeps_original_gaps_and_reasons(self):
+        coverage = self.run_join()["coverage"]
+        original = coverage["original"]
+        self.assertEqual(original["recordedRunnerMembership"],
+                         dict(target=640, verified=0, violations=0, unverified=640,
+                              notApplicableMatches={}))
+        self.assertEqual(original["permittedObservation"]["unverified"], 256)
+        self.assertEqual(original["issuedProposal"]["notApplicableMatches"],
+                         {"no issued main mission": 256})
+        self.assertEqual(original["issuedProposal"]["target"], 0)
+        self.assertEqual(original["normalScore"]["verified"], 256)
+        self.assertEqual(coverage["scoreInnings"]["verified"], 640)
+        self.assertEqual(coverage["replayedMovements"]["verified"], 640)
+
+    def test_violation_is_verified_and_empty_choice_list_is_excluded(self):
+        key = self.keys[0]
+        path = self.root/(key+".json")
+        record = json.loads(path.read_bytes())
+        boards = record["cases"][0]["match"]["result"]["boardInnings"]
+        boards[0]["runnerAvoidanceActions"] = [dict(allowedIds=["a"], actionId="b")]
+        boards[1]["runnerAvoidanceActions"] = []
+        path.write_text(json.dumps(record))
+        self.receipt["rawHashes"][key] = hashlib.sha256(path.read_bytes()).hexdigest()
+        self.receipt["unverified"]["recordedRunnerMembership"] -= 2
+        self.receipt["violations"]["recordedRunnerMembership"] = 1
+        self.receipt["reasons"].append("violations")
+        report = self.run_join()
+        self.assertEqual(report["coverage"]["original"]["recordedRunnerMembership"],
+                         dict(target=639, verified=1, violations=1, unverified=638,
+                              notApplicableMatches={}))
+        self.assertEqual(report["decision"], "hold")
+
+    def test_receipt_disagreement(self):
+        for field in ("violations", "unverified"):
+            with self.subTest(field=field), patch.dict(self.receipt[field], permittedObservation=1):
+                with self.assertRaisesRegex(ValueError, "receipt coverage mismatch"):
+                    self.run_join()
 
     def test_missing_before_replay(self):
         del self.receipt["rawHashes"][self.keys[-1]]
