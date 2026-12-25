@@ -84,6 +84,8 @@ report = json.loads(pending.read_bytes())
 receipt = (json.dumps(report["receipt"], allow_nan=False) + "\n").encode()
 if hashlib.sha256(receipt).hexdigest() != sys.argv[2]:
     raise SystemExit("receipt mismatch")
+if not report.get("coverage", {}).get("original"):
+    raise SystemExit("missing original coverage")
 pending.rename(root / "audit.json")
 PY
 )
