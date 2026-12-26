@@ -1,4 +1,4 @@
-// Development only. Replay each team's movement from its configured start.
+// Read-only audit. Replay each team's movement from its configured start.
 // Use timetable rows, not engine state transitions or policy choices.
 import assert from 'node:assert/strict';
 import {planGroups,settingsForCondition} from './phase5-b-pilot.mjs';
@@ -58,9 +58,9 @@ export function reachable(moves,state,options,targets,limit,budget){
  return ids.length?ids.sort():null;
 }
 
-export function replay(id,condition,match,{visitVerified=true}={}){
- const previous=auditTrace(id,condition,match);
- const g=planGroups().find(x=>x.id===id);
+export function replay(id,condition,match,{visitVerified=true,split='development'}={}){
+ const previous=auditTrace(id,condition,match,split);
+ const g=planGroups(split).find(x=>x.id===id);
  const {board,clock,starts,researchLoop:r}=settingsForCondition(g,condition);
  assert.equal(match.scenario.encounter,'verified');
  assert.equal(typeof visitVerified,'boolean');

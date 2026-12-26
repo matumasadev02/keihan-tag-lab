@@ -1,4 +1,4 @@
-// Synthetic statistical gate rehearsal ONLY. No engine, no actual record ingestion.
+// Fixed mathematical summaries. Synthetic rehearsal entry points remain fixture-only.
 // Reserved metadata is enumerated but never used for engine execution.
 import {isDeepStrictEqual} from 'node:util';
 import {pathToFileURL} from 'node:url';
@@ -103,7 +103,22 @@ export function thresholds(intervals){
    hunter:(survival<-.005||points>.1)&&survival<=.005&&points>=-.1};
 }
 
-function summarize(rows,scenario){
+// Numeric calculation only. Neither verifies evidence nor grants acceptance.
+export function pairedStatistics(rows){
+ if(rows.length!==groups.length)throw Error('incomplete schedule');
+ for(const [i,{group,metrics}] of rows.entries()){
+   if(!isDeepStrictEqual(group,groups[i]))throw Error('assignment mismatch');
+   if(metrics===null)continue;
+   if(!Array.isArray(metrics)||metrics.length!==4)throw Error('condition count');
+   for(const m of metrics){
+     if(m===null)continue;
+     for(const k of ['issued','achieved','captures','survival','hunterPoints']){
+       if(!Number.isFinite(m[k])||m[k]<0||m[k]>(k==='hunterPoints'?16*group.teamCount:1))
+         throw Error('metric range');
+     }
+     if(m.achieved>m.issued)throw Error('achievement count');
+   }
+ }
  const overall=describe(rows),strata=split(rows,g=>g.profile+'/'+g.teamCount),controls=split(rows,key),teams=split(rows,g=>String(g.teamCount));
  const seeds=[...new Set(groups.map(g=>g.seed))];
  const complete=rows.filter(r=>r.metrics?.every(m=>m!==null));
@@ -122,11 +137,16 @@ function summarize(rows,scenario){
    return {metric,factor,plannedGroupBounds:[lo/groups.length,hi/groups.length]};
  });
  const captureSeeds=new Set(rows.filter(r=>r.metrics?.some(m=>m&&m.captures>0)).map(r=>r.group.seed)).size;
- return {schema:'phase5-b-final-SYNTHETIC-analysis-gates-v1',scenario,protocolHash,synthetic:true,finalLocked:true,authorization:false,
-   overall,strata,controls,teams,completeSeedBlocks:blocks.length,expectedSeedBlocks:128,
-   eligibleForSyntheticIntervals:eligible,pooled:specs.map(([metric,factor],i)=>({metric,factor,
+ return {overall,strata,controls,teams,completeSeedBlocks:blocks.length,expectedSeedBlocks:128,
+   eligible,pooled:specs.map(([metric,factor],i)=>({metric,factor,
      mean:mean(vectors.map(v=>v[i])),ci95:ci?.[i].ci95??null,ci9875:ci?.[i].ci9875??null})),
-   sensitivity,captureSeeds,adoption:'not-authorized-synthetic-only',
+   sensitivity,captureSeeds};
+}
+
+function summarize(rows,scenario){
+ const {eligible,...stats}=pairedStatistics(rows);
+ return {schema:'phase5-b-final-SYNTHETIC-analysis-gates-v1',scenario,protocolHash,synthetic:true,finalLocked:true,authorization:false,
+   ...stats,eligibleForSyntheticIntervals:eligible,adoption:'not-authorized-synthetic-only',
    limitations:['synthetic metrics only; no real result ingestion','full planned receipt and 95% gates as proposed in #556',
      'sensitivity bounds are not confidence intervals','zero capture is not proof of equivalence']};
 }

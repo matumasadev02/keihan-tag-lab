@@ -1,4 +1,4 @@
-// Private development trace only. Recompute from the timetable, not the candidate generator.
+// Read-only private trace audit. Recompute from the timetable, not the candidate generator.
 import assert from 'node:assert/strict';
 import {planGroups,settingsForCondition} from './phase5-b-pilot.mjs';
 
@@ -46,8 +46,8 @@ export function checkStop(t,outcome){
    assert(tick>=t.start&&tick<at);
 }
 
-export function auditTrace(id,condition,match){
- const g=planGroups().find(x=>x.id===id);
+export function auditTrace(id,condition,match,split='development'){
+ const g=planGroups(split).find(x=>x.id===id);
  assert(g&&g.conditions.some(x=>x.catalogueMode===condition.catalogueMode&&x.hunterMode===condition.hunterMode));
  const {board,clock}=settingsForCondition(g,condition);
  const {scenario,manifest,h4Trace,result}=match;

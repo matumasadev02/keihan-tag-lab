@@ -18,3 +18,22 @@
 3. 別ディレクトリで復元し、照合値と集計の再現を確認する。受領不足、監査不足・違反、異常時の不完全な証拠、予測・正常率不足で採否を保留する。正当な理由なく試合を引き直さない。結果が一致し、独立審査とCIを終えたら開発対照を打ち切る。不一致は原因を調べ、解決まで保留する。
 
 [終了判定表](2026-12-23-phase5-exit-checklist.md)に従い、コード・依存と入力、保存先と復元、H2・H4の証拠、予算を別途審査する。予約シード200000〜200127の実行ロックを維持する。
+
+## 操作と保留の境界
+
+`experiments/phase5-design/final-b-evidence.mjs` の integratedContract で #618 の契約と32設定を照合する。新しい識別子は `1f0c6506282632f7aacd638ee4f7ca0ce9982bff03a664c62944327b41d491e3`。Linux x64、Node 22.14.0、Python 3.12の固定版で、追跡中のファイルに変更がないことを確認する。以下はリポジトリのルートから操作する。保存先 DATA は作業ツリー外に作る本人専用の空ディレクトリ。個別の照合値と集計はその外の本人専用ディレクトリに保存する。
+
+```sh
+set -euC
+umask 077
+tool=experiments/phase5-design/final_b_pipeline.py
+python3 -B "$tool" development "$DATA" init > "$PRIVATE/header.json"
+python3 -B "$tool" development "$DATA" save "$ID" > "$PRIVATE/$ID.json"
+python3 -B "$tool" development "$DATA" resume "$PRIVATE/$ID.json" "$RECEIPT_SHA256"
+python3 -B "$tool" development "$DATA" report "$INDEX" "$INDEX_SHA256" > "$PRIVATE/report.json"
+```
+
+- 保存済みの組を再実行しない。組ごとの照合値を計画順に1行ずつ連結して一覧を作り、一覧と各照合記録のSHA-256を別に控える。resume は指定した1組だけを再検査する。処理中の印が残った場合は中断原因を調べ、保留する。集計時は書き込みを止め、予定外ファイル・欠落・改変があれば拒否する。欠測は一覧にも保存先にも存在しない組として数える。
+- safety は開始時の安全停止を発生させる開発対照。異常試合の得点は対象外とし、他の4項目に未検証を残す。正常率を満たしても必須監査の未検証があれば採否を保留する。異常時でも全監査が揃う合成対照とは区別する。
+- 全規模の人工成績は空の専用ディレクトリで `python3 -B experiments/phase5-design/rehearse_final_b.py "$FIXTURES"` を使う。各条件は独立した保存先に分け、同じ受領・再検算・保留の処理を通す。対象外を含む理由付きの監査記録は人工値。開発試合では原本の再構成を通す。いずれも最終結果としての利用は禁止。
+- final は入口で拒否する。コマンドや環境変数による解除機能はない。最終専用の入口とエンジン側の許可はオーナーの別途の実行了承後に、対象版と差分を審査する。既存の開発専用の実行制限は維持する。

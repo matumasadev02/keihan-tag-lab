@@ -1,4 +1,4 @@
-// Additional replay checks for the four development profiles only. No real
+// Additional replay checks for the four fixed profiles only. No real
 // evidence or transport guarantees follow from this synthetic clock.
 import assert from 'node:assert/strict';
 import {timetable} from './h4-movement-replay.mjs';
@@ -147,15 +147,15 @@ function checkHistory(t,b,path,settings,counts,predictionAudit,continuity){
   assert.equal(belief,b.researchActions.length);
 }
 
-export function checkBoundaries(id,condition,match){
-  const group=planGroups().find(g=>g.id===id);
+export function checkBoundaries(id,condition,match,split='development'){
+  const group=planGroups(split).find(g=>g.id===id);
   assert(group&&group.conditions.some(c=>c.catalogueMode===condition.catalogueMode&&c.hunterMode===condition.hunterMode));
   const settings=settingsForCondition(group,condition);
   const {board,clock,researchLoop:r}=settings;
   const {scenario,result,h4Trace}=match;
   assert.equal(scenario.safetyAt,null);
   assert.equal(match.manifest.captureDelay,1);
-  const proof=checkMissions(id,condition,match);
+  const proof=checkMissions(id,condition,match,{split});
   assert.equal(proof.fallback,0,'unverified mission subset');
   const moves=timetable(board.input,clock.waitSeconds);
   const counts={movements:0,policyInputs:0,runnerInputs:0,beliefInputs:0,forecasts:0,
