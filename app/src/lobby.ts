@@ -1,3 +1,4 @@
+import { RoomStreams } from "./room-streams.js";
 import { createHash, randomBytes, randomInt, randomUUID } from "node:crypto";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import type { Pool } from "pg";
@@ -8,6 +9,8 @@ const digest = (token: string) => createHash("sha256").update(token).digest("hex
 const randomToken = () => randomBytes(32).toString("hex");
 const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
 type Room = {
+  state_revision: string;
+  safety_stopped: boolean;
   id: string;
   invitation: string | null;
   host_key: string;
@@ -32,13 +35,16 @@ function setSession(reply: FastifyReply, token: string) {
   reply.header("Set-Cookie", `${cookie}=${token}; Max-Age=${lifetime}; HttpOnly; SameSite=Strict; Path=/${secure}`);
 }
 
-function view(room: Room, key: string) {
+export function roomView(room: Room, key: string) {
+  if (room.host_key !== key && room.guest_key !== key) throw new Error("Not a member");
   const host = room.host_key === key;
   const paired = room.guest_key !== null;
   return {
     id: room.id,
     plan: room.plan,
     inning: 1,
+    stateRevision: Number(room.state_revision),
+    safetyStopped: room.safety_stopped,
     expiresAt: room.expires_at,
     invitation: host ? room.invitation : null,
     paired,
@@ -56,6 +62,8 @@ function exactBody(value: unknown, names: string[]): value is Record<string, unk
 }
 
 export function registerLobby(api: FastifyInstance, db: Pool) {
+  const streams = new RoomStreams();
+  api.addHook("preClose", async () => streams.shutdown());
   const attempts = new Map<string, number>();
   let reset = Date.now() + 60000;
   const invalid = (reply: FastifyReply) => reply.code(400).send({ error: "invalid" });
@@ -87,7 +95,18 @@ export function registerLobby(api: FastifyInstance, db: Pool) {
   api.get("/session", async req => {
     const key = identity(req);
     const room = await current(key);
-    return { room: room && key ? view(room, key) : null };
+    return { room: room && key ? roomView(room, key) : null };
+  });
+
+  api.get<{Params: {id: string}}>("/rooms/:id/events", async (req, reply) => {
+    const key = identity(req);
+    const id = req.params.id;
+    if (!key || (await current(key))?.id !== id) return denied(reply);
+    reply.hijack();
+    streams.subscribe(id, key, reply.raw, async () => {
+      const room = await current(key);
+      return room?.id === id ? roomView(room, key) : null;
+    });
   });
 
   async function admit(req: FastifyRequest, reply: FastifyReply, invite?: string) {
@@ -106,7 +125,7 @@ export function registerLobby(api: FastifyInstance, db: Pool) {
     if (invite) {
       // The row update consumes the code. Concurrent joins cannot take the same seat.
       const result = await db.query<Room>(
-        `UPDATE lab.lobby SET invitation=NULL, guest_key=$1, plan=$3, host_revision=host_revision+1
+        `UPDATE lab.lobby SET invitation=NULL, guest_key=$1, plan=$3, host_revision=host_revision+1, state_revision=state_revision+1
          WHERE invitation=$2 AND guest_key IS NULL AND expires_at > clock_timestamp() RETURNING *`,
         [key, invite, randomUUID()]);
       room = result.rows[0];
@@ -123,8 +142,9 @@ export function registerLobby(api: FastifyInstance, db: Pool) {
       }
     }
     if (!room) return unavailable(reply);
+    streams.changed(room.id);
     setSession(reply, token);
-    return reply.code(201).send({ room: view(room, key) });
+    return reply.code(201).send({ room: roomView(room, key) });
   }
 
   api.post("/rooms", async (req, reply) =>
@@ -148,11 +168,40 @@ export function registerLobby(api: FastifyInstance, db: Pool) {
     // Each team updates only its own revision. Delayed requests cannot undo a withdrawal.
     const side = room.host_key === key ? "host" : "guest";
     const result = await db.query<Room>(
-      `UPDATE lab.lobby SET ${side}_ready=$1, ${side}_revision=${side}_revision+1
+      `UPDATE lab.lobby SET state_revision=state_revision+1, ${side}_ready=$1, ${side}_revision=${side}_revision+1
        WHERE id=$2 AND ${side}_key=$3 AND plan=$4 AND ${side}_revision=$5
-         AND guest_key IS NOT NULL AND expires_at > clock_timestamp() RETURNING *`,
+         AND NOT safety_stopped AND guest_key IS NOT NULL AND expires_at > clock_timestamp() RETURNING *`,
       [b.ready, room.id, key, b.plan, b.revision]);
-    return result.rows[0] ? { room: view(result.rows[0], key) } : unavailable(reply);
+    if (!result.rowCount) return unavailable(reply);
+    streams.changed(room.id);
+    return { room: roomView(result.rows[0], key) };
+  });
+
+  // A stop is permanent for this plan. A retry after a lost response has
+  // the same effect and requires the original membership, not a ready revision.
+  api.post<{Params: {id: string}}>("/rooms/:id/stop", async (req, reply) => {
+    const b = req.body;
+    if (!exactBody(b, ["plan", "inning", "team"]) || b.inning !== 1 ||
+        typeof b.plan !== "string" || !uuid.test(b.plan) ||
+        (b.team !== "A" && b.team !== "B")) return invalid(reply);
+    const key = identity(req);
+    const id = req.params.id;
+    if (!key || !uuid.test(id)) return denied(reply);
+    const side = b.team === "A" ? "host" : "guest";
+    const result = await db.query<Room>(
+      `UPDATE lab.lobby SET safety_stopped=true, host_ready=false, guest_ready=false,
+         state_revision=state_revision+1
+       WHERE id=$1 AND ${side}_key=$2 AND plan=$3 AND guest_key IS NOT NULL
+         AND NOT safety_stopped AND expires_at > clock_timestamp() RETURNING *`,
+      [id, key, b.plan]);
+    if (result.rowCount) {
+      streams.changed(id);
+      return { room: roomView(result.rows[0], key) };
+    }
+    const room = await current(key);
+    if (!room || room.id !== id || room[`${side}_key`] !== key) return denied(reply);
+    if (room.plan !== b.plan || !room.safety_stopped) return unavailable(reply);
+    return { room: roomView(room, key) };
   });
 
   api.post<{Params: {id: string}}>("/rooms/:id/leave", async (req, reply) => {
@@ -162,6 +211,7 @@ export function registerLobby(api: FastifyInstance, db: Pool) {
       `DELETE FROM lab.lobby WHERE id=$1 AND (host_key=$2 OR guest_key=$2)
        AND expires_at > clock_timestamp()`, [req.params.id, identity(req)]);
     if (!result.rowCount) return denied(reply);
+    streams.changed(req.params.id);
     // The old cookie no longer authenticates. A delayed response must not clear a new session.
     return { room: null };
   });

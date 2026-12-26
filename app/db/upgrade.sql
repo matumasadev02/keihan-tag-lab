@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS lab.schema_version (
 INSERT INTO lab.schema_version VALUES (1, 1) ON CONFLICT (id) DO NOTHING;
 DO $$
 BEGIN
-  IF (SELECT version FROM lab.schema_version WHERE id = 1) NOT IN (1, 2) THEN
+  IF (SELECT version FROM lab.schema_version WHERE id = 1) NOT IN (1, 2, 3) THEN
     RAISE EXCEPTION 'Unexpected schema version';
   END IF;
 END $$;
@@ -41,4 +41,9 @@ GRANT SELECT, INSERT, DELETE ON lab.lobby TO lab_api;
 GRANT UPDATE (guest_key, invitation, plan, host_ready, guest_ready, host_revision, guest_revision)
   ON lab.lobby TO lab_api;
 UPDATE lab.schema_version SET version = 2 WHERE id = 1 AND version = 1;
+-- Shared state only. Team-specific revisions continue to guard ready requests.
+ALTER TABLE lab.lobby ADD COLUMN IF NOT EXISTS state_revision bigint NOT NULL DEFAULT 0;
+ALTER TABLE lab.lobby ADD COLUMN IF NOT EXISTS safety_stopped boolean NOT NULL DEFAULT false;
+GRANT UPDATE (state_revision, safety_stopped) ON lab.lobby TO lab_api;
+UPDATE lab.schema_version SET version = 3 WHERE id = 1 AND version = 2;
 COMMIT;
