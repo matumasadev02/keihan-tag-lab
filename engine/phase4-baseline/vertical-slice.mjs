@@ -368,7 +368,8 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
         choice=researchRunnerChoice({research,start,at,ownStation:s.position.stationId,context:s.context,objective,baseline:choice,legalIds:[...options.keys()]});
       }
       if(hunterPublication&&input.role==='runner'){
-        choice=researchAvoidanceChoice({research,inning,runner,hunterIds:hunters,start,at,ownStation:s.position.stationId,context:s.context,notices:hunterNotices,baseline:choice,legalIds:[...options.keys()],missionActive});
+        choice=researchAvoidanceChoice({research,inning,runner,hunterIds:hunters,start,at,ownStation:s.position.stationId,context:s.context,notices:hunterNotices,baseline:choice,legalIds:[...options.keys()],missionActive,
+          recordHistory:snapshot?history=>{ snapshot.runnerHistory=history; }:undefined});
         runnerAvoidanceActions.push({at,team:t,actionId:choice.actionId,rng:choice.rng,reason:choice.reason,allowedIds:choice.allowedIds,missionActive,...(research.eventMode?{diagnostics:choice.diagnostics??null}:{})});
       }
       // Private runner objective only. Do not add it to policyInput or hunter notices.

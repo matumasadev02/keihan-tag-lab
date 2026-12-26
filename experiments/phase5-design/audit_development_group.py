@@ -57,13 +57,25 @@ def combine(group, raw, receipt, replay, revision):
         if fallback:
             gaps.add("runner fallback policy")
         need(isinstance(proof["unverified"], list) and gaps.issubset(proof["unverified"]), "lost gaps")
+        boards = match["result"]["boardInnings"]
+        prediction = case["summary"]["prediction"] or {}
+        checks = dict(movements=actions, policyInputs=actions,
+                      runnerInputs=sum(len(b.get("runnerAvoidanceActions", [])) for b in boards),
+                      beliefInputs=prediction.get("decisions", 0), forecasts=prediction.get("required", 0),
+                      regionFrames=sum(len(b.get("regionNotices", [])) + len(b.get("hunterNotices", []))
+                                       for b in boards),
+                      stops=n, captures=sum(i["reason"] == "capture" for i in match["result"]["innings"]),
+                      visits=achieved, noProposal=sum(b.get("researchProposalTrace") is not None
+                                                     and not b["researchProposalTrace"]["proposal"] for b in boards))
+        need(proof.get("boundaryChecks") == checks and
+             all(type(v) is int for v in proof["boundaryChecks"].values()), "boundary counts")
         # Membership and replay do not establish observation provenance.
         rows.append(dict(condition=condition, original=inspect_case(case),
                          prediction=case["summary"]["prediction"],
                          scoreInnings=count([True]*scores, None),
                          replayedMovements=count([True]*actions, "no decisions"),
                          fallbackDecisions=fallback,
-                         missions=expected,
+                         missions=expected, boundaryChecks=checks,
                          remaining=proof["unverified"]))
     return dict(schema="phase5-development-group-audit-v1", id=key, sha256=digest,
                 origin=receipt["origin"], auditOrigin=replay["auditOrigin"],
@@ -142,11 +154,13 @@ def audit_inventory(directory, source, revision):
     need(totals["matches"] == receipt["matches"] == 256 and totals["innings"] == 640,
          "incomplete normal replay")
     coverage = summarize_coverage(reports, receipt)
+    boundary_checks = {name: sum(c["boundaryChecks"][name] for g in reports for c in g["cases"])
+                       for name in reports[0]["cases"][0]["boundaryChecks"]}
     # Detect changes even to early groups after their replay has finished.
     need(inspect(directory, source) == receipt, "receipt changed")
     return dict(schema="phase5-development-inventory-audit-v1", receipt=receipt,
                 auditOrigin=reports[0]["auditOrigin"], groups=reports, totals=totals,
-                coverage=coverage, **LOCK)
+                coverage=coverage, boundaryChecks=boundary_checks, **LOCK)
 
 
 if __name__ == "__main__":

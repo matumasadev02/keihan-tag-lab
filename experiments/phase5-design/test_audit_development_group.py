@@ -26,6 +26,8 @@ class GroupAudit(unittest.TestCase):
                             reasons=["missing-groups", "unverified-H4"], **LOCK)
         proofs = [dict(id=g["id"], condition=deepcopy(c), innings=2, checked=2, decisions=2,
                        fallback=0, issued=0, achieved=0, notified=0, unverifiedOutcomes=0,
+                      boundaryChecks=dict(movements=2, policyInputs=2, runnerInputs=0, beliefInputs=0,
+                                          forecasts=0, regionFrames=0, stops=2, captures=1, visits=0, noProposal=0),
                        unverified=["secret-state counterfactuals", "settlement after receipt",
                                    "notice content provenance"], **LOCK) for c in g["conditions"]]
         self.replay = dict(id=g["id"], source=deepcopy(origin), digest=digest, cases=proofs,
@@ -48,6 +50,9 @@ class GroupAudit(unittest.TestCase):
     def test_wrong_scope_and_evidence(self):
         original = self.replay
         for mutate in [
+            lambda r: r["cases"][0].pop("boundaryChecks"),
+            lambda r: r["cases"][0]["boundaryChecks"].update(captures=True),
+            lambda r: r["cases"][0]["boundaryChecks"].update(policyInputs=0),
             lambda r: r.update(id="different"),
             lambda r: r["source"].update(commit="0"*40),
             lambda r: r["auditOrigin"].update(commit="0"*40),

@@ -8,7 +8,7 @@ import {isDeepStrictEqual as same} from 'node:util';
 import {createBoardMatch} from '../../engine/phase4-baseline/board-match.mjs';
 import {planGroups,settingsForCondition} from './phase5-b-pilot.mjs';
 import {validateRecord} from './phase5-b-evidence-dev.mjs';
-import {checkMissions} from './h4-mission-check.mjs';
+import {checkBoundaries} from './h4-boundaries.mjs';
 import {origin} from './phase5-b-batch.mjs';
 
 export function auditSource(){
@@ -33,7 +33,7 @@ export function replayEvidence(directory,id,commit,digest){
       researchControls:group.controls,encounter:'verified',h4Trace:true});
     const {h4Trace,...plain}=traced;
     if(!h4Trace||!same(JSON.parse(JSON.stringify(plain)),match))throw Error('reproduction mismatch');
-    return checkMissions(id,condition,traced);
+    return checkBoundaries(id,condition,traced);
   });
   return {id,source,auditOrigin,digest,cases,decision:'hold',authorization:false,finalLocked:true};
 }

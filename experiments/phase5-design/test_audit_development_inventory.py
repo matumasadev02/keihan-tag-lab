@@ -50,8 +50,13 @@ class Inventory(unittest.TestCase):
         n = group["teamCount"]
         cases = [dict(id=key, condition=c, innings=n, decisions=n, checked=n, fallback=0,
                       issued=0, achieved=0, notified=0, unverifiedOutcomes=0,
+                      boundaryChecks=dict(movements=n, policyInputs=n, runnerInputs=0, beliefInputs=0,
+                                          forecasts=0, regionFrames=0, stops=n, captures=1, visits=0, noProposal=0),
                       unverified=["secret-state counterfactuals", "settlement after receipt",
                                   "notice content provenance"], **audit.LOCK) for c in group["conditions"]]
+        for c, raw in zip(cases, json.loads((directory/(key+".json")).read_bytes()).get("cases", [])):
+            c["boundaryChecks"]["runnerInputs"] = sum(len(b.get("runnerAvoidanceActions", []))
+                                                       for b in raw["match"]["result"]["boardInnings"])
         return json.dumps(dict(id=key, cases=cases, digest=digest, source=self.origin,
                                auditOrigin=dict(self.origin, commit=self.revision), **audit.LOCK))
 
@@ -65,6 +70,7 @@ class Inventory(unittest.TestCase):
         self.assertEqual(self.calls, self.keys)
         self.assertEqual(len(report["groups"]), 64)
         self.assertEqual(report["totals"]["matches"], 256)
+        self.assertEqual(report["boundaryChecks"]["policyInputs"], 640)
         self.assertEqual(report["totals"]["movements"], 640)
         self.assertEqual(report["totals"]["innings"], 640)
         self.assertEqual(report["receipt"]["reasons"], ["unverified-H4"])
