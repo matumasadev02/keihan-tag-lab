@@ -1,5 +1,6 @@
 // Synthetic statistical gate rehearsal ONLY. No engine, no actual record ingestion.
 // Reserved metadata is enumerated but never used for engine execution.
+import {isDeepStrictEqual} from 'node:util';
 import {pathToFileURL} from 'node:url';
 import {lockedPlan,fixtureRecord} from './phase5-final-b-preflight.mjs';
 const {groups,protocolHash}=lockedPlan();
@@ -59,9 +60,9 @@ export function rehearse(scenario='all-normal'){
  return summarize(rows,scenario);
 }
 
-// Only the synthetic receipt pattern crosses the storage boundary.
+// Optional stored synthetic rows must match every planned group and artificial value.
 // Outcomes are manufactured here, independent of any game or reserved seed.
-export function rehearseReceipt({missing,abnormal}){
+export function rehearseReceipt({missing,abnormal,stored}){
  const known=new Set(groups.map(g=>g.id));
  for(const ids of [missing,abnormal]){
    if(!Array.isArray(ids)||ids.some(id=>!known.delete(id)))throw Error('invalid synthetic receipt');
@@ -78,12 +79,14 @@ export function rehearseReceipt({missing,abnormal}){
    });
    return {group,metrics};
  });
- const out=summarize(rows,'synthetic-storage-pattern');
+ if(stored!==undefined&&!isDeepStrictEqual(stored,rows))throw Error('synthetic storage mismatch');
+ const checked=stored??rows;
+ const out=summarize(checked,'synthetic-storage-pattern');
  return {...out,thresholds:thresholds(out.pooled.map(v=>v.ci9875)),
    byTeam:[2,3].map(n=>{
      const valid=new Set(groups.map(g=>g.seed));
-     for(const r of rows)if(!r.metrics?.every(Boolean))valid.delete(r.group.seed);
-     const paired=rows.filter(r=>r.group.teamCount===n&&valid.has(r.group.seed));
+     for(const r of checked)if(!r.metrics?.every(Boolean))valid.delete(r.group.seed);
+     const paired=checked.filter(r=>r.group.teamCount===n&&valid.has(r.group.seed));
      const points=mean(paired.map(r=>diff(r.metrics,'hunterPoints','hunter')));
      return {teamCount:n,groups:paired.length,points,perInning:points===null?null:points/n};
    })};
