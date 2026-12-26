@@ -15,10 +15,10 @@ cleanup() {
 trap cleanup EXIT
 
 compose up -d --build --wait --wait-timeout 120
-port=$(compose port api 3100)
-[[ $port == 127.0.0.1:* ]]
 check() {
-  local code
+  local code port
+  port=$(compose port api 3100)
+  [[ $port == 127.0.0.1:* ]]
   for attempt in {1..15}; do
     code=$(curl --noproxy '*' --max-time 4 -s -o /dev/null -w '%{http_code}' "http://$port/health/$1") || code=000
     if [[ $code == "$2" ]]; then
@@ -37,19 +37,19 @@ sql() {
 check live 200
 check ready 200
 compose run --rm --no-deps migrate
-[[ $(sql "SELECT version FROM lab.schema_version") == 3 ]]
+[[ $(sql "SELECT version FROM lab.schema_version") == 4 ]]
 [[ $(sql "SELECT has_table_privilege('lab_api','lab.schema_version','UPDATE')") == f ]]
-sql "UPDATE lab.schema_version SET version = 4"
+sql "UPDATE lab.schema_version SET version = 5"
 check ready 503
 status=0
 output=$(compose run --rm --no-deps migrate 2>&1) || status=$?
 if [[ $status != 3 || $output != *"ERROR:  Unexpected schema version"* ]]; then
-  echo "Expected psql to reject schema version 4, got exit status $status" >&2
+  echo "Expected psql to reject schema version 5, got exit status $status" >&2
   exit 1
 fi
 echo "Unexpected schema version rejected"
-[[ $(sql "SELECT version FROM lab.schema_version") == 4 ]]
-sql "UPDATE lab.schema_version SET version = 3"
+[[ $(sql "SELECT version FROM lab.schema_version") == 5 ]]
+sql "UPDATE lab.schema_version SET version = 4"
 check ready 200
 compose stop db
 check live 200
@@ -65,3 +65,20 @@ sql "UPDATE lab.lobby SET expires_at = now() - interval '1 minute'"
 compose exec -T -e EXPIRED_FIXTURE api node --input-type=module - expired < test/lobby.integration.mjs
 unset EXPIRED_FIXTURE
 compose exec -T api node --input-type=module - < test/streams.integration.mjs
+
+# Interrupt just the disposable API, after a private command and a safety stop.
+SIMULATION_FIXTURE=$(compose exec -T api node --input-type=module - before < test/simulation.integration.mjs)
+export SIMULATION_FIXTURE
+compose kill -s SIGKILL api
+compose exec -T db createdb -U postgres lab_restore
+compose exec -T db pg_dump -U postgres -Fc lab | \
+  compose exec -T db pg_restore --exit-on-error -U postgres -d lab_restore
+compose start api
+check ready 200
+compose exec -T -e SIMULATION_FIXTURE api node --input-type=module - after < test/simulation.integration.mjs
+# Remove the last completed step in this isolated database, leaving the revision intact.
+sql "UPDATE lab.lobby SET simulation = simulation #- '{moves,11}' #- '{moves,10}'
+     WHERE jsonb_array_length(simulation->'moves') = 12"
+compose exec -T -e SIMULATION_FIXTURE api node --input-type=module - truncated < test/simulation.integration.mjs
+unset SIMULATION_FIXTURE
+compose exec -T -e PGDATABASE=lab_restore api node --input-type=module - restore < test/simulation.integration.mjs

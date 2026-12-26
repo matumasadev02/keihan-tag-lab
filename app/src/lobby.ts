@@ -1,3 +1,4 @@
+import { isMove, liveResult, replay, simulationView, submit, type Journal } from "./simulation.js";
 import { RoomStreams } from "./room-streams.js";
 import { createHash, randomBytes, randomInt, randomUUID } from "node:crypto";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
@@ -9,6 +10,7 @@ const digest = (token: string) => createHash("sha256").update(token).digest("hex
 const randomToken = () => randomBytes(32).toString("hex");
 const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
 type Room = {
+  simulation: Journal | null;
   state_revision: string;
   safety_stopped: boolean;
   id: string;
@@ -35,21 +37,38 @@ function setSession(reply: FastifyReply, token: string) {
   reply.header("Set-Cookie", `${cookie}=${token}; Max-Age=${lifetime}; HttpOnly; SameSite=Strict; Path=/${secure}`);
 }
 
+// Reject a structurally valid but truncated sequence as well as malformed data.
+// A private submission leaves the persisted shared revision unchanged.
+function verifiedJournal(room: Room) {
+  const log = room.simulation;
+  if (!log) return null;
+  const state = replay(log);
+  if (!state) return null;
+  const expected = log.startRevision + 1 + state.tick * 2 + (room.safety_stopped ? 2 : 0);
+  return Number.isSafeInteger(expected) && String(expected) === room.state_revision ? log : null;
+}
+
 export function roomView(room: Room, key: string) {
   if (room.host_key !== key && room.guest_key !== key) throw new Error("Not a member");
   const host = room.host_key === key;
   const paired = room.guest_key !== null;
+  const role = host === room.host_runs ? "runner" : "hunter";
+  const simulation = room.simulation == null ? undefined
+    : simulationView(verifiedJournal(room), role, room.safety_stopped);
+  // Reserve one intermediate revision only for the team that has submitted.
+  const privateStep = simulation && "submitted" in simulation && simulation.submitted ? 1 : 0;
   return {
     id: room.id,
     plan: room.plan,
     inning: 1,
-    stateRevision: Number(room.state_revision),
+    stateRevision: Number(room.state_revision) + privateStep,
+    ...(simulation && { simulation }),
     safetyStopped: room.safety_stopped,
     expiresAt: room.expires_at,
     invitation: host ? room.invitation : null,
     paired,
     team: host ? "A" : "B",
-    role: paired ? (host === room.host_runs ? "runner" : "hunter") : null,
+    role: paired ? role : null,
     revision: host ? room.host_revision : room.guest_revision,
     ready: host ? room.host_ready : room.guest_ready,
     otherReady: host ? room.guest_ready : room.host_ready,
@@ -103,9 +122,13 @@ export function registerLobby(api: FastifyInstance, db: Pool) {
     const id = req.params.id;
     if (!key || (await current(key))?.id !== id) return denied(reply);
     reply.hijack();
-    streams.subscribe(id, key, reply.raw, async () => {
+    streams.subscribe(id, key, reply.raw, async previousTick => {
       const room = await current(key);
-      return room?.id === id ? roomView(room, key) : null;
+      if (room?.id !== id) return null;
+      const view = roomView(room, key);
+      const result = view.role === "hunter" && view.simulation?.status === "running" && room.simulation
+        ? liveResult(room.simulation, previousTick) : null;
+      return { room: view, result };
     });
   });
 
@@ -170,11 +193,69 @@ export function registerLobby(api: FastifyInstance, db: Pool) {
     const result = await db.query<Room>(
       `UPDATE lab.lobby SET state_revision=state_revision+1, ${side}_ready=$1, ${side}_revision=${side}_revision+1
        WHERE id=$2 AND ${side}_key=$3 AND plan=$4 AND ${side}_revision=$5
-         AND NOT safety_stopped AND guest_key IS NOT NULL AND expires_at > clock_timestamp() RETURNING *`,
+         AND NOT safety_stopped AND simulation IS NULL AND guest_key IS NOT NULL AND expires_at > clock_timestamp() RETURNING *`,
       [b.ready, room.id, key, b.plan, b.revision]);
     if (!result.rowCount) return unavailable(reply);
     streams.changed(room.id);
     return { room: roomView(result.rows[0], key) };
+  });
+
+  // Explicit local test action only. Pairing and both ready flags alone never start a game.
+  api.post<{Params: {id: string}}>("/rooms/:id/simulation/start", async (req, reply) => {
+    const b = req.body;
+    if (!exactBody(b, ["plan", "inning", "stateRevision"]) || b.inning !== 1 ||
+        typeof b.plan !== "string" || !uuid.test(b.plan) || typeof b.stateRevision !== "number" ||
+        !Number.isSafeInteger(b.stateRevision) || b.stateRevision < 0) return invalid(reply);
+    const key = identity(req);
+    const id = req.params.id;
+    if (!key || !uuid.test(id)) return denied(reply);
+    const log: Journal = { version: 1, startRevision: b.stateRevision, moves: [] };
+    const result = await db.query(
+      `UPDATE lab.lobby SET simulation=$1, state_revision=state_revision+1
+       WHERE id=$2 AND host_key=$3 AND plan=$4 AND state_revision=$5
+         AND guest_key IS NOT NULL AND host_ready AND guest_ready
+         AND NOT safety_stopped AND simulation IS NULL AND expires_at > clock_timestamp()`,
+      [log, id, key, b.plan, b.stateRevision]);
+    if (result.rowCount) streams.changed(id);
+    else {
+      const room = await current(key);
+      if (!room || room.id !== id || room.host_key !== key) return denied(reply);
+      if (room.plan !== b.plan || room.simulation?.startRevision !== b.stateRevision ||
+          room.safety_stopped || !verifiedJournal(room)) return unavailable(reply);
+    }
+    return { started: true };
+  });
+
+  api.post<{Params: {id: string}}>("/rooms/:id/simulation/moves", async (req, reply) => {
+    const b = req.body;
+    if (!exactBody(b, ["plan", "inning", "actionId", "tick", "from", "to"]) ||
+        b.inning !== 1 || typeof b.plan !== "string" || !uuid.test(b.plan) || !isMove(b)) return invalid(reply);
+    const key = identity(req);
+    if (!key) return denied(reply);
+    // Compare the whole bounded journal, including a private pending move. If
+    // another request won, recheck the receipt and role against the new state.
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const room = await current(key);
+      if (!room || room.id !== req.params.id) return denied(reply);
+      const journal = verifiedJournal(room);
+      if (!journal || room.plan !== b.plan || !room.guest_key) return unavailable(reply);
+      const host = room.host_key === key;
+      const action = submit(journal, host === room.host_runs ? "runner" : "hunter", b);
+      if (!action) return unavailable(reply);
+      const receipt = { accepted: true, actionId: b.actionId, tick: b.tick };
+      if (action.duplicate) return receipt;
+      if (room.safety_stopped) return unavailable(reply);
+      const result = await db.query(
+        `UPDATE lab.lobby SET simulation=$1, state_revision=state_revision+$2
+         WHERE id=$3 AND ${host ? "host" : "guest"}_key=$4 AND plan=$5 AND simulation=$6 AND state_revision=$7
+           AND NOT safety_stopped AND expires_at > clock_timestamp()`,
+        [action.log, action.advanced ? 2 : 0, room.id, key, room.plan, journal, room.state_revision]);
+      if (result.rowCount) {
+        streams.changed(room.id);
+        return receipt;
+      }
+    }
+    return unavailable(reply);
   });
 
   // A stop is permanent for this plan. A retry after a lost response has
@@ -190,7 +271,7 @@ export function registerLobby(api: FastifyInstance, db: Pool) {
     const side = b.team === "A" ? "host" : "guest";
     const result = await db.query<Room>(
       `UPDATE lab.lobby SET safety_stopped=true, host_ready=false, guest_ready=false,
-         state_revision=state_revision+1
+         state_revision=state_revision+CASE WHEN simulation IS NULL THEN 1 ELSE 2 END
        WHERE id=$1 AND ${side}_key=$2 AND plan=$3 AND guest_key IS NOT NULL
          AND NOT safety_stopped AND expires_at > clock_timestamp() RETURNING *`,
       [id, key, b.plan]);
