@@ -37,22 +37,30 @@ sql() {
 check live 200
 check ready 200
 compose run --rm --no-deps migrate
-[[ $(sql "SELECT version FROM lab.schema_version") == 1 ]]
+[[ $(sql "SELECT version FROM lab.schema_version") == 2 ]]
 [[ $(sql "SELECT has_table_privilege('lab_api','lab.schema_version','UPDATE')") == f ]]
-sql "UPDATE lab.schema_version SET version = 2"
+sql "UPDATE lab.schema_version SET version = 3"
 check ready 503
 status=0
 output=$(compose run --rm --no-deps migrate 2>&1) || status=$?
 if [[ $status != 3 || $output != *"ERROR:  Unexpected schema version"* ]]; then
-  echo "Expected psql to reject schema version 2, got exit status $status" >&2
+  echo "Expected psql to reject schema version 3, got exit status $status" >&2
   exit 1
 fi
 echo "Unexpected schema version rejected"
-[[ $(sql "SELECT version FROM lab.schema_version") == 2 ]]
-sql "UPDATE lab.schema_version SET version = 1"
+[[ $(sql "SELECT version FROM lab.schema_version") == 3 ]]
+sql "UPDATE lab.schema_version SET version = 2"
 check ready 200
 compose stop db
 check live 200
 check ready 503
 compose start db
 check ready 200
+
+# Transfer only ephemeral test credentials, without printing them in the job log.
+EXPIRED_FIXTURE=$(compose exec -T api node --input-type=module - < test/lobby.integration.mjs)
+export EXPIRED_FIXTURE
+echo "Lobby join race, role separation, readiness, withdrawal and revocation OK"
+sql "UPDATE lab.lobby SET expires_at = now() - interval '1 minute'"
+compose exec -T -e EXPIRED_FIXTURE api node --input-type=module - expired < test/lobby.integration.mjs
+unset EXPIRED_FIXTURE

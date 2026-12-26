@@ -31,6 +31,7 @@ services:
       HOST: 0.0.0.0
       PGHOST: db
       PGUSER: lab_api
+      LAB_LOCAL_HTTP: "1"
       PGDATABASE: lab
       PGPASSWORD: ${LAB_API_PASSWORD:?Run bash init-env.sh}
     ports:

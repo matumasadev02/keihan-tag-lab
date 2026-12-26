@@ -13,10 +13,32 @@ CREATE TABLE IF NOT EXISTS lab.schema_version (
 INSERT INTO lab.schema_version VALUES (1, 1) ON CONFLICT (id) DO NOTHING;
 DO $$
 BEGIN
-  IF (SELECT version FROM lab.schema_version WHERE id = 1) <> 1 THEN
+  IF (SELECT version FROM lab.schema_version WHERE id = 1) NOT IN (1, 2) THEN
     RAISE EXCEPTION 'Unexpected schema version';
   END IF;
 END $$;
 GRANT USAGE ON SCHEMA lab TO lab_api;
 GRANT SELECT ON lab.schema_version TO lab_api;
+
+-- One fixed plan, first inning only. Removing a room revokes both seats.
+CREATE TABLE IF NOT EXISTS lab.lobby (
+  id uuid PRIMARY KEY,
+  invitation text UNIQUE,
+  expires_at timestamptz NOT NULL,
+  host_key text UNIQUE NOT NULL,
+  guest_key text UNIQUE,
+  host_runs boolean NOT NULL,
+  plan uuid NOT NULL,
+  host_ready boolean NOT NULL DEFAULT false,
+  guest_ready boolean NOT NULL DEFAULT false,
+  host_revision integer NOT NULL DEFAULT 0,
+  guest_revision integer NOT NULL DEFAULT 0,
+  CHECK ((guest_key IS NULL) = (invitation IS NOT NULL)),
+  CHECK (guest_key IS NOT NULL OR NOT (host_ready OR guest_ready))
+);
+CREATE INDEX IF NOT EXISTS lobby_expiry ON lab.lobby(expires_at);
+GRANT SELECT, INSERT, DELETE ON lab.lobby TO lab_api;
+GRANT UPDATE (guest_key, invitation, host_ready, guest_ready, host_revision, guest_revision)
+  ON lab.lobby TO lab_api;
+UPDATE lab.schema_version SET version = 2 WHERE id = 1 AND version = 1;
 COMMIT;

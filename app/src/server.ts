@@ -1,3 +1,5 @@
+import { registerPages } from "./pages.js";
+import { registerLobby } from "./lobby.js";
 import { Pool } from "pg";
 import { buildApp } from "./app.js";
 
@@ -11,8 +13,10 @@ pool.on("error", () => console.error("Idle database connection lost"));
 
 const app = buildApp(async () => {
   const result = await pool.query("SELECT version FROM lab.schema_version WHERE id = 1");
-  return result.rows[0]?.version === 1;
+  return result.rows[0]?.version === 2;
 });
+app.register(registerPages);
+app.register(async api => registerLobby(api, pool), { prefix: "/api" });
 app.addHook("onClose", async () => pool.end());
 for (const signal of ["SIGINT", "SIGTERM"]) {
   process.once(signal, () => void app.close());
