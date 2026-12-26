@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {capture,integratedContract} from './final-b-evidence.mjs';
+import {capture,checkSettings,integratedContract} from './final-b-evidence.mjs';
 import {pairedStatistics} from './phase5-final-b-analysis-gates.mjs';
-import {planGroups} from './phase5-b-pilot.mjs';
+import {planGroups,settingsForCondition} from './phase5-b-pilot.mjs';
 
 test('frozen B comparison adds mandatory confirmation and no unlock',()=>{
   const c=integratedContract();
@@ -24,4 +24,14 @@ test('ordered numerical inputs only',()=>{
 test('protected store, interruption, incomplete receipt and scope',()=>{
   execFileSync('python3',['-B','-m','unittest','test_final_b_pipeline'],
     {cwd:new URL('.',import.meta.url),stdio:'inherit'});
+});
+
+test('prediction limit drift is rejected before scoring even on abnormal outcomes',()=>{
+  const g=planGroups()[0],s=settingsForCondition(g,g.conditions[1]);
+  s.researchLoop.predictionAuditMode=true;
+  const manifest={...s,sourceHashes:s.board.sourceHashes,schedule:s.board.manifest,
+    buffers:s.board.input.buffers,competitionStations:s.board.competitionStations,captureDelay:1,stationCount:59};
+  checkSettings(manifest,s);
+  manifest.researchLoop={...s.researchLoop,maxPredictionStates:1};
+  assert.throws(()=>checkSettings(manifest,s),/researchLoop/);
 });

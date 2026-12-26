@@ -61,13 +61,30 @@ export function capture(mode,id,binding){
   return {mode,binding,origin,group,cases};
 }
 
-export function inspectRecord(packet,mode,id,binding){
+export function checkSettings(manifest,settings){
+  for(const name of ['researchLoop','regionConfig','starts','facilities','clock','policyByRole','Q','K']){
+    assert.deepEqual(manifest[name],settings[name],name);
+  }
+  assert.deepEqual(manifest.sourceHashes,settings.board.sourceHashes);
+  assert.deepEqual(manifest.schedule,settings.board.manifest);
+  assert.deepEqual(manifest.buffers,settings.board.input.buffers);
+  assert.deepEqual(manifest.competitionStations,settings.board.competitionStations);
+  assert.equal(manifest.captureDelay,1);
+  assert.equal(manifest.stationCount,59);
+}
+
+export function inspectRecord(packet,mode,id,binding,source){
   assert(['development','safety','final'].includes(mode));
   const split=mode==='final'?'reserved':'development';
   const group=planGroups(split).find(g=>g.id===id);
   assert(group);
   const {cases}=packet;
-  assert.deepEqual(packet,{mode,binding,origin:auditSource(),group,cases});
+  const origin=auditSource();
+  if(source!==undefined){
+    assert(/^[0-9a-f]{40}$/.test(source));
+    origin.commit=source;
+  }
+  assert.deepEqual(packet,{mode,binding,origin,group,cases});
   assert(Array.isArray(cases)&&cases.length===4);
   return cases.map((c,i)=>{
     const {condition,match,innings,settingsHash,elapsedMs,maxRssKiB}=c;
@@ -75,7 +92,7 @@ export function inspectRecord(packet,mode,id,binding){
     assert.deepEqual(condition,group.conditions[i]);
     const settings=settingsFor(group,condition);
     assert.equal(settingsHash,hash(settings));
-    assert.deepEqual(match.manifest.sourceHashes,settings.board.sourceHashes);
+    checkSettings(match.manifest,settings);
     assert.deepEqual(match.scenario,{...scenario(group,mode),readiness:Array(group.teamCount).fill(true),
       visitVerified:true});
     assert(Number.isFinite(elapsedMs)&&elapsedMs>=0&&Number.isSafeInteger(maxRssKiB)&&maxRssKiB>0);
@@ -104,13 +121,13 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
       assert.equal(process.argv.length,3);
       result={origin:auditSource(),contract:integratedContract()};
     }else{
-      assert(!extra.length&&typeof binding==='string'&&/^[a-f0-9]{64}$/.test(binding));
+      assert((!extra.length||cmd==='verify'&&extra.length===1)&&typeof binding==='string'&&/^[a-f0-9]{64}$/.test(binding));
       if(cmd==='capture')result=capture(mode,id,binding);
       else{
         assert.equal(cmd,'verify');
         const raw=readFileSync(0,'utf8'),packet=JSON.parse(raw);
         assert.equal(JSON.stringify(packet),raw);
-        result=inspectRecord(packet,mode,id,binding);
+        result=inspectRecord(packet,mode,id,binding,extra[0]);
       }
     }
     process.stdout.write(JSON.stringify(result));

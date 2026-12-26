@@ -20,6 +20,7 @@ def exercise(base, metadata, scenario):
         publish(partial, raw)
         report = run.report(partial, digest(raw))
         need(report["missing"] == keys[-1:] and report["statistics"]["thresholds"] is None
+             and len(report["statistics"]["sensitivity"]) == 4
              and "missing-groups" in report["audit"]["reasons"], "missing group")
         run = Run(root, "fixture-normal", metadata)
         run.read(entries[0])
@@ -30,7 +31,7 @@ def exercise(base, metadata, scenario):
     report = run.report(index, digest(raw))
     stats = report["statistics"]
     reasons = report["audit"]["reasons"]
-    expected = {"gap": ["unverified"], "violation": ["violations"], "no-forecast": ["prediction-unevaluated"],
+    expected = {"abnormal-three": ["statistical-coverage"], "gap": ["unverified"], "violation": ["violations"], "no-forecast": ["prediction-unevaluated"],
                 "over-limit": ["prediction-limit"]}.get(scenario, [])
     need(reasons == expected and (stats["thresholds"] is None) == bool(expected), "audit hold")
     abnormal = scenario.startswith("abnormal-")

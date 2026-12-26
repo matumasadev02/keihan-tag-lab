@@ -105,7 +105,9 @@ def evaluate(groups, checked, *, development):
         gate["reasons"].append("development-only")
     # On any hold keep the coverage evidence, suppress inferential output.
     if stats and gate["reasons"]:
-        for key in ("pooled", "thresholds", "teamPoints", "sensitivity"):
+        for key in ("pooled", "thresholds", "teamPoints"):
             stats[key] = None
+        if set(gate["reasons"]) - {"missing-groups", "statistical-coverage"}:
+            stats["sensitivity"] = None
     return dict(received=len(checked), matches=len(cases), missing=missing, abnormal=abnormal,
                 audit=gate, statistics=stats)

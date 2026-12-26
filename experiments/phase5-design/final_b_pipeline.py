@@ -3,6 +3,7 @@ import argparse
 import gzip
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -86,11 +87,16 @@ def audit_case(group, case, verified):
 
 
 class Run:
-    def __init__(self, root, mode, metadata, *, initialize=False):
+    def __init__(self, root, mode, metadata, *, initialize=False, source=None):
         need(mode in MODES and mode != "final", "final locked")
         require_private(root, directory=True)
         self.root = root.resolve()
         need(not self.root.is_relative_to(ROOT), "external directory required")
+        self.auditor = metadata["origin"]
+        self.readonly = source is not None
+        if self.readonly:
+            need(not initialize and re.fullmatch("[0-9a-f]{40}", source), "read-only source")
+            metadata = dict(metadata, origin=dict(self.auditor, commit=source))
         self.mode = mode
         self.development = mode in ("development", "safety")
         self.groups = {g["id"]: g for g in (expected_groups() if self.development else plan())}
@@ -120,7 +126,7 @@ class Run:
 
     def save(self, key):
         self.check()
-        need(key in self.groups, "group")
+        need(not self.readonly and key in self.groups, "group or read-only")
         path = self.root/(key+".gz")
         claim = self.root/(key+".lock")
         need(not os.path.lexists(path), "already saved")
@@ -154,7 +160,7 @@ class Run:
         group = self.groups[key]
         need(encode(packet["group"]) == encode(group) and packet["origin"] == self.header["metadata"]["origin"],
              "source mismatch")
-        verified = json.loads(bridge("verify", self.mode, key, self.binding, raw=raw))
+        verified = json.loads(bridge("verify", self.mode, key, self.binding, self.header["metadata"]["origin"]["commit"], raw=raw))
         return [audit_case(group, case, result) for case, result in zip(packet["cases"], verified, strict=True)]
 
     def report(self, index, expected):
@@ -178,7 +184,7 @@ class Run:
             path = self.root/(e["id"]+".gz")
             require_private(path)
             read_bound(path, e["sha256"])
-        return dict(header=self.header, binding=self.binding, indexHash=expected,
+        return dict(header=self.header, auditor=self.auditor, binding=self.binding, indexHash=expected,
                     hashes={e["id"]: e["sha256"] for e in entries}, cases=checked, **result, **LOCK)
 
 
@@ -194,9 +200,11 @@ def main():
         cmd = sub.add_parser(action)
         cmd.add_argument("index", type=Path)
         cmd.add_argument("sha256")
+        cmd.add_argument("--source")
     args = p.parse_args()
     need(args.mode != "final", "final locked")
-    run = Run(args.root, args.mode, json.loads(bridge("contract")), initialize=args.command == "init")
+    run = Run(args.root, args.mode, json.loads(bridge("contract")), initialize=args.command == "init",
+              source=getattr(args, "source", None))
     if args.command == "init":
         output = run.header
     elif args.command == "save":

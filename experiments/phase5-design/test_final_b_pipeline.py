@@ -26,6 +26,10 @@ class ReceiptTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.run.save(self.key)
         self.assertEqual(len(self.run.read(self.row)), 4)
+        frozen = Run(self.root, "fixture-normal", self.meta, source="a"*40)
+        self.assertEqual(frozen.read(self.row), self.run.read(self.row))
+        with self.assertRaises(ValueError):
+            frozen.save(list(frozen.groups)[1])
         with self.assertRaises(ValueError):
             self.run.read(dict(self.row, binding="0"*64))
         with self.assertRaises(ValueError):
@@ -38,6 +42,7 @@ class ReceiptTests(unittest.TestCase):
         report = self.run.report(index, digest(raw))
         self.assertEqual(len(report["missing"]), 1023)
         self.assertIsNone(report["statistics"]["thresholds"])
+        self.assertEqual(len(report["statistics"]["sensitivity"]), 4)
         for invalid in (raw*2, b"", encode(dict(self.row, id="bad"))):
             index.write_bytes(invalid)
             with self.assertRaises(ValueError):
