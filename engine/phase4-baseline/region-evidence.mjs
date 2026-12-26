@@ -1,3 +1,5 @@
+import {isDeepStrictEqual} from 'node:util';
+
 // D024 synthetic regions, not actual geographic boundaries.
 // Never return a station, trip, path or hunter location.
 const regions={a:'west',b:'west',c:'east',d:'east'};
@@ -26,4 +28,21 @@ export function visitEvidence({position,runner,inning,at,verified,sampleAt=2,sta
   if(at!==sampleAt||verified!==true||!present)return null;
   return {gate:true,inning,id:'synthetic-main-visit',seq:1,tick:at,receipt:at,verdict:'verified',
     resolvedAt:at,kind:'main-achieve',target:'m1',actor:runner};
+}
+
+// Isolated synthetic clock. Only the issuer sees local reports, including
+// those created earlier in this tick but not yet received by settlement.
+export function confirmRegionSlot({match,inning,runner,slot},reports){
+  if(reports.some(r=>r.occurredAt<=slot))return null;
+  return {issuer:'synthetic-clock',match,inning,runner,through:slot,receivedAt:slot,continuing:true};
+}
+
+// Exactly one fresh, local confirmation or no disclosure. No catch-up.
+export function confirmedFrame({match,inning,runner,slot},frame,proof){
+  if(frame.slot!==slot||frame.teamId!==runner)throw new TypeError('region scope');
+  // No external verification field or other extensions in the local format.
+  const confirmed=isDeepStrictEqual(proof,{issuer:'synthetic-clock',match,inning,runner,
+    through:slot,receivedAt:slot,continuing:true});
+  return Object.freeze({slot,teamId:runner,region:confirmed?frame.region:null,
+    observedAt:confirmed?frame.observedAt:null});
 }

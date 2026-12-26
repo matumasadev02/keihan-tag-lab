@@ -63,7 +63,8 @@ export function selectWitness(t){
       actionId,regionPrefix,hunterPrefix,...(runnerHistory?{runnerHistory}:{}),
       ...(beliefAudit?{beliefAudit}:{})};
   });
-  return {inning,cap,safetyTick,terminalEvent,generatedMissionRows,generatedNotices,decisions};
+  return {inning,cap,safetyTick,terminalEvent,generatedMissionRows,generatedNotices,decisions,
+    ...(Object.hasOwn(t,'regionProofs')?{regionProofs:t.regionProofs}:{})};
 }
 
 function capture(group,record){
