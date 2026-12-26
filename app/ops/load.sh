@@ -4,8 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 rooms=${1:-1}
 mode=${2:-short}
-[[ $rooms =~ ^(1|10|30)$ && $mode =~ ^(short|full)$ ]] || {
-  echo 'usage: bash ops/load.sh [1|10|30] [short|full]' >&2
+[[ $rooms =~ ^(1|10|30)$ && $mode =~ ^(short|full|clock)$ ]] || {
+  echo 'usage: bash ops/load.sh [1|10|30] [short|full|clock]' >&2
   exit 2
 }
 project=keihan-load-$(openssl rand -hex 10)

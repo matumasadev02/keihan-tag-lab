@@ -2,7 +2,7 @@ import type { ServerResponse } from "node:http";
 
 // Only invalidations cross connections. Each subscriber builds its own authorized
 // snapshot. There is no history queue and no use of a client's Last-Event-ID.
-type Snapshot = { expiresAt: Date; stateRevision: number; simulation?: { status: string; tick?: number } };
+type Snapshot = { expiresAt: Date; stateRevision: number; simulation?: { status: string; tick?: number }; match?: { status: string; at?: number } };
 type Frame = { room: Snapshot; result?: { status: string } | null };
 type Subscriber = { refresh: () => void; close: () => void; key: string };
 
@@ -68,7 +68,7 @@ export class RoomStreams {
           const body = JSON.stringify({ room: frame.room });
           if (body !== last) {
             last = body;
-            previousTick = frame.room.simulation?.tick;
+            previousTick = frame.room.match?.at ?? frame.room.simulation?.tick;
             const result = frame.result ? `event: result\ndata: ${JSON.stringify(frame.result)}\n\n` : "";
             if (!response.write(`event: state\ndata: ${body}\n\n` + result)) close();
           } else if (heartbeat && !response.write(": keepalive\n\n")) {
