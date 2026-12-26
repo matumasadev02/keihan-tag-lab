@@ -35,3 +35,26 @@ test('prediction limit drift is rejected before scoring even on abnormal outcome
   manifest.researchLoop={...s.researchLoop,maxPredictionStates:1};
   assert.throws(()=>checkSettings(manifest,s),/researchLoop/);
 });
+
+import {createBoardMatch} from '../../engine/phase4-baseline/board-match.mjs';
+test('ordinary engines cannot run either end of the B reservation',()=>{
+  const groups=planGroups('reserved');
+  for(const g of [groups[0],groups.at(-1)]){
+    const s=settingsForCondition(g,g.conditions[0]);
+    s.researchLoop.predictionAuditMode=true;
+    const run=createBoardMatch(s);
+    const opts={teamCount:g.teamCount,seed:g.seed,researchControls:g.controls,encounter:'verified'};
+    assert.throws(()=>run(opts),/reserved B worker/);
+    assert.throws(()=>run({...opts,h4Trace:true,regionContinuity:true}),/reserved B worker/);
+  }
+});
+
+import {checkStart} from './final-b-worker.mjs';
+test('recheck stop and ticket immediately before the start marker',()=>{
+  const t={epoch:1000,origin:{commit:'a'.repeat(40)},binding:'b'.repeat(64),workers:4,maxSeconds:21600};
+  const check=(now,stop=false)=>checkStart(t,t.origin,t.binding,now,stop);
+  check(21399.99);
+  for(const now of [999,21400,21401])assert.throws(()=>check(now),/closed/);
+  assert.throws(()=>check(1001,true),/closed/);
+  assert.throws(()=>checkStart(t,t.origin,'c'.repeat(64),1001,false));
+});

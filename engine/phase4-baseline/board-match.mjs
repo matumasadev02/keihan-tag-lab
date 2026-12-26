@@ -88,10 +88,19 @@ export function createBoardMatch({board,starts,facilities,clock,K,Q,policyByRole
     const ready=readiness===undefined?Array(teamCount).fill(true):structuredClone(readiness);
     const config={matchId:`board-${policy.toLowerCase()}`,seed,encounter,readiness:ready,safetyAt,deadline:deadline+(researchControls?.phaseOffset??0),h0,K,Q,...(researchControls===null?{}:{researchControls:structuredClone(researchControls)}),
       policyByRole:policy==='P01'?null:policies,...(researchRunnerOrder===null?{}:{researchRunnerOrder:[...researchRunnerOrder]})};
-    if(typeof h4Trace!=='boolean'||(h4Trace&&(!research?.eventMode||seed<100054||seed>100061)))
+    // Only the single-use B worker builds reserved scenarios. No caller option enables this.
+    const reserved=seed>=200000&&seed<=200127;
+    if(reserved&&!(typeof process!=='undefined'&&process.argv?.[1]===
+        decodeURIComponent(new URL('../../experiments/phase5-design/final-b-worker.mjs',import.meta.url).pathname)&&
+        research?.eventMode&&regionConfig&&h4Trace===true&&regionContinuity===true&&
+        encounter==='verified'&&researchControls&&researchRunnerOrder===null&&
+        safetyAt===null&&readiness===undefined&&visitVerified))
+      throw new TypeError('reserved B worker only');
+    const traceSeed=reserved||(seed>=100054&&seed<=100061);
+    if(typeof h4Trace!=='boolean'||(h4Trace&&(!research?.eventMode||!traceSeed)))
       throw new TypeError('H4 development only');
     if(typeof regionContinuity!=='boolean'||(regionContinuity&&
-        (!research?.eventMode||!regionConfig||seed<100054||seed>100061)))
+        (!research?.eventMode||!regionConfig||!traceSeed)))
       throw new TypeError('region continuity development only');
     const audit=h4Trace?[]:null;
     const options={...runtime,visitVerified,...(audit?{h4Audit:audit}:{}),...(regionContinuity?{regionContinuity}:{})};
