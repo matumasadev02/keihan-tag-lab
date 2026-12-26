@@ -3,11 +3,23 @@ on:
   pull_request:
     paths:
       - 'app/**'
+      - 'engine/routing/**'
+      - 'engine/phase4-baseline/board-actions.mjs'
+      - 'engine/phase4-baseline/rail-transitions.mjs'
+      - 'engine/phase4-baseline/contract.mjs'
+      - 'scripts/validate-graph.mjs'
+      - 'data/keihan-3way/**'
       - '.github/workflows/app.yml'
   push:
     branches: [main]
     paths:
       - 'app/**'
+      - 'engine/routing/**'
+      - 'engine/phase4-baseline/board-actions.mjs'
+      - 'engine/phase4-baseline/rail-transitions.mjs'
+      - 'engine/phase4-baseline/contract.mjs'
+      - 'scripts/validate-graph.mjs'
+      - 'data/keihan-3way/**'
       - '.github/workflows/app.yml'
 permissions:
   contents: read

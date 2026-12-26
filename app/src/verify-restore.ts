@@ -1,3 +1,4 @@
+import { verifiedRail } from "./rail.js";
 // Read JSON lines from the isolated restore only. No network or database writes.
 import { createInterface } from "node:readline";
 import { verifiedJournal, type Room } from "./lobby.js";
@@ -8,9 +9,9 @@ let stopped = 0;
 try {
   for await (const line of createInterface({ input: process.stdin })) {
     const room: Room = JSON.parse(line);
-    if (room.journal_ok !== true ||
+    if ((room.simulation?.version !== 2 && room.rail_log?.length) || room.journal_ok !== true ||
         (room.safety_stopped && (room.host_ready || room.guest_ready)) ||
-        (room.simulation !== null && (!room.guest_key || !verifiedJournal(room) ||
+        (room.simulation !== null && (!room.guest_key || !(room.simulation.version === 2 ? verifiedRail(room) : verifiedJournal(room)) ||
           (!room.safety_stopped && (!room.host_ready || !room.guest_ready))))) {
       throw new Error("invalid restored room");
     }

@@ -14,7 +14,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-compose up -d --build --wait --wait-timeout 120
+compose up -d --build --wait --wait-timeout 120 || { compose logs api; exit 1; }
 check() {
   local code port
   port=$(compose port api 3100)
@@ -37,19 +37,19 @@ sql() {
 check live 200
 check ready 200
 compose run --rm --no-deps migrate
-[[ $(sql "SELECT version FROM lab.schema_version") == 5 ]]
+[[ $(sql "SELECT version FROM lab.schema_version") == 6 ]]
 [[ $(sql "SELECT has_table_privilege('lab_api','lab.schema_version','UPDATE')") == f ]]
-sql "UPDATE lab.schema_version SET version = 6"
+sql "UPDATE lab.schema_version SET version = 7"
 check ready 503
 status=0
 output=$(compose run --rm --no-deps migrate 2>&1) || status=$?
 if [[ $status != 3 || $output != *"ERROR:  Unexpected schema version"* ]]; then
-  echo "Expected psql to reject schema version 6, got exit status $status" >&2
+  echo "Expected psql to reject schema version 7, got exit status $status" >&2
   exit 1
 fi
 echo "Unexpected schema version rejected"
-[[ $(sql "SELECT version FROM lab.schema_version") == 6 ]]
-sql "UPDATE lab.schema_version SET version = 5"
+[[ $(sql "SELECT version FROM lab.schema_version") == 7 ]]
+sql "UPDATE lab.schema_version SET version = 6"
 check ready 200
 compose stop db
 check live 200
@@ -94,3 +94,25 @@ for damage in "simulation #- '{moves,0}'" "jsonb_set(simulation,'{moves,0,to}','
   unset SIMULATION_FIXTURE
 done
 echo "Missing and replaced private commands blocked, safety stop available"
+
+# Separate 59-station rehearsal. The restore DB is never served over HTTP.
+compose restart api
+check ready 200
+RAIL_FIXTURE=$(compose exec -T api node --input-type=module - before < test/rail.integration.mjs)
+export RAIL_FIXTURE
+rail_check() {
+  compose exec -T -e RAIL_FIXTURE -e PGDATABASE="${2:-lab}" api node --input-type=module - "$1" < test/rail.integration.mjs
+}
+compose kill -s SIGKILL api
+compose exec -T db createdb -U postgres rail_restore
+compose exec -T db pg_dump -U postgres -Fc lab | \
+  compose exec -T db pg_restore --exit-on-error -U postgres -d rail_restore
+compose start api
+check ready 200
+rail_check restore rail_restore
+rail_check after
+[[ $(sql "UPDATE lab.rail_action SET seq=100 WHERE seq=9") == "UPDATE 1" ]]
+compose run --rm --no-deps migrate
+rail_check damage
+unset RAIL_FIXTURE
+[[ $(sql "SELECT count(*) FROM lab.rail_action") == 0 ]]
