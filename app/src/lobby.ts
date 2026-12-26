@@ -9,7 +9,8 @@ const cookie = "keihan_session";
 const digest = (token: string) => createHash("sha256").update(token).digest("hex");
 const randomToken = () => randomBytes(32).toString("hex");
 const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
-type Room = {
+export type Room = {
+  journal_ok: boolean;
   simulation: Journal | null;
   state_revision: string;
   safety_stopped: boolean;
@@ -37,11 +38,22 @@ function setSession(reply: FastifyReply, token: string) {
   reply.header("Set-Cookie", `${cookie}=${token}; Max-Age=${lifetime}; HttpOnly; SameSite=Strict; Path=/${secure}`);
 }
 
+// The digest covers the room, plan, seats and the entire JSONB journal, including
+// a single unpaired command. Only the boolean comparison reaches application code.
+const checksum = (column: "simulation" | "$1") =>
+  `lab.journal_checksum(id, plan, host_runs, host_key, guest_key, ${column})`;
+const matches = `((simulation IS NULL AND simulation_checksum IS NULL) OR
+  (simulation IS NOT NULL AND simulation_checksum IS NOT NULL AND
+   simulation_checksum = ${checksum("simulation")})) IS TRUE`;
+export const roomColumns = `id, plan, invitation, expires_at, host_key, guest_key, host_runs,
+  host_ready, guest_ready, host_revision, guest_revision, state_revision, safety_stopped,
+  simulation, ${matches} AS journal_ok`;
+
 // Reject a structurally valid but truncated sequence as well as malformed data.
 // A private submission leaves the persisted shared revision unchanged.
-function verifiedJournal(room: Room) {
+export function verifiedJournal(room: Room) {
   const log = room.simulation;
-  if (!log) return null;
+  if (!log || !room.journal_ok) return null;
   const state = replay(log);
   if (!state) return null;
   const expected = log.startRevision + 1 + state.tick * 2 + (room.safety_stopped ? 2 : 0);
@@ -53,7 +65,7 @@ export function roomView(room: Room, key: string) {
   const host = room.host_key === key;
   const paired = room.guest_key !== null;
   const role = host === room.host_runs ? "runner" : "hunter";
-  const simulation = room.simulation == null ? undefined
+  const simulation = room.simulation == null && room.journal_ok ? undefined
     : simulationView(verifiedJournal(room), role, room.safety_stopped);
   // Reserve one intermediate revision only for the team that has submitted.
   const privateStep = simulation && "submitted" in simulation && simulation.submitted ? 1 : 0;
@@ -108,7 +120,7 @@ export function registerLobby(api: FastifyInstance, db: Pool) {
   async function current(key: string | null) {
     if (!key) return;
     const result = await db.query<Room>(
-      "SELECT * FROM lab.lobby WHERE (host_key=$1 OR guest_key=$1) AND expires_at > clock_timestamp()", [key]);
+      `SELECT ${roomColumns} FROM lab.lobby WHERE (host_key=$1 OR guest_key=$1) AND expires_at > clock_timestamp()`, [key]);
     return result.rows[0];
   }
   api.get("/session", async req => {
@@ -149,7 +161,7 @@ export function registerLobby(api: FastifyInstance, db: Pool) {
       // The row update consumes the code. Concurrent joins cannot take the same seat.
       const result = await db.query<Room>(
         `UPDATE lab.lobby SET invitation=NULL, guest_key=$1, plan=$3, host_revision=host_revision+1, state_revision=state_revision+1
-         WHERE invitation=$2 AND guest_key IS NULL AND expires_at > clock_timestamp() RETURNING *`,
+         WHERE invitation=$2 AND guest_key IS NULL AND expires_at > clock_timestamp() RETURNING ${roomColumns}`,
         [key, invite, randomUUID()]);
       room = result.rows[0];
     } else {
@@ -158,7 +170,7 @@ export function registerLobby(api: FastifyInstance, db: Pool) {
         const result = await db.query<Room>(
           `INSERT INTO lab.lobby (id, invitation, host_key, host_runs, plan, expires_at)
            VALUES ($1,$2,$3,$4,$5,clock_timestamp()+$6*interval '1 second')
-           ON CONFLICT (invitation) DO NOTHING RETURNING *`,
+           ON CONFLICT (invitation) DO NOTHING RETURNING ${roomColumns}`,
           [randomUUID(), randomBytes(4).toString("hex").toUpperCase(), key, randomInt(2) === 0,
             randomUUID(), lifetime]);
         room = result.rows[0];
@@ -193,7 +205,7 @@ export function registerLobby(api: FastifyInstance, db: Pool) {
     const result = await db.query<Room>(
       `UPDATE lab.lobby SET state_revision=state_revision+1, ${side}_ready=$1, ${side}_revision=${side}_revision+1
        WHERE id=$2 AND ${side}_key=$3 AND plan=$4 AND ${side}_revision=$5
-         AND NOT safety_stopped AND simulation IS NULL AND guest_key IS NOT NULL AND expires_at > clock_timestamp() RETURNING *`,
+         AND NOT safety_stopped AND simulation IS NULL AND simulation_checksum IS NULL AND guest_key IS NOT NULL AND expires_at > clock_timestamp() RETURNING ${roomColumns}`,
       [b.ready, room.id, key, b.plan, b.revision]);
     if (!result.rowCount) return unavailable(reply);
     streams.changed(room.id);
@@ -211,10 +223,10 @@ export function registerLobby(api: FastifyInstance, db: Pool) {
     if (!key || !uuid.test(id)) return denied(reply);
     const log: Journal = { version: 1, startRevision: b.stateRevision, moves: [] };
     const result = await db.query(
-      `UPDATE lab.lobby SET simulation=$1, state_revision=state_revision+1
+      `UPDATE lab.lobby SET simulation=$1, simulation_checksum=${checksum("$1")}, state_revision=state_revision+1
        WHERE id=$2 AND host_key=$3 AND plan=$4 AND state_revision=$5
          AND guest_key IS NOT NULL AND host_ready AND guest_ready
-         AND NOT safety_stopped AND simulation IS NULL AND expires_at > clock_timestamp()`,
+         AND NOT safety_stopped AND simulation IS NULL AND simulation_checksum IS NULL AND expires_at > clock_timestamp()`,
       [log, id, key, b.plan, b.stateRevision]);
     if (result.rowCount) streams.changed(id);
     else {
@@ -246,8 +258,8 @@ export function registerLobby(api: FastifyInstance, db: Pool) {
       if (action.duplicate) return receipt;
       if (room.safety_stopped) return unavailable(reply);
       const result = await db.query(
-        `UPDATE lab.lobby SET simulation=$1, state_revision=state_revision+$2
-         WHERE id=$3 AND ${host ? "host" : "guest"}_key=$4 AND plan=$5 AND simulation=$6 AND state_revision=$7
+        `UPDATE lab.lobby SET simulation=$1, simulation_checksum=${checksum("$1")}, state_revision=state_revision+$2
+         WHERE id=$3 AND ${host ? "host" : "guest"}_key=$4 AND plan=$5 AND simulation=$6 AND state_revision=$7 AND ${matches}
            AND NOT safety_stopped AND expires_at > clock_timestamp()`,
         [action.log, action.advanced ? 2 : 0, room.id, key, room.plan, journal, room.state_revision]);
       if (result.rowCount) {
@@ -271,9 +283,9 @@ export function registerLobby(api: FastifyInstance, db: Pool) {
     const side = b.team === "A" ? "host" : "guest";
     const result = await db.query<Room>(
       `UPDATE lab.lobby SET safety_stopped=true, host_ready=false, guest_ready=false,
-         state_revision=state_revision+CASE WHEN simulation IS NULL THEN 1 ELSE 2 END
+         state_revision=state_revision+CASE WHEN simulation IS NULL AND simulation_checksum IS NULL THEN 1 ELSE 2 END
        WHERE id=$1 AND ${side}_key=$2 AND plan=$3 AND guest_key IS NOT NULL
-         AND NOT safety_stopped AND expires_at > clock_timestamp() RETURNING *`,
+         AND NOT safety_stopped AND expires_at > clock_timestamp() RETURNING ${roomColumns}`,
       [id, key, b.plan]);
     if (result.rowCount) {
       streams.changed(id);

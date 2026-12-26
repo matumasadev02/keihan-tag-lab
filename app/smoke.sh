@@ -37,19 +37,19 @@ sql() {
 check live 200
 check ready 200
 compose run --rm --no-deps migrate
-[[ $(sql "SELECT version FROM lab.schema_version") == 4 ]]
+[[ $(sql "SELECT version FROM lab.schema_version") == 5 ]]
 [[ $(sql "SELECT has_table_privilege('lab_api','lab.schema_version','UPDATE')") == f ]]
-sql "UPDATE lab.schema_version SET version = 5"
+sql "UPDATE lab.schema_version SET version = 6"
 check ready 503
 status=0
 output=$(compose run --rm --no-deps migrate 2>&1) || status=$?
 if [[ $status != 3 || $output != *"ERROR:  Unexpected schema version"* ]]; then
-  echo "Expected psql to reject schema version 5, got exit status $status" >&2
+  echo "Expected psql to reject schema version 6, got exit status $status" >&2
   exit 1
 fi
 echo "Unexpected schema version rejected"
-[[ $(sql "SELECT version FROM lab.schema_version") == 5 ]]
-sql "UPDATE lab.schema_version SET version = 4"
+[[ $(sql "SELECT version FROM lab.schema_version") == 6 ]]
+sql "UPDATE lab.schema_version SET version = 5"
 check ready 200
 compose stop db
 check live 200
@@ -82,3 +82,15 @@ sql "UPDATE lab.lobby SET simulation = simulation #- '{moves,11}' #- '{moves,10}
 compose exec -T -e SIMULATION_FIXTURE api node --input-type=module - truncated < test/simulation.integration.mjs
 unset SIMULATION_FIXTURE
 compose exec -T -e PGDATABASE=lab_restore api node --input-type=module - restore < test/simulation.integration.mjs
+
+# Both changes preserve the public clock and pass structural replay alone.
+for damage in "simulation #- '{moves,0}'" "jsonb_set(simulation,'{moves,0,to}','\"S3\"')"; do
+  SIMULATION_FIXTURE=$(compose exec -T api node --input-type=module - pending < test/simulation.integration.mjs)
+  export SIMULATION_FIXTURE
+  [[ $(sql "UPDATE lab.lobby SET simulation = $damage
+       WHERE NOT safety_stopped AND jsonb_array_length(simulation->'moves') = 1") == "UPDATE 1" ]]
+  compose run --rm --no-deps migrate
+  compose exec -T -e SIMULATION_FIXTURE api node --input-type=module - damaged < test/simulation.integration.mjs
+  unset SIMULATION_FIXTURE
+done
+echo "Missing and replaced private commands blocked, safety stop available"

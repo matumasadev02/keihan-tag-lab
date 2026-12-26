@@ -14,7 +14,7 @@ class Response extends EventEmitter {
 }
 
 const fixture = {
-  id: "room", plan: "plan", invitation: null,
+  journal_ok: true, id: "room", plan: "plan", invitation: null,
   host_key: "runner", guest_key: "hunter", host_runs: true,
   state_revision: "1", host_revision: 1, guest_revision: 0,
   host_ready: false, guest_ready: false, safety_stopped: false,
