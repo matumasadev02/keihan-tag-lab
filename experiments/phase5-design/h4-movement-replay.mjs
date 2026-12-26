@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {planGroups,settingsForCondition} from './phase5-b-pilot.mjs';
 import {auditTrace} from './h4-development-audit.mjs';
 
-function timetable(table,wait){
+export function timetable(table,wait){
  const departures=new Map(table.stations.map(s=>[s,[]]));
  for(const trip of table.trips)trip.stops.forEach((s,i)=>{
    if(s.canBoard&&i+1<trip.stops.length)departures.get(s.stationId).push({trip,i,s});

@@ -120,8 +120,9 @@ export function researchRunnerChoice({research,start,at,ownStation,context,objec
    baseline,legalIds,waitSeconds:research.waitSeconds,maxNodes:research.config.maxStates,includeAllowedIds:['avoidance','public-greedy','public-control'].includes(research.runnerMode)});
 }
 
-export function researchAvoidanceChoice({research,inning,runner,hunterIds,start,at,ownStation,context,notices,baseline,legalIds,missionActive}){
+export function researchAvoidanceChoice({research,inning,runner,hunterIds,start,at,ownStation,context,notices,baseline,legalIds,missionActive,recordHistory}){
  const hunters=hunterPublicHistory({inning,runner,hunterIds,start,at,absolute:research.absolute,stations:research.board.input.stations,regions:research.regions,notices,maxStations:research.maxStations??4});
+ recordHistory?.(structuredClone(hunters));
  const {allowedIds:compatible,...clean}=baseline;
  const allowedIds=missionActive?(compatible??[clean.actionId]):legalIds;
  const offset=research.absolute?start:0;

@@ -1,3 +1,4 @@
+import {checkBoundaries} from './h4-boundaries.mjs';
 import {checkMissions} from './h4-mission-check.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,8 +12,29 @@ for(const teams of [2,3]){
    const match=createBoardMatch(settingsForCondition(g,c))({teamCount:teams,seed:g.seed,
      researchControls:g.controls,encounter:'verified',h4Trace:true});
    const check=m=>replay(g.id,c,m);
-   verifyMissions(g,c,match);
-   const out=check(match);
+   const out=checkBoundaries(g.id,c,match);
+   verifyMissions(g,c,match,out);
+   assert.equal(out.boundaryChecks.policyInputs,out.decisions);
+   if(teams===2&&c.catalogueMode==='fixed'&&c.hunterMode==='belief'){
+     const reject=(mutate,reason)=>{
+       const copy=structuredClone(match);
+       mutate(copy.h4Trace[0],copy.result.boardInnings[0],copy.result.innings[0]);
+       assert.throws(()=>checkBoundaries(g.id,c,copy),reason);
+     };
+     reject(t=>{t.decisions[0].rngBefore^=1;},/assigned random stream/);
+     reject(t=>{t.decisions.find(d=>d.runnerHistory).runnerHistory[0].initialStations.pop();},/runner history/);
+     reject(t=>{t.decisions.find(d=>d.beliefAudit).beliefAudit.choices[0].history.push({});},/belief history/);
+     reject((t,b)=>{b.events[0].position.hidden=true;},/movement and stop sequence/);
+     reject((t,b)=>{for(const x of [t,b])x.hunterNotices[0].recipientTeamId='other';},/hunter region provenance/);
+     reject((t,b,i)=>{i.captureTeams=['other'];},/capture settlement/);
+     reject((t,b,i)=>{
+       i.main[0].result.t++;
+       t.generatedMissionRows[0].tick++;
+       t.generatedMissionRows[0].receipt++;
+       t.generatedMissionRows[0].resolvedAt++;
+       t.generatedNotices[0].receipt++;
+     },/first eligible visit/);
+   }
    assert.equal(out.checked,out.decisions);
    assert(out.checked>0&&out.finalLocked&&!out.authorization&&out.decision==='hold');
    const changed=structuredClone(match);
@@ -43,9 +65,9 @@ test('all feasible first actions, inclusive last tick, budget and unreachable fa
  assert.equal(reachable(moves,state,options,['c'],1,10),null);
 });
 
-function verifyMissions(g,c,m){
+function verifyMissions(g,c,m,out){
    const run=x=>checkMissions(g.id,c,x);
-   const out=run(m);
+
    assert.equal(out.decision,'hold');
    const bad=structuredClone(m);
    bad.result.timeline.find(e=>e.kind==='settlement').at++;
