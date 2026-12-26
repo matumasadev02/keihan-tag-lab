@@ -102,6 +102,11 @@ RAIL_FIXTURE=$(compose exec -T api node --input-type=module - before < test/rail
 export RAIL_FIXTURE
 CLOCK_FIXTURE=$(compose exec -T api node --input-type=module - before < test/clock.integration.mjs)
 export CLOCK_FIXTURE
+SERIES_FIXTURE=$(compose exec -T api node --input-type=module - before series < test/clock.integration.mjs)
+export SERIES_FIXTURE
+series_check() {
+  compose exec -T -e SERIES_FIXTURE -e PGDATABASE="${2:-lab}" api node --input-type=module - "$1" series < test/clock.integration.mjs
+}
 clock_check() {
   compose exec -T -e CLOCK_FIXTURE -e PGDATABASE="${2:-lab}" api node --input-type=module - "$1" < test/clock.integration.mjs
 }
@@ -119,6 +124,9 @@ rail_check after
 clock_check restore rail_restore
 clock_check after
 unset CLOCK_FIXTURE
+series_check restore rail_restore
+series_check after
+unset SERIES_FIXTURE
 [[ $(sql "UPDATE lab.rail_action SET seq=100 WHERE seq=9") == "UPDATE 1" ]]
 compose run --rm --no-deps migrate
 rail_check damage

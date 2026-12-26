@@ -4,7 +4,8 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { Pool } from "pg";
 
 const count = Number(process.argv[2]);
-const clock = process.argv[3] === "clock";
+const series = process.argv[3] === "series";
+const clock = series || process.argv[3] === "clock";
 const full = process.argv[3] === "full";
 const rounds = full ? 180 : 6;
 const interval = full ? 5000 : 500;
@@ -59,7 +60,7 @@ async function connect(peer, previous = null) {
         return;
       }
       if (name === "event: result") {
-        check(peer.team === "B" && peer.room.simulation.tick === 4 &&
+        check(peer.team === "B" && (series ? peer.room.match.at === 393 : peer.room.simulation.tick === 4) &&
           JSON.parse(data).status === "success" && !peer.result);
         peer.result = true;
         continue;
@@ -140,23 +141,33 @@ async function simulate() {
 }
 async function clockStop() {
   const hosts = peers.filter(p => p.team === "A");
+  const mode = series ? "series" : "match";
   await ready(0, false);
-  await Promise.all(hosts.map(p => post(p, "match/start", { stateRevision: p.room.stateRevision })));
+  await Promise.all(hosts.map(p => post(p, mode + "/start", { stateRevision: p.room.stateRevision })));
   await Promise.all(peers.map(async p => check((await p.next()).match.at === 0)));
   function command(p) {
     const { ownRevision, choices, at } = p.room.match;
-    const selected = p.team === "A" && at === 174 ? choices.find(c => c.stationId === "jr_sakuranomiya")
+    const selected = p.team === "A" && at === 174 ? choices.find(c => c.stationId === (series ? "jr_tenma" : "jr_sakuranomiya"))
+      : series && p.team === "A" && at === 334 ? choices.find(c => c.kind === "check-in")
       : p.team === "B" && at === 0 ? choices.find(c => c.kind === "walk")
       : choices.find(c => c.kind === "wait") ?? choices[0];
     return { ownRevision, choiceId: selected.choiceId, actionId: "move-" + ownRevision };
   }
-  for (const at of [33, 73, 133, 136, 174, 234]) {
+  const { schedule } = await import("./dist/rail-clock.js");
+  for (const at of schedule.filter(t => t > 0 && t <= (series ? 722 : 234))) {
     await Promise.all(peers.map(async p => {
-      check((await post(p, "match/actions", command(p))).accepted);
+      check((await post(p, mode + "/actions", command(p))).accepted);
       while (p.room.match.at < at) await p.next();
       check(p.room.match.at === at);
     }));
     completed++;
+  }
+  if (series) {
+    for (const p of peers) {
+      check(p.room.match.at === 722 && p.room.match.mission.id === 3);
+      if (p.team === "A") check(p.room.match.history.map(m => m.status).join() === "success,unissued,active");
+      else check(p.result && !("history" in p.room.match));
+    }
   }
   phase = "clock-reconnect";
   await Promise.all(peers.filter(p => p.team === "B").map(async p => {
@@ -167,7 +178,7 @@ async function clockStop() {
   }));
   phase = "clock-stop";
   const moves = peers.map(p => command(p));
-  const requests = peers.map((p, i) => post(p, "match/actions", moves[i], true));
+  const requests = peers.map((p, i) => post(p, mode + "/actions", moves[i], true));
   const stops = hosts.map(p => {
     p.sent = performance.now();
     return post(p, "stop", { team: p.team });
@@ -179,13 +190,13 @@ async function clockStop() {
   });
   const [receipts] = await Promise.all([Promise.all(requests), ...stops, ...deliveries]);
   await Promise.all(peers.map(async (p, i) => {
-    const retry = await post(p, "match/actions", moves[i], true);
+    const retry = await post(p, mode + "/actions", moves[i], true);
     check(JSON.stringify(retry) === JSON.stringify(receipts[i]));
-    // At 234 and 253 both players are in transit. Choice zero is the only
-    // legal continuation. A pair of accepted commands advances both seats.
+    // Choice zero is legal before and after the contested pair.
+    // A pair of accepted commands advances both seats.
     const advanced = receipts[i].status === 200 && receipts[i ^ 1].status === 200;
     const ownRevision = moves[i].ownRevision + Number(advanced);
-    const res = await post(p, "match/actions", { ownRevision, choiceId: 0, actionId: "after-stop" }, true);
+    const res = await post(p, mode + "/actions", { ownRevision, choiceId: 0, actionId: "after-stop" }, true);
     check(res.status === 409);
     const stopped = p.room;
     await p.close();
@@ -193,11 +204,11 @@ async function clockStop() {
     await connect(p, stopped);
   }));
 }
-async function bounded(operation) {
+async function bounded(operation, timeout = 15000) {
   let timer;
   try {
     await Promise.race([operation, new Promise((_, reject) => {
-      timer = setTimeout(() => reject(new Error("timeout")), 15000);
+      timer = setTimeout(() => reject(new Error("timeout")), timeout);
     })]);
   } finally {
     clearTimeout(timer);
@@ -210,7 +221,7 @@ try {
   let durationMs;
   if (clock) {
     phase = "clock";
-    await bounded(clockStop());
+    await bounded(clockStop(), series ? 60000 : 15000);
     durationMs = Math.round(performance.now() - start);
   } else {
     for (let i = 0; i < rounds; i++) {

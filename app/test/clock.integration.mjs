@@ -1,5 +1,7 @@
 // Disposable Compose project only. Cookies pass through the test shell, never the logs.
 import assert from "node:assert/strict";
+const series = process.argv[3] === "series";
+const mode = series ? "/series" : "/match";
 const base = "http://127.0.0.1:3100/api";
 const signal = AbortSignal.timeout(60000);
 async function request(path, cookie, body, status = 200) {
@@ -41,7 +43,9 @@ async function listen(path, cookie) {
 
 function command(room) {
   const { ownRevision, at, choices } = room.match;
-  const choice = at === 174 && room.role === "runner" ? choices.find(c => c.stationId === "jr_sakuranomiya")
+  const choice = series && room.role === "runner" && choices.some(c => c.kind === "check-in")
+    ? choices.find(c => c.kind === "check-in")
+    : at === 174 && room.role === "runner" ? choices.find(c => c.stationId === (series ? "jr_tenma" : "jr_sakuranomiya"))
     : at === 0 && room.role === "hunter" ? choices.find(c => c.kind === "walk")
     : choices.find(c => c.kind === "wait") ?? choices[0];
   return { plan: room.plan, inning: 1, actionId: "step-" + ownRevision, ownRevision, choiceId: choice.choiceId };
@@ -58,25 +62,30 @@ async function setup() {
   }
   const host = await get(a.cookie);
   const start = { plan, inning, stateRevision: host.stateRevision };
-  await request(path + "/match/start", b.cookie, start, 403);
-  await request(path + "/match/start", a.cookie, start);
+  await request(path + mode + "/start", b.cookie, start, 403);
+  await request(path + mode + "/start", a.cookie, start);
   await request(path + "/rail/start", a.cookie, start, 409);
   const [runner, hunter] = host.role === "runner" ? [a.cookie, b.cookie] : [b.cookie, a.cookie];
-  const moves = path + "/match/actions";
+  const moves = path + mode + "/actions";
   const first = command(await get(runner));
   await request(path + "/actions", runner, first, 409);
+  await request(path + (series ? "/match/actions" : "/series/actions"), runner, first, 409);
   await request(moves, runner, { ...first, at: 174 }, 400);
   await request(moves, runner, { ...first, role: "hunter" }, 400);
   let r = await get(runner), h = await get(hunter);
-  while (r.match.at < 234) {
+  while (r.match.at < (series ? 334 : 234)) {
     await Promise.all([request(moves, runner, command(r)), request(moves, hunter, command(h))]);
     r = await get(runner);
     h = await get(hunter);
     assert.equal(r.match.at, h.match.at);
   }
-  assert.equal(r.match.position.mode, "on-train");
+  assert.equal(r.match.position.mode, series ? "transfer" : "on-train");
   assert.equal(h.match.position.mode, "walking");
   const pending = command(r);
+  if (series) {
+    assert.equal(r.match.choices[pending.choiceId].kind, "check-in");
+    await request(moves, hunter, { ...command(h), choiceId: h.match.choices.length }, 409);
+  }
   await Promise.all([request(moves, runner, pending), request(moves, runner, pending)]);
   const own = await get(runner);
   assert.ok(own.match.submitted);
@@ -89,8 +98,8 @@ const phase = process.argv[2];
 if (phase === "before") {
   console.log(JSON.stringify(await setup()));
 } else {
-  const { runner, hunter, path, own, other, pending } = JSON.parse(process.env.CLOCK_FIXTURE);
-  const moves = path + "/match/actions";
+  const { runner, hunter, path, own, other, pending } = JSON.parse(series ? process.env.SERIES_FIXTURE : process.env.CLOCK_FIXTURE);
+  const moves = path + mode + "/actions";
   if (phase === "restore") {
     const { Pool } = await import("pg");
     const { roomColumns, roomView } = await import("./dist/lobby.js");
@@ -111,7 +120,9 @@ if (phase === "before") {
     let peer = await listen(path, hunter);
     await peer.expect(other);
     let r = own, h = other;
-    while (r.match.at < 600) {
+    if (series) assert.deepEqual(own.match.history, [{ id: 1, status: "active" }]);
+    const publication = series ? 393 : 600;
+    while (r.match.at < publication) {
       if (!r.match.submitted) await request(moves, runner, command(r));
       assert.deepEqual(await get(hunter), h);
       await request(moves, hunter, command(h));
@@ -119,11 +130,12 @@ if (phase === "before") {
       h = await get(hunter);
       assert.equal(r.match.at, h.match.at);
       assert.equal(r.stateRevision, h.stateRevision);
-      assert.equal(r.match.outcome, r.match.at >= 454 ? "success" : null);
-      assert.doesNotMatch(JSON.stringify(h), /outcome|achievedAt|actionId|rail_log|tripId|step-/);
+      if (series) assert.equal(r.match.history[0].status, "success");
+      else assert.equal(r.match.outcome, r.match.at >= 454 ? "success" : null);
+      assert.doesNotMatch(JSON.stringify(h), /history|check-in|outcome|achievedAt|actionId|rail_log|tripId|step-/);
       await peer.expect(h);
     }
-    assert.equal(r.match.at, 600);
+    assert.equal(r.match.at, publication);
     await peer.expect(null, true);
     await peer.close();
     peer = await listen(path, hunter);
@@ -133,7 +145,36 @@ if (phase === "before") {
     // No replay of the previous result on a new connection.
     const now = await get(hunter);
     await peer.expect(now);
-    const next = command(await get(runner));
+    if (series) {
+      r = await get(runner);
+      h = now;
+      while (r.match.at < 900) {
+        // Order the receipts so even a private intermediate frame is predictable.
+        if (h.match.ownRevision % 2) {
+          await request(moves, hunter, command(h));
+          const submitted = await get(hunter);
+          assert.equal(submitted.match.submitted, true);
+          assert.deepEqual(await get(runner), r);
+          await peer.expect(submitted);
+          await request(moves, runner, command(r));
+        } else {
+          await request(moves, runner, command(r));
+          assert.deepEqual(await get(hunter), h);
+          await request(moves, hunter, command(h));
+        }
+        r = await get(runner);
+        h = await get(hunter);
+        await peer.expect(h);
+        assert.equal(h.match.at, r.match.at);
+        assert.equal(h.match.mission?.id ?? null, h.match.at >= 720 && h.match.at < 900 ? 3 : null);
+        assert.ok(!("history" in h.match));
+      }
+      assert.deepEqual(r.match.history.map(m => m.status), ["success", "unissued", "success"]);
+      assert.equal(h.match.status, "ended");
+      assert.deepEqual(r.match.choices, []);
+      await request(moves, runner, { ...pending, actionId: "new", ownRevision: r.match.ownRevision, choiceId: 0 }, 409);
+    }
+    const next = series ? { ...pending, actionId: "stale" } : command(await get(runner));
     await request(path + "/stop", hunter, { plan: h.plan, inning: 1, team: h.team });
     await request(moves, runner, next, 409);
     await request(moves, runner, pending);

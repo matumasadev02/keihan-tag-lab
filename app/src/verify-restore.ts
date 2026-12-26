@@ -9,7 +9,8 @@ let stopped = 0;
 try {
   for await (const line of createInterface({ input: process.stdin })) {
     const room: Room = JSON.parse(line);
-    if ((room.simulation?.version !== 2 && room.simulation?.version !== 3 && room.rail_log?.length) || room.journal_ok !== true ||
+    if ((room.simulation?.version !== 2 && room.simulation?.version !== 3 &&
+         room.simulation?.version !== 4 && room.rail_log?.length) || room.journal_ok !== true ||
         (room.safety_stopped && (room.host_ready || room.guest_ready)) ||
         (room.simulation !== null && (!room.guest_key || !(room.simulation.version === 1 ? verifiedJournal(room) : verifiedRail(room)) ||
           (!room.safety_stopped && (!room.host_ready || !room.guest_ready))))) {
