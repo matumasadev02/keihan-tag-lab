@@ -1,3 +1,5 @@
+import {isDeepStrictEqual} from 'node:util';
+
 // D024 synthetic regions, not actual geographic boundaries.
 // Never return a station, trip, path or hunter location.
 const regions={a:'west',b:'west',c:'east',d:'east'};
@@ -38,8 +40,9 @@ export function confirmRegionSlot({match,inning,runner,slot},reports){
 // Exactly one fresh, local confirmation or no disclosure. No catch-up.
 export function confirmedFrame({match,inning,runner,slot},frame,proof){
   if(frame.slot!==slot||frame.teamId!==runner)throw new TypeError('region scope');
-  const confirmed=proof?.issuer==='synthetic-clock'&&proof.match===match&&proof.inning===inning&&
-    proof.runner===runner&&proof.through===slot&&proof.receivedAt===slot&&proof.continuing===true;
+  // No external verification field or other extensions in the local format.
+  const confirmed=isDeepStrictEqual(proof,{issuer:'synthetic-clock',match,inning,runner,
+    through:slot,receivedAt:slot,continuing:true});
   return Object.freeze({slot,teamId:runner,region:confirmed?frame.region:null,
     observedAt:confirmed?frame.observedAt:null});
 }

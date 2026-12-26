@@ -16,7 +16,8 @@ test('only fresh confirmation can release the region; neither outcome includes p
     const frame={...known,...secret};
     assert.deepEqual(confirmedFrame(scope,frame,fresh),known);
     for(const bad of [pending,undefined,...[{through:59},{receivedAt:61},{receivedAt:59},
-      {match:'x'},{runner:'B'},{inning:'i2'},{issuer:'other'},{continuing:false}].map(x=>({...fresh,...x}))]){
+      {match:'x'},{runner:'B'},{inning:'i2'},{issuer:'other'},{continuing:false},
+      {verified:false},{verified:true},{extra:'untrusted'}].map(x=>({...fresh,...x}))]){
       assert.deepEqual(confirmedFrame(scope,frame,bad),unknown);
     }
     assert.deepEqual(confirmedFrame(scope,{...unknown,...secret},fresh),unknown);
