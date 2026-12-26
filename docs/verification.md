@@ -94,3 +94,30 @@ PY
 照合するのは受領コマンドの標準出力全体（末尾の改行を含む）。一括監査の出力に含まれる受領記録も同じ形式で照合する。不一致ならファイルの取り違え、出力形式、実行環境の差を調べる。終了値が0で、今回作成したディレクトリに `audit.json` がある場合のみ参照する。原本・監査結果は公開しない。
 
 [再生記録](../research/2026-12-25-phase5-h4-evidence-review.md)との比較では、256試合・640イニング、移動20,218件、発令と達成各504件、通知492件を確認する。`coverage.original` の未検証を再生移動の検証件数で埋めない。違反は検証件数の内数で、対象外理由は試合単位。受領記録の一致はH4完了や最終実行を許可しない。
+
+<a id="phase-5-final-b"></a>
+## Phase 5 最終評価B案の原本を再確認する
+
+対象は [#691 の最終評価](../research/2026-12-27-phase5-final-b-results.md)の保存物だけ。開発用64組とは別に扱う。新しい対戦は生成しない。復元にはLinux x64、Node 22.14.0、Python 3.12、生成版 `9a2f858` を読める検査版 `7eec148` を使う。
+
+1. 本人だけが閲覧できることを確認し、作業ツリー外の本人専用の空の場所に分割15件と一覧、照合値、復元手順を取得する。追加一式は別に置く。共有や不一致があれば利用を保留する。
+2. [結果文書の照合値](../research/2026-12-27-phase5-final-b-results.md)を基準に分割一覧と結合後の一式を照合する。`archive.sha256` 自体のSHA-256は `48beafe0989adcce30cc4fcb83bbe03ec74ad68a1b3c12979ed85c3f18aba90f`、`RESTORE.txt` は `a3d2b3a8a0aae12d6fed1d73e772e00d18b9c85da0ad3fa83b43b9693438c885` と照合し、同手順の展開までを行う。展開先の絶対パスを KIT とする。出力先 OUT は展開先・作業ツリーの外の本人専用ディレクトリ内にある未使用のファイル名とする。
+3. 変更のない検査版のリポジトリ直下で、次の照合を行う。原本に欠損・改変があれば再生成で埋めず、#396・#316 で原因を確認する。
+
+```bash
+(
+  set -euo pipefail
+  set -C
+  umask 077
+  test "$(git rev-parse HEAD)" = 7eec148265eb95363366e89ef2b474ff77f24f7a
+  test -z "$(git status --porcelain)"
+  test "$(node -v)" = v22.14.0
+  (cd "${KIT:?}" && sha256sum --quiet --check SHA256SUMS)
+  python3 -B experiments/phase5-design/final_b_once.py "$(git rev-parse HEAD)" report "$KIT" \
+    e799b417a2a5b5c9d287a85b6d1a59f9c2690004c9f9f3986867f6f496f44869 > "${OUT:?}"
+  cmp "$OUT" "$KIT/checked.out"
+  sha256sum "$OUT"
+)
+```
+
+再監査報告のSHA-256は `885c2596194bf37c55dcab143fa31b4352df12d1010bd34a27f45928cf0e40fc`。追加一式には設定別の補足計算と復元ログがある。補足計算を行う場合は、`RESTORE.txt` の展開先名 `evidence` を最初から小文字の `kit` に読み替える。追加一式の照合値を確認してから `kit` の親ディレクトリに展開し、同梱の `RECHECK.txt` に従う。
