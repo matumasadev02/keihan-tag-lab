@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: lab
+      POSTGRES_PASSWORD: ${LAB_ADMIN_PASSWORD:?Run bash init-env.sh}
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "lab"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  migrate:
+    image: postgres:17-alpine
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${LAB_ADMIN_PASSWORD:?Run bash init-env.sh}
+      APP_PASSWORD: ${LAB_API_PASSWORD:?Run bash init-env.sh}
+    volumes:
+      - ./db/upgrade.sql:/upgrade.sql:ro
+    command: ["psql", "-X", "-h", "db", "-U", "postgres", "-d", "lab", "-v", "ON_ERROR_STOP=1", "-f", "/upgrade.sql"]
+  api:
+    build: .
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      HOST: 0.0.0.0
+      PGHOST: db
+      PGUSER: lab_api
+      PGDATABASE: lab
+      PGPASSWORD: ${LAB_API_PASSWORD:?Run bash init-env.sh}
+    ports:
+      - "127.0.0.1:${LAB_PORT:-3100}:3100"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3100/health/ready').then(r => process.exit(r.ok ? 0 : 1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+volumes:
+  data:
