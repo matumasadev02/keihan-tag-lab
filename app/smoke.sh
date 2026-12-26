@@ -9,7 +9,9 @@ export LAB_PORT=0
 compose() {
   docker compose --env-file /dev/null -p "$project" -f compose.yaml "$@"
 }
+backups=$(mktemp -d)
 cleanup() {
+  rm -rf -- "$backups"
   compose down --volumes --rmi local
 }
 trap cleanup EXIT
@@ -55,6 +57,20 @@ compose stop db
 check live 200
 check ready 503
 compose start db
+check ready 200
+
+# A paired clock has ten complete steps plus one private check-in. Confirm
+# the extra receipt survives a complete backup without opening its session.
+SERIES_FIXTURE=$(compose exec -T api node --input-type=module - before series < test/clock.integration.mjs)
+export SERIES_FIXTURE
+summary=$(bash ops/recovery.sh save "$backups" "$(compose ps -q db)" "$(compose ps -q api)" keihan-stage-trial)
+grep -Fxq '{"rooms":1,"simulations":1,"stopped":0}' <<< "$summary"
+grep -Fxq 'Restored commands: 21' <<< "$summary"
+echo "Isolated recovery including an unpaired check-in OK"
+compose exec -T -e SERIES_FIXTURE api node --input-type=module - after series < test/clock.integration.mjs
+unset SERIES_FIXTURE
+# Reset the per-process admission budget before the lobby fixtures.
+compose restart api
 check ready 200
 
 # Transfer only ephemeral test credentials, without printing them in the job log.
