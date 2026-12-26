@@ -41,10 +41,13 @@ compose run --rm --no-deps migrate
 [[ $(sql "SELECT has_table_privilege('lab_api','lab.schema_version','UPDATE')") == f ]]
 sql "UPDATE lab.schema_version SET version = 2"
 check ready 503
-if compose run --rm --no-deps migrate; then
-  echo "Unexpected schema accepted" >&2
+status=0
+output=$(compose run --rm --no-deps migrate 2>&1) || status=$?
+if [[ $status != 3 || $output != *"ERROR:  Unexpected schema version"* ]]; then
+  echo "Expected psql to reject schema version 2, got exit status $status" >&2
   exit 1
 fi
+echo "Unexpected schema version rejected"
 [[ $(sql "SELECT version FROM lab.schema_version") == 2 ]]
 sql "UPDATE lab.schema_version SET version = 1"
 check ready 200
