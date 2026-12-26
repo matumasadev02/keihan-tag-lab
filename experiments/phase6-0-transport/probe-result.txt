@@ -1,0 +1,10 @@
+Python 3.12.14 aiohttp 3.14.5
+sse A PASS [1, 2, 4, 5]
+sse B PASS [1, 2, 4, 5]
+websocket A PASS [1, 2, 4, 5]
+websocket B PASS [1, 2, 4, 5]
+Common hunter trace: [{"area":null,"main":{"candidates":["A","B"],"due":60},"phase":"active","v":1},{"area":"north","main":{"candidates":["A","B"],"due":60},"phase":"active","v":2},{"area":"south","main":{"candidates":["A","B"],"due":60},"phase":"active","v":4},{"area":"south","main":{"candidates":["A","B"],"due":60},"phase":"stopped","v":5}]
+sse extra after 2 DETECTED
+sse extra after 5 DETECTED
+websocket extra after 2 DETECTED
+websocket extra after 5 DETECTED
