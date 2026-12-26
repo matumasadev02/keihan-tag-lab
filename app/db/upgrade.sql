@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS lab.schema_version (
 INSERT INTO lab.schema_version VALUES (1, 1) ON CONFLICT (id) DO NOTHING;
 DO $$
 BEGIN
-  IF (SELECT version FROM lab.schema_version WHERE id = 1) NOT IN (1, 2, 3, 4) THEN
+  IF (SELECT version FROM lab.schema_version WHERE id = 1) NOT IN (1, 2, 3, 4, 5) THEN
     RAISE EXCEPTION 'Unexpected schema version';
   END IF;
 END $$;
@@ -50,4 +50,17 @@ UPDATE lab.schema_version SET version = 3 WHERE id = 1 AND version = 2;
 ALTER TABLE lab.lobby ADD COLUMN IF NOT EXISTS simulation jsonb;
 GRANT UPDATE (simulation) ON lab.lobby TO lab_api;
 UPDATE lab.schema_version SET version = 4 WHERE id = 1 AND version = 3;
+-- Keep the expected digest separate from the journal. Never refresh it when
+-- reapplying v5 or stopping a room with damaged data.
+ALTER TABLE lab.lobby ADD COLUMN IF NOT EXISTS simulation_checksum bytea;
+CREATE OR REPLACE FUNCTION lab.journal_checksum(uuid, uuid, boolean, text, text, jsonb)
+RETURNS bytea LANGUAGE sql STABLE STRICT
+AS $$
+  SELECT sha256(convert_to(jsonb_build_array($1, $2, $3, $4, $5, $6)::text, 'UTF8'))
+$$;
+UPDATE lab.lobby
+SET simulation_checksum = lab.journal_checksum(id, plan, host_runs, host_key, guest_key, simulation)
+WHERE simulation IS NOT NULL AND (SELECT version FROM lab.schema_version WHERE id=1) = 4;
+GRANT UPDATE (simulation_checksum) ON lab.lobby TO lab_api;
+UPDATE lab.schema_version SET version = 5 WHERE id = 1 AND version = 4;
 COMMIT;

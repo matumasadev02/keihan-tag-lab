@@ -145,7 +145,21 @@ async function concurrentMoves() {
   }
 }
 
-if (process.argv[2] === "truncated") {
+if (process.argv[2] === "pending") {
+  console.log(JSON.stringify(await setup()));
+} else if (process.argv[2] === "damaged") {
+  const game = JSON.parse(process.env.SIMULATION_FIXTURE);
+  for (const cookie of [game.runner, game.hunter]) {
+    const room = await get(cookie);
+    assert.deepEqual(room.simulation, { status: "unavailable" });
+    assert.doesNotMatch(JSON.stringify(room), /checksum|journal_ok|actionId/);
+  }
+  await request(game.path + "/simulation/moves", game.runner, game.first, 409);
+  await request(game.path + "/simulation/start", game.host, game.start, 409);
+  const { plan, inning, team } = await get(game.hunter);
+  await request(game.path + "/stop", game.hunter, { plan, inning, team });
+  assert.deepEqual((await get(game.runner)).simulation, { status: "stopped" });
+} else if (process.argv[2] === "truncated") {
   const { game } = JSON.parse(process.env.SIMULATION_FIXTURE);
   for (const cookie of [game.runner, game.hunter]) {
     assert.deepEqual((await get(cookie)).simulation, { status: "unavailable" });
@@ -156,14 +170,15 @@ if (process.argv[2] === "truncated") {
   console.log("Truncated history cannot restart or advance");
 } else if (process.argv[2] === "restore") {
   const { Pool } = await import("pg");
-  const { replay } = await import("./dist/simulation.js");
+  const { verifiedJournal, roomColumns } = await import("./dist/lobby.js");
   const db = new Pool();
   const { rows } = await db.query(
-    "SELECT simulation, safety_stopped FROM lab.lobby WHERE simulation IS NOT NULL ORDER BY safety_stopped");
+    `SELECT ${roomColumns} FROM lab.lobby WHERE simulation IS NOT NULL ORDER BY safety_stopped`);
   await db.end();
   assert.deepEqual(rows.map(r => r.safety_stopped), [false, true]);
   for (const row of rows) {
-    const state = replay(row.simulation);
+    const { replay } = await import("./dist/simulation.js");
+    const state = replay(verifiedJournal(row));
     assert.equal(state.tick, 0);
     assert.equal(state.pending.actionId, "first");
     assert.equal(state.pending.role, "runner");

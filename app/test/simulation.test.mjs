@@ -5,7 +5,7 @@ import { roomView } from "../dist/lobby.js";
 
 const empty = { version: 1, startRevision: 3, moves: [] };
 const room = {
-  id: "test", plan: "plan", host_key: "a", guest_key: "b", host_runs: true,
+  journal_ok: true, id: "test", plan: "plan", host_key: "a", guest_key: "b", host_runs: true,
   host_ready: true, guest_ready: true, safety_stopped: false,
   host_revision: 2, guest_revision: 1, invitation: null, expires_at: new Date(0)
 };
@@ -86,4 +86,18 @@ test("a restored journal must match the shared room revision, including a stop",
   const stopped = { ...saved, safety_stopped: true, state_revision: "14" };
   assert.equal(roomView(stopped, "a").simulation.tick, 4);
   assert.deepEqual(roomView({ ...stopped, simulation: truncated }, "a").simulation, { status: "stopped" });
+});
+
+test("a failed journal check hides pending data and blocks a valid-looking replacement", () => {
+  const r = { ...room, state_revision: "4", journal_ok: false };
+  for (const simulation of [null, empty, { ...empty, moves: [
+    { role: "runner", actionId: "first", from: "S0", to: "S3", tick: 0 }
+  ] }]) {
+    for (const key of ["a", "b"]) {
+      const snapshot = roomView({ ...r, simulation }, key);
+      assert.deepEqual(snapshot.simulation, { status: "unavailable" });
+      assert.equal(snapshot.stateRevision, 4);
+      assert.equal("journal_ok" in snapshot, false);
+    }
+  }
 });

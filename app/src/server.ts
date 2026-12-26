@@ -13,7 +13,7 @@ pool.on("error", () => console.error("Idle database connection lost"));
 
 const app = buildApp(async () => {
   const result = await pool.query("SELECT version FROM lab.schema_version WHERE id = 1");
-  return result.rows[0]?.version === 4;
+  return result.rows[0]?.version === 5;
 });
 app.register(registerPages);
 app.register(async api => registerLobby(api, pool), { prefix: "/api" });
