@@ -86,16 +86,42 @@ await post(route + "/stop", a.cookie, stop(b.room), 403);
 await post(route + "/stop", a.cookie, stop(a.room), 409);
 await post(route + "/stop", a.cookie, { ...stop(first), inning: 2 }, 400);
 
-// Simulate a disconnected device. A stale active snapshot cannot release its local stop.
-await left.disconnect();
-const localStop = { target: first, blocked: true, confirmed: false };
-function retry(room) {
-  const target = localStop.target;
-  if (!room || !room.paired || !["id", "plan", "inning", "team"].every(k => room[k] === target[k])) {
-    return null;
-  }
-  return post("/rooms/" + target.id + "/stop", a.cookie, stop(target));
+// Exercise the client contract with a real transport and a count of attempted
+// requests. The server rejecting a request is not evidence of local blocking.
+function simulatedDevice(cookie) {
+  let current = null;
+  let target = null;
+  let confirmed = false;
+  let readyRequests = 0;
+  const matches = room => target && room?.paired &&
+    ["id", "plan", "inning", "team"].every(k => room[k] === target[k]);
+  return {
+    receive(room) {
+      current = room;
+      if (matches(room) && room.safetyStopped) confirmed = true;
+    },
+    stopOffline() { target = current; },
+    retry() {
+      if (!matches(current)) return null;
+      return post("/rooms/" + target.id + "/stop", cookie, stop(target));
+    },
+    markReady(value) {
+      if (target || !current?.paired || current.safetyStopped) return null;
+      readyRequests++;
+      return post("/rooms/" + current.id + "/ready", cookie, ready(current, value));
+    },
+    counts() { return { readyRequests, confirmed }; }
+  };
 }
+const device = simulatedDevice(a.cookie);
+device.receive(first);
+await device.markReady(true);
+device.receive(await left.state());
+assert.ok((await right.state()).otherReady);
+assert.deepEqual(device.counts(), { readyRequests: 1, confirmed: false });
+await left.disconnect();
+device.stopOffline();
+assert.equal(device.markReady(false), null);
 await post(route + "/ready", b.cookie, ready(b.room, true));
 const marked = await right.state();
 assert.equal(marked.ready, true);
@@ -103,30 +129,40 @@ await post(route + "/ready", b.cookie, ready(marked, false));
 await right.state();
 left = await listen(a.cookie, 200, "1");
 const latest = await left.state();
-assert.equal(latest.stateRevision, 3);
+assert.equal(latest.stateRevision, 4);
 assert.equal(latest.otherReady, false);
 assert.equal(latest.safetyStopped, false);
-assert.ok(localStop.blocked && !localStop.confirmed);
+device.receive(latest);
+assert.equal(device.markReady(false), null);
+assert.deepEqual(device.counts(), { readyRequests: 1, confirmed: false });
 for (const wrong of [null, outsider.room, b.room, { ...latest, inning: 2 }, { ...latest, plan: a.room.plan }]) {
-  assert.equal(retry(wrong), null);
+  device.receive(wrong);
+  assert.equal(device.retry(), null);
 }
 // Ignore the first response, then retry. No extra event or second state change.
-await retry(latest);
+device.receive(latest);
+await device.retry();
+assert.equal(device.markReady(false), null);
+assert.deepEqual(device.counts(), { readyRequests: 1, confirmed: false });
 const stopped = await left.state();
 const other = await right.state();
-assert.equal(stopped.stateRevision, 4);
-assert.equal(other.stateRevision, 4);
+assert.equal(stopped.stateRevision, 5);
+assert.equal(other.stateRevision, 5);
 assert.ok(stopped.safetyStopped && other.safetyStopped);
-const receipt = await retry(stopped);
+const receipt = await device.retry();
 assert.deepEqual(receipt.room, stopped);
-localStop.confirmed = receipt.room.safetyStopped;
-assert.ok(localStop.blocked && localStop.confirmed);
+device.receive(receipt.room);
+assert.equal(device.markReady(true), null);
+device.receive(latest); // A delayed active snapshot after confirmation must not resume operations.
+assert.equal(device.markReady(true), null);
+assert.deepEqual(device.counts(), { readyRequests: 1, confirmed: true });
 await post(route + "/ready", a.cookie, ready(latest, true), 409);
 await post(route + "/leave", b.cookie, {});
 await Promise.all([left.closed(), right.closed()]);
 for (const cookie of [a.cookie, b.cookie]) {
-  await listen(cookie, 403, "4");
-  assert.equal(retry(await session(cookie)), null);
+  await listen(cookie, 403, "5");
+  device.receive(await session(cookie));
+  assert.equal(device.retry(), null);
 }
 await post(route + "/stop", a.cookie, stop(first), 403);
 
