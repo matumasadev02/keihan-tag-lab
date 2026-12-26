@@ -1,0 +1,174 @@
+// Run only via load.sh. The API and generator are separate processes in one container.
+import { createHash, randomBytes, randomUUID } from "node:crypto";
+import { setTimeout as sleep } from "node:timers/promises";
+import { Pool } from "pg";
+
+const count = Number(process.argv[2]);
+const full = process.argv[3] === "full";
+const rounds = full ? 180 : 6;
+const interval = full ? 5000 : 500;
+const url = "http://127.0.0.1:3100/api/rooms/";
+const peers = [];
+const samples = [];
+let completed = 0;
+let phase = "setup";
+function check(value) {
+  if (!value) throw new Error("invalid response");
+}
+async function post(peer, action, body) {
+  const response = await fetch(url + peer.id + "/" + action, {
+    method: "POST", signal: AbortSignal.timeout(10000),
+    headers: { Cookie: peer.cookie, "Content-Type": "application/json", "X-Lab-Request": "1" },
+    body: JSON.stringify({ plan: peer.plan, inning: 1, ...body })
+  });
+  check(response.status === 200);
+  return response.json();
+}
+async function connect(peer) {
+  const res = await fetch(url + peer.id + "/events", {
+    headers: { Cookie: peer.cookie }, signal: AbortSignal.timeout(rounds * interval + 120000)
+  });
+  check(res.status === 200);
+  const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+  let buffer = "";
+  peer.next = async (closing = false) => {
+    for (;;) {
+      const end = buffer.indexOf("\n\n");
+      if (end < 0) {
+        const chunk = await reader.read();
+        check(!chunk.done);
+        buffer += chunk.value;
+        continue;
+      }
+      const frame = buffer.slice(0, end);
+      buffer = buffer.slice(end + 2);
+      if (frame === ": keepalive") continue;
+      const [name, data] = frame.split("\ndata: ");
+      if (closing) {
+        check(name === "event: closed" && data === "{}" && buffer === "");
+        check((await reader.read()).done);
+        return;
+      }
+      if (name === "event: result") {
+        check(peer.team === "B" && peer.room.simulation.tick === 4 &&
+          JSON.parse(data).status === "success" && !peer.result);
+        peer.result = true;
+        continue;
+      }
+      check(name === "event: state");
+      const { room } = JSON.parse(data);
+      check(room.id === peer.id && room.plan === peer.plan && room.team === peer.team &&
+        room.role === (peer.team === "A" ? "runner" : "hunter") &&
+        room.stateRevision > (peer.room?.stateRevision ?? -1) && !room.safetyStopped);
+      peer.room = room;
+      return room;
+    }
+  };
+  check((await peer.next()).stateRevision === 1);
+}
+async function setup() {
+  check(/^keihan-load-[a-f0-9]{20}$/.test(process.env.LAB_DISPOSABLE) &&
+    process.env.LAB_LOCAL_HTTP === "1" && process.env.PGHOST === "db" &&
+    process.env.PGDATABASE === "lab" && [1, 10, 30].includes(count));
+  const db = new Pool();
+  try {
+    check((await db.query("SELECT 1 FROM lab.lobby LIMIT 1")).rowCount === 0);
+    // Seed paired fixtures. Admission and invitation throttling are outside this test.
+    for (let i = 0; i < count; i++) {
+      const id = randomUUID();
+      const plan = randomUUID();
+      const keys = ["A", "B"].map(team => {
+        const token = randomBytes(32).toString("hex");
+        peers.push({ id, plan, team, cookie: "keihan_session=" + token });
+        return createHash("sha256").update(token).digest("hex");
+      });
+      await db.query(`INSERT INTO lab.lobby
+        (id, plan, host_key, guest_key, host_runs, expires_at, host_revision, state_revision)
+        VALUES ($1,$2,$3,$4,true,now()+interval '1 hour',1,1)`, [id, plan, ...keys]);
+    }
+  } finally {
+    await db.end();
+  }
+  await Promise.all(peers.map(connect));
+}
+async function ready(index, measure) {
+  const value = index % 2 === 0;
+  const revision = 1 + 2 * (index + 1);
+  const requests = peers.map(p => {
+    p.sent = performance.now();
+    return post(p, "ready", { ready: value, revision: p.room.revision });
+  });
+  const deliveries = peers.map(async (peer, i) => {
+    let received;
+    do {
+      const room = await peer.next();
+      check(room.stateRevision <= revision);
+      if (room.otherReady === value) received ??= performance.now();
+    } while (peer.room.stateRevision < revision);
+    check(peer.room.ready === value && peer.room.otherReady === value && received !== undefined);
+    if (measure) samples.push(received - peers[i ^ 1].sent);
+  });
+  await Promise.all([...requests, ...deliveries]);
+}
+async function simulate() {
+  await ready(rounds, false);
+  await Promise.all(peers.filter(p => p.team === "A").map(p =>
+    post(p, "simulation/start", { stateRevision: p.room.stateRevision })));
+  await Promise.all(peers.map(async p => check((await p.next()).simulation.tick === 0)));
+  for (let tick = 0; tick < 6; tick++) {
+    await Promise.all(peers.map(async p => {
+      const receipt = await post(p, "simulation/moves", {
+        actionId: "move-" + tick, tick, from: p.room.simulation.station, to: p.team === "A" ? "S1" : "S2"
+      });
+      check(receipt.accepted && receipt.tick === tick);
+      while (p.room.simulation.tick === tick) await p.next();
+      check(p.room.simulation.tick === tick + 1);
+    }));
+  }
+  for (const p of peers) check(p.room.simulation.status === "ended" && !!p.result === (p.team === "B"));
+}
+async function bounded(operation) {
+  let timer;
+  try {
+    await Promise.race([operation, new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error("timeout")), 15000);
+    })]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+try {
+  await bounded(setup());
+  phase = "ready";
+  const start = performance.now();
+  for (let i = 0; i < rounds; i++) {
+    await sleep(Math.max(0, start + i * interval - performance.now()));
+    await bounded(ready(i, true));
+    completed++;
+    if (completed % 30 === 0) console.log({ rooms: count, completed });
+  }
+  await sleep(Math.max(0, start + rounds * interval - performance.now()));
+  const durationMs = Math.round(performance.now() - start);
+  phase = "simulation";
+  await bounded(simulate());
+  phase = "closure";
+  await bounded(Promise.all(peers.filter(p => p.team === "A").map(async p => {
+    const res = await fetch(url + p.id + "/leave", {
+      method: "POST", signal: AbortSignal.timeout(10000), body: "{}",
+      headers: { Cookie: p.cookie, "Content-Type": "application/json", "X-Lab-Request": "1" }
+    });
+    check(res.status === 200 && (await res.json()).room === null);
+  })));
+  await bounded(Promise.all(peers.map(p => p.next(true))));
+  samples.sort((a, b) => a - b);
+  check(samples.length === peers.length * rounds);
+  const percentile = q => Math.ceil(samples[Math.ceil(q * samples.length) - 1]);
+  console.log(JSON.stringify({
+    rooms: count, connections: peers.length, rounds, interval, durationMs, samples: samples.length,
+    p50Ms: percentile(.50), p95Ms: percentile(.95), maxMs: percentile(1), simulations: count
+  }));
+} catch {
+  // Do not print bodies, session credentials, DB errors or room identifiers.
+  console.error(JSON.stringify({ failed: true, rooms: count, phase, completed }));
+  process.exit(1);
+}
