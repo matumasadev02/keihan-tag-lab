@@ -1,4 +1,4 @@
-import { appendRail, railPlan, railView, validCommand, verifiedRail, type RailEntry, type RailPlan } from "./rail.js";
+import { appendRail, clockView, railPlan, railView, validCommand, verifiedRail, type RailEntry, type RailPlan } from "./rail.js";
 import { isMove, liveResult, replay, simulationView, submit, type Journal } from "./simulation.js";
 import { RoomStreams } from "./room-streams.js";
 import { createHash, randomBytes, randomInt, randomUUID } from "node:crypto";
@@ -68,10 +68,12 @@ export function roomView(room: Room, key: string) {
   const paired = room.guest_key !== null;
   const role = host === room.host_runs ? "runner" : "hunter";
   const rail = room.simulation?.version === 2 ? railView(room, role) : undefined;
-  const simulation = rail || (room.simulation == null && room.journal_ok && !room.rail_log?.length) ? undefined
+  const match = room.simulation?.version === 3 ? clockView(room, role) : undefined;
+  const simulation = rail || match || (room.simulation == null && room.journal_ok && !room.rail_log?.length) ? undefined
     : simulationView(verifiedJournal(room), role, room.safety_stopped);
   // Reserve one intermediate revision only for the team that has submitted.
   const privateStep = rail ? ("ownRevision" in rail ? rail.ownRevision : 65)
+    : match && "submitted" in match && match.submitted ? 1
     : simulation && "submitted" in simulation && simulation.submitted ? 1 : 0;
   return {
     id: room.id,
@@ -80,6 +82,7 @@ export function roomView(room: Room, key: string) {
     stateRevision: Number(room.state_revision) + privateStep,
     ...(simulation && { simulation }),
     ...(rail && { rail }),
+    ...(match && { match }),
     safetyStopped: room.safety_stopped,
     expiresAt: room.expires_at,
     invitation: host ? room.invitation : null,
@@ -148,8 +151,14 @@ export function registerLobby(api: FastifyInstance, db: Pool) {
       const room = await current(key);
       if (room?.id !== id) return null;
       const view = roomView(room, key);
-      const result = view.role === "hunter" && view.simulation?.status === "running" && room.simulation?.version === 1
-        ? liveResult(room.simulation, previousTick) : null;
+      let result = null;
+      if (view.role === "hunter" && !room.safety_stopped) {
+        if (view.simulation?.status === "running" && room.simulation?.version === 1) {
+          result = liveResult(room.simulation, previousTick);
+        } else if (view.match?.status === "running") {
+          result = verifiedRail(room)?.notice?.(previousTick) ?? null;
+        }
+      }
       return { room: view, result };
     });
   });
@@ -223,7 +232,7 @@ export function registerLobby(api: FastifyInstance, db: Pool) {
   });
 
   // Explicit local test action only. Pairing and both ready flags alone never start a game.
-  function start(rail: boolean) {
+  function start(mode: 1 | 2 | 3) {
     return async (req: FastifyRequest<{Params: {id: string}}>, reply: FastifyReply) => {
       const b = req.body;
       if (!exactBody(b, ["plan", "inning", "stateRevision"]) || b.inning !== 1 ||
@@ -232,7 +241,7 @@ export function registerLobby(api: FastifyInstance, db: Pool) {
       const key = identity(req);
       const id = req.params.id;
       if (!key || !uuid.test(id)) return denied(reply);
-      const log: Journal | RailPlan = rail ? railPlan(b.stateRevision) : { version: 1, startRevision: b.stateRevision, moves: [] };
+      const log: Journal | RailPlan = mode !== 1 ? railPlan(b.stateRevision, mode === 3) : { version: 1, startRevision: b.stateRevision, moves: [] };
       const result = await db.query(
         `UPDATE lab.lobby SET simulation=$1, simulation_checksum=${checksum("$1")}, state_revision=state_revision+1
          WHERE id=$2 AND host_key=$3 AND plan=$4 AND state_revision=$5
@@ -244,26 +253,30 @@ export function registerLobby(api: FastifyInstance, db: Pool) {
         const room = await current(key);
         if (!room || room.id !== id || room.host_key !== key) return denied(reply);
         if (room.plan !== b.plan || room.simulation?.startRevision !== b.stateRevision ||
-            room.safety_stopped || !(rail ? verifiedRail(room) : verifiedJournal(room))) return unavailable(reply);
+            room.safety_stopped || room.simulation.version !== mode || !(mode !== 1 ? verifiedRail(room) : verifiedJournal(room))) return unavailable(reply);
       }
       return { started: true };
     };
   }
-  api.post("/rooms/:id/simulation/start", start(false));
+  api.post("/rooms/:id/simulation/start", start(1));
   if (process.env.LAB_LOCAL_HTTP === "1") {
-    api.post("/rooms/:id/rail/start", start(true));
-    api.post<{Params: {id: string}}>("/rooms/:id/actions", async (req, reply) => {
-      const b = req.body;
-      if (!exactBody(b, ["plan", "inning", "actionId", "ownRevision", "choiceId"]) ||
-          b.inning !== 1 || typeof b.plan !== "string" || !uuid.test(b.plan) || !validCommand(b)) return invalid(reply);
-      const key = identity(req);
-      if (!key || !uuid.test(req.params.id)) return denied(reply);
-      const status = await appendRail(db, roomColumns, key, req.params.id, b.plan, b);
-      if (status === 403) return denied(reply);
-      if (status === 409) return unavailable(reply);
-      if (status === 201) streams.changed(req.params.id);
-      return { accepted: true, actionId: b.actionId, ownRevision: b.ownRevision };
-    });
+    api.post("/rooms/:id/rail/start", start(2));
+    api.post("/rooms/:id/match/start", start(3));
+    for (const shared of [false, true]) {
+      const path = shared ? "/rooms/:id/match/actions" : "/rooms/:id/actions";
+      api.post<{Params: {id: string}}>(path, async (req, reply) => {
+        const b = req.body;
+        if (!exactBody(b, ["plan", "inning", "actionId", "ownRevision", "choiceId"]) ||
+            b.inning !== 1 || typeof b.plan !== "string" || !uuid.test(b.plan) || !validCommand(b)) return invalid(reply);
+        const key = identity(req);
+        if (!key || !uuid.test(req.params.id)) return denied(reply);
+        const status = await appendRail(db, roomColumns, key, req.params.id, b.plan, b, shared);
+        if (status === 403) return denied(reply);
+        if (status === 409) return unavailable(reply);
+        if (status === 201) streams.changed(req.params.id);
+        return { accepted: true, actionId: b.actionId, ownRevision: b.ownRevision };
+      });
+    }
   }
 
   api.post<{Params: {id: string}}>("/rooms/:id/simulation/moves", async (req, reply) => {
