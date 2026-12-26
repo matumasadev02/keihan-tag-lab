@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from audit_b_development_evidence import PROTOCOL
+from final_b_synthetic_analysis import analyze
 from final_b_audit_join import AuditFixtures, assess, development, digest, encode
 
 
@@ -46,6 +47,12 @@ class Join(unittest.TestCase):
             AuditFixtures(self.root, dict(self.origin, commit="other"), "normal")
         with self.assertRaises(ValueError):
             development(self.root, path)
+
+    def test_legacy_analysis_rejects_audited_stores(self):
+        store = AuditFixtures(self.root, self.origin, "gap")
+        store.save(next(iter(store.groups)))
+        with self.assertRaisesRegex(ValueError, "pattern-only"):
+            analyze(store)
 
     def test_resume(self):
         store = AuditFixtures(self.root, self.origin, "normal")

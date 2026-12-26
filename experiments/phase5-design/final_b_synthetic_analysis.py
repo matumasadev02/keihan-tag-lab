@@ -7,11 +7,13 @@ from final_b_synthetic_store import SyntheticStore
 
 
 def analyze(store: SyntheticStore):
+    if type(store) is not SyntheticStore:
+        raise ValueError("pattern-only analysis requires an unaudited synthetic store")
     receipt = store.inspect()
-    return analyze_receipt(receipt)
+    return _synthetic_statistics(receipt)
 
 
-def analyze_receipt(receipt, stored=None):
+def _synthetic_statistics(receipt, stored=None):
     pattern = {k: receipt[k] for k in ("missing", "abnormal")}
     if stored is not None:
         pattern["stored"] = stored

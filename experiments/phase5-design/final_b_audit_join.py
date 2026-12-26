@@ -6,7 +6,7 @@ from pathlib import Path
 from audit_b_development_evidence import expected_groups, need
 from audit_development_group import LOCK, locked, summarize_coverage
 from development_receipt import inspect
-from final_b_synthetic_analysis import analyze_receipt
+from final_b_synthetic_analysis import _synthetic_statistics
 from final_b_synthetic_store import SyntheticStore, digest, encode
 
 REQUIRED = ("independentLegality", "permittedObservation", "safetyAndPendingCapture",
@@ -112,7 +112,7 @@ class AuditFixtures(SyntheticStore):
                 cases.extend(body["cases"])
                 metrics = [c["metrics"] for c in body["cases"]]
             stored.append(dict(group=group, metrics=metrics))
-        stats = analyze_receipt(receipt, stored)
+        stats = _synthetic_statistics(receipt, stored)
         need(stats["overall"]["received"] == len(receipt["hashes"]) and
              stats["finalLocked"] is True and stats["authorization"] is False and
              stats["synthetic"] is True, "analysis boundary")
