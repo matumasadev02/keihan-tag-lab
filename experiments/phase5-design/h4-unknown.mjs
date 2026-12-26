@@ -33,8 +33,8 @@ export function channel({match,inning,runner},slots){
     next++;
     const received=proofs.filter(p=>p?.issuer===issuer&&p.verified===true&&
       p.match===match&&p.inning===inning&&p.runner===runner&&p.through===at&&
-      Number.isSafeInteger(p.receivedAt)&&p.receivedAt>=0&&p.receivedAt<=at);
-    const confirmed=received.length>0&&received.every(p=>p.receivedAt===at&&p.continuing===true);
+      Number.isSafeInteger(p.receivedAt)&&p.receivedAt===at);
+    const confirmed=received.length>0&&received.every(p=>p.continuing===true);
     const {slot,teamId,region,observedAt}=frame;
     return Object.freeze(project({slot,teamId,region,observedAt},'unknown',confirmed?received[0]:null,false));
   };
@@ -44,7 +44,7 @@ function checkInning(scope,b,i,prior){
   const slots=prior.slots.map(s=>s.slot);
   assert.equal(prior.inning,b.inning);
   assert.deepEqual(b.regionNotices.map(f=>f.slot),slots);
-  const streams=Object.fromEntries(['instant','late','absent','replay','blind','alternate','pending','blank']
+  const streams=Object.fromEntries(['instant','late','absent','replay','blind','alternate','claimOnly','pending','blank']
     .map(k=>[k,channel(scope,slots)]));
   const reports=b.events.filter(e=>e.kind==='synthetic-report');
   const stop=b.events.at(-1);
@@ -70,10 +70,12 @@ function checkInning(scope,b,i,prior){
     last=proofs;
     // Vary private fields at the same authorization boundary. Never send them onward.
     const alternate=send('alternate',proofs,{...frame,privateDestination:'other',claim:true});
+    const claimOnly=send('claimOnly',proofs,{...frame,privateDestination:'first',claim:true});
     const pending=send('pending',denied);
     const loss=absent;
     const blank=send('blank',issue(scope,at,[]),{...frame,region:null,observedAt:null});
     assert.deepEqual(instant,alternate);
+    assert.deepEqual(instant,claimOnly);
     const unknown={slot:at,teamId:b.runner,region:null,observedAt:null};
     for(const output of [pending,loss,blank,late,absent,replay])assert.deepEqual(output,unknown);
     const prev=prior.slots[j].outputs.unknown;
@@ -85,7 +87,7 @@ function checkInning(scope,b,i,prior){
     if(capture)assert.deepEqual(instant,unknown);
     assert.deepEqual(blind,frame);
     return {slot:at,capture,instant,late,absent,replay,blind,
-      privateDifference:!same(instant,alternate),reasonDifference:!same(pending,loss)||!same(loss,blank),
+      privateDifference:!same(instant,alternate)||!same(instant,claimOnly),reasonDifference:!same(pending,loss)||!same(loss,blank),
       confirmationDifference:!same(blind,pending)};
   });
   return {inning:b.inning,rows};

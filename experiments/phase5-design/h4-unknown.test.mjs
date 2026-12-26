@@ -23,6 +23,13 @@ test('duplicates agree, conflicting trusted confirmations withhold in either ord
   for(const pair of [[yes,no],[no,yes]])assert.deepEqual(once(pair),unknown(60));
   assert.deepEqual(once([yes,{...no,receivedAt:61}]),frame(60));
 });
+test('early and late records never override an on-time confirmation',()=>{
+  const valid=proof(60);
+  for(const receivedAt of [59,61])for(const continuing of [true,false]){
+    const other={...valid,receivedAt,continuing};
+    for(const pair of [[valid,other],[other,valid]])assert.deepEqual(once(pair),frame(60));
+  }
+});
 test('missing proof does not stop play or allow later backfill',()=>{
   const send=channel(scope,[60,120,180]);
   assert.deepEqual(send(tick(60,[])),unknown(60));
