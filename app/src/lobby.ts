@@ -93,6 +93,8 @@ function exactBody(value: unknown, names: string[]): value is Record<string, unk
 }
 
 export function registerLobby(api: FastifyInstance, db: Pool) {
+  const stage = process.env.LAB_STAGE_TLS === "1";
+  if (stage && process.env.LAB_LOCAL_HTTP === "1") throw new Error("Conflicting transport modes");
   const streams = new RoomStreams();
   api.addHook("preClose", async () => streams.shutdown());
   const attempts = new Map<string, number>();
@@ -105,11 +107,14 @@ export function registerLobby(api: FastifyInstance, db: Pool) {
     reply.header("Cache-Control", "no-store");
     if (process.env.LAB_LOCAL_HTTP === "1" &&
         !/^(?:localhost|127\.0\.0\.1)(?::[0-9]+)?$/.test(req.headers.host ?? "")) return denied(reply);
+    // The private proxy preserves Host. Never derive the allowed origin from forwarding headers.
+    if (stage && req.headers.host !== "localhost:8443") return denied(reply);
     if (req.method === "GET") return;
     // The client always uses same-origin JSON requests. No CORS grants.
     const origin = req.headers.origin;
+    const expectedOrigin = stage ? "https://localhost:8443" : `${req.protocol}://${req.headers.host}`;
     if (req.headers["x-lab-request"] !== "1" ||
-        (origin && origin !== `${req.protocol}://${req.headers.host}`) ||
+        (origin && origin !== expectedOrigin) ||
         req.headers["content-type"] !== "application/json") return denied(reply);
   });
   api.setErrorHandler((error: {statusCode?: number}, _req, reply) => {
