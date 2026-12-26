@@ -118,8 +118,12 @@ function compareNotice(status, receivedAt, { at = slot, through = at, stopped = 
   const web = send(decision);
   assert.equal(send(decision), null);
   if (frame) {
-    assert.deepEqual(frame.recipients, ["B"]);
-    assert.deepEqual(frame.attributes, []);
+    // Check the entire public frame, including unexpected private fields.
+    assert.deepEqual(frame, {
+      tick: at, publicPhase: "running", recipients: ["B"], safetyNotice: null,
+      main: { id: "m1", kind: "visit-any", condition: [...targets].sort().join("|"), deadline },
+      status: receivedAt <= at ? status : "pending", attributes: []
+    });
   }
   assert.deepEqual(web, frame ? { status: names.get(frame.status) } : null);
   return web;
