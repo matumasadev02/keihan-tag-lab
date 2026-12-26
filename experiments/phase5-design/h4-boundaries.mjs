@@ -205,6 +205,13 @@ export function checkBoundaries(id,condition,match,split='development'){
     const achieved=i.main[0].result;
     assert.equal(achieved.status==='achieved'?achieved.t:null,visit,'first eligible visit');
     if(visit!==null)counts.visits++;
+    if(split==='reserved'){
+      const tie=visit===null&&path.captures.length>0&&issue<path.terminal&&path.terminal<deadline&&
+        targets.includes(path.presence.get(t.runner).get(path.terminal));
+      assert.deepEqual(t.generatedMissionRows.map(row=>row.tick),
+        visit!==null?[visit-t.start]:tie?[path.terminal-t.start]:[],'first recorded visit');
+      if(tie)counts.tiedVisits=(counts.tiedVisits??0)+1;
+    }
   }
   assert.deepEqual(result.timeline,timeline,'settlement clock');
   assert.equal(result.now,now);
