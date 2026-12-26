@@ -4,21 +4,26 @@
 
 ## 一括監査
 
-Linux x64、Node.js v22.14.0、Python 3.11以上。変更のない監査版のリポジトリ直下から実行する。書き込みを止めた原本のコピーの絶対パスを `EVIDENCE_DIR` に指定する。出力はリポジトリ・原本の外にある非公開の場所に保存する。
+Linux x64、Node.js v22.14.0、Python 3.11以上。変更のない監査版のリポジトリ直下から実行する。書き込みを止めた原本のコピーの絶対パスを `EVIDENCE_DIR` に指定する。出力先の親ディレクトリはリポジトリ・原本の外に非公開で用意し、絶対パスを `REPORT_PARENT` に指定する。
 
 ```bash
 (
   set -eu
   umask 077
+  parent=$(realpath -e "${REPORT_PARENT:?}")
+  records=$(realpath -e "${EVIDENCE_DIR:?}")
+  case "$parent/" in "$records/"*|"$(pwd -P)/"*) exit 1 ;; esac
+  out=$(mktemp -d "$parent/h4-replay.XXXXXXXX")
+  printf '%s\n' "$out"
   rev=$(git rev-parse HEAD)
   src=eb678bf4718881d94224481a00a013c99fbf4501
   cd experiments/phase5-design
-  python3 audit_development_group.py "${EVIDENCE_DIR:?}" --all-development \
-    --origin-commit "$src" --audit-commit "$rev"
+  python3 audit_development_group.py "$records" --all-development \
+    --origin-commit "$src" --audit-commit "$rev" > "$out/pending.json"
 )
 ```
 
-受領記録のSHA-256を前回の新規保存時と照合する。照合は[復元手順](../docs/verification.md)の受領記録の形式に従い、#635 用の値は使わない。欠落や不一致があれば集計を採用しない。各組と条件を原本ハッシュ、生成版、再生版に結び、全件正常の場合のみ次の検査件数を `boundaryChecks` に残す。
+終了値が0のときだけ、`pending.json` 内の受領記録のSHA-256を前回の新規保存時と照合する。照合は[復元手順](../docs/verification.md)の受領記録の形式に従い、#635 用の値は使わない。欠落や不一致があれば集計を採用しない。各組と条件を原本ハッシュ、生成版、再生版に結び、全件正常の場合のみ次の検査件数を `boundaryChecks` に残す。
 
 | 対象 | 照合する内容 | 限界 |
 |---|---|---|

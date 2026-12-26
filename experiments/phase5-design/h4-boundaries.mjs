@@ -81,7 +81,13 @@ function reconstruct(t,b,settings,g,moves,counts){
   return {presence,readyTimes,terminal,captures,stop};
 }
 
-function checkHistory(t,path,settings,counts){
+function checkChoice(row,d){
+  assert(row,'missing policy record');
+  assert.deepEqual([row.at,row.team,row.actionId,row.rng],[d.at,d.team,d.actionId,d.rngAfter],
+    'policy choice and draw');
+}
+
+function checkHistory(t,b,path,settings,counts,predictionAudit){
   const {regionConfig:cfg,board,researchLoop:r}=settings;
   assert.equal(cfg.observationDelaySeconds,0);
   assert.deepEqual([cfg.missingOffsets,cfg.unverifiedOffsets],[[],[]]);
@@ -101,9 +107,11 @@ function checkHistory(t,path,settings,counts){
   counts.regionFrames+=runnerFrames.length+hunterFrames.length;
   const convert=f=>({observedAt:f.slot,publishedAt:f.slot,
     stations:f.region===null?null:[...cfg.regions[f.region]].sort()});
+  let runners=0,belief=0;
   for(const d of t.decisions){
     const {at}=d;
     if(d.team===t.runner){
+      checkChoice(b.runnerAvoidanceActions[runners++],d);
       assert.deepEqual(d.runnerHistory,hunters.map(id=>({id,initialStations:[...board.input.stations].sort(),
         history:hunterFrames.filter(n=>n.frame.teamId===id&&n.frame.slot<=at).map(n=>convert(n.frame))})),
         'runner history');
@@ -114,11 +122,21 @@ function checkHistory(t,path,settings,counts){
       const times=path.readyTimes.get(d);
       assert.deepEqual(d.beliefAudit,{choices:[{at,history}],
         forecasts:times.length?[{at,history,forecastTimes:[at,...times]}]:[]},'belief history');
+      const row=b.researchActions[belief++];
+      checkChoice(row,d);
+      if(predictionAudit){
+        assert.deepEqual(row.predictionAudit,{required:times.length>0,
+          budgetExhausted:times.length>0&&row.reason==='budget-exhausted',reason:row.reason},
+          'prediction requirement');
+        assert.equal(row.reason==='no-forecast',times.length===0);
+      }else assert(!Object.hasOwn(row,'predictionAudit'));
       counts.beliefInputs++;
       if(times.length)counts.forecasts++;
     }else assert(!Object.hasOwn(d,'beliefAudit'));
     counts.policyInputs++;
   }
+  assert.equal(runners,b.runnerAvoidanceActions.length);
+  assert.equal(belief,b.researchActions.length);
 }
 
 export function checkBoundaries(id,condition,match){
@@ -148,7 +166,7 @@ export function checkBoundaries(id,condition,match){
     const path=reconstruct(t,b,settings,group,moves,counts);
     timeline.push({kind:'stop',inning,at:path.stop},{kind:'close',inning,at:t.cap+clock.W},
       {kind:'settlement',inning,at:now,status:'settled'});
-    checkHistory(t,path,settings,counts);
+    checkHistory(t,b,path,settings,counts,match.manifest.researchLoop.predictionAuditMode);
     assert.deepEqual([i.runner,i.terminal,i.L,i.reason,i.captureTeams],
       [t.runner,path.terminal,path.terminal-t.start,path.captures.length?'capture':'cap',path.captures],
       'capture settlement');

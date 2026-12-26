@@ -9,7 +9,9 @@ import {replay,reachable} from './h4-movement-replay.mjs';
 for(const teams of [2,3]){
  const g=planGroups().find(x=>x.teamCount===teams);
  for(const c of g.conditions)test('movement '+teams+' '+JSON.stringify(c),()=>{
-   const match=createBoardMatch(settingsForCondition(g,c))({teamCount:teams,seed:g.seed,
+   const settings=settingsForCondition(g,c);
+   settings.researchLoop.predictionAuditMode=true;
+   const match=createBoardMatch(settings)({teamCount:teams,seed:g.seed,
      researchControls:g.controls,encounter:'verified',h4Trace:true});
    const check=m=>replay(g.id,c,m);
    const out=checkBoundaries(g.id,c,match);
@@ -21,6 +23,9 @@ for(const teams of [2,3]){
        mutate(copy.h4Trace[0],copy.result.boardInnings[0],copy.result.innings[0]);
        assert.throws(()=>checkBoundaries(g.id,c,copy),reason);
      };
+     reject((t,b)=>{b.runnerAvoidanceActions[0].rng^=1;},/policy choice and draw/);
+     reject((t,b)=>{b.researchActions[0].actionId='invalid';},/policy choice and draw/);
+     reject((t,b)=>{const p=b.researchActions[0].predictionAudit;p.required=!p.required;},/prediction requirement/);
      reject(t=>{t.decisions[0].rngBefore^=1;},/assigned random stream/);
      reject(t=>{t.decisions.find(d=>d.runnerHistory).runnerHistory[0].initialStations.pop();},/runner history/);
      reject(t=>{t.decisions.find(d=>d.beliefAudit).beliefAudit.choices[0].history.push({});},/belief history/);
