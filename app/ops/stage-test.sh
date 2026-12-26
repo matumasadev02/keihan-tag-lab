@@ -26,7 +26,9 @@ expect_failure() {
   [[ $output == *"$expected"* ]]
 }
 expect_failure "No verified backup" check "$dir"
-bash ops/stage.sh backup "$dir"
+summary=$(bash ops/stage.sh backup "$dir")
+grep -Fxq '{"rooms":1,"simulations":1,"stopped":1}' <<< "$summary"
+echo "Restored exactly one stopped simulation"
 bash ops/stage.sh check "$dir"
 snapshot=("$dir/$LAB_STAGE_PROJECT."*)
 date -d '25 hours ago' +%s > "${snapshot[0]}/verified"
