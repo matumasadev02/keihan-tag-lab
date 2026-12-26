@@ -40,3 +40,30 @@ class CoverageTests(unittest.TestCase):
                     self.gate()
                 finally:
                     self.checks[name] -= 1
+
+    def test_only_masked_runner_frame_resolves_gap(self):
+        from audit_h5_joint import check_regions
+        frame = dict(slot=10, teamId="A", region=None, observedAt=None)
+        board = dict(start=0, inning="i1", runner="A", events=[dict(at=11)],
+                     records=[dict(occurredAt=10, receivedAt=11)], regionNotices=[frame])
+        match = dict(scenario=dict(regionContinuity=True), result=dict(boardInnings=[board]),
+                     manifest=dict(regionConfig=dict(publicationOffsets=[10, 11])))
+        proof = dict(innings=[dict(regionProofs=[None])])
+        regions = check_regions(match, proof)
+        self.assertEqual(regions["withheld"], 1)
+        self.times["sameRunnerFrame"] = 1
+        for hunter in (0, 1):
+            self.times["sameHunterFrame"] = hunter
+            row = coverage(dict(hunterMode="belief"), self.summary, self.checks,
+                           self.counts, self.times, regions)
+            self.assertEqual(row["permittedObservation"]["unverified"], hunter)
+        for key, value in (("region", "west"), ("observedAt", 10)):
+            frame[key] = value
+            with self.assertRaises(ValueError):
+                check_regions(match, proof)
+            frame[key] = None
+        with self.assertRaises(ValueError):
+            check_regions(match, dict(innings=[dict(regionProofs=[{}])]))
+        board["records"] = []
+        with self.assertRaises(ValueError):
+            check_regions(match, proof)

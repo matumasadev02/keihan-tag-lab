@@ -12,3 +12,19 @@
 ## 終了条件
 
 未確認の区域開示、停止後の新規枠、理由の混入、許可入力が同じ場合の秘密項目由来の出力差、監査の欠落・違反は0件を要求。公開枠以外の試合出力や判断が変われば因果関係を調べ、説明できない差や検算不一致は保留する。全組の独立照合・復元とレビューを終えたら反復を終了する。[先行対照](2026-12-26-phase5-h4-unknown-results.md)にある確認遅延・欠測からの推測は別の制約。今回の合成確認では実際の発行権限や通信遅延、観測全般の秘匿性を保証しない。最終実行の許可・方式の正式採用は別判断。
+
+## 保存と検査
+
+生成版 7c05dc4。Linux x64、Node 22.14.0、Python 3.12。[同時保存手順](2026-12-26-phase5-h5-joint-plan.md)の init・save・resume・Python検査の各コマンド末尾に `--continuity` を付ける。新しい空の非公開ディレクトリを使う。従来方式の保存物とは形式を区別する。新方式の例は以下のとおり。生成版と検査版それぞれの変更のないルートで実行する。
+
+```sh
+set -euC
+umask 077
+js=experiments/phase5-design/h5-joint.mjs
+node "$js" init "$DATA" --continuity
+node "$js" save "$DATA" "$ID" --continuity > "$RECEIPTS/$ID.json"
+node "$js" resume "$DATA" "$ID" "$EXPECTED_SHA256" --continuity
+python3 -B experiments/phase5-design/audit_h5_joint.py "$DATA" "$INDEX" "$INDEX_SHA256" "$GENERATOR_COMMIT" --continuity
+```
+
+イニング内で各枠の確認を生成し、その場で使い切る。外部から確認を注入する経路は設けない。確認記録は非公開とし、試合と条件は組別の原本と照合値で区別する。JavaScriptは移動から復元した確保時刻、Pythonは原本の申告発生時刻を使って検算する。旧方式の未検証数は変更しない。新方式で確認がなく、区域または観測時刻が残っている場合は検査を止める。合成記録の検査に成功しても採否は保留する。
