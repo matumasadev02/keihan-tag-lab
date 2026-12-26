@@ -17,6 +17,9 @@ async function post(path, cookie, body, status = 200, source = origin) {
 await post("/rooms", "", {}, 403, "http://localhost:8443");
 const a = await post("/rooms", "", {}, 201);
 const path = "/rooms/" + a.room.id;
+for (const route of ["/series/start", "/series/actions"]) {
+  await post(path + route, a.cookie, {}, 404);
+}
 const res = await fetch(origin + "/api" + path + "/events", { signal, headers: { Cookie: a.cookie } });
 assert.equal(res.status, 200);
 assert.match(res.headers.get("content-type"), /^text\/event-stream/);

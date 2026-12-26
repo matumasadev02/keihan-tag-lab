@@ -68,7 +68,7 @@ export function roomView(room: Room, key: string) {
   const paired = room.guest_key !== null;
   const role = host === room.host_runs ? "runner" : "hunter";
   const rail = room.simulation?.version === 2 ? railView(room, role) : undefined;
-  const match = room.simulation?.version === 3 ? clockView(room, role) : undefined;
+  const match = room.simulation?.version === 3 || room.simulation?.version === 4 ? clockView(room, role) : undefined;
   const simulation = rail || match || (room.simulation == null && room.journal_ok && !room.rail_log?.length) ? undefined
     : simulationView(verifiedJournal(room), role, room.safety_stopped);
   // Pending is private (+1). A damaged clock journal must supersede it
@@ -235,7 +235,7 @@ export function registerLobby(api: FastifyInstance, db: Pool) {
   });
 
   // Explicit local test action only. Pairing and both ready flags alone never start a game.
-  function start(mode: 1 | 2 | 3) {
+  function start(mode: 1 | RailPlan["version"]) {
     return async (req: FastifyRequest<{Params: {id: string}}>, reply: FastifyReply) => {
       const b = req.body;
       if (!exactBody(b, ["plan", "inning", "stateRevision"]) || b.inning !== 1 ||
@@ -244,7 +244,7 @@ export function registerLobby(api: FastifyInstance, db: Pool) {
       const key = identity(req);
       const id = req.params.id;
       if (!key || !uuid.test(id)) return denied(reply);
-      const log: Journal | RailPlan = mode !== 1 ? railPlan(b.stateRevision, mode === 3) : { version: 1, startRevision: b.stateRevision, moves: [] };
+      const log: Journal | RailPlan = mode !== 1 ? railPlan(b.stateRevision, mode) : { version: 1, startRevision: b.stateRevision, moves: [] };
       const result = await db.query(
         `UPDATE lab.lobby SET simulation=$1, simulation_checksum=${checksum("$1")}, state_revision=state_revision+1
          WHERE id=$2 AND host_key=$3 AND plan=$4 AND state_revision=$5
@@ -265,15 +265,17 @@ export function registerLobby(api: FastifyInstance, db: Pool) {
   if (process.env.LAB_LOCAL_HTTP === "1") {
     api.post("/rooms/:id/rail/start", start(2));
     api.post("/rooms/:id/match/start", start(3));
-    for (const shared of [false, true]) {
-      const path = shared ? "/rooms/:id/match/actions" : "/rooms/:id/actions";
+    api.post("/rooms/:id/series/start", start(4));
+    for (const [version, path] of [
+      [2, "/rooms/:id/actions"], [3, "/rooms/:id/match/actions"], [4, "/rooms/:id/series/actions"]
+    ] as const) {
       api.post<{Params: {id: string}}>(path, async (req, reply) => {
         const b = req.body;
         if (!exactBody(b, ["plan", "inning", "actionId", "ownRevision", "choiceId"]) ||
             b.inning !== 1 || typeof b.plan !== "string" || !uuid.test(b.plan) || !validCommand(b)) return invalid(reply);
         const key = identity(req);
         if (!key || !uuid.test(req.params.id)) return denied(reply);
-        const status = await appendRail(db, roomColumns, key, req.params.id, b.plan, b, shared);
+        const status = await appendRail(db, roomColumns, key, req.params.id, b.plan, b, version);
         if (status === 403) return denied(reply);
         if (status === 409) return unavailable(reply);
         if (status === 201) streams.changed(req.params.id);

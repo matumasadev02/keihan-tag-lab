@@ -89,7 +89,7 @@ test("every legal itinerary reaches the cap off the train on the same clock", ()
 });
 
 test("wrong edition, mismatched round, invalid choice and stop prevent progress", () => {
-  const room = { simulation: railPlan(3, true), journal_ok: true, guest_key: "b", host_key: "a",
+  const room = { simulation: railPlan(3, 3), journal_ok: true, guest_key: "b", host_key: "a",
     host_runs: true, rail_log: [], state_revision: "4", safety_stopped: false };
   assert.equal(roomView(room, "a").match.at, 0);
   assert.equal(verifiedRail({ ...room, state_revision: "6" }), null);
@@ -101,7 +101,7 @@ test("wrong edition, mismatched round, invalid choice and stop prevent progress"
 });
 
 test("a missing private submission and then a stop supersede both seats' previous views", () => {
-  const room = { simulation: railPlan(3, true), journal_ok: true, guest_key: "b", host_key: "a",
+  const room = { simulation: railPlan(3, 3), journal_ok: true, guest_key: "b", host_key: "a",
     host_runs: true, rail_log: [], state_revision: "4", safety_stopped: false };
   const pending = { seq: 0, ...entry(replayClock([]).runner, "runner") };
   const head = createHash("sha256").update(JSON.stringify([
