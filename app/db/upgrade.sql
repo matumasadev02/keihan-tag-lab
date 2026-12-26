@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS lab.lobby (
 );
 CREATE INDEX IF NOT EXISTS lobby_expiry ON lab.lobby(expires_at);
 GRANT SELECT, INSERT, DELETE ON lab.lobby TO lab_api;
-GRANT UPDATE (guest_key, invitation, host_ready, guest_ready, host_revision, guest_revision)
+GRANT UPDATE (guest_key, invitation, plan, host_ready, guest_ready, host_revision, guest_revision)
   ON lab.lobby TO lab_api;
 UPDATE lab.schema_version SET version = 2 WHERE id = 1 AND version = 1;
 COMMIT;

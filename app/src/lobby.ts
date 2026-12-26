@@ -106,9 +106,9 @@ export function registerLobby(api: FastifyInstance, db: Pool) {
     if (invite) {
       // The row update consumes the code. Concurrent joins cannot take the same seat.
       const result = await db.query<Room>(
-        `UPDATE lab.lobby SET invitation=NULL, guest_key=$1
+        `UPDATE lab.lobby SET invitation=NULL, guest_key=$1, plan=$3, host_revision=host_revision+1
          WHERE invitation=$2 AND guest_key IS NULL AND expires_at > clock_timestamp() RETURNING *`,
-        [key, invite]);
+        [key, invite, randomUUID()]);
       room = result.rows[0];
     } else {
       await db.query("DELETE FROM lab.lobby WHERE expires_at <= clock_timestamp()");

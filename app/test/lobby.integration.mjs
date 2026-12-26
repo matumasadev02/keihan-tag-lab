@@ -52,6 +52,12 @@ const first = await session(a.cookie);
 assert.equal(first.invitation, null);
 assert.deepEqual([first.role, b.room.role].sort(), ["hunter","runner"]);
 assert.equal(first.plan, b.room.plan);
+assert.notEqual(first.plan, a.room.plan);
+assert.equal(first.revision, a.room.revision + 1);
+// Requests composed before roles were visible must stay invalid after pairing.
+await call(route + "/ready", a.cookie, ready(a.room, true), 409);
+await call(route + "/ready", a.cookie, { ...ready(first, true), plan: a.room.plan }, 409);
+assert.equal((await session(a.cookie)).ready, false);
 const other = await create();
 const path = route + "/ready";
 const action = ready(first, true);
