@@ -22,7 +22,13 @@ async function post(peer, action, body, racing = false) {
     headers: { Cookie: peer.cookie, "Content-Type": "application/json", "X-Lab-Request": "1" },
     body: JSON.stringify({ plan: peer.plan, inning: 1, ...body })
   });
-  if (racing && response.status === 409) return response.json();
+  if (racing) {
+    const receipt = await response.json();
+    if (response.status === 409) check(receipt.error === "unavailable");
+    else check(response.status === 200 && receipt.accepted === true &&
+      receipt.actionId === body.actionId && receipt.ownRevision === body.ownRevision);
+    return { status: response.status, receipt };
+  }
   check(response.status === 200);
   return response.json();
 }
@@ -171,10 +177,16 @@ async function clockStop() {
     samples.push(performance.now() - peers[i & ~1].sent);
     check(JSON.stringify(p.room.match) === '{"status":"stopped"}');
   });
-  await Promise.all([...requests, ...stops, ...deliveries]);
+  const [receipts] = await Promise.all([Promise.all(requests), ...stops, ...deliveries]);
   await Promise.all(peers.map(async (p, i) => {
-    const res = await post(p, "match/actions", { ...moves[i], actionId: "after-stop" }, true);
-    check(res.error === "unavailable");
+    const retry = await post(p, "match/actions", moves[i], true);
+    check(JSON.stringify(retry) === JSON.stringify(receipts[i]));
+    // At 234 and 253 both players are in transit. Choice zero is the only
+    // legal continuation. A pair of accepted commands advances both seats.
+    const advanced = receipts[i].status === 200 && receipts[i ^ 1].status === 200;
+    const ownRevision = moves[i].ownRevision + Number(advanced);
+    const res = await post(p, "match/actions", { ownRevision, choiceId: 0, actionId: "after-stop" }, true);
+    check(res.status === 409);
     const stopped = p.room;
     await p.close();
     p.room = null;

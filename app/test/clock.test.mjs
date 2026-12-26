@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { schedule, generateVisit, replayClock } from "../dist/rail-clock.js";
@@ -96,5 +97,23 @@ test("wrong edition, mismatched round, invalid choice and stop prevent progress"
   assert.deepEqual(roomView({ ...room, safety_stopped: true, state_revision: "6" }, "b").match, { status: "stopped" });
   for (const [ownRevision, choiceId] of [[1, 0], [0, 33], [0, -1], [0, 1.5]]) {
     assert.equal(replayClock([{ role: "runner", ownRevision, choiceId }]), null);
+  }
+});
+
+test("a missing private submission and then a stop supersede both seats' previous views", () => {
+  const room = { simulation: railPlan(3, true), journal_ok: true, guest_key: "b", host_key: "a",
+    host_runs: true, rail_log: [], state_revision: "4", safety_stopped: false };
+  const pending = { seq: 0, ...entry(replayClock([]).runner, "runner") };
+  const head = createHash("sha256").update(JSON.stringify([
+    [pending.role, pending.ownRevision, pending.actionId, pending.choiceId]
+  ])).digest("hex");
+  const submitted = { ...room, simulation: { ...room.simulation, head }, rail_log: [pending] };
+  const damaged = { ...submitted, rail_log: [] };
+  const stopped = { ...damaged, state_revision: "6", safety_stopped: true };
+  for (const key of ["a", "b"]) {
+    const views = [room, submitted, damaged, stopped].map(r => roomView(r, key));
+    assert.deepEqual(views.map(v => v.stateRevision), [4, key === "a" ? 5 : 4, 6, 7]);
+    assert.deepEqual(views[2].match, { status: "unavailable" });
+    assert.deepEqual(views[3].match, { status: "stopped" });
   }
 });

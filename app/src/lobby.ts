@@ -71,8 +71,11 @@ export function roomView(room: Room, key: string) {
   const match = room.simulation?.version === 3 ? clockView(room, role) : undefined;
   const simulation = rail || match || (room.simulation == null && room.journal_ok && !room.rail_log?.length) ? undefined
     : simulationView(verifiedJournal(room), role, room.safety_stopped);
-  // Reserve one intermediate revision only for the team that has submitted.
+  // Pending is private (+1). A damaged clock journal must supersede it
+  // for both seats (+2). Stop already advances the stored revision by 2.
   const privateStep = rail ? ("ownRevision" in rail ? rail.ownRevision : 65)
+    : match?.status === "unavailable" ? 2
+    : match?.status === "stopped" ? 1
     : match && "submitted" in match && match.submitted ? 1
     : simulation && "submitted" in simulation && simulation.submitted ? 1 : 0;
   return {
