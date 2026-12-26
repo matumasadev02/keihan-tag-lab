@@ -2,7 +2,8 @@ import type { ServerResponse } from "node:http";
 
 // Only invalidations cross connections. Each subscriber builds its own authorized
 // snapshot. There is no history queue and no use of a client's Last-Event-ID.
-type Snapshot = { expiresAt: Date; stateRevision: number };
+type Snapshot = { expiresAt: Date; stateRevision: number; simulation?: { status: string; tick?: number } };
+type Frame = { room: Snapshot; result?: { status: string } | null };
 type Subscriber = { refresh: () => void; close: () => void; key: string };
 
 export class RoomStreams {
@@ -20,7 +21,7 @@ export class RoomStreams {
     }
   }
 
-  subscribe(id: string, key: string, response: ServerResponse, load: () => Promise<Snapshot | null>) {
+  subscribe(id: string, key: string, response: ServerResponse, load: (previousTick?: number) => Promise<Frame | null>) {
     if (response.destroyed || this.closing) {
       response.destroy();
       return;
@@ -35,6 +36,7 @@ export class RoomStreams {
     let reading = false;
     let dirty = false;
     let last = "";
+    let previousTick: number | undefined;
     let heartbeat = false;
 
     const close = () => {
@@ -54,19 +56,21 @@ export class RoomStreams {
       try {
         while (dirty && !closed) {
           dirty = false;
-          const state = await load();
+          const frame = await load(previousTick);
           if (closed) return;
           // A concurrent change supersedes the read, including during initial setup.
           if (dirty) continue;
-          if (!state || state.expiresAt.getTime() <= Date.now()) {
+          if (!frame || frame.room.expiresAt.getTime() <= Date.now()) {
             response.write("event: closed\ndata: {}\n\n");
             close();
             return;
           }
-          const body = JSON.stringify({ room: state });
+          const body = JSON.stringify({ room: frame.room });
           if (body !== last) {
             last = body;
-            if (!response.write(`event: state\ndata: ${body}\n\n`)) close();
+            previousTick = frame.room.simulation?.tick;
+            const result = frame.result ? `event: result\ndata: ${JSON.stringify(frame.result)}\n\n` : "";
+            if (!response.write(`event: state\ndata: ${body}\n\n` + result)) close();
           } else if (heartbeat && !response.write(": keepalive\n\n")) {
             close();
           }

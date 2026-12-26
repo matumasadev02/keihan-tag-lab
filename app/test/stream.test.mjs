@@ -26,7 +26,7 @@ async function trace(target) {
   const response = new Response();
   // Synthetic private fields must not even trigger an extra frame.
   let room = { ...fixture, target, privateLog: [target] };
-  streams.subscribe("room", "hunter", response, async () => roomView(room, "hunter"));
+  streams.subscribe("room", "hunter", response, async () => ({ room: roomView(room, "hunter") }));
   await turn();
   room.privateLog.push(target);
   streams.changed("room");
@@ -54,16 +54,16 @@ test("stop supersedes an in-flight read and disconnect cancels the next one", as
   let resolve;
   streams.subscribe("room", "hunter", response, () => new Promise(r => { resolve = r; }));
   streams.changed("room");
-  resolve(roomView(fixture, "hunter"));
+  resolve({ room: roomView(fixture, "hunter") });
   await turn();
   assert.deepEqual(response.frames, []);
-  resolve(roomView({ ...fixture, safety_stopped: true, state_revision: "2" }, "hunter"));
+  resolve({ room: roomView({ ...fixture, safety_stopped: true, state_revision: "2" }, "hunter") });
   await turn();
   assert.equal(response.frames.length, 1);
   assert.match(response.frames[0], /"safetyStopped":true/);
   streams.changed("room");
   response.end();
-  resolve(roomView(fixture, "hunter"));
+  resolve({ room: roomView(fixture, "hunter") });
   await turn();
   assert.equal(response.frames.length, 1);
 });
@@ -74,9 +74,9 @@ test("expiry, lost membership and database failure never reuse an old snapshot",
     const response = new Response();
     let access = true;
     streams.subscribe("room", "hunter", response, async () => {
-      if (access) return roomView(fixture, "hunter");
+      if (access) return { room: roomView(fixture, "hunter") };
       if (state instanceof Error) throw state;
-      return state;
+      return state && { room: state };
     });
     await turn();
     access = false;
