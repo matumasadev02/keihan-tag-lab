@@ -20,6 +20,8 @@
 生成版 41c1e3c の変更のない作業ツリーで実行する。作業ツリー外に本人だけが読める空の保存先と別の一覧用ディレクトリを用意する。 `umask 077` を設定し、原本・判断記録・一覧・報告を公開しない。以下はリポジトリのルートから実行する。
 
 ```sh
+set -euC
+umask 077
 js=experiments/phase5-design/h5-joint.mjs
 node "$js" init "$DATA"
 node "$js" save "$DATA" "$ID" > "$RECEIPTS/$ID.json"
