@@ -23,7 +23,9 @@ services:
       - ./db/upgrade.sql:/upgrade.sql:ro
     command: ["psql", "-X", "-h", "db", "-U", "postgres", "-d", "lab", "-v", "ON_ERROR_STOP=1", "-f", "/upgrade.sql"]
   api:
-    build: .
+    build:
+      context: ..
+      dockerfile: app/Dockerfile
     depends_on:
       migrate:
         condition: service_completed_successfully

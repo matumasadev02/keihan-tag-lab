@@ -49,9 +49,9 @@ restore_test() {
   sql -c 'CREATE ROLE lab_api NOLOGIN'
   docker exec -i "$scratch" pg_restore --exit-on-error -U postgres -d postgres < "$dir/lab.dump" 2>/dev/null ||
     fail "Could not restore archive"
-  [[ $(sql -c 'SELECT version FROM lab.schema_version WHERE id=1') == 5 ]] || fail "Unexpected DB version"
+  [[ $(sql -c 'SELECT version FROM lab.schema_version WHERE id=1') == 6 ]] || fail "Unexpected DB version"
   sql -c "SELECT row_to_json(r) FROM (
-    SELECT simulation, state_revision::text, safety_stopped, host_ready, guest_ready, guest_key,
+    SELECT simulation, lab.rail_log(id) AS rail_log, state_revision::text, safety_stopped, host_ready, guest_ready, guest_key,
       ((simulation IS NULL AND simulation_checksum IS NULL) OR
        (simulation IS NOT NULL AND simulation_checksum IS NOT NULL AND simulation_checksum =
         lab.journal_checksum(id,plan,host_runs,host_key,guest_key,simulation))) IS TRUE AS journal_ok
