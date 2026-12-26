@@ -4,3 +4,11 @@
 !tsconfig.json
 !src/
 !test/
+!web/
+web/*
+!web/package.json
+!web/package-lock.json
+!web/tsconfig.json
+!web/index.html
+!web/*.tsx
+!web/*.css
