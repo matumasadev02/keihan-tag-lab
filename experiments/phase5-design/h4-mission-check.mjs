@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import {replay} from './h4-movement-replay.mjs';
 import {planGroups,settingsForCondition} from './phase5-b-pilot.mjs';
 
-// One-slot development only. Evidence provenance and non-achievement causes remain open.
-export function checkMissions(id,condition,match,{visitVerified=true}={}){
- const movement=replay(id,condition,match,{visitVerified});
- const {clock,researchLoop:r}=settingsForCondition(planGroups().find(g=>g.id===id),condition);
+// One-slot read-only audit. Evidence provenance and non-achievement causes remain open.
+export function checkMissions(id,condition,match,{visitVerified=true,split='development'}={}){
+ const movement=replay(id,condition,match,{visitVerified,split});
+ const {clock,researchLoop:r}=settingsForCondition(planGroups(split).find(g=>g.id===id),condition);
  const {result,h4Trace}=match;
  assert.equal(result.kind,'normal');
  assert.equal(result.innings.length,h4Trace.length);
