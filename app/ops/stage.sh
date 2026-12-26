@@ -50,12 +50,6 @@ case ${1:-} in
     [[ -n $latest ]] || fail "No verified backup"
     dir=${latest%/*}
     bash ops/recovery.sh check "$dir"
-    [[ ! -L $latest && -O $latest && $(stat -c %a "$latest") == 600 ]] || fail "Unsafe backup marker"
-    started=$(cat "$latest")
-    [[ $started =~ ^[1-9][0-9]{8,10}$ ]] || fail "Invalid backup time"
-    age=$(( $(date +%s) - started ))
-    (( age >= 0 && age <= 86400 )) || fail "Backup older than 24 hours or clock error"
-    echo "Verified backup age in seconds: $age"
     ;;
   *) echo "usage: bash ops/stage.sh up|health|down|backup DIR|verify SNAPSHOT|check DIR" >&2; exit 2 ;;
 esac

@@ -70,7 +70,20 @@ else
   expected=$(cat "$dir/inventory")
   [[ $expected =~ $inventory ]] || fail "Invalid inventory"
 fi
-[[ $mode != check ]] || exit 0
+# Bind the time to both saved files. This detects accidental mixing, not
+# replacement of an entire archive or an operator rewriting all the checks.
+marker_hash() { printf '%s %s\n' "$1" "$record" | sha256sum | cut -d' ' -f1; }
+if [[ $mode == check ]]; then
+  file "$dir/verified"
+  marker=$(cat "$dir/verified")
+  started=${marker%% *}
+  [[ $started =~ ^[1-9][0-9]{8,10}$ ]] || fail "Invalid backup time"
+  [[ $marker == "$started $(marker_hash "$started")" ]] || fail "Backup marker mismatch"
+  age=$(( $(date +%s) - started ))
+  (( age >= 0 && age <= 86400 )) || fail "Backup older than 24 hours or clock error"
+  echo "Verified backup age in seconds: $age"
+  exit 0
+fi
 [[ $db_image =~ ^sha256:[0-9a-f]{64}$ && $api_image =~ ^sha256:[0-9a-f]{64}$ ]] ||
   fail "Use full local image IDs"
 # No shared volumes or external network. Never pass a live password to either container.
@@ -108,6 +121,6 @@ echo "Isolated restore OK"
 docker stop --time 5 "$scratch" >/dev/null
 trap - EXIT
 if [[ $mode == save ]]; then
-  printf '%s\n' "$started" > "$dir/verified"
+  printf '%s %s\n' "$started" "$(marker_hash "$started")" > "$dir/verified"
   echo "Verified backup $dir"
 fi

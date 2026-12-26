@@ -36,7 +36,15 @@ db_image=$(docker inspect -f '{{.Image}}' "$(compose ps -q db)")
 api_image=$(docker inspect -f '{{.Image}}' "$(compose ps -q api)")
 cp -a "$saved" "$dir/copy"
 grep -Eq '^1[|]1[|]1[|]1[|][0-9a-f]{64}$' "$dir/copy/inventory"
-date -d '25 hours ago' +%s > "$saved/verified"
+# A fresh timestamp with the fingerprint of another archive is not proof.
+marker() {
+  local hash
+  hash=$(printf '%s %s\n' "$1" "$2" | sha256sum | cut -d' ' -f1)
+  printf '%s %s\n' "$1" "$hash" > "$saved/verified"
+}
+marker "$(date +%s)" "v2 $(printf '%064d %064d' 1 2)"
+expect_failure "Backup marker mismatch" check "$dir"
+marker "$(date -d '25 hours ago' +%s)" "$(cat "$saved/sha256")"
 expect_failure "Backup older than 24 hours" check "$dir"
 printf 'changed' >> "$saved/lab.dump"
 expect_failure "Backup checksum mismatch" verify "$saved"
@@ -56,6 +64,12 @@ variant different "UPDATE lab.lobby SET host_revision=host_revision+1"
 variant more "INSERT INTO lab.lobby (id, invitation, expires_at, host_key, host_runs, plan)
   VALUES (gen_random_uuid(), 'SAMPLE01', now()+interval '1 hour', 'fixture', true, gen_random_uuid())"
 
+# Check the version guard even on the explicit legacy path.
+mkdir "$dir/old"
+compose exec -T db psql -Xq -v ON_ERROR_STOP=1 -U postgres -d lab -c 'UPDATE lab.schema_version SET version=5'
+compose exec -T db pg_dump -U postgres -Fc lab > "$dir/old/lab.dump"
+sha256sum < "$dir/old/lab.dump" | cut -d' ' -f1 > "$dir/old/sha256"
+
 # Remove this disposable project, including its source DB. Keep local images.
 compose down --volumes
 [[ -z $(compose ps -aq) ]]
@@ -65,7 +79,7 @@ recover() {
 }
 reject() {
   local output
-  if output=$(recover verify "$1" 2>&1); then exit 1; fi
+  if output=$(recover "${3:-verify}" "$1" 2>&1); then exit 1; fi
   [[ $output == *"$2"* ]]
 }
 start=$(date +%s)
@@ -82,6 +96,7 @@ reject copy "Missing or unsafe backup file"
 unlink "$dir/copy/inventory"
 sha256sum < "$dir/copy/lab.dump" | cut -d' ' -f1 > "$dir/copy/sha256"
 reject copy "Missing or unsafe backup file"
+reject old "Unexpected DB version" legacy
 summary=$(recover legacy copy)
 grep -Fxq 'Restored commands: 1' <<< "$summary"
 echo "Inventory differences, missing file, symlink and legacy checks OK"
