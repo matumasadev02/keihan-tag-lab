@@ -31,7 +31,7 @@ async function connect(peer) {
   check(res.status === 200);
   const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
   let buffer = "";
-  peer.next = async () => {
+  peer.next = async (closing = false) => {
     for (;;) {
       const end = buffer.indexOf("\n\n");
       if (end < 0) {
@@ -44,6 +44,11 @@ async function connect(peer) {
       buffer = buffer.slice(end + 2);
       if (frame === ": keepalive") continue;
       const [name, data] = frame.split("\ndata: ");
+      if (closing) {
+        check(name === "event: closed" && data === "{}" && buffer === "");
+        check((await reader.read()).done);
+        return;
+      }
       if (name === "event: result") {
         check(peer.team === "B" && peer.room.simulation.tick === 4 &&
           JSON.parse(data).status === "success" && !peer.result);
@@ -59,7 +64,6 @@ async function connect(peer) {
       return room;
     }
   };
-  peer.close = () => reader.cancel();
   check((await peer.next()).stateRevision === 1);
 }
 async function setup() {
@@ -147,7 +151,15 @@ try {
   const durationMs = Math.round(performance.now() - start);
   phase = "simulation";
   await bounded(simulate());
-  await Promise.all(peers.map(p => p.close()));
+  phase = "closure";
+  await bounded(Promise.all(peers.filter(p => p.team === "A").map(async p => {
+    const res = await fetch(url + p.id + "/leave", {
+      method: "POST", signal: AbortSignal.timeout(10000), body: "{}",
+      headers: { Cookie: p.cookie, "Content-Type": "application/json", "X-Lab-Request": "1" }
+    });
+    check(res.status === 200 && (await res.json()).room === null);
+  })));
+  await bounded(Promise.all(peers.map(p => p.next(true))));
   samples.sort((a, b) => a - b);
   check(samples.length === peers.length * rounds);
   const percentile = q => Math.ceil(samples[Math.ceil(q * samples.length) - 1]);
