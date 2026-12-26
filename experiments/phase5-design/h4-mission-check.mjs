@@ -2,6 +2,15 @@ import assert from 'node:assert/strict';
 import {replay} from './h4-movement-replay.mjs';
 import {planGroups,settingsForCondition} from './phase5-b-pilot.mjs';
 
+// A verified visit is private input. D020 gives capture priority in settlement.
+// The boundary auditor independently reconstructs first arrival and contact.
+export function tiedVisit(i,t,targets,start,deadline){
+ return i.reason==='capture'&&start<i.terminal&&i.terminal<deadline&&
+   t.terminalEvent.at===i.terminal+1&&t.records.some(e=>
+     e.kind==='capture-report'&&e.occurredAt===i.terminal&&e.receivedAt===i.terminal+1&&
+     e.payload.classification==='eligible'&&targets.includes(e.payload.stationId));
+}
+
 // One-slot read-only audit. Evidence provenance and non-achievement causes remain open.
 export function checkMissions(id,condition,match,{visitVerified=true,split='development'}={}){
  const movement=replay(id,condition,match,{visitVerified,split});
@@ -34,20 +43,27 @@ export function checkMissions(id,condition,match,{visitVerified=true,split='deve
    const expected=[];
    assert.equal(m.phase,'ended');
    if(success){
-     assert(visitVerified);
      assert.deepEqual(m.result,{status:'achieved',t:m.result.t,cause:'verified-achievement',attribution:'undetermined'});
-     expected.push({inning:t.inning,verified:true,kind:'result',target:'m1',receipt:m.result.t,
-       status:'achieved',responsibility:'undetermined',attributes:[]});
-     achieved++;
-     const at=m.result.t-s;
      assert(start<m.result.t&&m.result.t<deadline&&m.result.t<i.terminal);
-     assert.deepEqual(t.generatedMissionRows,[{gate:true,inning:t.inning,id:'synthetic-main-visit',
-       seq:1,tick:at,receipt:at,verdict:'verified',resolvedAt:at,kind:'main-achieve',target:'m1',actor:t.runner}]);
+     achieved++;
    }else {
      unverified++;
-     assert.deepEqual(t.generatedMissionRows,[]);
      assert.deepEqual(m.result,withoutAchievement(deadline,i.terminal,i.reason));
    }
+   const tie=!success&&split==='reserved'&&visitVerified&&tiedVisit(i,t,targets,start,deadline);
+   if(success||tie){
+     assert(visitVerified);
+     const receipt=success?m.result.t:i.terminal;
+     if(tie){
+       assert.deepEqual(t.mainNotices,[]);
+       assert.deepEqual(b.mainNotices,[]);
+     }
+     expected.push({inning:t.inning,verified:true,kind:'result',target:'m1',receipt,
+       status:'achieved',responsibility:'undetermined',attributes:[]});
+     const at=receipt-s;
+     assert.deepEqual(t.generatedMissionRows,[{gate:true,inning:t.inning,id:'synthetic-main-visit',
+       seq:1,tick:at,receipt:at,verdict:'verified',resolvedAt:at,kind:'main-achieve',target:'m1',actor:t.runner}]);
+   }else assert.deepEqual(t.generatedMissionRows,[]);
    const blocked=t.records.some(e=>e.occurredAt<=tick&&(e.payload.classification==='hold'||
      (e.payload.classification==='eligible'&&e.receivedAt>tick)));
    if(tick<t.terminalEvent.at&&!blocked){

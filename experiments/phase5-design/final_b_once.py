@@ -16,6 +16,9 @@ BASE = ROOT.parent/"keihan-b-1f0c6506"
 WORKER = Path(__file__).with_name("final-b-worker.mjs").resolve()
 SCHEDULE = "b86cf7eadb25d4892e60268f4f248660624fcab3a76b384792e15c330a8332b9"
 PARALLEL = 4
+# This cohort has already been generated. Later revisions can only re-audit it.
+SOURCE = "9a2f85892a2cc5547c777a93bc29d9d9b322762f"
+INDEX = "e799b417a2a5b5c9d287a85b6d1a59f9c2690004c9f9f3986867f6f496f44869"
 
 
 class Cohort(Run):
@@ -85,10 +88,12 @@ def main():
     metadata = json.loads(bridge("contract"))
     need(args.commit == metadata["origin"]["commit"], "pinned checkout")
     if args.command == "generate":
+        need(args.commit == SOURCE, "generation closed")
         generate(metadata)
     else:
         require_private(args.directory, directory=True)
-        run = Cohort(args.directory/"store", "final", metadata, source=args.commit)
+        need(args.sha256 == INDEX, "original index")
+        run = Cohort(args.directory/"store", "final", metadata, source=SOURCE)
         result = run.report(args.directory/"index.jsonl", args.sha256)
         print(encode(result).decode())
 

@@ -58,3 +58,17 @@ test('recheck stop and ticket immediately before the start marker',()=>{
   assert.throws(()=>check(1001,true),/closed/);
   assert.throws(()=>checkStart(t,t.origin,'c'.repeat(64),1001,false));
 });
+
+import {tiedVisit,withoutAchievement} from './h4-mission-check.mjs';
+test('a private visit coincident with contact cannot count as an achievement',()=>{
+  const i={reason:'capture',terminal:10};
+  const r={kind:'capture-report',occurredAt:10,receivedAt:11,payload:{classification:'eligible',stationId:'x'}};
+  const check=(record,start=1,end=20)=>tiedVisit(i,{records:[record],terminalEvent:{at:11}},['x'],start,end);
+  assert(check(r));
+  assert.equal(withoutAchievement(20,10,'capture').status,'expired');
+  assert(!check(r,10));
+  assert(!check(r,1,10));
+  assert(!check({...r,receivedAt:10}));
+  assert(!check({...r,payload:{...r.payload,stationId:'y'}}));
+  assert(!check({...r,payload:{...r.payload,classification:'hold'}}));
+});
