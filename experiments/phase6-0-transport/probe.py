@@ -8,8 +8,13 @@ from aiohttp import web
 def encode(data):
     return json.dumps(data, sort_keys=True, separators=(",", ":"))
 
-async def trial(mode, target):
+class TraceMismatch(AssertionError):
+    """The hunter stream included a different sequence than the reader checked."""
+
+
+async def trial(mode, target, extra_at=None):
     # Each trial represents one room. The server supplies both trusted test roles.
+    sent_to_hunter = []
     sockets = {}
     seen = {}
     state = {"area": None, "phase": "active", "rv": 1, "hv": 1, "target": None}
@@ -24,6 +29,8 @@ async def trial(mode, target):
         if role in sockets:
             sock, _ = sockets[role]
             data = encode(view(role))
+            if role == "hunter":
+                sent_to_hunter.append(data)
             if mode == "sse":
                 await sock.write(("data: " + data + "\n\n").encode())
             else:
@@ -129,6 +136,8 @@ async def trial(mode, target):
             assert len(seen) == 1 and state["rv"] == 2 and state["target"] == target
             # An extra private update on the hunter stream would be read here.
             await broadcast(area="north")
+            if extra_at == 2:
+                await emit("hunter")
             await read_hunter(hunter, 2, "north")
             assert (await receive(runner))["v"] == 3
             await disconnect(hunter, "hunter")
@@ -137,11 +146,16 @@ async def trial(mode, target):
             hunter = await connect("hunter")
             await read_hunter(hunter, 4, "south")
             await broadcast(phase="stopped")
+            if extra_at == 5:
+                await emit("hunter")
             await read_hunter(hunter, 5, "south", "stopped")
             for sock, role in ((hunter,"hunter"),(runner,"runner")):
                 await disconnect(sock, role)
     finally:
         await server.cleanup()
+    # The reader may have closed with unread messages still in its socket.
+    if sent_to_hunter != [encode(item) for item in history]:
+        raise TraceMismatch(sent_to_hunter, history)
     return history
 
 async def main():
@@ -157,4 +171,17 @@ async def main():
             assert events == ref
             print(mode, target, "PASS", [e["v"] for e in events])
     print("Common hunter trace:", encode(ref))
+    for mode in ["sse", "websocket"]:
+        for version in [2, 5]:
+            try:
+                await asyncio.wait_for(trial(mode, "A", extra_at=version), timeout=10)
+            except TraceMismatch as error:
+                sent, received = error.args
+                expected = [encode(item) for item in ref]
+                index = 1 if version == 2 else 3
+                assert received == ref
+                assert sent == expected[:index] + [expected[index]] + expected[index:]
+                print(mode, "extra after", version, "DETECTED")
+            else:
+                raise AssertionError("Extra hunter update was not detected")
 asyncio.run(main())
