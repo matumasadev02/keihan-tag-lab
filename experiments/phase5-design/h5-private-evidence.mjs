@@ -48,6 +48,17 @@ export function selectWitness(t){
   const decisions=t.decisions.map(d=>{
     const {at,team,input,context,objective,rngBefore,rngAfter,legalIds,allowedIds,
       actionId,regionPrefix,hunterPrefix,runnerHistory,beliefAudit}=d;
+    if(objective!==null){
+      const {sampleAt,stationId,stationIds}=objective;
+      assert(Number.isSafeInteger(sampleAt));
+      if(stationIds!==undefined){
+        assert(Array.isArray(stationIds)&&stationIds.length>1&&stationIds.every(s=>typeof s==='string'));
+        assert.deepEqual(objective,{kind:'research-station-choice',stationIds,sampleAt});
+      }else{
+        assert.equal(typeof stationId,'string');
+        assert.deepEqual(objective,{kind:'fixed-station-visit',stationId,sampleAt});
+      }
+    }
     return {at,team,input,context,objective,rngBefore,rngAfter,legalIds,allowedIds,
       actionId,regionPrefix,hunterPrefix,...(runnerHistory?{runnerHistory}:{}),
       ...(beliefAudit?{beliefAudit}:{})};
