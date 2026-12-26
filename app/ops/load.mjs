@@ -4,6 +4,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { Pool } from "pg";
 
 const count = Number(process.argv[2]);
+const clock = process.argv[3] === "clock";
 const full = process.argv[3] === "full";
 const rounds = full ? 180 : 6;
 const interval = full ? 5000 : 500;
@@ -15,22 +16,24 @@ let phase = "setup";
 function check(value) {
   if (!value) throw new Error("invalid response");
 }
-async function post(peer, action, body) {
+async function post(peer, action, body, racing = false) {
   const response = await fetch(url + peer.id + "/" + action, {
     method: "POST", signal: AbortSignal.timeout(10000),
     headers: { Cookie: peer.cookie, "Content-Type": "application/json", "X-Lab-Request": "1" },
     body: JSON.stringify({ plan: peer.plan, inning: 1, ...body })
   });
+  if (racing && response.status === 409) return response.json();
   check(response.status === 200);
   return response.json();
 }
-async function connect(peer) {
+async function connect(peer, previous = null) {
   const res = await fetch(url + peer.id + "/events", {
     headers: { Cookie: peer.cookie }, signal: AbortSignal.timeout(rounds * interval + 120000)
   });
   check(res.status === 200);
   const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
   let buffer = "";
+  peer.close = () => reader.cancel();
   peer.next = async (closing = false) => {
     for (;;) {
       const end = buffer.indexOf("\n\n");
@@ -59,12 +62,14 @@ async function connect(peer) {
       const { room } = JSON.parse(data);
       check(room.id === peer.id && room.plan === peer.plan && room.team === peer.team &&
         room.role === (peer.team === "A" ? "runner" : "hunter") &&
-        room.stateRevision > (peer.room?.stateRevision ?? -1) && !room.safetyStopped);
+        room.stateRevision > (peer.room?.stateRevision ?? -1) && (!room.safetyStopped || (clock && room.match?.status === "stopped")));
       peer.room = room;
       return room;
     }
   };
-  check((await peer.next()).stateRevision === 1);
+  const snapshot = await peer.next();
+  if (previous) check(JSON.stringify(snapshot) === JSON.stringify(previous));
+  else check(snapshot.stateRevision === 1);
 }
 async function setup() {
   check(/^keihan-load-[a-f0-9]{20}$/.test(process.env.LAB_DISPOSABLE) &&
@@ -89,7 +94,7 @@ async function setup() {
   } finally {
     await db.end();
   }
-  await Promise.all(peers.map(connect));
+  await Promise.all(peers.map(p => connect(p)));
 }
 async function ready(index, measure) {
   const value = index % 2 === 0;
@@ -127,6 +132,55 @@ async function simulate() {
   }
   for (const p of peers) check(p.room.simulation.status === "ended" && !!p.result === (p.team === "B"));
 }
+async function clockStop() {
+  const hosts = peers.filter(p => p.team === "A");
+  await ready(0, false);
+  await Promise.all(hosts.map(p => post(p, "match/start", { stateRevision: p.room.stateRevision })));
+  await Promise.all(peers.map(async p => check((await p.next()).match.at === 0)));
+  function command(p) {
+    const { ownRevision, choices, at } = p.room.match;
+    const selected = p.team === "A" && at === 174 ? choices.find(c => c.stationId === "jr_sakuranomiya")
+      : p.team === "B" && at === 0 ? choices.find(c => c.kind === "walk")
+      : choices.find(c => c.kind === "wait") ?? choices[0];
+    return { ownRevision, choiceId: selected.choiceId, actionId: "move-" + ownRevision };
+  }
+  for (const at of [33, 73, 133, 136, 174, 234]) {
+    await Promise.all(peers.map(async p => {
+      check((await post(p, "match/actions", command(p))).accepted);
+      while (p.room.match.at < at) await p.next();
+      check(p.room.match.at === at);
+    }));
+    completed++;
+  }
+  phase = "clock-reconnect";
+  await Promise.all(peers.filter(p => p.team === "B").map(async p => {
+    const before = p.room;
+    await p.close();
+    p.room = null;
+    await connect(p, before);
+  }));
+  phase = "clock-stop";
+  const moves = peers.map(p => command(p));
+  const requests = peers.map((p, i) => post(p, "match/actions", moves[i], true));
+  const stops = hosts.map(p => {
+    p.sent = performance.now();
+    return post(p, "stop", { team: p.team });
+  });
+  const deliveries = peers.map(async (p, i) => {
+    do { await p.next(); } while (!p.room.safetyStopped);
+    samples.push(performance.now() - peers[i & ~1].sent);
+    check(JSON.stringify(p.room.match) === '{"status":"stopped"}');
+  });
+  await Promise.all([...requests, ...stops, ...deliveries]);
+  await Promise.all(peers.map(async (p, i) => {
+    const res = await post(p, "match/actions", { ...moves[i], actionId: "after-stop" }, true);
+    check(res.error === "unavailable");
+    const stopped = p.room;
+    await p.close();
+    p.room = null;
+    await connect(p, stopped);
+  }));
+}
 async function bounded(operation) {
   let timer;
   try {
@@ -141,16 +195,23 @@ try {
   await bounded(setup());
   phase = "ready";
   const start = performance.now();
-  for (let i = 0; i < rounds; i++) {
-    await sleep(Math.max(0, start + i * interval - performance.now()));
-    await bounded(ready(i, true));
-    completed++;
-    if (completed % 30 === 0) console.log({ rooms: count, completed });
+  let durationMs;
+  if (clock) {
+    phase = "clock";
+    await bounded(clockStop());
+    durationMs = Math.round(performance.now() - start);
+  } else {
+    for (let i = 0; i < rounds; i++) {
+      await sleep(Math.max(0, start + i * interval - performance.now()));
+      await bounded(ready(i, true));
+      completed++;
+      if (completed % 30 === 0) console.log({ rooms: count, completed });
+    }
+    await sleep(Math.max(0, start + rounds * interval - performance.now()));
+    durationMs = Math.round(performance.now() - start);
+    phase = "simulation";
+    await bounded(simulate());
   }
-  await sleep(Math.max(0, start + rounds * interval - performance.now()));
-  const durationMs = Math.round(performance.now() - start);
-  phase = "simulation";
-  await bounded(simulate());
   phase = "closure";
   await bounded(Promise.all(peers.filter(p => p.team === "A").map(async p => {
     const res = await fetch(url + p.id + "/leave", {
@@ -161,10 +222,10 @@ try {
   })));
   await bounded(Promise.all(peers.map(p => p.next(true))));
   samples.sort((a, b) => a - b);
-  check(samples.length === peers.length * rounds);
+  check(samples.length === peers.length * (clock ? 1 : rounds));
   const percentile = q => Math.ceil(samples[Math.ceil(q * samples.length) - 1]);
   console.log(JSON.stringify({
-    rooms: count, connections: peers.length, rounds, interval, durationMs, samples: samples.length,
+    rooms: count, connections: peers.length, ...(clock ? { measure: "stop-to-sse" } : { rounds, interval }), durationMs, samples: samples.length,
     p50Ms: percentile(.50), p95Ms: percentile(.95), maxMs: percentile(1), simulations: count
   }));
 } catch {
