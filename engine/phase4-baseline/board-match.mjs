@@ -78,7 +78,7 @@ export function createBoardMatch({board,starts,facilities,clock,K,Q,policyByRole
    * @param {{teamCount:2|3,seed:number,encounter:'verified'|'denied'|'unknown',
    * readiness?:boolean[],safetyAt?:number|null,visitVerified?:boolean}} options safetyAt is relative to each inning start.
    */
-  return function run({teamCount,seed,encounter,readiness,safetyAt=null,visitVerified=true,researchRunnerOrder=null,researchControls=null,h4Trace=false}){
+  return function run({teamCount,seed,encounter,readiness,safetyAt=null,visitVerified=true,researchRunnerOrder=null,researchControls=null,h4Trace=false,regionContinuity=false}){
     if(![2,3].includes(teamCount)||research&&teamCount===3&&!research.allowThreeTeams||!Number.isInteger(seed)||seed<0||seed>0xffffffff||
       !['verified','denied','unknown'].includes(encounter)||typeof visitVerified!=='boolean'||
       (safetyAt!==null&&(!Number.isSafeInteger(safetyAt)||safetyAt<0||safetyAt>T)))
@@ -90,8 +90,12 @@ export function createBoardMatch({board,starts,facilities,clock,K,Q,policyByRole
       policyByRole:policy==='P01'?null:policies,...(researchRunnerOrder===null?{}:{researchRunnerOrder:[...researchRunnerOrder]})};
     if(typeof h4Trace!=='boolean'||(h4Trace&&(!research?.eventMode||seed<100054||seed>100061)))
       throw new TypeError('H4 development only');
+    if(typeof regionContinuity!=='boolean'||(regionContinuity&&
+        (!research?.eventMode||!regionConfig||seed<100054||seed>100061)))
+      throw new TypeError('region continuity development only');
     const audit=h4Trace?[]:null;
-    const result=teamCount===2?runClockedPair(config,{...runtime,visitVerified,...(audit?{h4Audit:audit}:{})}):runThreeCycle(config,{...runtime,visitVerified,...(audit?{h4Audit:audit}:{})});
-    return {...(audit?{h4Trace:audit}:{}),manifest:structuredClone(manifest),scenario:{teamCount,seed,encounter,readiness:ready,safetyAt,...(researchControls===null?{}:{researchControls:structuredClone(researchControls)}),...(researchRunnerOrder===null?{}:{researchRunnerOrder:[...researchRunnerOrder]}),...(mission||research?{visitVerified}:{})},result};
+    const options={...runtime,visitVerified,...(audit?{h4Audit:audit}:{}),...(regionContinuity?{regionContinuity}:{})};
+    const result=teamCount===2?runClockedPair(config,options):runThreeCycle(config,options);
+    return {...(audit?{h4Trace:audit}:{}),manifest:structuredClone(manifest),scenario:{...(regionContinuity?{regionContinuity}:{}),teamCount,seed,encounter,readiness:ready,safetyAt,...(researchControls===null?{}:{researchControls:structuredClone(researchControls)}),...(researchRunnerOrder===null?{}:{researchRunnerOrder:[...researchRunnerOrder]}),...(mission||research?{visitVerified}:{})},result};
   };
 }

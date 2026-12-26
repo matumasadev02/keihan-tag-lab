@@ -87,7 +87,7 @@ function checkChoice(row,d){
     'policy choice and draw');
 }
 
-function checkHistory(t,b,path,settings,counts,predictionAudit){
+function checkHistory(t,b,path,settings,counts,predictionAudit,continuity){
   const {regionConfig:cfg,board,researchLoop:r}=settings;
   assert.equal(cfg.observationDelaySeconds,0);
   assert.deepEqual([cfg.missingOffsets,cfg.unverifiedOffsets],[[],[]]);
@@ -98,7 +98,15 @@ function checkHistory(t,b,path,settings,counts,predictionAudit){
     return {slot,teamId,region,observedAt:region===null?null:slot};
   };
   const slots=cfg.publicationOffsets.map(x=>x+t.start).filter(x=>x<path.stop);
-  const runnerFrames=slots.map(slot=>frame(t.runner,slot));
+  // Independently derive confirmation from contact, not receipt or saved proof.
+  if(continuity){
+    const expected=slots.map(slot=>slot>=path.terminal?null:{
+      issuer:'synthetic-clock',match:'board-p04',inning:t.inning,runner:t.runner,
+      through:slot,receivedAt:slot,continuing:true});
+    assert.deepEqual(t.regionProofs,expected,'regional confirmation');
+  }else assert(!Object.hasOwn(t,'regionProofs'));
+  const runnerFrames=slots.map(slot=>continuity&&slot>=path.terminal?
+    {slot,teamId:t.runner,region:null,observedAt:null}:frame(t.runner,slot));
   const hunterFrames=slots.filter(slot=>slot<path.terminal).flatMap(slot=>hunters.map(h=>({
     inningId:t.inning,recipientTeamId:t.runner,frame:frame(h,slot)
   })));
@@ -166,7 +174,8 @@ export function checkBoundaries(id,condition,match){
     const path=reconstruct(t,b,settings,group,moves,counts);
     timeline.push({kind:'stop',inning,at:path.stop},{kind:'close',inning,at:t.cap+clock.W},
       {kind:'settlement',inning,at:now,status:'settled'});
-    checkHistory(t,b,path,settings,counts,match.manifest.researchLoop.predictionAuditMode);
+    checkHistory(t,b,path,settings,counts,match.manifest.researchLoop.predictionAuditMode,
+      scenario.regionContinuity===true);
     assert.deepEqual([i.runner,i.terminal,i.L,i.reason,i.captureTeams],
       [t.runner,path.terminal,path.terminal-t.start,path.captures.length?'capture':'cap',path.captures],
       'capture settlement');

@@ -17,7 +17,7 @@ import {fromIndex} from './development-statistics-bridge.mjs';
 
 const groups=planGroups();
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
-const metadata=origin=>({schema:'phase5-joint-dev-v1',finalLocked:true,authorization:false,
+const metadata=(origin,confirmed)=>({schema:confirmed?'phase5-confirmed-dev-v1':'phase5-joint-dev-v1',finalLocked:true,authorization:false,
   decision:'hold',synthetic:false,origin});
 const filename=id=>id+'.json.gz';
 function planned(id){
@@ -26,14 +26,14 @@ function planned(id){
   return group;
 }
 
-function generate(group,origin){
+function generate(group,origin,confirmed){
   const cases=[],proofs=[];
   for(const condition of group.conditions){
     const settings=settingsForCondition(group,condition);
     settings.researchLoop.predictionAuditMode=true;
     const begin=performance.now();
     const traced=createBoardMatch(settings)({teamCount:group.teamCount,seed:group.seed,
-      researchControls:group.controls,encounter:'verified',h4Trace:true});
+      researchControls:group.controls,encounter:'verified',h4Trace:true,regionContinuity:confirmed});
     const {h4Trace,...match}=traced;
     const summary=summarizeMatch(group,condition,match,performance.now()-begin,process.resourceUsage().maxRSS);
     assert(summary.normal,'abnormal development match');
@@ -42,7 +42,7 @@ function generate(group,origin){
     proofs.push({condition,matchHash:summary.matchHash,innings:h4Trace.map(selectWitness),boundaryChecks});
   }
   const record={schema,finalLocked:true,authorization:false,synthetic:false,origin,group,cases};
-  return gzipSync(JSON.stringify({...metadata(origin),record,proofs}));
+  return gzipSync(JSON.stringify({...metadata(origin,confirmed),record,proofs}));
 }
 
 function readPrivate(path){
@@ -56,14 +56,14 @@ function syncDir(root){
   try{fsyncSync(fd);}finally{closeSync(fd);}
 }
 
-export function verifyBytes(bytes,id,origin,expected){
+export function verifyBytes(bytes,id,origin,expected,confirmed=false){
   planned(id);
   assert.equal(sha(bytes),expected);
   const plain=gunzipSync(bytes,{maxOutputLength:128*1024*1024});
   const joint=JSON.parse(plain);
   assert(plain.equals(Buffer.from(JSON.stringify(joint))));
   const {record,proofs,...header}=joint;
-  assert.deepEqual(header,metadata(origin));
+  assert.deepEqual(header,metadata(origin,confirmed));
   validateRecord(record,id,origin);
   const {group,cases}=record;
   assert.deepEqual(record,{schema,finalLocked:true,authorization:false,synthetic:false,origin,group,cases});
@@ -72,6 +72,8 @@ export function verifyBytes(bytes,id,origin,expected){
     const {condition,summary,match}=c;
     assert.deepEqual(c,{condition,summary,match});
     assert(summary.normal);
+    if(confirmed)assert.equal(match.scenario.regionContinuity,true);
+    else assert(!Object.hasOwn(match.scenario,'regionContinuity'));
     verifyCase(id,c,proofs[i]);
   }
   return {id,summaries:cases.map(c=>c.summary)};
@@ -94,6 +96,8 @@ export function checkIndex(root,index,digest){
 }
 
 function run(command,dir,...args){
+  const confirmed=args.at(-1)==='--continuity';
+  if(confirmed)args.pop();
   const auditor=auditSource();
   const repo=execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trimEnd();
   const root=privateRoot(dir,realpathSync(repo));
@@ -101,9 +105,9 @@ function run(command,dir,...args){
   if(command==='init'){
     assert.equal(args.length,0);
     assert.deepEqual(readdirSync(root),[]);
-    publish(marker,JSON.stringify(metadata(auditor)));
+    publish(marker,JSON.stringify(metadata(auditor,confirmed)));
     syncDir(root);
-    return metadata(auditor);
+    return metadata(auditor,confirmed);
   }
   const origin={...auditor};
   if(command==='collect'){
@@ -111,16 +115,16 @@ function run(command,dir,...args){
     assert(/^[0-9a-f]{40}$/.test(args[2]));
     origin.commit=args[2];
   }
-  assert.deepEqual(JSON.parse(readPrivate(marker)),metadata(origin));
+  assert.deepEqual(JSON.parse(readPrivate(marker)),metadata(origin,confirmed));
   if(command==='collect'){
     const [index,digest]=args;
     const rows=checkIndex(root,readPrivate(index),digest);
     const entries=rows.map(({id,sha256,bytes})=>{
       const data=readPrivate(join(root,filename(id)));
       assert.equal(data.length,bytes);
-      return verifyBytes(data,id,origin,sha256);
+      return verifyBytes(data,id,origin,sha256,confirmed);
     });
-    return {...metadata(origin),auditor,indexHash:digest,stats:fromIndex({origin,entries,missing:[]})};
+    return {...metadata(origin,confirmed),auditor,indexHash:digest,stats:fromIndex({origin,entries,missing:[]})};
   }
   const [id,expected]=args;
   const group=planned(id);
@@ -136,7 +140,7 @@ function run(command,dir,...args){
       throw Error('already saved');
     }
     syncDir(root);
-    const bytes=generate(group,origin);
+    const bytes=generate(group,origin,confirmed);
     assert.deepEqual(auditSource(),origin);
     publish(file,bytes);
     syncDir(root);
@@ -148,7 +152,7 @@ function run(command,dir,...args){
   assert(command==='resume'&&args.length===2);
   assert(!lstatSync(lock,{throwIfNoEntry:false}));
   const bytes=readPrivate(file);
-  verifyBytes(bytes,id,origin,expected);
+  verifyBytes(bytes,id,origin,expected,confirmed);
   return {id,sha256:expected,bytes:bytes.length};
 }
 

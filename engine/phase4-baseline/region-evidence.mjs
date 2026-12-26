@@ -27,3 +27,19 @@ export function visitEvidence({position,runner,inning,at,verified,sampleAt=2,sta
   return {gate:true,inning,id:'synthetic-main-visit',seq:1,tick:at,receipt:at,verdict:'verified',
     resolvedAt:at,kind:'main-achieve',target:'m1',actor:runner};
 }
+
+// Isolated synthetic clock. Only the issuer sees local reports, including
+// those created earlier in this tick but not yet received by settlement.
+export function confirmRegionSlot({match,inning,runner,slot},reports){
+  if(reports.some(r=>r.occurredAt<=slot))return null;
+  return {issuer:'synthetic-clock',match,inning,runner,through:slot,receivedAt:slot,continuing:true};
+}
+
+// Exactly one fresh, local confirmation or no disclosure. No catch-up.
+export function confirmedFrame({match,inning,runner,slot},frame,proof){
+  if(frame.slot!==slot||frame.teamId!==runner)throw new TypeError('region scope');
+  const confirmed=proof?.issuer==='synthetic-clock'&&proof.match===match&&proof.inning===inning&&
+    proof.runner===runner&&proof.through===slot&&proof.receivedAt===slot&&proof.continuing===true;
+  return Object.freeze({slot,teamId:runner,region:confirmed?frame.region:null,
+    observedAt:confirmed?frame.observedAt:null});
+}

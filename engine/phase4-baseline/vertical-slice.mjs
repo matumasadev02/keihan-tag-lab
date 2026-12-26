@@ -6,7 +6,7 @@ import {createP03} from './p03-policy.mjs';
 import {createP02} from './p02-policy.mjs';
 import {initialSub,subStep} from './sub-admission.mjs';
 import {initialLinkedSub,linkedSubTick,linkedWaitStation,linkedCommittedWait} from './linked-sub-loop.mjs';
-import {regionOf,regionFrame,visitEvidence} from './region-evidence.mjs';
+import {regionOf,regionFrame,visitEvidence,confirmRegionSlot,confirmedFrame} from './region-evidence.mjs';
 import {researchProposal,researchHunterChoice,researchRunnerChoice,createResearchInning,researchAvoidanceChoice} from './research-loop.mjs';
 import { projectMainNotice } from './main-notice.mjs';
 import { createRoutingEngine } from '../routing/earliest-arrival.mjs';
@@ -189,6 +189,7 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
   const slots=board?(regionConfig?.publicationOffsets??[]).map(offset=>start+offset):[4,8];
   // Private research output only. Never pass these snapshots back to policies.
   const audit=board?.h4Audit?{inning,runner,start,cap,safetyTick,decisions:[]}:null;
+  if(audit&&board.regionContinuity)audit.regionProofs=[];
   let at=start,priorContacts=new Map(),localSafety=null;
   while(true){
     // Safety and cap prevent new decisions at their boundary.
@@ -255,8 +256,16 @@ export function runInning({seed,runner,inning,encounter='verified',safetyAt=null
     if(slots.includes(at)){
       if(hunterPublication&&!records.some(r=>r.occurredAt<=at&&(r.payload.classification==='hold'||r.receivedAt>at&&r.payload.classification==='eligible')))
         for(const h of hunters)hunterNotices.push({inningId:inning,recipientTeamId:runner,frame:regionFrame({runner:h,inning,slot:at,samples:hunterSamples,maxAge:regionMaxAge,regionStations:regionConfig.regions})});
-      if(activeRegion)regionNotices.push(regionFrame({runner,inning,slot:at,samples:regionSamples,maxAge:regionMaxAge,
-        ...(regionConfig?{regionStations:regionConfig.regions}:{})}));
+      if(activeRegion){
+        const frame=regionFrame({runner,inning,slot:at,samples:regionSamples,maxAge:regionMaxAge,
+          ...(regionConfig?{regionStations:regionConfig.regions}:{})});
+        if(board?.regionContinuity){
+          const target={match:matchId,inning,runner,slot:at};
+          const proof=confirmRegionSlot(target,records);
+          audit?.regionProofs.push(proof);
+          regionNotices.push(confirmedFrame(target,frame,proof));
+        }else regionNotices.push(frame);
+      }
       if(!board&&visitMission&&!records.some(r=>r.occurredAt<=at&&r.receivedAt>at&&r.payload.classification!=='invalid'))
         generatedNotices.push({inning,verified:true,kind:'continuity',through:at,receipt:at});
       if(!board){
