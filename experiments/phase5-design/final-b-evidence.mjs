@@ -1,4 +1,4 @@
-// The only live inputs are development groups. The final contract is read-only.
+// Development CLI. The immutable comparison contract never grants execution.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
@@ -46,6 +46,12 @@ export function capture(mode,id,binding){
   assert(['development','safety'].includes(mode),'final locked');
   const group=planGroups().find(g=>g.id===id);
   assert(group&&group.split==='development','development only');
+  return recordGroup(group,mode,binding);
+}
+
+// The engine also checks the worker entry point for every reserved seed.
+export function recordGroup(group,mode,binding){
+  assert.deepEqual(group,planGroups(mode==='final'?'reserved':'development').find(g=>g.id===group.id));
   const origin=auditSource();
   const cases=group.conditions.map(condition=>{
     const settings=settingsFor(group,condition);

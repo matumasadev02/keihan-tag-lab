@@ -35,3 +35,16 @@ test('prediction limit drift is rejected before scoring even on abnormal outcome
   manifest.researchLoop={...s.researchLoop,maxPredictionStates:1};
   assert.throws(()=>checkSettings(manifest,s),/researchLoop/);
 });
+
+import {createBoardMatch} from '../../engine/phase4-baseline/board-match.mjs';
+test('ordinary engines cannot run either end of the B reservation',()=>{
+  const groups=planGroups('reserved');
+  for(const g of [groups[0],groups.at(-1)]){
+    const s=settingsForCondition(g,g.conditions[0]);
+    s.researchLoop.predictionAuditMode=true;
+    const run=createBoardMatch(s);
+    const opts={teamCount:g.teamCount,seed:g.seed,researchControls:g.controls,encounter:'verified'};
+    assert.throws(()=>run(opts),/reserved B worker/);
+    assert.throws(()=>run({...opts,h4Trace:true,regionContinuity:true}),/reserved B worker/);
+  }
+});

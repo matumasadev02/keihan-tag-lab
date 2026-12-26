@@ -87,8 +87,11 @@ def audit_case(group, case, verified):
 
 
 class Run:
-    def __init__(self, root, mode, metadata, *, initialize=False, source=None):
+    def validate_mode(self, mode):
         need(mode in MODES and mode != "final", "final locked")
+
+    def __init__(self, root, mode, metadata, *, initialize=False, source=None):
+        self.validate_mode(mode)
         require_private(root, directory=True)
         self.root = root.resolve()
         need(not self.root.is_relative_to(ROOT), "external directory required")
@@ -124,6 +127,9 @@ class Run:
     def artificial(self, key):
         return encode(dict(binding=self.binding, fixture=json.loads(self.fixture.fixture(key))))
 
+    def capture(self, key):
+        return self.artificial(key) if self.fixture else bridge("capture", self.mode, key, self.binding)
+
     def save(self, key):
         self.check()
         need(not self.readonly and key in self.groups, "group or read-only")
@@ -136,7 +142,7 @@ class Run:
             raise ValueError("concurrent save")
         sync(self.root)
         # A failed or interrupted group retains its claim. No automatic retries.
-        raw = self.artificial(key) if self.fixture else bridge("capture", self.mode, key, self.binding)
+        raw = self.capture(key)
         blob = gzip.compress(raw, mtime=0)
         publish(path, blob)
         require_private(path)
@@ -163,6 +169,9 @@ class Run:
         verified = json.loads(bridge("verify", self.mode, key, self.binding, self.header["metadata"]["origin"]["commit"], raw=raw))
         return [audit_case(group, case, result) for case, result in zip(packet["cases"], verified, strict=True)]
 
+    def read_all(self, entries):
+        return {e["id"]: self.read(e) for e in entries}
+
     def report(self, index, expected):
         self.check()
         require_private(index)
@@ -175,7 +184,7 @@ class Run:
             need({p.name for p in self.root.iterdir()} == files, "unlisted file, missing file or claim")
 
         inventory()
-        checked = {e["id"]: self.read(e) for e in entries}
+        checked = self.read_all(entries)
         result = evaluate(list(self.groups.values()), checked, development=self.development)
         self.check()
         inventory()

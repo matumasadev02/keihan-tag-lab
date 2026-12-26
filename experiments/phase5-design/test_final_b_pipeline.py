@@ -60,3 +60,29 @@ class ReceiptTests(unittest.TestCase):
         self.path.write_bytes(b"bad")
         with self.assertRaises(ValueError):
             self.run.read(self.row)
+
+
+class OnceTests(unittest.TestCase):
+    def test_cohort_guard_and_readonly(self):
+        from final_b_once import Cohort, SCHEDULE
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            meta = dict(contract=dict(contractHash=CLOCK), origin=dict(commit="a"*40))
+            with self.assertRaises(ValueError):
+                Cohort(root, "development", meta)
+            run = Cohort(root, "final", meta, initialize=True)
+            self.assertEqual(run.header["schedule"], SCHEDULE)
+            with self.assertRaises(ValueError):
+                run.capture(next(iter(run.groups)))
+            frozen = Cohort(root, "final", meta, source="a"*40)
+            with self.assertRaises(ValueError):
+                frozen.save(next(iter(run.groups)))
+            self.assertEqual(frozen.read_all([]), {})
+
+    def test_existing_directory_blocks_generation(self):
+        from unittest.mock import patch
+        import final_b_once as once
+        with tempfile.TemporaryDirectory() as tmp, patch.object(once, "BASE", Path(tmp)):
+            with patch.object(once.shutil, "disk_usage", return_value=type("Space", (), {"free": 2**32})):
+                with self.assertRaises(FileExistsError):
+                    once.generate({})
