@@ -99,8 +99,33 @@ async function setup() {
   return { runner, hunter, first, path, aboard, walked, start, host: a.cookie };
 }
 
+async function stopInTransit() {
+  const { runner, hunter, first, path, aboard, walked } = await setup();
+  const pending = command(aboard, "advance");
+  const moves = path + "/actions";
+  const receipt = await request(moves, runner, first);
+  const own = await listen(path, runner);
+  const peer = await listen(path, hunter);
+  await own.expect(aboard);
+  await peer.expect(walked);
+  await request(path + "/stop", hunter, { plan: walked.plan, inning: 1, team: walked.team });
+  // This revision and choice were valid and unused immediately before stop.
+  await request(moves, runner, pending, 409);
+  await request(moves, hunter, command(walked, "wait"), 409);
+  assert.deepEqual(await request(moves, runner, first), receipt);
+  for (const [cookie, stream] of [[runner, own], [hunter, peer]]) {
+    const room = await get(cookie);
+    assert.equal(room.safetyStopped, true);
+    assert.deepEqual(room.rail, { status: "stopped" });
+    await stream.expect(room);
+    await stream.close();
+  }
+  await request(path + "/leave", hunter, {});
+}
+
 const phase = process.argv[2];
 if (phase === "before") {
+  await stopInTransit();
   console.log(JSON.stringify(await setup()));
 } else {
   const { runner, hunter, first, path, aboard, walked, start, host } = JSON.parse(process.env.RAIL_FIXTURE);
@@ -142,7 +167,6 @@ if (phase === "before") {
     await request(path + "/rail/start", host, start, 409);
     await request(path + "/stop", hunter, { plan: walked.plan, inning: 1, team: walked.team });
     assert.deepEqual((await get(runner)).rail, { status: "stopped" });
-    await request(moves, hunter, command(walked, "wait"), 409);
     await request(path + "/leave", hunter, {});
     assert.equal(await get(runner), null);
     console.log("Damaged rail log blocked, safety stop and revocation OK");

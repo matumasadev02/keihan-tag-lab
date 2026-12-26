@@ -72,3 +72,24 @@ test("wrong editions, unknown choices and inconsistent history are rejected", ()
     assert.deepEqual(roomView({ ...invalid, safety_stopped: true }, "b").rail, { status: "stopped" });
   }
 });
+
+test("every journey from this origin ends off the train at the cap", () => {
+  let prefixes = 0;
+  let endings = 0;
+  const stations = new Set();
+  function visit(ids) {
+    assert.ok(++prefixes <= 339);
+    const state = replayRail(edition, ids);
+    assert.ok(state && state.at <= 900);
+    if (state.position.mode === "station") stations.add(state.position.stationId);
+    if (!state.choices.length) {
+      assert.equal(state.status, "ended");
+      assert.equal(state.at, 900);
+      assert.equal(state.position.mode, "station");
+      endings++;
+    }
+    for (const choice of state.choices) visit([...ids, choice.choiceId]);
+  }
+  visit([]);
+  assert.deepEqual([prefixes, endings, stations.size], [339, 57, 11]);
+});
