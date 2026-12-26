@@ -48,3 +48,13 @@ test('ordinary engines cannot run either end of the B reservation',()=>{
     assert.throws(()=>run({...opts,h4Trace:true,regionContinuity:true}),/reserved B worker/);
   }
 });
+
+import {checkStart} from './final-b-worker.mjs';
+test('recheck stop and ticket immediately before the start marker',()=>{
+  const t={epoch:1000,origin:{commit:'a'.repeat(40)},binding:'b'.repeat(64),workers:4,maxSeconds:21600};
+  const check=(now,stop=false)=>checkStart(t,t.origin,t.binding,now,stop);
+  check(21399.99);
+  for(const now of [999,21400,21401])assert.throws(()=>check(now),/closed/);
+  assert.throws(()=>check(1001,true),/closed/);
+  assert.throws(()=>checkStart(t,t.origin,'c'.repeat(64),1001,false));
+});

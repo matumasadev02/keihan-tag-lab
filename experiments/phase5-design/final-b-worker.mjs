@@ -14,6 +14,11 @@ function privateDir(dir){
   const stat=lstatSync(dir);
   assert(stat.isDirectory()&&stat.uid===process.getuid()&&!(stat.mode&0o077));
 }
+export function checkStart(start,origin,binding,now,stopped){
+  const {epoch}=start;
+  assert.deepEqual(start,{epoch,origin,binding,workers:4,maxSeconds:21600});
+  assert(!stopped&&Number.isFinite(epoch)&&now>=epoch&&now-epoch<20400,'start window closed');
+}
 function start(){
   assert.equal(process.argv.length,5);
   const [id,binding,commit]=process.argv.slice(2);
@@ -30,6 +35,8 @@ function start(){
   assert.equal(origin.commit,commit);
   assert.deepEqual(JSON.parse(raw),{schema:'phase5-b-private-run-v1',mode:'final',synthetic:false,
     metadata:{origin,contract},schedule,authorization:false,decision:'hold',finalLocked:true});
+  const ticket=JSON.parse(readFileSync(join(base,'start.json'),'utf8'));
+  checkStart(ticket,origin,binding,Date.now()/1000,existsSync(join(base,'STOP')));
   mkdirSync(join(base,'started',id),{mode:0o700});
   return recordGroup(group,'final',binding);
 }

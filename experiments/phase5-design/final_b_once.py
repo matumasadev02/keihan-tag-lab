@@ -35,14 +35,14 @@ class Cohort(Run):
 
 def generate(metadata):
     # Exclusive even if a prior operator stopped before writing the first group.
-    start = time.monotonic()
+    start, epoch = time.monotonic(), time.time()
     need(shutil.disk_usage(ROOT.parent).free >= 2**31, "free workspace")
     BASE.mkdir(mode=0o700)
     for child in ("store", "started", "receipts"):
         (BASE/child).mkdir(mode=0o700)
     run = Cohort(BASE/"store", "final", metadata, initialize=True)
     need(run.header["schedule"] == SCHEDULE and len(run.groups) == 1024, "plan drift")
-    publish(BASE/"start.json", encode(dict(epoch=time.time(), origin=run.auditor, binding=run.binding,
+    publish(BASE/"start.json", encode(dict(epoch=epoch, origin=run.auditor, binding=run.binding,
                                           workers=PARALLEL, maxSeconds=21600)))
     sync(BASE)
     stop = threading.Event()
