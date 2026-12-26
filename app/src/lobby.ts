@@ -37,12 +37,24 @@ function setSession(reply: FastifyReply, token: string) {
   reply.header("Set-Cookie", `${cookie}=${token}; Max-Age=${lifetime}; HttpOnly; SameSite=Strict; Path=/${secure}`);
 }
 
+// Reject a structurally valid but truncated sequence as well as malformed data.
+// A private submission leaves the persisted shared revision unchanged.
+function verifiedJournal(room: Room) {
+  const log = room.simulation;
+  if (!log) return null;
+  const state = replay(log);
+  if (!state) return null;
+  const expected = log.startRevision + 1 + state.tick * 2 + (room.safety_stopped ? 2 : 0);
+  return Number.isSafeInteger(expected) && String(expected) === room.state_revision ? log : null;
+}
+
 export function roomView(room: Room, key: string) {
   if (room.host_key !== key && room.guest_key !== key) throw new Error("Not a member");
   const host = room.host_key === key;
   const paired = room.guest_key !== null;
   const role = host === room.host_runs ? "runner" : "hunter";
-  const simulation = room.simulation ? simulationView(room.simulation, role, room.safety_stopped) : undefined;
+  const simulation = room.simulation == null ? undefined
+    : simulationView(verifiedJournal(room), role, room.safety_stopped);
   // Reserve one intermediate revision only for the team that has submitted.
   const privateStep = simulation && "submitted" in simulation && simulation.submitted ? 1 : 0;
   return {
@@ -209,7 +221,7 @@ export function registerLobby(api: FastifyInstance, db: Pool) {
       const room = await current(key);
       if (!room || room.id !== id || room.host_key !== key) return denied(reply);
       if (room.plan !== b.plan || room.simulation?.startRevision !== b.stateRevision ||
-          room.safety_stopped || !replay(room.simulation)) return unavailable(reply);
+          room.safety_stopped || !verifiedJournal(room)) return unavailable(reply);
     }
     return { started: true };
   });
@@ -225,18 +237,19 @@ export function registerLobby(api: FastifyInstance, db: Pool) {
     for (let attempt = 0; attempt < 3; attempt++) {
       const room = await current(key);
       if (!room || room.id !== req.params.id) return denied(reply);
-      if (!room.simulation || room.plan !== b.plan || !room.guest_key) return unavailable(reply);
+      const journal = verifiedJournal(room);
+      if (!journal || room.plan !== b.plan || !room.guest_key) return unavailable(reply);
       const host = room.host_key === key;
-      const action = submit(room.simulation, host === room.host_runs ? "runner" : "hunter", b);
+      const action = submit(journal, host === room.host_runs ? "runner" : "hunter", b);
       if (!action) return unavailable(reply);
       const receipt = { accepted: true, actionId: b.actionId, tick: b.tick };
       if (action.duplicate) return receipt;
       if (room.safety_stopped) return unavailable(reply);
       const result = await db.query(
         `UPDATE lab.lobby SET simulation=$1, state_revision=state_revision+$2
-         WHERE id=$3 AND ${host ? "host" : "guest"}_key=$4 AND plan=$5 AND simulation=$6
+         WHERE id=$3 AND ${host ? "host" : "guest"}_key=$4 AND plan=$5 AND simulation=$6 AND state_revision=$7
            AND NOT safety_stopped AND expires_at > clock_timestamp()`,
-        [action.log, action.advanced ? 2 : 0, room.id, key, room.plan, room.simulation]);
+        [action.log, action.advanced ? 2 : 0, room.id, key, room.plan, journal, room.state_revision]);
       if (result.rowCount) {
         streams.changed(room.id);
         return receipt;

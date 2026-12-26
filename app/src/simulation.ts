@@ -83,8 +83,8 @@ export function submit(log: Journal, role: Role, move: Move) {
   };
 }
 
-export function simulationView(log: Journal, role: Role, stopped: boolean) {
-  const state = replay(log);
+export function simulationView(log: Journal | null, role: Role, stopped: boolean) {
+  const state = log && replay(log);
   if (!state) return { status: stopped ? "stopped" : "unavailable" } as const;
   const { tick, pending, achievedAt } = state;
   const status = stopped ? "stopped" : tick === cap ? "ended" : "running";

@@ -76,5 +76,9 @@ compose exec -T db pg_dump -U postgres -Fc lab | \
 compose start api
 check ready 200
 compose exec -T -e SIMULATION_FIXTURE api node --input-type=module - after < test/simulation.integration.mjs
+# Remove the last completed step in this isolated database, leaving the revision intact.
+sql "UPDATE lab.lobby SET simulation = simulation #- '{moves,11}' #- '{moves,10}'
+     WHERE jsonb_array_length(simulation->'moves') = 12"
+compose exec -T -e SIMULATION_FIXTURE api node --input-type=module - truncated < test/simulation.integration.mjs
 unset SIMULATION_FIXTURE
 compose exec -T -e PGDATABASE=lab_restore api node --input-type=module - restore < test/simulation.integration.mjs

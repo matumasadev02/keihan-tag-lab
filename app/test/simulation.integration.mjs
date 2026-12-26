@@ -145,7 +145,16 @@ async function concurrentMoves() {
   }
 }
 
-if (process.argv[2] === "restore") {
+if (process.argv[2] === "truncated") {
+  const { game } = JSON.parse(process.env.SIMULATION_FIXTURE);
+  for (const cookie of [game.runner, game.hunter]) {
+    assert.deepEqual((await get(cookie)).simulation, { status: "unavailable" });
+  }
+  await request(game.path + "/simulation/moves", game.runner,
+    { ...game.first, actionId: "rewind", from: "S1", tick: 5 }, 409);
+  await request(game.path + "/simulation/start", game.host, game.start, 409);
+  console.log("Truncated history cannot restart or advance");
+} else if (process.argv[2] === "restore") {
   const { Pool } = await import("pg");
   const { replay } = await import("./dist/simulation.js");
   const db = new Pool();

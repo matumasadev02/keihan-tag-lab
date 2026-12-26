@@ -76,3 +76,14 @@ test("invalid and incompatible persisted commands block simulation recovery", ()
     assert.equal(liveResult(log, 2), null);
   }
 });
+
+test("a restored journal must match the shared room revision, including a stop", () => {
+  const { log } = play(["S1", "S0", "S1", "S0"]);
+  const saved = { ...room, simulation: log, state_revision: "12" };
+  const truncated = { ...log, moves: log.moves.slice(0, -2) };
+  assert.equal(roomView(saved, "b").simulation.tick, 4);
+  assert.equal(roomView({ ...saved, simulation: truncated }, "b").simulation.status, "unavailable");
+  const stopped = { ...saved, safety_stopped: true, state_revision: "14" };
+  assert.equal(roomView(stopped, "a").simulation.tick, 4);
+  assert.deepEqual(roomView({ ...stopped, simulation: truncated }, "a").simulation, { status: "stopped" });
+});
