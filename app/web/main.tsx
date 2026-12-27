@@ -61,7 +61,7 @@ function Entry({ blocked }: { blocked: boolean }) {
       <section>
         <div className="title"><span><KeyRound/></span><h2>コードで参加</h2></div>
         <form onSubmit={e => { e.preventDefault(); if (!blocked && code.length === 8) enter(code); }}>
-          <label htmlFor="code">相手から受け取った招待コードを入力します。</label>
+          <label htmlFor="code">受け取った招待コードを入力します。</label>
           <div className="row"><input id="code" autoComplete="off" autoCapitalize="characters" spellCheck="false"
             placeholder="8桁のコード" value={code} pattern="[A-F0-9]{8}"
             onChange={e => setCode(e.target.value.normalize("NFKC").replace(/[\s-]/g,"").toUpperCase().slice(0,8))}/>
@@ -114,7 +114,7 @@ function MapBoard({ game, choice }: { game: Game; choice?: Station }) {
     <div className="boardTitle"><b><Route/>環状線</b><span><MapPin/>現在駅 {game.station}</span></div>
     <div className="map" aria-label="北はS0とS1、南はS2とS3。S3とS0も隣接します">
       <div className="rail"/>
-      {stations.map(s => <span key={s} className={s + (game.station === s ? " here" : "")}>{s}
+      {stations.map(s => <span key={s} className={s + (game.station === s ? " here" : choice === s ? " selected" : "")}>{s}
         {game.station === s ? <em>現在駅</em> : s === choice && <em>選択中</em>}</span>)}
       <strong>北</strong><strong>南</strong>
     </div>
