@@ -1,6 +1,6 @@
 # Webアプリの開発環境（Phase 6-4 模擬対戦のバックエンド）
 
-[先行整備 #656](https://github.com/matumasadev02/keihan-tag-lab/issues/656) と [構成案](../research/2026-12-26-phase6-0-vps-web.md) に基づくローカル試作。React・Viteの入室と準備画面を、Node.js 22・TypeScript・FastifyとPostgreSQL 17で動かす。2チーム各1端末の第1イニングを想定する。画面は準備確認まで。APIでは架空4駅の模擬対戦と59駅の各自再生・共通時計での模擬対戦を別々の部屋で試せる。実位置は取得しない。外部公開や本番運用には使わない。
+[模擬対戦 #656](https://github.com/matumasadev02/keihan-tag-lab/issues/656) と [構成案](../research/2026-12-26-phase6-0-vps-web.md) に基づくローカル試作。React・Viteの入室と準備画面を、Node.js 22・TypeScript・FastifyとPostgreSQL 17で動かす。2チーム各1端末の第1イニングを想定する。画面は準備確認まで。APIでは架空4駅の模擬対戦と59駅の各自再生・共通時計での模擬対戦を別々の部屋で試せる。実位置は取得しない。外部公開や本番運用には使わない。
 
 ## 起動
 
@@ -120,6 +120,8 @@ curl -fsS http://127.0.0.1:3100/health/ready
 再接続時の追送は行わない。条件と数値は今回の試験用で、実時間での自動進行、実地の許可、責任の判定、採点は含まない（D006・D007・D011・D020・D026・D029・D032・D035・D037）。`bash smoke.sh` で確認操作の片方だけを保存したまま再起動し、別DBへの復元も調べる。ホストにNode.jsと依存関係があれば、`app/` で `npm run build && node test/series.matrix.mjs` を実行すると、57旅程どうしの全組合せで役割ごとの表示を照合できる。移動が変わらない場合に確認操作を行う試験で、すべての操作順を網羅するものではない。
 
 ## 確認
+
+[WebアプリのCI](../.github/workflows/app.yml)では、対象のPRとmainへの反映時に `bash smoke.sh` を実行し、成功後に `bash ops/stage-test.sh` を実行する。後者はホスト側でもNode.js 22を使い、[HTTPSでの両チームの受信内容と隔離復元](ops/stage.md#再現試験)を調べる。各試験に別の一時環境を使う。手元で後者も実行する場合は8443番ポートが空いた専用環境を使う。実機・別ホスト・実VPSでの検証は含まない。
 
 ```sh
 # app/ で実行。Dockerを使う場合はホストにNode.jsは不要
