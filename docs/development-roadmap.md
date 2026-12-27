@@ -4,6 +4,8 @@
 
 ## 1. PhaseとMilestone
 
+2026-12-27 JST。オーナーは[終了審査の範囲と再開条件](../research/2026-12-27-phase5-h6-review.md)に沿ってPhase 5の限定受入と終了を了承した。未達の個別課題は引き続き追跡する。現在の主工程はPhase 6で、最初の目標はスマホ2台での模擬対戦。実地利用・一般公開は別途判断する。
+
 | Phase / Milestone | 到達条件 | 主な追跡先 |
 |---|---|---|
 | [Phase 0 — 仕様・開発管理の整備](https://github.com/matumasadev02/keihan-tag-lab/milestone/1) | 文書の不整合修正と、既存PR・Issueの追跡先・Milestone・研究/決定区別の整理（PR #10・#13本体のレビュー・改善は各対応Phaseで実施） | #14、PR #23・#24 |
@@ -12,7 +14,7 @@
 | [Phase 3 — ゲーム進行・基本ルール](https://github.com/matumasadev02/keihan-tag-lab/milestone/4) | 役割移行、イベント裁定、移動資源、位置公開、確保、ミッション報酬/対価の採用範囲を明文化 | #20・#21 |
 | [Phase 4 — 基本エンジン・対戦実験](https://github.com/matumasadev02/keihan-tag-lab/milestone/5) | 決定論的な状態遷移、観測分離、回帰テスト、固定シードによる基準エージェント対戦 | 着手時にIssueを分割 |
 | [Phase 5 — 動的ミッション・最適化](https://github.com/matumasadev02/keihan-tag-lab/milestone/6) | 安全な達成可能性・漏洩・生成不能処理、固定/動的/数理/LLM統合の比較、最適化実験、広域地理情報基盤と属性指定ミッションの研究接続 | #22・#392・#412 |
-| [Phase 6 — Webアプリ・実地・公開準備](https://github.com/matumasadev02/keihan-tag-lab/milestone/7) | GMレスの同期・認証・例外処理、実地の安全性・通信・プライバシー・運用負荷の検証 | 着手時にIssueを分割 |
+| [Phase 6 — Webアプリ・実地・公開準備](https://github.com/matumasadev02/keihan-tag-lab/milestone/7) | GMレスの同期・認証・例外処理、実地の安全性・通信・プライバシー・運用負荷の検証 | #656・#299・#41・#228 |
 
 Phase 0〜6に対応する全7件のMilestone（[1](https://github.com/matumasadev02/keihan-tag-lab/milestone/1)〜[7](https://github.com/matumasadev02/keihan-tag-lab/milestone/7)、期限はいずれも未設定）を作成済み。新規Issue・PRは対応するMilestoneに割り当て、個別の開閉状況・割当・進捗はGitHub上の管理情報を正とする（本書では個別PRの状態を逐次更新しない）。実地検証はシミュレーションを優先して後段に置くが、安全・プライバシーのモデル境界は早期に設計する。
 

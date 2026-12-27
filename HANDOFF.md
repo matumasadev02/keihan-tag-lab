@@ -1,8 +1,12 @@
 # 開発の引き継ぎ
 
-## 2026-12-27 JST　Phase 5 終了審査
+## 2026-12-27 JST　Phase 6 の模擬対戦を主工程に移行
 
-[H6の審査記録と再開条件](research/2026-12-27-phase5-h6-review.md)・[進捗台帳](research/phase5-status.md)・[#392](https://github.com/matumasadev02/keihan-tag-lab/issues/392)を参照。最終評価B案は全件保存・照合済み。P02維持、Belief見送り、拡張候補の一律導入保留、比較打ち切りは了承済み。Phase 5の終了はオーナー判断待ち。
+[#656](https://github.com/matumasadev02/keihan-tag-lab/issues/656) の6-3・6-4を進める。[ローカルの試作](app/README.md)で、まず架空4駅の第1イニングについて、両チームへの情報の出し分けと切断・復帰時の安全停止を確認する。画面は配置・デザイン・文言をテキストの案で相談してから変更する。スマホ2台と別ホストでの復旧は未確認。VPS契約・実配備・公開は別判断。
+
+### Phase 5 の限定受入と終了
+
+[H6の審査記録と再開条件](research/2026-12-27-phase5-h6-review.md)・[進捗台帳](research/phase5-status.md)・[#392](https://github.com/matumasadev02/keihan-tag-lab/issues/392)を参照。最終評価B案は全件保存・照合済み。P02維持、Belief見送り、拡張候補の一律導入保留、比較打ち切りは了承済み。オーナーは #692 の制限と再開条件を維持してPhase 5の終了を了承した。正式規則は変更せず、#22・#394・#395・#396 は引き続き追跡する。
 
 - 原本の再確認は[読取専用の手順](docs/verification.md#phase-5-final-b)で行う。予約シード200000〜200127の対戦を再実行しない。個別の判断記録・原本・保存先をGitや公開ログに残さない。
 - [#656 の模擬対戦](https://github.com/matumasadev02/keihan-tag-lab/issues/656)には専用の模擬データを使う。研究用の非公開記録は持ち込まない。実配信・実位置・未検証の自動判定を有効化しない。
