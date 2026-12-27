@@ -215,7 +215,7 @@ export function act(room: Room, action: "ready" | "start" | "leave" | "move", to
 export function connect() {
   try { update({ stop: readStop() }); } catch { update({ damaged: true }); }
   window.addEventListener("storage", event => {
-    if (event.key !== key || !event.newValue) return;
+    if (event.key !== key || event.newValue === null) return;
     try {
       const saved = readStop();
       if (saved) update({ stop: saved, mismatch: false, damaged: false });

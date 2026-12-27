@@ -138,6 +138,13 @@ try {
   await click(guest, "未確認の停止記録を破棄");
   await see(guest, "ルームを作る");
   const [u,v] = await start();
+  const tab = await u.context().newPage();
+  await tab.goto(url);
+  await see(tab, "時刻 0 / 6");
+  await tab.evaluate(() => localStorage.setItem("keihan.pending-stop.v1", ""));
+  await see(u, "停止の記録を読み取れません");
+  assert.equal(await u.locator(".choices").count(), 0);
+  await tab.close();
   await u.evaluate(() => localStorage.setItem("keihan.pending-stop.v1", "{"));
   await u.reload();
   await see(u, "停止の記録を読み取れません");
