@@ -171,15 +171,21 @@ async function stopOnReturn() {
   const stop = { plan, inning, team: hunter.room.team };
   const moves = path + "/simulation/moves";
   await request(moves, runner.cookie, { plan, inning, tick: 0, actionId: "first", from: "S0", to: "S1" });
-  await check(runner, left, expected(runner, 0, "S0", null, { submitted: true }));
+  const pending = expected(runner, 0, "S0", null, { submitted: true });
+  await check(runner, left, pending);
   right = await listen(path, hunter.cookie);
   await check(hunter, right, initial);
   await request(path + "/stop", hunter.cookie, { ...stop, team: runner.room.team }, 403);
+  await check(hunter, null, initial);
+  await check(runner, null, pending);
   await request(path + "/stop", hunter.cookie, stop); // Discard the acknowledgement.
   const stopped = expected(hunter, 0, "S2", undefined, { stopped: true });
-  same((await request(path + "/stop", hunter.cookie, stop)).data, stopped, "stop retry");
+  const otherStopped = expected(runner, 0, "S0", null, { stopped: true });
   await check(hunter, right, stopped);
-  await check(runner, left, expected(runner, 0, "S0", null, { stopped: true }));
+  await check(runner, left, otherStopped);
+  same((await request(path + "/stop", hunter.cookie, stop)).data, stopped, "stop retry");
+  await check(hunter, null, stopped);
+  await check(runner, null, otherStopped);
   await request(moves, hunter.cookie, { plan, inning, tick: 0, actionId: "late", from: "S2", to: "S2" }, 409);
   await right.disconnect();
   right = await listen(path, hunter.cookie);
