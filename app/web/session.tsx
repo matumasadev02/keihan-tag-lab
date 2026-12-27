@@ -20,12 +20,14 @@ type Stop = Target & { sent: boolean };
 type View = {
   room: Room | null; busy: boolean; connection: "loading" | "online" | "offline";
   updated: number; notice: string; result?: Outcome | "pending";
-  stop: Stop | null; storageError: boolean; mismatch: boolean;
+  stop: Stop | null; storageError: boolean; damaged: boolean; mismatch: boolean;
 };
 
 const key = "keihan.pending-stop.v1";
 function readStop(): Stop | null {
-  const item = localStorage.getItem(key);
+  let item: string | null;
+  try { item = localStorage.getItem(key); }
+  catch { update({ storageError: true }); return null; }
   if (item === null) return null;
   const s = JSON.parse(item);
   if (typeof s.id !== "string" || typeof s.plan !== "string" || !Number.isInteger(s.inning) ||
@@ -45,7 +47,7 @@ async function api(path: string, body?: object) {
 
 // One owner for the session, stream and pending stop, independent of screen changes.
 let view: View = { room: null, busy: false, connection: "loading", notice: "", updated: 0,
-  stop: null, storageError: false, mismatch: false };
+  stop: null, storageError: false, damaged: false, mismatch: false };
 const listeners = new Set<() => void>();
 export const useSession = () => useSyncExternalStore(fn => {
   listeners.add(fn);
@@ -143,6 +145,13 @@ export function stopNow() {
   if (view.connection === "online") void refresh();
 }
 export function dismissMismatch() {
+  if (view.damaged) {
+    try { localStorage.removeItem(key); }
+    catch { update({ storageError: true }); return; }
+    update({ damaged: false, storageError: false });
+    void refresh();
+    return;
+  }
   if (view.mismatch && view.connection === "online") {
     remember(null);
     void refresh();
@@ -170,7 +179,7 @@ export async function refresh() {
 }
 
 async function submit(path: string, body: object) {
-  if (view.busy || view.stop || view.connection !== "online" || !navigator.onLine) return;
+  if (view.busy || view.damaged || view.stop || view.connection !== "online" || !navigator.onLine) return;
   requestId++;
   update({ busy: true, notice: "" });
   try {
@@ -204,13 +213,13 @@ export function act(room: Room, action: "ready" | "start" | "leave" | "move", to
   }
 }
 export function connect() {
-  try { update({ stop: readStop() }); } catch { update({ storageError: true }); }
+  try { update({ stop: readStop() }); } catch { update({ damaged: true }); }
   window.addEventListener("storage", event => {
     if (event.key !== key || !event.newValue) return;
     try {
       const saved = readStop();
-      if (saved) update({ stop: saved, mismatch: false });
-    } catch { update({ storageError: true }); }
+      if (saved) update({ stop: saved, mismatch: false, damaged: false });
+    } catch { update({ damaged: true }); }
     void refresh();
   });
   window.addEventListener("offline", offline);

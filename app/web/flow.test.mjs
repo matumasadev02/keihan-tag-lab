@@ -15,21 +15,24 @@ async function device(width) {
   const page = await context.newPage();
   page.setDefaultTimeout(8500);
   page.on("pageerror", () => errors.push("page error"));
+  page.on("console", msg => {
+    if (msg.type() === "error" && /Content Security Policy/i.test(msg.text())) errors.push("CSP");
+  });
   await page.goto(url);
-  await see(page, "対戦ルーム");
+  await see(page, "ルームを作る");
   await fits(page);
   return page;
 }
 
 async function start() {
   const [a,b] = await Promise.all([device(360), device(390)]);
-  await click(a, "遊び方・試合の流れ");
-  await click(a, "試合全体の流れ");
+  await click(a, "遊び方");
+  await a.getByRole("tab", { name: "試合全体の流れ" }).click();
   await see(a, "チームを決める");
   await fits(a);
-  await click(a, "閉じる ×");
-  await click(a, "＋　ルームを作成");
-  await b.getByLabel("招待コードで参加").fill(await a.locator(".ticket strong").innerText());
+  await click(a, "閉じる");
+  await click(a, "ルームを作成");
+  await b.getByLabel(/招待コードを入力/).fill(await a.locator(".ticket strong").innerText());
   await click(b, "参加する");
   await click(a, "準備完了");
   await click(b, "準備完了");
@@ -43,17 +46,22 @@ async function start() {
     await see(page, "時刻 0 / 6");
     await fits(page);
     const send = await page.locator(".primary").boundingBox();
-    const stop = await page.locator(".safety").boundingBox();
-    assert.ok(send.y + send.height <= stop.y, "send obscured by stop");
+    assert.ok(send.y + send.height <= page.viewportSize().height, "send outside viewport");
+    assert.equal(await page.getByRole("button", { name: "安全停止" }).count(), 0);
+    await click(page, "メニュー");
+    await see(page, "安全停止");
+    await page.keyboard.press("Escape");
+    await page.locator(".stop").waitFor({ state: "hidden" });
   }
-  const seats = (await a.locator("h2").innerText()).includes("逃走者") ? [a,b] : [b,a];
-  await see(seats[0], "逃走者　S0駅");
-  await see(seats[1], "鬼　S2駅");
+  const seats = (await a.locator("h1").innerText()).includes("逃走者") ? [a,b] : [b,a];
+  await see(seats[0], "現在駅 S0");
+  await see(seats[1], "現在駅 S2");
   return seats;
 }
 async function move(page, station) {
   const button = page.locator(".choices button").filter({ hasText: station });
   await button.click();
+  if (station !== "待機") await see(page, "選択中");
   await page.locator(".primary").click();
 }
 
@@ -62,7 +70,7 @@ try {
   for (let tick = 1; tick <= 6; tick++) {
     await move(runner, tick === 1 ? "S1へ" : "待機");
     await see(runner, "送信済み。次の時刻を待っています。");
-    assert.doesNotMatch(await hunter.locator(".panel").innerText(), /送信済み|達成状況|あなたの進捗/);
+    assert.doesNotMatch(await hunter.locator(".actions").innerText(), /送信済み|達成状況|あなたの進捗/);
     await move(hunter, "待機");
     for (const page of [runner,hunter]) await see(page, "時刻 " + tick + " / 6");
     if (tick === 1) await see(runner, "達成");
@@ -82,7 +90,7 @@ try {
   await click(runner, "ルームを終了");
   await click(runner, "終了する");
   for (const page of [runner,hunter]) {
-    await see(page, "対戦ルーム");
+    await see(page, "ルームを作る");
     await page.context().close();
   }
 
@@ -109,11 +117,11 @@ try {
   }
   await click(restored, "ルームを終了");
   await click(restored, "終了する");
-  await see(left, "対戦ルーム");
+  await see(left, "ルームを作る");
   // Revocation while a stop is pending must not trigger an unauthorized retry.
   const [host, guest] = await Promise.all([device(360), device(390)]);
-  await click(host, "＋　ルームを作成");
-  await guest.getByLabel("招待コードで参加").fill(await host.locator(".ticket strong").innerText());
+  await click(host, "ルームを作成");
+  await guest.getByLabel(/招待コードを入力/).fill(await host.locator(".ticket strong").innerText());
   await click(guest, "参加する");
   await see(guest, "準備完了");
   let attempts = 0;
@@ -123,12 +131,25 @@ try {
   await click(guest, "安全停止");
   await click(host, "ルームを終了");
   await click(host, "終了する");
-  await see(host, "対戦ルーム");
+  await see(host, "ルームを作る");
   await guest.context().setOffline(false);
   await see(guest, "未確認の停止記録を破棄");
   assert.equal(attempts, 0);
   await click(guest, "未確認の停止記録を破棄");
-  await see(guest, "対戦ルーム");
+  await see(guest, "ルームを作る");
+  const [u,v] = await start();
+  await u.evaluate(() => localStorage.setItem("keihan.pending-stop.v1", "{"));
+  await u.reload();
+  await see(u, "停止の記録を読み取れません");
+  assert.equal(await u.locator(".choices").count(), 0);
+  await click(u, "壊れた停止記録を破棄");
+  await see(u, "時刻 0 / 6");
+  await click(u, "メニュー");
+  await click(u, "安全停止");
+  await see(v, "安全停止中");
+  await click(v, "ルームを終了");
+  await click(v, "終了する");
+  await see(u, "ルームを作る");
   assert.deepEqual(errors, []);
   console.log("Browser flow OK: invite, revoke readiness, 6 turns, live/missed notice, exit, offline stop and reload");
 } finally {
