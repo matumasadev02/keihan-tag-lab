@@ -1,79 +1,67 @@
-export function TrainMark() {
-  return <svg viewBox="0 0 40 40" width="40" height="40" fill="none" aria-hidden="true">
-    <rect x="1" y="1" width="38" height="38" rx="12" fill="#105647"/>
-    <rect x="10" y="7" width="20" height="21" rx="5" stroke="white" strokeWidth="2"/>
-    <path d="M11 19h18M20 8v11M15 28l-4 5m14-5 4 5m-14-2h10" stroke="white" strokeWidth="2"/>
-    <path d="M14 23h3m6 0h3" stroke="#ffb952" strokeWidth="2.5"/>
-  </svg>;
-}
-
+// The landscape is decorative. It never represents player locations.
 export function Panorama() {
-  return <svg aria-hidden="true" className="view" viewBox="0 0 540 410" preserveAspectRatio="xMidYMax slice">
+  return <svg aria-hidden="true" className="landscape" viewBox="0 0 940 264" preserveAspectRatio="xMaxYMax slice">
     <defs>
       <linearGradient id="sky" x2="0" y2="1">
-        <stop stopColor="#d2ecdf"/><stop offset=".8" stopColor="#fff0c4"/>
+        <stop stopColor="#92d3ff"/><stop offset=".6" stopColor="#ffe6ba"/><stop offset="1" stopColor="#ffba88"/>
       </linearGradient>
-      <g id="tower" fill="#588985">
-        <path d="M-9 0l7-102h4L9 0m-23-105h28l-6 14H-8zM-7-110H7v5H-7z"/>
-        <path stroke="#588985" strokeWidth="3" d="M0-111v-25"/>
-      </g>
-      <g id="roof"><path d="M-31 0Q-16-2 0-14Q16-2 31 0L13 3v8h-26V3z"/></g>
-      <g id="pole" fill="none" stroke="#16483d" strokeWidth="3">
-        <path d="M0 0v-129m6 129v-129m-13 7h62m-50 18 27-18m14 0v12"/>
-      </g>
+      <linearGradient id="river" x2="0" y2="1">
+        <stop stopColor="#ffc58c"/><stop offset=".5" stopColor="#84c6db"/><stop offset="1" stopColor="#3a89b3"/>
+      </linearGradient>
+      <g id="floor" fill="#34527a"><path d="M-38 0Q-7-4 0-15Q7-4 38 0L18 4v14h-36V4Z"/><path d="M-10 6v8M0 6v8M10 6v8" stroke="#e09a6c" strokeWidth="4"/></g>
       <g id="car">
-        <rect width="164" height="63" rx="5" fill="#0c624d"/>
-        <path fill="#ffefd0" d="M0 6h164v34H0z"/>
-        <path fill="#ee8249" d="M0 39h164v4H0z"/>
-        <rect x="26" y="-5" width="95" height="5" rx="2" fill="#486d5a"/>
-        {[8,65,122].map(x=><g key={x} transform={'translate('+x+',0)'}>
-          <rect y="9" width="23" height="48" rx="1" fill="#15604c"/>
-          <path d="M3 12h7v20H3zm10 0h7v20h-7z" fill="#b1d5bd"/>
+        <rect width="156" height="48" rx="4" fill="#092d65"/>
+        <rect x="26" y="-5" width="100" height="5" rx="2" fill="#456487"/>
+        <path fill="#fcfaf0" d="M0 3h156v31H0z"/>
+        <path fill="#ffac37" d="M0 30h156v5H0z"/>
+        {[7,67,127].map(x=><g key={x} transform={'translate('+x+',0)'}>
+          <path fill="#2563c4" d="M0 6h22v36H0z"/>
+          <path d="M3 8h7v17H3zm10 0h6v17h-6z" fill="#142f57"/>
         </g>)}
-        {[35,92].map(x=><g key={x} transform={'translate('+x+',0)'}>
-          <rect y="11" width="26" height="22" rx="2" fill="#143b39"/>
-          <path d="M2 13h22L2 29" fill="#739e93"/>
+        {[32,92].map(x=><g key={x} transform={'translate('+x+',0)'}>
+          <rect y="7" width="32" height="19" rx="2" fill="#152f55"/>
+          <path d="M0 7h24L7 26H0z" fill="#5389ad"/>
+          <path d="M16 7v19" stroke="white"/>
         </g>)}
-        <path d="M18 63h28v7H18zm100 0h28v7h-28z" fill="#102f30"/>
+        <path fill="#0a2446" d="M10 46h30v6H10zm97 0h30v6h-30z"/>
       </g>
+      <g id="pylon" stroke="#1a405f" strokeWidth="3"><path d="M0 0v-88m5 88v-88M-8-80h64M5-62l27-18M46-80v11"/></g>
     </defs>
-    <path fill="url(#sky)" d="M0 0h540v410H0z"/>
-    <circle cx="388" cy="130" r="78" fill="#ffaf50"/>
-    <path d="M-10 81h182m-73-12h95m225 30h148M35 120h57" stroke="#fff8dc" strokeWidth="6" strokeLinecap="round"/>
-    <path fill="#a2c8af" d="M0 180L95 115l95 53 76-40 74 34 112-41 88 25v106H0z"/>
-    <path fill="#7dae9b" d="M0 157l110 40 67-25 85 25 53-16 60-12 112 24 53-29v109H0z"/>
-    <use href="#tower" x="167" y="229"/>
-    <g fill="#507f72" transform="translate(442 195)">
-      <path d="M0 0v-89" stroke="#507f72" strokeWidth="2"/>
-      {[0,1,2,3,4].map(i=><use key={i} href="#roof" transform={'translate(0,'+(-i*13)+') scale('+(1-i*.087)+')'}/>)}
+    <path fill="url(#sky)" d="M0 0h940v264H0z"/>
+    <circle cx="687" cy="88" r="59" fill="#ffefaf"/>
+    <path stroke="#fff6da" strokeWidth="5" strokeLinecap="round" d="M433 35h93m-19-10h57m141 35h72m-348 18h55m381-39h88M593 105h80"/>
+    <path fill="#88adca" d="M0 149l200-52 140 38 102-32 36 8 72-36 48 24 31-11 99 43 76-31 47 12 89-49v130H0z"/>
+    <path fill="#5f87ac" d="M0 174l282-33 52 5 84-24 28 7 71-15 116 29 105-31 46 18 74-25 82-3v96H0z"/>
+    <g fill="#466992">
+      {Array.from({length:48},(_,i)=><rect key={i} x={i*21} y={138-i*13%31} width={17+i%7} height="65"/>)}
+      <path d="M503 128l6-64h4l6 64zm-6-69h28l-6 11h-16zM504 54h14v5h-14zM509 34h3v20h-3z"/>
     </g>
-    <g fill="#5a8d7e">{Array.from({length:27},(_,i)=><rect key={i} x={i*21} y={195-i*7%29} width={17+i%7} height="82"/>)}</g>
-    <path fill="#3b776b" d="M0 213l137-5 76 26 131-35 120 18 76-18v104H0z"/>
-    <path fill="#a9d9c0" d="M0 277h540v133H0z"/>
-    <path fill="#fbe1a1" d="M390 265l-49 83h56l-75 62h134l-79-47h51z"/>
-    <path stroke="#eaf0c9" strokeWidth="3" d="M254 392h99m-147-59h74m44 30h154m-95-33h72M50 376h99m22-22h67"/>
-    <g transform="translate(-15 242) rotate(-4)">
-      <g fill="#194d43">
-        <path d="M0 64h600v17H0zm66 10h21v96H66zm186 0h21v104h-21zm183 0h21v111h-21z"/>
-        <path stroke="#194d43" strokeWidth="8" fill="none" d="M0 77l75 54 84-54 105 54 90-54 92 54 90-54"/>
-      </g>
-      <use href="#pole" x="80" y="65"/><use href="#pole" x="516" y="65"/>
-      <path d="M0-54q290 25 580 0M0-41h580" fill="none" stroke="#16483d" strokeWidth="2"/>
-      <path d="M309 0l-30-22 31-17 27 17-27 22m-13-40h27" stroke="#16483d" strokeWidth="4" fill="none"/>
-      <use href="#car" x="-97"/><use href="#car" x="70"/><use href="#car" x="237"/>
-      <g transform="translate(397 0)">
-        <path d="M0 0h59q12 0 13 15l4 36q0 12-9 12H0z" fill="#07503f"/>
-        <path d="M0 6h16v32H0z" fill="#ffefd0"/>
-        <path d="M20 7h43l5 29H19z" fill="#123639"/>
-        <path d="M24 12h35l-31 19h-4z" fill="#78aea0"/>
-        <path d="M44 7v30" stroke="#07503f" strokeWidth="3"/>
-        <path d="M0 39h74v4H0z" fill="#f07e40"/>
-        <path d="M22 50h10m26 0h10" stroke="#ffdf85" strokeWidth="5"/>
-        <path d="M15 61h52v8H15z" fill="#163934"/>
-      </g>
-      <path stroke="#18392d" strokeWidth="4" d="M0 69h580"/>
+    <g transform="translate(823 128)">
+      <path d="M0-110V0" stroke="#34527a" strokeWidth="3"/>
+      {[0,1,2,3,4].map(i=><use key={i} href="#floor" transform={'translate(0,'+(-i*17)+') scale('+(1-i*.1)+')'}/>)}
     </g>
-    <path d="M0 326l33-24 51 53 24-32 60 69 47 18H0zm540-51-23 55-27-8-10 43-70 45h130z" fill="#115445"/>
-    <path d="M0 361l40 12 4-22 61 46 43-9 49 22H0zm540 1-45-18 3 32-46 34h88z" fill="#083e35"/>
+    <path fill="url(#river)" d="M0 169h940v95H0z"/>
+    <path fill="#ffe0a8" d="M675 172l-24 25h45l-27 24h34l-77 43h170l-79-29h51l-54-20h34l-35-43z"/>
+    <path stroke="#fff5d5" strokeWidth="3" d="M590 246h56m-72-12h40m64 8h93m-21 9h45m-210 8h29"/>
+    <g transform="translate(0 191) rotate(-5)">
+      <path fill="#10365d" d="M0 52h965v14H0z"/>
+      <path fill="none" stroke="#174169" strokeWidth="6" d="M0 98h965M0 66l55 30 55-30 55 30 55-30 55 30 55-30 55 30 55-30 55 30 55-30 55 30 55-30 55 30 55-30 55 30 55-30 55 30"/>
+      <path d="M353 96v90m188-90v90m241-90v90" stroke="#15395e" strokeWidth="28"/>
+      <use href="#pylon" x="430" y="52"/><use href="#pylon" x="889" y="52"/>
+      <path d="M165-25q120 14 300 0 220 15 465 0M300-14h660M620 0l24-14 23 14" fill="none" stroke="#163453" strokeWidth="2"/>
+      <use href="#car" x="251"/><use href="#car" x="409"/><use href="#car" x="567"/>
+      <g transform="translate(725 0)">
+        <path fill="#0d408d" d="M0 0h86q12 0 16 12l8 26-10 10H0z"/>
+        <path fill="#fff6dc" d="M0 3h82v32H0z"/>
+        <path fill="#122e53" d="M7 6h17v20H7zm32 0h14v20H39zm22 0h29q6 0 8 7l4 13H61z"/>
+        <path d="M63 6h26L69 26h-6z" fill="#5191b4"/>
+        <path fill="#ffac37" d="M0 30h105v5H0z"/>
+        <path fill="#2862ae" d="M28 5h8v37h-8z"/>
+        <path d="M11 48h20m43 0h19" stroke="#0a2446" strokeWidth="8"/>
+        <path d="M70 39h8m18 0h8" stroke="#ffecab" strokeWidth="4"/>
+      </g>
+    </g>
+    <path fill="#0a4660" d="M940 161l-36 40-10-10-30 36-15-12-35 19-15-6-42 36h183zM0 216l64-17 44 18 61-4 79 51H0z"/>
+    <path fill="#102f51" d="M940 197l-40 26-11-9-42 35-9-8-54 23h156zM0 218l20 10 36-9 81 45H0z"/>
   </svg>;
 }
